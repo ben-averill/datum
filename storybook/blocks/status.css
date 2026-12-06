@@ -1,0 +1,54 @@
+/* Display styles for the project status blocks. Placeholder, unbranded; Datum tokens replace these in M2. */
+.ds-status {
+  --ds-ink: #1d2026;
+  --ds-muted: #5b6270;
+  --ds-line: #e2e5ea;
+  --ds-soft: #f5f6f8;
+  --ds-accent: #2f5fd0;
+  --ds-ok: #1f7a4d;
+  --ds-bad: #b42318;
+  --ds-warn: #9a6100;
+  color: var(--ds-ink);
+  font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.ds-status h2 { font-size: 18px; margin: 32px 0 12px; }
+.ds-status h3 { font-size: 15px; margin: 0; }
+/* Storybook docs styles set paragraph and list spacing; scope under .ds-status so these win. */
+.ds-status p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; }
+.ds-status .ds-card > :last-child { margin-bottom: 0; }
+.ds-status ul.ds-list { list-style: none; margin: 0; padding: 0; }
+.ds-status .ds-list li { list-style: none; margin: 0; }
+.ds-muted { color: var(--ds-muted); }
+.ds-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.ds-card { border: 1px solid var(--ds-line); border-radius: 8px; padding: 16px; background: #fff; }
+.ds-card h3 + * { margin-top: 8px; }
+.ds-status .ds-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ds-muted); margin: 0 0 4px; }
+.ds-status .ds-big { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 0 0 6px; }
+.ds-bar { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 52px; align-items: center; gap: 12px; padding: 6px 0; }
+.ds-track { height: 8px; border-radius: 4px; background: var(--ds-soft); overflow: hidden; border: 1px solid var(--ds-line); }
+.ds-fill { height: 100%; background: var(--ds-accent); }
+.ds-fill[data-status='done'] { background: var(--ds-ok); }
+.ds-current { font-weight: 600; }
+.ds-pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--ds-line); background: var(--ds-soft); white-space: nowrap; }
+.ds-pill[data-status='done'] { color: var(--ds-ok); border-color: currentColor; background: #fff; }
+.ds-pill[data-status='in_progress'] { color: var(--ds-accent); border-color: currentColor; background: #fff; }
+.ds-pill[data-status='blocked'] { color: var(--ds-bad); border-color: currentColor; background: #fff; }
+.ds-ok { color: var(--ds-ok); }
+.ds-bad { color: var(--ds-bad); }
+.ds-list { list-style: none; padding: 0; margin: 0; }
+.ds-list li { padding: 8px 0; border-top: 1px solid var(--ds-line); }
+.ds-list li:first-child { border-top: 0; }
+.ds-task { display: grid; grid-template-columns: 136px 1fr auto; gap: 12px; align-items: baseline; }
+.ds-task code, .ds-mono { font: 12px/1.4 ui-monospace, 'Cascadia Code', Consolas, monospace; }
+.ds-task code { overflow-wrap: anywhere; }
+.ds-details { border: 1px solid var(--ds-line); border-radius: 8px; margin: 8px 0; background: #fff; }
+.ds-details > summary { cursor: pointer; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+.ds-details > div { padding: 0 16px 12px; }
+.ds-sections { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.ds-sections a, .ds-sections span { display: block; padding: 10px 12px; border: 1px solid var(--ds-line); border-radius: 8px; text-decoration: none; color: inherit; }
+.ds-sections a:hover { border-color: var(--ds-accent); }
+.ds-sections a:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+.ds-sections span { color: var(--ds-muted); background: var(--ds-soft); }
+.ds-issue { color: var(--ds-bad); }
+.ds-issue[data-severity='warning'] { color: var(--ds-warn); }
+.ds-status .ds-footnote { margin-top: 32px; font-size: 12px; color: var(--ds-muted); }

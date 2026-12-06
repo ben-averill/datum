@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
+    { "name": "storybook", "runtimeExecutable": "npm", "runtimeArgs": ["run", "storybook", "-w", "storybook"], "port": 6006 },
     { "name": "spike-demo", "runtimeExecutable": "node", "runtimeArgs": ["spike/scripts/serve.mjs", "4610"], "port": 4610 }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "name": "@datum/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The ds command. Wraps the Datum pipeline for humans and agents.",
+  "license": "MIT",
+  "bin": {
+    "ds": "bin/ds.mjs"
+  },
+  "engines": {
+    "node": ">=22.16"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "yaml": "2.9.1"
+  }
+}

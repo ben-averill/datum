@@ -1,0 +1,423 @@
+# Source of truth for project progress. Schema: schema/progress.schema.json
+# PROGRESS.md and the Storybook Start Here and Project Status pages are generated from this file.
+# Run `ds progress` after editing. Every session ends by updating this file (see AGENTS.md).
+#
+# Task status: todo, in_progress, done, blocked. A done task needs `completed` and `by`.
+
+version: 1
+project: Datum
+
+current:
+  phase: build
+  milestone: m1
+
+next: m1-review
+
+blockers: []
+
+phases:
+  - id: spike
+    title: Spike
+    status: done
+    description: Prove the riskiest parts work before the full build.
+  - id: build
+    title: Build
+    status: in_progress
+    description: Complete milestones 1 to 7 in order, with a review at the end of each.
+  - id: dogfooding
+    title: Dogfooding
+    status: todo
+    description: Build one real screen with Datum, such as a High Tower service interval dashboard, and log every friction point.
+  - id: hardening
+    title: Hardening
+    status: todo
+    description: Fix dogfooding issues, tidy docs, confirm every significant decision has an ADR.
+  - id: storytelling
+    title: Storytelling
+    status: todo
+    description: Write the portfolio case study covering the problem, key decisions, tradeoffs, and what would change next.
+  - id: launch
+    title: Launch
+    status: todo
+    description: Publish the docs site and repo, then share on LinkedIn.
+
+milestones:
+  - id: m0
+    title: Spike
+    phase: spike
+    status: done
+    summary: >-
+      Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density from a DTCG 2025.10
+      resolver document through a small adapter, and the layered CSS works in a browser including nested
+      switching. The Figma Console MCP built a Button component set with variable bindings, and after the
+      plan upgrade switched all 8 mode combinations correctly. Findings and plan changes are in ADR 001.
+    tasks:
+      - id: m0-figma
+        title: Prove the Figma Console MCP builds a component set with variants and variable bindings
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m0-axes
+        title: Prove Style Dictionary resolves the brand, theme, and density axes
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m0-modes
+        title: Retest Figma mode switching after the plan upgrade
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m0-adr
+        title: Write ADR 001 with spike findings
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m0-review
+        title: Owner review and approval of the spike
+        status: done
+        completed: 2026-12-06
+        by: Ben Averill
+
+  - id: m1
+    title: Foundation and visibility
+    phase: build
+    status: in_progress
+    tasks:
+      - id: m1-proposal
+        title: Propose the repo structure and get approval
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-scaffold
+        title: Git repo, root files, and npm workspaces
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-progress
+        title: progress.yaml with schema and generated PROGRESS.md
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-pipeline
+        title: pipeline.yaml declaring every stage
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-cli
+        title: ds CLI with status, validate, and progress
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-storybook
+        title: Storybook shell with Start Here and Project Status pages
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-enforcement
+        title: Claude Code hooks and permission rules for handoffs and main
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: Hooks are ds hook session-start and ds hook stop, called from .claude/settings.json.
+      - id: m1-agents
+        title: AGENTS.md, CLAUDE.md, commands, and the write-adr skill
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-adrs
+        title: ADR template, ADR 002 (spec-first), ADR 003 (repo structure)
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-license
+        title: MIT license file
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+      - id: m1-ci
+        title: CI skeleton on every pull request
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: Written and run locally; first GitHub run waits on m1-github.
+      - id: m1-handoff-test
+        title: Deliberately skip a handoff and confirm the hook and CI catch it
+        status: in_progress
+        notes: The Stop hook and the CI check both block locally; repeat the CI half on GitHub once m1-github is done.
+      - id: m1-github
+        title: Create the private GitHub repo with branch protection on main
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: >-
+          ben-averill/datum, private. Main pushed by the owner; protection requires a pull request, the
+          passing checks job (branch up to date), and resolved conversations, applies to admins, and blocks
+          force pushes and deletion. Zero required approvals, since GitHub will not let an account approve
+          its own pull request: the owner approves by merging (ADR 003).
+      - id: m1-review
+        title: Owner review of milestone 1
+        status: todo
+        assignee: Ben Averill
+
+  - id: m2
+    title: Token pipeline
+    phase: build
+    status: todo
+    tasks:
+      - id: m2-resolver
+        title: DTCG resolver document and adapter, ported from the spike
+        status: todo
+      - id: m2-oklch
+        title: OKLCH primitives with generated scales and contrast checks
+        status: todo
+      - id: m2-semantic
+        title: Semantic tier
+        status: todo
+      - id: m2-control
+        title: Provisional shared control tier with the admission rule
+        status: todo
+      - id: m2-axes
+        title: Brand, theme, and density axes with completeness and cross-axis checks
+        status: todo
+      - id: m2-type
+        title: Fixed type scale and typography composites
+        status: todo
+      - id: m2-icon-size
+        title: Icon size tokens tied to the type scale
+        status: todo
+      - id: m2-css
+        title: CSS output with cascade layers, light-dark(), and cross-axis re-declaration
+        status: todo
+      - id: m2-ts
+        title: TypeScript token output
+        status: todo
+      - id: m2-figma-vars
+        title: Figma variable payload
+        status: todo
+      - id: m2-native
+        title: One native output format (Swift)
+        status: todo
+      - id: m2-explorer
+        title: Token explorer in Storybook
+        status: todo
+      - id: m2-adrs
+        title: ADRs for the axis model, hypertokens, and the fixed type scale
+        status: todo
+      - id: m2-review
+        title: Owner review of milestone 2
+        status: todo
+        assignee: Ben Averill
+
+  - id: m3
+    title: Spec schema
+    phase: build
+    status: todo
+    tasks:
+      - id: m3-schema
+        title: Spec JSON Schema with layered overrides and fixed resolution order
+        status: todo
+      - id: m3-composition
+        title: Composition with props only across component boundaries
+        status: todo
+      - id: m3-a11y
+        title: Accessibility and behavior contracts
+        status: todo
+      - id: m3-category
+        title: Category metadata driving Storybook navigation
+        status: todo
+      - id: m3-errors
+        title: Validation with agent-actionable errors
+        status: todo
+      - id: m3-expand
+        title: Expansion into a fully resolved combination table
+        status: todo
+      - id: m3-icon-spec
+        title: Icon spec
+        status: todo
+      - id: m3-button-spec
+        title: Button spec
+        status: todo
+      - id: m3-adrs
+        title: ADRs for layered overrides and props across boundaries
+        status: todo
+      - id: m3-review
+        title: Owner review of milestone 3
+        status: todo
+        assignee: Ben Averill
+
+  - id: m4
+    title: Code generation
+    phase: build
+    status: todo
+    tasks:
+      - id: m4-headless
+        title: Choose the headless primitive (React Aria or Radix) with an ADR
+        status: todo
+      - id: m4-icon
+        title: Generated Icon component from an open-source icon set
+        status: todo
+      - id: m4-button
+        title: Generated Button component
+        status: todo
+      - id: m4-rtl
+        title: Logical properties for right-to-left layouts
+        status: todo
+      - id: m4-container
+        title: Container queries for component-level responsiveness
+        status: todo
+      - id: m4-stories
+        title: Generated stories with brand, theme, density, direction, and pseudo-locale toggles
+        status: todo
+      - id: m4-review
+        title: Owner review of milestone 4
+        status: todo
+        assignee: Ben Averill
+
+  - id: m5
+    title: Quality
+    phase: build
+    status: todo
+    tasks:
+      - id: m5-a11y-tests
+        title: Accessibility tests for every generated state
+        status: todo
+      - id: m5-visual
+        title: Visual regression tests
+        status: todo
+      - id: m5-snapshots
+        title: Generator snapshot tests
+        status: todo
+      - id: m5-lint
+        title: Lint rule blocking raw values in component code
+        status: todo
+      - id: m5-ci
+        title: Full CI gating every pull request
+        status: todo
+      - id: m5-agents
+        title: Spec reviewer and accessibility checker subagents
+        status: todo
+      - id: m5-review
+        title: Owner review of milestone 5
+        status: todo
+        assignee: Ben Averill
+
+  - id: m6
+    title: Figma
+    phase: build
+    status: todo
+    tasks:
+      - id: m6-generator
+        title: Figma generator through the Figma Console MCP (upsert, preflight, chunking)
+        status: todo
+      - id: m6-sync
+        title: ds figma sync command
+        status: todo
+      - id: m6-code-connect
+        title: Code Connect links from Figma components to React components
+        status: todo
+      - id: m6-review
+        title: Owner review of milestone 6
+        status: todo
+        assignee: Ben Averill
+
+  - id: m7
+    title: Docs, agents, and release
+    phase: build
+    status: todo
+    tasks:
+      - id: m7-docs
+        title: Generated component docs
+        status: todo
+      - id: m7-diagram
+        title: Living pipeline diagram with state overlay and change scenarios
+        status: todo
+      - id: m7-playbooks
+        title: Change lifecycle playbooks
+        status: todo
+      - id: m7-manifest
+        title: manifest.json and llms.txt
+        status: todo
+      - id: m7-design-md
+        title: Generated DESIGN.md
+        status: todo
+      - id: m7-skills
+        title: Published agent skills
+        status: todo
+      - id: m7-versioning
+        title: Semantic versioning and generated changelog
+        status: todo
+      - id: m7-deprecation
+        title: Deprecation flow and generated migration guides
+        status: todo
+      - id: m7-versioned-docs
+        title: Versioned docs per release
+        status: todo
+      - id: m7-governance
+        title: Governance and contribution docs
+        status: todo
+      - id: m7-review
+        title: Owner review of milestone 7
+        status: todo
+        assignee: Ben Averill
+
+sessions:
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m0
+    tasks: [m0-figma, m0-axes, m0-modes, m0-adr]
+    summary: >-
+      Ran the milestone 0 spike in /spike. Style Dictionary 5.8 resolved all 8 axis combinations through a
+      DTCG 2025.10 resolver adapter, and the layered CSS passed browser checks including nested switching.
+      The Figma Console MCP built the Button component set with bindings; mode switching failed on the
+      single-mode plan, then passed for all 8 combinations after the owner upgraded to Professional.
+      Wrote ADR 001, which the owner accepted.
+    files: [spike/, docs/decisions/001-spike-findings.md]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m1
+    tasks: [m1-scaffold, m1-progress, m1-pipeline, m1-cli, m1-storybook, m1-enforcement, m1-agents, m1-adrs, m1-license, m1-ci, m1-handoff-test]
+    summary: >-
+      Built the milestone 1 foundation on branch m1/foundation. Added npm workspaces (cli, storybook), the
+      progress.yaml and pipeline.yaml sources with JSON Schemas, and the ds CLI (status, validate, progress,
+      and the Claude Code hooks) with 16 passing tests. Storybook now shows Start Here and Project Status
+      from generated data. AGENTS.md, CLAUDE.md, /handoff and /status commands, the write-adr skill, the ADR
+      template, ADRs 002 and 003, the MIT license, and a CI workflow are in place. The handoff check is proven
+      locally; CI has not run yet because the GitHub repo does not exist. Next is the owner review of
+      milestone 1, plus the GitHub repo (m1-github) and bot account (m1-bot).
+    files: [package.json, progress.yaml, pipeline.yaml, schema/, cli/, generators/, storybook/, .claude/, .github/, AGENTS.md, CLAUDE.md, README.md, LICENSE, templates/adr.md, docs/decisions/002-spec-first.md, docs/decisions/003-repo-structure.md]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m1
+    tasks: [m1-github]
+    summary: >-
+      Fixed npm run storybook: it now opens a browser (Storybook 11 dropped --no-open and opens nothing by
+      default), and the Claude preview config runs the workspace script directly so it stays headless. The
+      reported failure was most likely port 6006 held by the agent's preview server, now stopped. Dropped the
+      bot account at the owner's request: agents work as ben-averill, branch protection needs a pull request
+      and passing checks with zero approvals, and only the owner merges (ADR 003 revised, m1-bot removed).
+      Next is still the owner review of milestone 1.
+    files: [package.json, storybook/package.json, .claude/launch.json, docs/decisions/003-repo-structure.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m1
+    tasks: [m1-scaffold]
+    summary: >-
+      Moved the project to Node 26, the active LTS, at the owner's request (installed by the owner; .nvmrc,
+      README, and ADR 003 updated). npm ci, validate, the drift check, typecheck, all 16 tests, the Storybook
+      build and dev smoke test, and both hooks pass on 26.14.0. Fixed the hooks to strip the byte order mark
+      that Windows PowerShell adds to piped input, which had hidden the session id. npm 11 skipped the esbuild
+      postinstall script (not yet allowed by allowScripts); the build works without it. Next is still the
+      owner review of milestone 1.
+    files: [.nvmrc, README.md, docs/decisions/003-repo-structure.md, cli/bin/ds.mjs, cli/src/commands/hook.ts, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m1
+    tasks: [m1-github, m1-handoff-test]
+    summary: >-
+      Created the private GitHub repo ben-averill/datum; the owner pushed main. Protected main: changes
+      need a pull request and the passing checks job, conversations must be resolved, the rules apply to
+      admins, and force pushes and deletion are blocked. The owner clarified that agents may commit, push
+      branches, and open pull requests, and a human approves them; with one account that approval is the
+      owner's merge. Pushed m1/foundation and opened the milestone 1 pull request so CI runs on GitHub for
+      the first time. Next is the owner review of milestone 1 on that pull request.
+    files: [progress.yaml]

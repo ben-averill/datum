@@ -1,0 +1,139 @@
+// Stage validate-project: schema and cross-reference checks for progress.yaml and pipeline.yaml.
+
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Issue } from '../lib/issues.ts';
+import { loadYaml } from '../lib/yaml.ts';
+import type { LoadedYaml } from '../lib/yaml.ts';
+import { validateAgainstSchema } from '../lib/schema.ts';
+import type { Progress } from '../lib/progress.ts';
+import type { Pipeline } from '../lib/pipeline.ts';
+import { topoOrder, isDsStage } from '../lib/pipeline.ts';
+import { IMPLEMENTED_STAGES } from './registry.ts';
+
+export interface ProjectFiles {
+  progress?: Progress;
+  pipeline?: Pipeline;
+  issues: Issue[];
+}
+
+const isRealDate = (d: string) => !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().startsWith(d);
+
+function dupes(ids: string[]): string[] {
+  return ids.filter((id, i) => ids.indexOf(id) !== i);
+}
+
+function checkProgress(y: LoadedYaml<Progress>): Issue[] {
+  const p = y.data;
+  const issues: Issue[] = [];
+  const err = (path: Array<string | number>, field: string, expected: string, fix: string, severity: Issue['severity'] = 'error') =>
+    issues.push({ severity, file: y.file, line: y.lineOf(path), field, expected, fix });
+
+  const phaseIds = p.phases.map((x) => x.id);
+  const milestoneIds = p.milestones.map((x) => x.id);
+  const taskIds = p.milestones.flatMap((m) => m.tasks.map((t) => t.id));
+  for (const d of dupes(phaseIds)) err(['phases'], 'phases', `unique phase ids, but "${d}" repeats`, `rename one "${d}"`);
+  for (const d of dupes(milestoneIds)) err(['milestones'], 'milestones', `unique milestone ids, but "${d}" repeats`, `rename one "${d}"`);
+  for (const d of dupes(taskIds)) err(['milestones'], 'milestones', `unique task ids, but "${d}" repeats`, `rename one "${d}"`);
+
+  if (!phaseIds.includes(p.current.phase)) err(['current', 'phase'], 'current.phase', `one of ${phaseIds.join(', ')}`, 'point current.phase at a declared phase');
+  const currentMilestone = p.milestones.find((m) => m.id === p.current.milestone);
+  if (!currentMilestone) err(['current', 'milestone'], 'current.milestone', `one of ${milestoneIds.join(', ')}`, 'point current.milestone at a declared milestone');
+  else if (currentMilestone.phase !== p.current.phase) {
+    err(['current'], 'current', `milestone ${currentMilestone.id} to belong to phase ${p.current.phase}`, `set current.phase to ${currentMilestone.phase}, or pick a milestone in ${p.current.phase}`);
+  }
+
+  const next = p.milestones.flatMap((m) => m.tasks).find((t) => t.id === p.next);
+  if (!next) err(['next'], 'next', `an existing task id`, 'set next to the id of the single recommended next task');
+  else if (next.status === 'done') err(['next'], 'next', `a task that is not done, but ${p.next} is done`, 'point next at the next open task');
+
+  p.milestones.forEach((m, mi) => {
+    const at = ['milestones', mi];
+    if (!phaseIds.includes(m.phase)) err([...at, 'phase'], `milestones[${mi}].phase`, `one of ${phaseIds.join(', ')}`, 'use a declared phase id');
+    const open = m.tasks.filter((t) => t.status !== 'done');
+    if (m.status === 'done' && open.length) {
+      err([...at, 'status'], `milestones[${mi}].status`, `every task done for a done milestone, but ${open.map((t) => t.id).join(', ')} are open`, 'finish those tasks or set the milestone back to in_progress');
+    }
+    if (m.status === 'done' && !m.summary) err([...at, 'status'], `milestones[${mi}].summary`, 'a summary for a done milestone', 'add a short end-of-milestone summary');
+    if (m.status !== 'done' && m.tasks.length && open.length === 0) {
+      err([...at, 'status'], `milestones[${mi}].status`, 'status done, since every task is done', 'set the milestone status to done and add its summary', 'warning');
+    }
+    if (m.status === 'todo' && m.tasks.some((t) => t.status !== 'todo')) {
+      err([...at, 'status'], `milestones[${mi}].status`, 'in_progress, since some tasks have started', 'set the milestone status to in_progress', 'warning');
+    }
+    m.tasks.forEach((t, ti) => {
+      const tAt = [...at, 'tasks', ti];
+      if (t.status === 'done' && (!t.completed || !t.by)) {
+        err(tAt, `${t.id}`, 'completed and by on a done task', 'add completed (YYYY-MM-DD) and by (person or agent name)');
+      }
+      if (t.completed && !isRealDate(t.completed)) err([...tAt, 'completed'], `${t.id}.completed`, 'a real calendar date', 'fix the date');
+    });
+  });
+
+  p.sessions.forEach((s, si) => {
+    const at = ['sessions', si];
+    if (!milestoneIds.includes(s.milestone)) err([...at, 'milestone'], `sessions[${si}].milestone`, `one of ${milestoneIds.join(', ')}`, 'use a declared milestone id');
+    if (!isRealDate(s.date)) err([...at, 'date'], `sessions[${si}].date`, 'a real calendar date', 'fix the date');
+    for (const t of s.tasks ?? []) if (!taskIds.includes(t)) err([...at, 'tasks'], `sessions[${si}].tasks`, `existing task ids, but "${t}" is unknown`, `fix or remove "${t}"`);
+  });
+  p.blockers.forEach((b, bi) => {
+    if (b.task && !taskIds.includes(b.task)) err(['blockers', bi, 'task'], `blockers[${bi}].task`, 'an existing task id', `fix or remove "${b.task}"`);
+  });
+  return issues;
+}
+
+function checkPipeline(root: string, y: LoadedYaml<Pipeline>, progress: Progress | undefined): Issue[] {
+  const p = y.data;
+  const issues: Issue[] = [];
+  const err = (path: Array<string | number>, field: string, expected: string, fix: string, severity: Issue['severity'] = 'error') =>
+    issues.push({ severity, file: y.file, line: y.lineOf(path), field, expected, fix });
+
+  const ids = p.stages.map((s) => s.id);
+  for (const d of dupes(ids)) err(['stages'], 'stages', `unique stage ids, but "${d}" repeats`, `rename one "${d}"`);
+  p.edges.forEach((e, i) => {
+    for (const end of ['from', 'to'] as const) {
+      if (!ids.includes(e[end])) err(['edges', i, end], `edges[${i}].${end}`, `an existing stage id, but "${e[end]}" is unknown`, 'declare the stage or fix the edge');
+    }
+  });
+  const { cycle } = topoOrder(p);
+  if (cycle.length) err(['edges'], 'edges', 'no cycles', `break the cycle through ${cycle.join(', ')}`);
+
+  const milestones = new Map((progress?.milestones ?? []).map((m) => [m.id, m]));
+  p.stages.forEach((s, i) => {
+    const at = ['stages', i];
+    if (progress && !milestones.has(s.milestone)) err([...at, 'milestone'], `stages[${i}].milestone`, 'a milestone declared in progress.yaml', 'use an existing milestone id');
+    if (s.status === 'planned' && milestones.get(s.milestone)?.status === 'done') {
+      err([...at, 'status'], `${s.id}.status`, `implemented, since ${s.milestone} is done`, 'implement the stage or move it to a later milestone');
+    }
+    if (s.kind === 'source' && s.status === 'implemented') {
+      for (const path of s.paths ?? []) if (!existsSync(join(root, path))) err([...at, 'paths'], `${s.id}.paths`, `${path} to exist`, `create ${path} or fix the path`);
+    }
+    if (isDsStage(s) && s.status === 'implemented' && !IMPLEMENTED_STAGES.includes(s.id)) {
+      err([...at, 'status'], `${s.id}.status`, 'code for an implemented ds stage', `add ${s.id} to cli/src/stages/registry.ts, or mark it planned`);
+    }
+  });
+  for (const id of IMPLEMENTED_STAGES) {
+    const s = p.stages.find((x) => x.id === id);
+    if (!s || s.status !== 'implemented') {
+      issues.push({ severity: 'error', file: 'cli/src/stages/registry.ts', field: id, expected: `${id} declared in pipeline.yaml with status implemented`, fix: `declare ${id} in pipeline.yaml, or remove it from the registry` });
+    }
+  }
+  return issues;
+}
+
+export function validateProject(root: string): ProjectFiles {
+  const issues: Issue[] = [];
+  const progressY = loadYaml<Progress>(join(root, 'progress.yaml'), 'progress.yaml');
+  const pipelineY = loadYaml<Pipeline>(join(root, 'pipeline.yaml'), 'pipeline.yaml');
+  issues.push(...progressY.issues, ...pipelineY.issues);
+  if (progressY.issues.length || pipelineY.issues.length) return { issues };
+
+  const progressSchema = validateAgainstSchema(root, 'progress.schema.json', progressY);
+  const pipelineSchema = validateAgainstSchema(root, 'pipeline.schema.json', pipelineY);
+  issues.push(...progressSchema, ...pipelineSchema);
+  const progress = progressSchema.length ? undefined : progressY.data;
+  const pipeline = pipelineSchema.length ? undefined : pipelineY.data;
+  if (progress) issues.push(...checkProgress(progressY));
+  if (pipeline) issues.push(...checkPipeline(root, pipelineY, progress));
+  return { progress, pipeline, issues };
+}

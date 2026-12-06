@@ -1,0 +1,48 @@
+# CI skeleton (milestone 1). Each milestone adds its checks here; M5 makes every job a required check.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the handoff check diffs against the base branch
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Validate progress.yaml and pipeline.yaml
+        run: npm run validate
+
+      - name: Session handoff (work files changed means progress.yaml changed)
+        if: github.event_name == 'pull_request'
+        run: npm run ds -- validate --base "origin/${{ github.base_ref }}"
+
+      - name: PROGRESS.md matches progress.yaml
+        run: npm run ds -- progress --check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build Storybook
+        run: npm run build-storybook

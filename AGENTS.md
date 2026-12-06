@@ -1,0 +1,61 @@
+# AGENTS.md
+
+Datum is a small, unbranded design system where YAML specs and DTCG tokens are the only source of truth. React, Storybook, Figma, and docs are generated from them by the `ds` CLI. The product brief, [docs/product-brief.md](docs/product-brief.md), is the source of truth for scope and plan.
+
+## Start of a session
+
+1. Read [PROGRESS.md](PROGRESS.md), or run `npm run status`. In Claude Code the SessionStart hook prints it for you.
+2. Work on the task named as `next` in `progress.yaml`, inside the current milestone. Work one milestone at a time; each ends with a stop for owner review.
+3. Before changing a past decision, read its ADR in [docs/decisions](docs/decisions).
+
+## Source of truth
+
+Author changes only in source files. Everything generated is rebuilt by `ds`, never edited by hand.
+
+| Path | Kind | What it holds |
+| --- | --- | --- |
+| `progress.yaml` | source | Phases, milestones, tasks, blockers, session log |
+| `pipeline.yaml` | source | Every pipeline stage, its command, and its status |
+| `schema/` | source | JSON Schemas for the YAML sources |
+| `docs/decisions/` | source | ADRs, numbered `NNN-title.md` |
+| `docs/proposals/` | source | Proposals awaiting owner approval |
+| `templates/` | source | Templates for ADRs (later: specs, component docs) |
+| `cli/` | tooling | The `ds` CLI: `src/commands`, `src/stages` (one module per pipeline stage), `test` |
+| `generators/` | tooling | Generators; `progress/` renders PROGRESS.md and Storybook data |
+| `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only |
+| `spike/` | frozen | Milestone 0 reference. Read it, leave it unchanged; deleted in M2 |
+| `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
+| `storybook/.generated/` | generated | From `progress.yaml` and `pipeline.yaml` by `ds progress` (gitignored) |
+
+Later milestones add `tokens/` and `specs/` (source) and `packages/` and `stories/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
+
+## Commands
+
+Run from the repo root. Each command is non-interactive, accepts `--json`, and exits non-zero on failure.
+
+- `npm run status`: phase, milestone, next task, blockers, checks, recent work. `npm run ds -- status --since YYYY-MM-DD` summarizes what changed since a date.
+- `npm run validate`: checks `progress.yaml` and `pipeline.yaml`. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
+- `npm run progress`: regenerates PROGRESS.md and the Storybook data. Run it after every edit to `progress.yaml`.
+- `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`.
+
+A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `pipeline.yaml`; `ds validate` fails when they disagree.
+
+## Working rules
+
+- Work on a branch (`m<N>/<topic>`) and open a pull request. Pushing to `main`, force pushing, and merging are the owner's; `.claude/settings.json` denies them.
+- Ask the owner before adding a dependency beyond the core stack (TypeScript, React, Storybook, Vite, Style Dictionary, yaml, ajv).
+- Record every significant decision as an ADR from `templates/adr.md` (the `write-adr` skill does this).
+- Use throwaway placeholder token values until real color and type decisions are made.
+- Write with commas, colons, or parentheses where an em dash might go. This holds for every doc, comment, and commit message.
+- Commit messages and pull request descriptions carry no tool attribution lines.
+
+## Ending a session
+
+No session ends without a handoff. The Stop hook blocks stopping when files changed but `progress.yaml` did not, and CI fails a pull request the same way. Run `/handoff` in Claude Code, or by hand:
+
+1. In `progress.yaml`, update the status of every task you touched. A done task gets `completed` (date) and `by` (your agent name or the person).
+2. Set `next` to the single recommended next task.
+3. Append a `sessions` entry: `date`, `by`, `milestone`, `tasks`, a one-paragraph `summary` (what changed, why, what is next), and `files`.
+4. Run `npm run progress`, then `npm run validate`. Done when both pass.
+
+At the end of a milestone, also set the milestone `status: done` with a short `summary`, then stop for owner review.

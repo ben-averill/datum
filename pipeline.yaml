@@ -1,0 +1,196 @@
+# Source of truth for the pipeline. Schema: schema/pipeline.schema.json
+# The ds CLI and the Storybook pipeline diagram both read this file, so the diagram cannot drift from
+# how the pipeline runs. `ds validate` fails if a stage implemented in cli/src/stages is missing here,
+# or a stage marked implemented here has no code.
+#
+# kind: source, validator, generator, output
+# status: implemented, or planned (declared now, built in its milestone)
+
+version: 1
+
+stages:
+  # ---- sources
+  - id: src-progress
+    kind: source
+    title: progress.yaml
+    milestone: m1
+    status: implemented
+    paths: [progress.yaml]
+  - id: src-pipeline
+    kind: source
+    title: pipeline.yaml
+    milestone: m1
+    status: implemented
+    paths: [pipeline.yaml]
+  - id: src-adrs
+    kind: source
+    title: Architecture decision records
+    milestone: m1
+    status: implemented
+    paths: [docs/decisions/]
+  - id: src-tokens
+    kind: source
+    title: DTCG tokens and resolver
+    milestone: m2
+    status: planned
+    paths: [tokens/]
+  - id: src-specs
+    kind: source
+    title: Component specs
+    milestone: m3
+    status: planned
+    paths: [specs/]
+
+  # ---- validators
+  - id: validate-project
+    kind: validator
+    title: Validate project files
+    description: Schema and cross-reference checks for progress.yaml and pipeline.yaml.
+    milestone: m1
+    status: implemented
+    command: ds validate
+  - id: validate-tokens
+    kind: validator
+    title: Validate tokens
+    description: Schema, naming, completeness across axes, cross-axis rule, contrast.
+    milestone: m2
+    status: planned
+    command: ds validate
+  - id: validate-specs
+    kind: validator
+    title: Validate specs
+    description: Spec schema, token references, stable components have usage guidance.
+    milestone: m3
+    status: planned
+    command: ds validate
+
+  # ---- generators
+  - id: generate-progress
+    kind: generator
+    title: Generate progress views
+    milestone: m1
+    status: implemented
+    command: ds progress
+  - id: build-tokens
+    kind: generator
+    title: Build tokens
+    milestone: m2
+    status: planned
+    command: ds build
+  - id: generate-react
+    kind: generator
+    title: Generate React components
+    milestone: m4
+    status: planned
+    command: ds generate
+  - id: generate-stories
+    kind: generator
+    title: Generate Storybook stories
+    milestone: m4
+    status: planned
+    command: ds generate
+  - id: figma-sync
+    kind: generator
+    title: Sync Figma variables and components
+    milestone: m6
+    status: planned
+    command: ds figma sync
+  - id: generate-docs
+    kind: generator
+    title: Generate component docs
+    milestone: m7
+    status: planned
+    command: ds generate
+  - id: generate-manifest
+    kind: generator
+    title: Generate manifest and llms.txt
+    milestone: m7
+    status: planned
+    command: ds manifest
+  - id: build-storybook
+    kind: generator
+    title: Build Storybook
+    milestone: m1
+    status: implemented
+    command: npm run build-storybook
+
+  # ---- outputs
+  - id: out-progress-md
+    kind: output
+    title: PROGRESS.md
+    milestone: m1
+    status: implemented
+    paths: [PROGRESS.md]
+  - id: out-storybook-data
+    kind: output
+    title: Storybook data
+    milestone: m1
+    status: implemented
+    paths: [storybook/.generated/]
+  - id: out-tokens
+    kind: output
+    title: Token package (CSS, TypeScript, Swift)
+    milestone: m2
+    status: planned
+    paths: [packages/tokens/]
+  - id: out-react
+    kind: output
+    title: React package
+    milestone: m4
+    status: planned
+    paths: [packages/react/]
+  - id: out-stories
+    kind: output
+    title: Generated stories
+    milestone: m4
+    status: planned
+    paths: [stories/]
+  - id: out-figma
+    kind: output
+    title: Figma variables and components
+    milestone: m6
+    status: planned
+    paths: [figma://Datum]
+  - id: out-manifest
+    kind: output
+    title: manifest.json, llms.txt, DESIGN.md
+    milestone: m7
+    status: planned
+    paths: [manifest.json, llms.txt, DESIGN.md]
+  - id: out-storybook
+    kind: output
+    title: Storybook site
+    milestone: m1
+    status: implemented
+    paths: [storybook-static/]
+
+edges:
+  - { from: src-progress, to: validate-project }
+  - { from: src-pipeline, to: validate-project }
+  - { from: validate-project, to: generate-progress }
+  - { from: generate-progress, to: out-progress-md }
+  - { from: generate-progress, to: out-storybook-data }
+  - { from: out-storybook-data, to: build-storybook }
+  - { from: build-storybook, to: out-storybook }
+
+  - { from: src-tokens, to: validate-tokens }
+  - { from: validate-tokens, to: build-tokens }
+  - { from: build-tokens, to: out-tokens }
+  - { from: src-specs, to: validate-specs }
+  - { from: validate-tokens, to: validate-specs }
+  - { from: validate-specs, to: generate-react }
+  - { from: out-tokens, to: generate-react }
+  - { from: generate-react, to: out-react }
+  - { from: validate-specs, to: generate-stories }
+  - { from: generate-stories, to: out-stories }
+  - { from: out-react, to: build-storybook }
+  - { from: out-stories, to: build-storybook }
+  - { from: build-tokens, to: figma-sync }
+  - { from: validate-specs, to: figma-sync }
+  - { from: figma-sync, to: out-figma }
+  - { from: validate-specs, to: generate-docs }
+  - { from: src-adrs, to: generate-docs }
+  - { from: generate-docs, to: build-storybook }
+  - { from: validate-specs, to: generate-manifest }
+  - { from: build-tokens, to: generate-manifest }
+  - { from: generate-manifest, to: out-manifest }
