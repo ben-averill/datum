@@ -1,7 +1,7 @@
 # Proposal: repo structure and milestone 1 plan
 
 - Date: 2026-12-06
-- Status: Awaiting owner approval
+- Status: Accepted (2026-12-06, by Ben Averill, with all six recommendations; license holder Ben Averill). Recorded as [ADR 003](../decisions/003-repo-structure.md).
 - Covers: the full repo layout for v1, and exactly what milestone 1 (foundation and visibility) will create
 
 Once approved, this proposal becomes ADR 003 (repo structure). ADR 002 is "why spec-first", as the brief requires for milestone 1.

@@ -1,0 +1,28 @@
+{
+  "name": "datum",
+  "private": true,
+  "type": "module",
+  "description": "Datum: a small, unbranded, spec-driven design system.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "workspaces": [
+    "cli",
+    "storybook"
+  ],
+  "scripts": {
+    "ds": "ds",
+    "status": "ds status",
+    "validate": "ds validate",
+    "progress": "ds progress",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"cli/test/**/*.test.ts\"",
+    "storybook": "npm run storybook -w storybook",
+    "build-storybook": "npm run build-storybook -w storybook"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}

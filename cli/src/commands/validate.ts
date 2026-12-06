@@ -1,0 +1,38 @@
+import { validateProject } from '../stages/validate-project.ts';
+import type { Issue } from '../lib/issues.ts';
+import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
+import { changedSinceBase, isGitRepo } from '../lib/git.ts';
+import { countsAsWork, isProgressFile } from '../lib/changes.ts';
+
+// CI backstop for handoffs: a branch that changed work files must also change progress.yaml.
+export function progressUpdatedIssues(root: string, base: string): Issue[] {
+  if (!isGitRepo(root)) return [{ severity: 'error', file: '.', field: '--base', expected: 'a git repository', fix: 'run inside the repo' }];
+  let changed: string[];
+  try {
+    changed = changedSinceBase(root, base);
+  } catch (e) {
+    return [{ severity: 'error', file: '.', field: '--base', expected: `a git ref that exists (got "${base}")`, fix: 'fetch the base branch, for example git fetch origin main' }];
+  }
+  const work = changed.filter(countsAsWork);
+  if (work.length === 0 || changed.some(isProgressFile)) return [];
+  const list = work.slice(0, 8).join(', ') + (work.length > 8 ? `, and ${work.length - 8} more` : '');
+  return [{
+    severity: 'error',
+    file: 'progress.yaml',
+    field: 'sessions',
+    expected: `an update on this branch, because it changes ${list}`,
+    fix: 'update task statuses and next, add a sessions entry with a handoff note, run ds progress, and commit both files',
+  }];
+}
+
+export function runValidate(root: string, opts: { json: boolean; base?: string }): number {
+  const { issues } = validateProject(root);
+  if (opts.base) issues.push(...progressUpdatedIssues(root, opts.base));
+  const ok = !hasErrors(issues);
+  if (opts.json) console.log(JSON.stringify({ ok, summary: summarize(issues), issues }, null, 2));
+  else {
+    for (const i of issues) console.log(formatIssue(i));
+    console.log(ok ? `ds validate: passed (${summarize(issues)})` : `ds validate: failed (${summarize(issues)})`);
+  }
+  return ok ? 0 : 1;
+}

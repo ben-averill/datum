@@ -1,0 +1,26 @@
+{
+  "name": "@datum/storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Datum home base. Displays only: every page reads data generated from repo files.",
+  "license": "MIT",
+  "scripts": {
+    "prestorybook": "ds progress",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "prebuild-storybook": "ds progress",
+    "build-storybook": "storybook build -o ../storybook-static --quiet"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "storybook": "11.0.2",
+    "vite": "8.4.1"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

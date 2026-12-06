@@ -1,0 +1,16 @@
+import { validateProject } from '../stages/validate-project.ts';
+import { generateProgress } from '../stages/generate-progress.ts';
+import { formatIssue } from '../lib/issues.ts';
+
+export function runProgress(root: string, opts: { json: boolean; check: boolean }): number {
+  const files = validateProject(root);
+  const result = generateProgress(root, files, { check: opts.check });
+  const ok = result.issues.length === 0;
+  if (opts.json) console.log(JSON.stringify({ ok, written: result.written, issues: result.issues }, null, 2));
+  else {
+    for (const i of result.issues) console.log(formatIssue(i));
+    if (opts.check) console.log(ok ? 'ds progress --check: PROGRESS.md matches progress.yaml' : 'ds progress --check: drift found');
+    else if (ok) console.log(`ds progress: wrote ${result.written.join(', ')}`);
+  }
+  return ok ? 0 : 1;
+}

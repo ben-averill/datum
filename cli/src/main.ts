@@ -1,0 +1,63 @@
+// ds: the Datum CLI. Every command is non-interactive, supports --json where it reports data,
+// and exits non-zero on failure, so humans, agents, and CI use the same commands.
+
+import { parseArgs } from 'node:util';
+import { findRoot } from './lib/root.ts';
+import { runValidate } from './commands/validate.ts';
+import { runProgress } from './commands/progress.ts';
+import { runStatus } from './commands/status.ts';
+import { sessionStart, stop } from './commands/hook.ts';
+
+const HELP = `ds: the Datum pipeline CLI
+
+Usage
+  ds status [--since YYYY-MM-DD] [--json]   Phase, milestone, next task, blockers, checks, recent work
+  ds validate [--base <git-ref>] [--json]   Validate progress.yaml and pipeline.yaml; with --base, also
+                                            require progress.yaml to change when work files changed
+  ds progress [--check] [--json]            Regenerate PROGRESS.md and Storybook data; --check reports drift
+  ds hook session-start|stop                Claude Code hooks (reads hook JSON on stdin)
+
+Later milestones add: build, generate, figma sync, new, manifest, check.`;
+
+function main(argv: string[]): number {
+  const [command, ...rest] = argv;
+  if (!command || command === 'help' || command === '--help' || command === '-h') {
+    console.log(HELP);
+    return 0;
+  }
+  const { values, positionals } = parseArgs({
+    args: rest,
+    allowPositionals: true,
+    strict: true,
+    options: {
+      json: { type: 'boolean', default: false },
+      check: { type: 'boolean', default: false },
+      base: { type: 'string' },
+      since: { type: 'string' },
+    },
+  });
+  const root = findRoot();
+  switch (command) {
+    case 'status':
+      return runStatus(root, { json: values.json, since: values.since });
+    case 'validate':
+      return runValidate(root, { json: values.json, base: values.base });
+    case 'progress':
+      return runProgress(root, { json: values.json, check: values.check });
+    case 'hook':
+      if (positionals[0] === 'session-start') return sessionStart(root);
+      if (positionals[0] === 'stop') return stop(root);
+      console.error('ds hook: expected session-start or stop');
+      return 2;
+    default:
+      console.error(`ds: unknown command "${command}". Run ds help.`);
+      return 2;
+  }
+}
+
+try {
+  process.exitCode = main(process.argv.slice(2));
+} catch (e) {
+  console.error(`ds: ${e instanceof Error ? e.message : String(e)}`);
+  process.exitCode = 2;
+}

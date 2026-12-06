@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datum.local/schema/pipeline.schema.json",
+  "title": "Datum pipeline",
+  "description": "Schema for pipeline.yaml. Declares every pipeline stage and dependency. The ds CLI and the Storybook pipeline diagram both read it. Version 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "stages", "edges"],
+  "properties": {
+    "version": { "const": 1 },
+    "stages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/stage" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+  },
+  "$defs": {
+    "stageId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title", "milestone", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stageId" },
+        "kind": { "enum": ["source", "validator", "generator", "output"] },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "milestone": { "type": "string", "pattern": "^m[0-9]+$", "description": "Milestone that implements this stage." },
+        "status": { "enum": ["implemented", "planned"] },
+        "command": { "type": "string", "description": "Command that runs the stage. Required for validators and generators." },
+        "paths": { "type": "array", "items": { "type": "string" }, "description": "Repo paths a source reads from or an output writes to." }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "enum": ["validator", "generator"] } } }, "then": { "required": ["command"] } },
+        { "if": { "properties": { "kind": { "enum": ["source", "output"] } } }, "then": { "required": ["paths"] } }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "$ref": "#/$defs/stageId" },
+        "to": { "$ref": "#/$defs/stageId" }
+      }
+    }
+  }
+}

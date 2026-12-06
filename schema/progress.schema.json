@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datum.local/schema/progress.schema.json",
+  "title": "Datum progress",
+  "description": "Schema for progress.yaml, the source of truth for project progress. PROGRESS.md and the Storybook status pages are generated from it. Version 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "project", "current", "next", "phases", "milestones", "blockers", "sessions"],
+  "properties": {
+    "version": { "const": 1, "description": "Schema version of this file." },
+    "project": { "type": "string", "minLength": 1 },
+    "current": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "milestone"],
+      "properties": {
+        "phase": { "$ref": "#/$defs/phaseId" },
+        "milestone": { "$ref": "#/$defs/milestoneId" }
+      }
+    },
+    "next": { "$ref": "#/$defs/taskId", "description": "The single recommended next task." },
+    "phases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/phase" } },
+    "milestones": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/milestone" } },
+    "blockers": { "type": "array", "items": { "$ref": "#/$defs/blocker" } },
+    "sessions": { "type": "array", "items": { "$ref": "#/$defs/session" } }
+  },
+  "$defs": {
+    "phaseId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "milestoneId": { "type": "string", "pattern": "^m[0-9]+$" },
+    "taskId": { "type": "string", "pattern": "^m[0-9]+-[a-z0-9-]+$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "ISO date, YYYY-MM-DD." },
+    "status": { "enum": ["todo", "in_progress", "done", "blocked"] },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/phaseId" },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/status" },
+        "description": { "type": "string" }
+      }
+    },
+    "milestone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "phase", "status", "tasks"],
+      "properties": {
+        "id": { "$ref": "#/$defs/milestoneId" },
+        "title": { "type": "string", "minLength": 1 },
+        "phase": { "$ref": "#/$defs/phaseId" },
+        "status": { "$ref": "#/$defs/status" },
+        "summary": { "type": "string", "description": "Short end-of-milestone summary. Required once the milestone is done." },
+        "tasks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/task" } }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/taskId" },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/status" },
+        "assignee": { "type": "string", "description": "Who is expected to do it, when it is not an agent." },
+        "completed": { "$ref": "#/$defs/date" },
+        "by": { "type": "string", "description": "Person or named agent who completed it." },
+        "notes": { "type": "string" }
+      }
+    },
+    "blocker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "since"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 1 },
+        "since": { "$ref": "#/$defs/date" },
+        "task": { "$ref": "#/$defs/taskId" },
+        "owner": { "type": "string" }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "by", "milestone", "summary"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "by": { "type": "string", "description": "Person or named agent." },
+        "milestone": { "$ref": "#/$defs/milestoneId" },
+        "summary": { "type": "string", "minLength": 1, "description": "One-paragraph handoff note." },
+        "tasks": { "type": "array", "items": { "$ref": "#/$defs/taskId" } },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "prs": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
