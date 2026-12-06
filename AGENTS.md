@@ -16,6 +16,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | --- | --- | --- |
 | `progress.yaml` | source | Phases, milestones, tasks, blockers, session log |
 | `pipeline.yaml` | source | Every pipeline stage, its command, and its status |
+| `tokens/` | source | DTCG token files and `resolver.json`; read `tokens/AGENTS.md` before editing |
 | `schema/` | source | JSON Schemas for the YAML sources |
 | `docs/decisions/` | source | ADRs, numbered `NNN-title.md` |
 | `docs/proposals/` | source | Proposals awaiting owner approval |
@@ -27,14 +28,15 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
 | `storybook/.generated/` | generated | From `progress.yaml` and `pipeline.yaml` by `ds progress` (gitignored) |
 
-Later milestones add `tokens/` and `specs/` (source) and `packages/` and `stories/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
+Later milestones add `specs/` (source) and `packages/` and `stories/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
 
 ## Commands
 
 Run from the repo root. Each command is non-interactive, accepts `--json`, and exits non-zero on failure.
 
 - `npm run status`: phase, milestone, next task, blockers, checks, recent work. `npm run ds -- status --since YYYY-MM-DD` summarizes what changed since a date.
-- `npm run validate`: checks `progress.yaml` and `pipeline.yaml`. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
+- `npm run validate`: checks `progress.yaml`, `pipeline.yaml`, and the tokens. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
+- `npm run build`: validates the tokens and resolves every brand, theme, and density (outputs arrive later in M2).
 - `npm run progress`: regenerates PROGRESS.md and the Storybook data. Run it after every edit to `progress.yaml`.
 - `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`.
 

@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 1 of 15 tasks done (7%)
-- **Next task:** `m2-resolver` DTCG resolver document and adapter, ported from the spike
+- **Milestone:** M2 Token pipeline, 2 of 15 tasks done (13%)
+- **Next task:** `m2-oklch` OKLCH primitives with generated scales and contrast checks
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 22% |
+| Build | in progress | 24% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,10 +49,10 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 1 of 15)
+### M2 Token pipeline (in progress, 2 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
-- [ ] `m2-resolver` DTCG resolver document and adapter, ported from the spike
+- [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
 - [ ] `m2-oklch` OKLCH primitives with generated scales and contrast checks
 - [ ] `m2-semantic` Semantic tier
 - [ ] `m2-control` Provisional shared control tier with the admission rule
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Ported the spike's DTCG resolver adapter into the CLI as a typed module that reports issues instead of throwing, and added tokens/ with the spike's placeholder values, primitives renamed to palette.* per the approved proposal. ds validate now runs a validate-tokens stage: it checks the resolver document and root keys, then resolves all 8 brand, theme, and density permutations through Style Dictionary 5.8.0 (added to the CLI), rewriting broken references as file, token, missing target, and fix. New ds build (npm run build) reports each permutation; it writes no outputs yet. Added tokens/AGENTS.md and 7 tests (23 in total). Next is m2-oklch: OKLCH scale definitions, expansion, and the contrast check.
+
+- Tasks: `m2-resolver`
+- Files: `tokens/`, `cli/src/lib/tokens/`, `cli/src/stages/validate-tokens.ts`, `cli/src/commands/build.ts`, `cli/src/main.ts`, `cli/src/commands/validate.ts`, `cli/src/stages/registry.ts`, `cli/test/tokens.test.ts`, `cli/test/helpers.ts`, `cli/package.json`, `package.json`, `package-lock.json`, `pipeline.yaml`, `AGENTS.md`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 
