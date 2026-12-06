@@ -1,4 +1,28 @@
 {
+  "space": {
+    "$type": "dimension",
+    "2xs": {
+      "$value": "{dimension.size.1}"
+    },
+    "xs": {
+      "$value": "{dimension.size.2}"
+    },
+    "sm": {
+      "$value": "{dimension.size.4}"
+    },
+    "md": {
+      "$value": "{dimension.size.8}"
+    },
+    "lg": {
+      "$value": "{dimension.size.12}"
+    },
+    "xl": {
+      "$value": "{dimension.size.16}"
+    },
+    "2xl": {
+      "$value": "{dimension.size.24}"
+    }
+  },
   "control": {
     "md": {
       "$type": "dimension",

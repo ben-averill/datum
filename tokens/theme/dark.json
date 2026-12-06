@@ -1,6 +1,129 @@
 {
   "color": {
     "$type": "color",
+    "surface": {
+      "default": {
+        "$value": "{palette.neutral.950}"
+      },
+      "raised": {
+        "$value": "{palette.neutral.900}"
+      },
+      "sunken": {
+        "$value": "{palette.black}"
+      },
+      "inverse": {
+        "$value": "{palette.neutral.50}"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{palette.neutral.50}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 4.5
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 4.5
+            },
+            {
+              "against": "color.surface.sunken",
+              "min": 4.5
+            }
+          ]
+        }
+      },
+      "muted": {
+        "$value": "{palette.neutral.400}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 4.5
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 4.5
+            }
+          ]
+        }
+      },
+      "inverse": {
+        "$value": "{palette.neutral.900}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.inverse",
+              "min": 4.5
+            }
+          ]
+        }
+      },
+      "link": {
+        "$value": "{brand.accent.300}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 4.5
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 4.5
+            }
+          ]
+        }
+      },
+      "disabled": {
+        "$value": "{palette.neutral.600}"
+      }
+    },
+    "icon": {
+      "default": {
+        "$value": "{palette.neutral.200}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 3
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 3
+            }
+          ]
+        }
+      },
+      "muted": {
+        "$value": "{palette.neutral.400}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 3
+            }
+          ]
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{palette.neutral.800}"
+      },
+      "strong": {
+        "$value": "{palette.neutral.400}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 3
+            }
+          ]
+        }
+      }
+    },
     "action": {
       "primary": {
         "background": {
@@ -9,13 +132,26 @@
         "background-hover": {
           "$value": "{brand.accent.400}"
         },
+        "background-active": {
+          "$value": "{brand.accent.200}"
+        },
         "foreground": {
           "$value": "{palette.neutral.950}",
           "$extensions": {
-            "org.datum.contrast": {
-              "against": "color.action.primary.background",
-              "min": 4.5
-            }
+            "org.datum.contrast": [
+              {
+                "against": "color.action.primary.background",
+                "min": 4.5
+              },
+              {
+                "against": "color.action.primary.background-hover",
+                "min": 4.5
+              },
+              {
+                "against": "color.action.primary.background-active",
+                "min": 4.5
+              }
+            ]
           }
         }
       },
@@ -26,22 +162,37 @@
         "background-hover": {
           "$value": "{palette.neutral.900}"
         },
+        "background-active": {
+          "$value": "{palette.neutral.800}"
+        },
         "border": {
           "$value": "{brand.accent.300}",
           "$extensions": {
-            "org.datum.contrast": {
-              "against": "color.surface.default",
-              "min": 3
-            }
+            "org.datum.contrast": [
+              {
+                "against": "color.surface.default",
+                "min": 3
+              }
+            ]
           }
         },
         "foreground": {
           "$value": "{brand.accent.300}",
           "$extensions": {
-            "org.datum.contrast": {
-              "against": "color.action.secondary.background",
-              "min": 4.5
-            }
+            "org.datum.contrast": [
+              {
+                "against": "color.action.secondary.background",
+                "min": 4.5
+              },
+              {
+                "against": "color.action.secondary.background-hover",
+                "min": 4.5
+              },
+              {
+                "against": "color.action.secondary.background-active",
+                "min": 4.5
+              }
+            ]
           }
         }
       },
@@ -51,6 +202,9 @@
         },
         "foreground": {
           "$value": "{palette.neutral.600}"
+        },
+        "border": {
+          "$value": "{palette.neutral.800}"
         }
       }
     },
@@ -58,26 +212,16 @@
       "ring": {
         "$value": "{brand.accent.300}",
         "$extensions": {
-          "org.datum.contrast": {
-            "against": "color.surface.default",
-            "min": 3
-          }
-        }
-      }
-    },
-    "surface": {
-      "default": {
-        "$value": "{palette.neutral.950}"
-      }
-    },
-    "text": {
-      "default": {
-        "$value": "{palette.neutral.50}",
-        "$extensions": {
-          "org.datum.contrast": {
-            "against": "color.surface.default",
-            "min": 4.5
-          }
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 3
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 3
+            }
+          ]
         }
       }
     }

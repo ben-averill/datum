@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 3 of 15 tasks done (20%)
-- **Next task:** `m2-semantic` Semantic tier
+- **Milestone:** M2 Token pipeline, 4 of 15 tasks done (27%)
+- **Next task:** `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 25% |
+| Build | in progress | 26% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,12 +49,12 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 3 of 15)
+### M2 Token pipeline (in progress, 4 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
 - [x] `m2-oklch` OKLCH primitives with generated scales and contrast checks (2026-12-06, claude-code)
-- [ ] `m2-semantic` Semantic tier
+- [x] `m2-semantic` Semantic tier (2026-12-06, claude-code)
 - [ ] `m2-control` Provisional shared control tier with the admission rule
 - [ ] `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks
 - [ ] `m2-type` Fixed type scale and typography composites
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Filled out the semantic tier with placeholder values. The primitive set gains dimension.json (size, radius, border width), and a new semantic set holds tokens no axis changes (border widths, focus ring width and offset). The theme files now define surface (default, raised, sunken, inverse), text (default, muted, inverse, link, disabled), icon, border, action (primary and secondary with hover and active, plus disabled), and focus ring colors in light and dark; brands gained accent slots 200 to 800 and map their control radius to dimension.radius. Density defines semantic spacing (space.2xs to space.2xl). A contrast declaration can now list several surfaces, so a button label is checked on its background, hover, and active colors: 21 pairs pass in every permutation, the lowest at 3.79:1 against a 3:1 minimum. Status colors wait until a component needs them. 106 tokens per permutation, 30 tests. Next is m2-axes: completeness and cross-axis checks.
+
+- Tasks: `m2-semantic`
+- Files: `tokens/`, `cli/src/lib/tokens/contrast.ts`, `cli/test/tokens.test.ts`, `cli/test/scales.test.ts`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 
