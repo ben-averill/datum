@@ -392,3 +392,15 @@ sessions:
       and passing checks with zero approvals, and only the owner merges (ADR 003 revised, m1-bot removed).
       Next is still the owner review of milestone 1.
     files: [package.json, storybook/package.json, .claude/launch.json, docs/decisions/003-repo-structure.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m1
+    tasks: [m1-scaffold]
+    summary: >-
+      Moved the project to Node 26, the active LTS, at the owner's request (installed by the owner; .nvmrc,
+      README, and ADR 003 updated). npm ci, validate, the drift check, typecheck, all 16 tests, the Storybook
+      build and dev smoke test, and both hooks pass on 26.14.0. Fixed the hooks to strip the byte order mark
+      that Windows PowerShell adds to piped input, which had hidden the session id. npm 11 skipped the esbuild
+      postinstall script (not yet allowed by allowScripts); the build works without it. Next is still the
+      owner review of milestone 1.
+    files: [.nvmrc, README.md, docs/decisions/003-repo-structure.md, cli/bin/ds.mjs, cli/src/commands/hook.ts, progress.yaml]

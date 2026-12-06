@@ -124,6 +124,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-06, claude-code, M1
 
+Moved the project to Node 26, the active LTS, at the owner's request (installed by the owner; .nvmrc, README, and ADR 003 updated). npm ci, validate, the drift check, typecheck, all 16 tests, the Storybook build and dev smoke test, and both hooks pass on 26.14.0. Fixed the hooks to strip the byte order mark that Windows PowerShell adds to piped input, which had hidden the session id. npm 11 skipped the esbuild postinstall script (not yet allowed by allowScripts); the build works without it. Next is still the owner review of milestone 1.
+
+- Tasks: `m1-scaffold`
+- Files: `.nvmrc`, `README.md`, `docs/decisions/003-repo-structure.md`, `cli/bin/ds.mjs`, `cli/src/commands/hook.ts`, `progress.yaml`
+
+### 2026-12-06, claude-code, M1
+
 Fixed npm run storybook: it now opens a browser (Storybook 11 dropped --no-open and opens nothing by default), and the Claude preview config runs the workspace script directly so it stays headless. The reported failure was most likely port 6006 held by the agent's preview server, now stopped. Dropped the bot account at the owner's request: agents work as ben-averill, branch protection needs a pull request and passing checks with zero approvals, and only the owner merges (ADR 003 revised, m1-bot removed). Next is still the owner review of milestone 1.
 
 - Tasks: `m1-github`

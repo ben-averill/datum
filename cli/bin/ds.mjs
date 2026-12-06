@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Launcher for the TypeScript CLI. Node 24 runs TypeScript natively; on Node 22.16+ this
+// Launcher for the TypeScript CLI. Node 24 and later run TypeScript natively; on Node 22.16+ this
 // re-runs itself with type stripping enabled, so no build step or extra dependency is needed.
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';

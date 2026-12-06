@@ -15,7 +15,7 @@ The full proposal, with the complete v1 folder tree and when each folder first a
 1. **Source, generated, and tooling folders are separate**, and AGENTS.md maps every top-level path to its kind. Source: `progress.yaml`, `pipeline.yaml`, `schema/`, `docs/decisions/`, `docs/proposals/`, `templates/`, and later `tokens/` and `specs/`. Generated: `PROGRESS.md`, `storybook/.generated/`, and later `packages/` and `stories/`. Tooling: `cli/`, `generators/`, `storybook/`, `.claude/`, `.github/`.
 2. **A folder appears in the milestone that first puts something real in it.** No empty folders, no placeholder AGENTS.md files.
 3. **Two additions to the brief's layout:** `cli/` (the `ds` CLI as a workspace package, `@datum/cli`), and `packages/tokens/` (the versioned token package, arriving in M2 beside `packages/react/`).
-4. **Tooling.** npm workspaces (`cli`, `storybook`) and TypeScript everywhere. Node runs the TypeScript directly through type stripping, with no build step. `.nvmrc` pins Node 24 LTS; `cli/bin/ds.mjs` also supports Node 22.16 or later by re-launching with `--experimental-strip-types`.
+4. **Tooling.** npm workspaces (`cli`, `storybook`) and TypeScript everywhere. Node runs the TypeScript directly through type stripping, with no build step. `.nvmrc` pins Node 26, the active LTS (changed from 24 during the M1 review, by Ben Averill, for its longer support window); `cli/bin/ds.mjs` also supports Node 22.16 or later by re-launching with `--experimental-strip-types`.
 5. **Dependencies.** Core stack: TypeScript, React, Storybook with `@storybook/react-vite`, Vite, and Style Dictionary (M2). Approved beyond it: `yaml` and `ajv`. Node built-ins cover argument parsing (`parseArgs`) and tests (`node:test`).
 6. **Every pipeline stage is declared in `pipeline.yaml`** from day one, with `status: planned` until built, and each implemented stage has a module in `cli/src/stages/`. `ds validate` fails when the two disagree, so the future pipeline diagram cannot lie.
 7. **Session enforcement is layered:** a Claude Code SessionStart hook prints status; a Stop hook blocks stopping when work files changed without a matching `progress.yaml` update; CI runs `ds validate --base` to fail a pull request the same way; `ds status` reconstructs recent work from git when the log is behind.
@@ -44,7 +44,7 @@ The full proposal, with the complete v1 folder tree and when each folder first a
 - CI cannot run until the GitHub repo exists; until then the workflow is checked locally by running its commands.
 - Until the GitHub repo exists, the owner reviews agent work as local branch diffs.
 - The brief's "approval required" rule becomes "owner merges": GitHub records who merged each pull request, but not a separate approval. Hard enforcement that only the owner merges rests on the Claude Code permission denies, not on GitHub.
-- Node 24 needs installing on the owner's machine; Node 22.16 works meanwhile.
+- The owner's machine and CI both run Node 26; the whole M1 check suite passes on it.
 
 ## Links
 

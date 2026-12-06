@@ -6,7 +6,7 @@ Status: milestone 1 of 7 (foundation and visibility). See [PROGRESS.md](PROGRESS
 
 ## Getting started
 
-Requires Node 24 (see `.nvmrc`); Node 22.16 or later also works.
+Requires Node 26 (see `.nvmrc`); Node 22.16 or later also works.
 
 ```sh
 npm install

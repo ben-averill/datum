@@ -32,8 +32,9 @@ const STATE_DIR = '.claude/.session-state';
 function readStdin(): HookInput {
   if (process.stdin.isTTY) return {};
   try {
-    const raw = readFileSync(0, 'utf8');
-    return raw.trim() ? (JSON.parse(raw) as HookInput) : {};
+    // Windows PowerShell 5.1 prefixes piped text with a byte order mark, which JSON.parse rejects.
+    const raw = readFileSync(0, 'utf8').replace(/^﻿/, '').trim();
+    return raw ? (JSON.parse(raw) as HookInput) : {};
   } catch {
     return {};
   }
