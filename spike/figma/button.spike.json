@@ -1,0 +1,43 @@
+{
+  "$comment": "Spike stand-in for the Button spec. Layered bindings resolve base, then variant, then state. '*' matches any emphasis. null removes a binding.",
+  "name": "Button",
+  "anatomy": ["container", "label"],
+  "props": { "emphasis": ["primary", "secondary"] },
+  "states": ["default", "hover", "focus-visible", "disabled"],
+  "bindings": {
+    "base": {
+      "container": {
+        "height": "control.md.height",
+        "paddingInline": "control.md.padding-inline",
+        "gap": "control.md.gap",
+        "radius": "control.md.radius"
+      },
+      "label": { "fontSize": "control.md.font-size" }
+    },
+    "variants": {
+      "primary": {
+        "container": { "fill": "color.action.primary.background" },
+        "label": { "fill": "color.action.primary.foreground" }
+      },
+      "secondary": {
+        "container": { "fill": "color.action.secondary.background", "stroke": "color.action.secondary.border" },
+        "label": { "fill": "color.action.secondary.foreground" }
+      }
+    },
+    "states": {
+      "hover": {
+        "primary": { "container": { "fill": "color.action.primary.background-hover" } },
+        "secondary": { "container": { "fill": "color.action.secondary.background-hover" } }
+      },
+      "focus-visible": {
+        "*": { "container": { "focusRing": "color.focus.ring" } }
+      },
+      "disabled": {
+        "*": {
+          "container": { "fill": "color.action.disabled.background", "stroke": null },
+          "label": { "fill": "color.action.disabled.foreground" }
+        }
+      }
+    }
+  }
+}

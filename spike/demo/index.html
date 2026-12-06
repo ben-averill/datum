@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datum spike: token axes</title>
+<link rel="stylesheet" href="../dist/css/tokens.css">
+<style>
+  @layer datum.components {
+    .btn {
+      block-size: var(--control-md-height);
+      padding-inline: var(--control-md-padding-inline);
+      gap: var(--control-md-gap);
+      font: 500 var(--control-md-font-size)/1 system-ui, sans-serif;
+      border-radius: var(--control-md-radius);
+      border: 1px solid transparent;
+      display: inline-flex; align-items: center; cursor: pointer;
+    }
+    .btn[data-emphasis="primary"] { background: var(--color-action-primary-background); color: var(--color-action-primary-foreground); }
+    .btn[data-emphasis="primary"]:hover { background: var(--color-action-primary-background-hover); }
+    .btn[data-emphasis="secondary"] { background: var(--color-action-secondary-background); color: var(--color-action-secondary-foreground); border-color: var(--color-action-secondary-border); }
+    .btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+    .btn:disabled { background: var(--color-action-disabled-background); color: var(--color-action-disabled-foreground); border-color: transparent; }
+  }
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(4, max-content); gap: 0; }
+  .cell { padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--color-surface-default); color: var(--color-text-default); }
+  .cell small { font-size: 11px; opacity: .8; }
+  .row { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+  <!-- Root sets nothing, so defaults apply. Every cell sets its axes on a nested element. -->
+  <div class="grid" id="grid"></div>
+  <script>
+    const grid = document.getElementById('grid');
+    for (const density of ['comfortable', 'compact'])
+      for (const brand of ['a', 'b'])
+        for (const theme of ['light', 'dark']) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          cell.dataset.brand = brand; cell.dataset.theme = theme; cell.dataset.density = density;
+          cell.innerHTML = `<small>brand ${brand} / ${theme} / ${density}</small>
+            <div class="row">
+              <button class="btn" data-emphasis="primary">Primary</button>
+              <button class="btn" data-emphasis="secondary">Secondary</button>
+              <button class="btn" data-emphasis="primary" disabled>Disabled</button>
+            </div>`;
+          grid.append(cell);
+        }
+    // Mixed nesting: brand b inside a brand a / dark region, set on a child element only.
+    const nested = document.createElement('div');
+    nested.className = 'cell'; nested.dataset.theme = 'dark'; nested.id = 'nested-outer';
+    nested.innerHTML = `<small>outer: default brand, dark. inner: data-brand="b" only</small>
+      <div data-brand="b" id="nested-inner"><button class="btn" data-emphasis="primary">Nested</button></div>`;
+    grid.append(nested);
+  </script>
+</body>
+</html>

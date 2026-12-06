@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "accent": {
+      "300": {
+        "$value": "{color.violet.300}"
+      },
+      "400": {
+        "$value": "{color.violet.400}"
+      },
+      "600": {
+        "$value": "{color.violet.600}"
+      },
+      "700": {
+        "$value": "{color.violet.700}"
+      },
+      "$type": "color"
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

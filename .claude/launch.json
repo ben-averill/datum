@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "spike-demo", "runtimeExecutable": "node", "runtimeArgs": ["spike/scripts/serve.mjs", "4610"], "port": 4610 }
+  ]
+}

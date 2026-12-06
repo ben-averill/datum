@@ -1,0 +1,20 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Datum spike",
+  "version": "2025.10",
+  "description": "Three independent axes over one primitive set. Every context of a modifier must define the same token names.",
+  "sets": {
+    "primitives": { "sources": [{ "$ref": "primitives/color.json" }] }
+  },
+  "modifiers": {
+    "brand":   { "contexts": { "a": [{ "$ref": "brand/a.json" }], "b": [{ "$ref": "brand/b.json" }] }, "default": "a" },
+    "theme":   { "contexts": { "light": [{ "$ref": "theme/light.json" }], "dark": [{ "$ref": "theme/dark.json" }] }, "default": "light" },
+    "density": { "contexts": { "comfortable": [{ "$ref": "density/comfortable.json" }], "compact": [{ "$ref": "density/compact.json" }] }, "default": "comfortable" }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/primitives" },
+    { "$ref": "#/modifiers/brand" },
+    { "$ref": "#/modifiers/theme" },
+    { "$ref": "#/modifiers/density" }
+  ]
+}
