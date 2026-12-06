@@ -8,7 +8,7 @@ DTCG 2025.10 token source. This folder and `resolver.json` are the only places t
 
 | Layer | Files | Holds |
 | --- | --- | --- |
-| set `primitives` | `primitives/` | raw values: `palette.*` colors (OKLCH) |
+| set `primitives` | `primitives/palette.scales.json` | `palette.*` colors, expanded from OKLCH scale definitions at build time |
 | modifier `brand` (a, b) | `brand/a.json`, `brand/b.json` | brand slots: `brand.accent.*`, `brand.radius.*`, pointing at primitives |
 | modifier `theme` (light, dark) | `theme/light.json`, `theme/dark.json` | semantic colors: `color.*`, pointing at brand slots or primitives |
 | modifier `density` (comfortable, compact) | `density/*.json` | the shared control tier: `control.<size>.*` |
@@ -20,6 +20,8 @@ Components only ever reference semantic and control tokens, never `palette.*` or
 - **Every context of a modifier defines the same token names.** Add a token to `brand/a.json`, and add it to `brand/b.json` in the same change.
 - **A difference lives in the axis that varies.** Brands map slots to primitives; the theme maps semantics to slots. If one brand needs a different dark color, add a brand slot (for example `brand.accent.on-dark`) rather than making the theme depend on the brand (ADR 001, finding 3).
 - **Only token groups at the root of a file.** A root `$description` collides when files merge; `ds validate` rejects it. File notes go here.
+- **Colors come from the scale definition.** Change a hue, its peak chroma, or the shared lightness and chroma curves in `primitives/palette.scales.json` (schema: `schema/scale.schema.json`); never type palette steps by hand. Steps that would leave sRGB get less chroma, keeping lightness and hue.
+- **Every foreground color declares its contrast** with `"$extensions": { "org.datum.contrast": { "against": "color.surface.default", "min": 4.5 } }`: 4.5 for text, 3 for borders, icons, and focus rings. `ds validate` checks it in every brand and theme (WCAG 2.2). Disabled states are exempt.
 - **Values use DTCG 2025.10 objects**: colors as `{ "colorSpace": "oklch", "components": [l, c, h] }`, dimensions as `{ "value": 16, "unit": "px" }`.
 - **References use braces**: `"{brand.accent.600}"`.
 

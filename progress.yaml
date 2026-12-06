@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-oklch
+next: m2-semantic
 
 blockers: []
 
@@ -192,7 +192,9 @@ milestones:
         notes: ds build resolves all 8 permutations and writes nothing yet; outputs arrive with m2-css, m2-ts, m2-figma-vars, and m2-native.
       - id: m2-oklch
         title: OKLCH primitives with generated scales and contrast checks
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
       - id: m2-semantic
         title: Semantic tier
         status: todo
@@ -491,3 +493,18 @@ sessions:
       ds build (npm run build) reports each permutation; it writes no outputs yet. Added tokens/AGENTS.md
       and 7 tests (23 in total). Next is m2-oklch: OKLCH scale definitions, expansion, and the contrast check.
     files: [tokens/, cli/src/lib/tokens/, cli/src/stages/validate-tokens.ts, cli/src/commands/build.ts, cli/src/main.ts, cli/src/commands/validate.ts, cli/src/stages/registry.ts, cli/test/tokens.test.ts, cli/test/helpers.ts, cli/package.json, package.json, package-lock.json, pipeline.yaml, AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-oklch]
+    summary: >-
+      Replaced the hand-typed palette with tokens/primitives/palette.scales.json: one lightness curve, one
+      chroma curve, and a hue plus peak chroma for blue, violet, and neutral, with white and black as fixed
+      colors (schema/scale.schema.json). A Style Dictionary parser expands it into 11 OKLCH steps per hue at
+      build time; steps that would leave sRGB keep lightness and hue and get less chroma, recorded in
+      $extensions (13 of 33 steps are held back). Added the WCAG 2.2 contrast gate: foreground tokens declare
+      their surface and minimum in $extensions.org.datum.contrast, checked in every permutation, and a
+      failure names the file, token, ratio, and where it fails. Five pairs are declared per theme; the lowest
+      is 5.6:1. Added colorjs.io 0.5.2 (owner approved, the version Style Dictionary already uses) and 6
+      tests (29 in total). Next is m2-semantic: fill out the semantic color tier.
+    files: [tokens/primitives/palette.scales.json, tokens/theme/light.json, tokens/theme/dark.json, tokens/resolver.json, tokens/AGENTS.md, schema/scale.schema.json, cli/src/lib/tokens/, cli/src/stages/validate-tokens.ts, cli/test/scales.test.ts, cli/test/tokens.test.ts, cli/package.json, package-lock.json, pipeline.yaml, progress.yaml]

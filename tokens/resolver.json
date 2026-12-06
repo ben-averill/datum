@@ -7,7 +7,7 @@
     "primitives": {
       "sources": [
         {
-          "$ref": "primitives/palette.json"
+          "$ref": "primitives/palette.scales.json"
         }
       ]
     }

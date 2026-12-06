@@ -10,21 +10,39 @@
           "$value": "{brand.accent.700}"
         },
         "foreground": {
-          "$value": "{palette.neutral.0}"
+          "$value": "{palette.white}",
+          "$extensions": {
+            "org.datum.contrast": {
+              "against": "color.action.primary.background",
+              "min": 4.5
+            }
+          }
         }
       },
       "secondary": {
         "background": {
-          "$value": "{palette.neutral.0}"
+          "$value": "{palette.white}"
         },
         "background-hover": {
           "$value": "{palette.neutral.50}"
         },
         "border": {
-          "$value": "{brand.accent.600}"
+          "$value": "{brand.accent.600}",
+          "$extensions": {
+            "org.datum.contrast": {
+              "against": "color.surface.default",
+              "min": 3
+            }
+          }
         },
         "foreground": {
-          "$value": "{brand.accent.700}"
+          "$value": "{brand.accent.700}",
+          "$extensions": {
+            "org.datum.contrast": {
+              "against": "color.action.secondary.background",
+              "min": 4.5
+            }
+          }
         }
       },
       "disabled": {
@@ -38,17 +56,29 @@
     },
     "focus": {
       "ring": {
-        "$value": "{brand.accent.600}"
+        "$value": "{brand.accent.600}",
+        "$extensions": {
+          "org.datum.contrast": {
+            "against": "color.surface.default",
+            "min": 3
+          }
+        }
       }
     },
     "surface": {
       "default": {
-        "$value": "{palette.neutral.0}"
+        "$value": "{palette.white}"
       }
     },
     "text": {
       "default": {
-        "$value": "{palette.neutral.900}"
+        "$value": "{palette.neutral.900}",
+        "$extensions": {
+          "org.datum.contrast": {
+            "against": "color.surface.default",
+            "min": 4.5
+          }
+        }
       }
     }
   }
