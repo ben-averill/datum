@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 0 of 15 tasks done (0%)
-- **Next task:** `m2-plan` Propose the milestone 2 token architecture and plan, and get approval
+- **Milestone:** M2 Token pipeline, 1 of 15 tasks done (7%)
+- **Next task:** `m2-resolver` DTCG resolver document and adapter, ported from the spike
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 21% |
+| Build | in progress | 22% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,9 +49,9 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 0 of 15)
+### M2 Token pipeline (in progress, 1 of 15)
 
-- [ ] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (in progress)
+- [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [ ] `m2-resolver` DTCG resolver document and adapter, ported from the spike
 - [ ] `m2-oklch` OKLCH primitives with generated scales and contrast checks
 - [ ] `m2-semantic` Semantic tier
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Ben Averill approved the milestone 2 proposal as written, accepting all nine recommendations and colorjs.io as a dependency. Marked the proposal accepted and m2-plan done. Next is m2-resolver: port the spike's resolver adapter into the CLI, add tokens/resolver.json, and add ds build.
+
+- Tasks: `m2-plan`
+- Files: `progress.yaml`, `docs/proposals/m2-token-pipeline.md`
 
 ### 2026-12-06, claude-code, M2
 
