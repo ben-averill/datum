@@ -3,7 +3,7 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M1 Foundation and visibility, 11 of 14 tasks done (79%)
+- **Milestone:** M1 Foundation and visibility, 12 of 14 tasks done (86%)
 - **Next task:** `m1-review` Owner review of milestone 1
 - **Blockers:** none
 
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 16% |
+| Build | in progress | 18% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -30,7 +30,7 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 - [x] `m0-adr` Write ADR 001 with spike findings (2026-12-06, claude-code)
 - [x] `m0-review` Owner review and approval of the spike (2026-12-06, Ben Averill)
 
-### M1 Foundation and visibility (in progress, 11 of 14)
+### M1 Foundation and visibility (in progress, 12 of 14)
 
 - [x] `m1-proposal` Propose the repo structure and get approval (2026-12-06, claude-code)
 - [x] `m1-scaffold` Git repo, root files, and npm workspaces (2026-12-06, claude-code)
@@ -44,7 +44,7 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 - [x] `m1-license` MIT license file (2026-12-06, claude-code)
 - [x] `m1-ci` CI skeleton on every pull request (2026-12-06, claude-code)
 - [ ] `m1-handoff-test` Deliberately skip a handoff and confirm the hook and CI catch it (in progress)
-- [ ] `m1-github` Create the private GitHub repo with branch protection on main (assigned to Ben Averill)
+- [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [ ] `m1-review` Owner review of milestone 1 (assigned to Ben Averill)
 
 ### M2 Token pipeline (to do, 0 of 14)
@@ -121,6 +121,13 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M1
+
+Created the private GitHub repo ben-averill/datum; the owner pushed main. Protected main: changes need a pull request and the passing checks job, conversations must be resolved, the rules apply to admins, and force pushes and deletion are blocked. The owner clarified that agents may commit, push branches, and open pull requests, and a human approves them; with one account that approval is the owner's merge. Pushed m1/foundation and opened the milestone 1 pull request so CI runs on GitHub for the first time. Next is the owner review of milestone 1 on that pull request.
+
+- Tasks: `m1-github`, `m1-handoff-test`
+- Files: `progress.yaml`
 
 ### 2026-12-06, claude-code, M1
 
