@@ -9,9 +9,9 @@ project: Datum
 
 current:
   phase: build
-  milestone: m1
+  milestone: m2
 
-next: m1-review
+next: m2-resolver
 
 blockers: []
 
@@ -81,7 +81,14 @@ milestones:
   - id: m1
     title: Foundation and visibility
     phase: build
-    status: in_progress
+    status: done
+    summary: >-
+      Built the machinery every later milestone runs on: progress.yaml and pipeline.yaml as validated
+      sources, the ds CLI (status, validate, progress, hook), Storybook Start Here and Project Status pages
+      from generated data, AGENTS.md with commands and the write-adr skill, ADRs 002 and 003, and CI on every
+      pull request. Session enforcement is proven both ways: the Stop hook and CI each caught a skipped
+      handoff. The private repo ben-averill/datum protects main; agents push branches and open pull
+      requests, and the owner approves by merging. Node 26 is pinned.
     tasks:
       - id: m1-proposal
         title: Propose the repo structure and get approval
@@ -161,14 +168,22 @@ milestones:
           its own pull request: the owner approves by merging (ADR 003).
       - id: m1-review
         title: Owner review of milestone 1
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: Ben Averill
         assignee: Ben Averill
 
   - id: m2
     title: Token pipeline
     phase: build
-    status: todo
+    status: in_progress
     tasks:
+      - id: m2-plan
+        title: Propose the milestone 2 token architecture and plan, and get approval
+        status: done
+        completed: 2026-12-06
+        by: Ben Averill
+        notes: Approved as written, all nine recommendations, including colorjs.io as a dependency (docs/proposals/m2-token-pipeline.md).
       - id: m2-resolver
         title: DTCG resolver document and adapter, ported from the spike
         status: todo
@@ -437,3 +452,26 @@ sessions:
       Stop hook blocked the session on the same change. Every milestone 1 build task is now done; next is
       the owner review of milestone 1.
     files: [progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m1-review, m2-plan]
+    summary: >-
+      The owner finished the milestone 1 review, so M1 is marked done with a summary and the current
+      milestone is now M2. Added an m2-plan task and drafted docs/proposals/m2-token-pipeline.md: the token
+      source layout, what carries over from the spike, and nine decisions with recommendations (palette
+      prefix for primitives, OKLCH scales generated from definitions, a WCAG 2.2 contrast gate, colorjs.io as
+      a direct dependency, a committed packages/tokens, Swift as the native format, a fixed type scale with a
+      density step, icon sizes tied to line height, and ADRs 004 to 007). Style Dictionary 5.8.0 is still the
+      latest and still lacks resolver support, so the spike adapter carries forward. Next is the owner's
+      decision on the proposal; no token work starts before it.
+    files: [progress.yaml, docs/proposals/m2-token-pipeline.md]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-plan]
+    summary: >-
+      Ben Averill approved the milestone 2 proposal as written, accepting all nine recommendations and
+      colorjs.io as a dependency. Marked the proposal accepted and m2-plan done. Next is m2-resolver: port
+      the spike's resolver adapter into the CLI, add tokens/resolver.json, and add ds build.
+    files: [progress.yaml, docs/proposals/m2-token-pipeline.md]
