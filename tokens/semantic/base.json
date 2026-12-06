@@ -1,0 +1,24 @@
+{
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "default": {
+        "$value": "{dimension.border.thin}"
+      },
+      "strong": {
+        "$value": "{dimension.border.thick}"
+      }
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "dimension",
+      "width": {
+        "$value": "{dimension.border.thick}"
+      },
+      "offset": {
+        "$value": "{dimension.size.2}"
+      }
+    }
+  }
+}

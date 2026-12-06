@@ -48,20 +48,26 @@ test('contrast ratios follow WCAG', () => {
 
 test('a pair below its minimum fails with the ratio, the surface, and where it fails', async () => {
   const dir = fixture();
-  edit(dir, 'tokens/theme/light.json', '"{palette.neutral.900}"', '"{palette.neutral.400}"');
+  edit(dir, 'tokens/theme/light.json', /("text": \{\s*"default": \{\s*"\$value": )"\{palette\.neutral\.900\}"/, '$1"{palette.neutral.400}"');
   const issues = await errors(dir);
-  assert.equal(issues.length, 1, JSON.stringify(issues));
-  const [issue] = issues;
+  // text.default lists three surfaces, so each failing pair is its own issue.
+  assert.deepEqual(issues.map((i) => i.field), ['color.text.default', 'color.text.default', 'color.text.default'], JSON.stringify(issues));
+  const issue = issues.find((i) => /against color\.surface\.default,/.test(i.expected));
   assert.equal(issue?.file, 'tokens/theme/light.json');
-  assert.equal(issue?.field, 'color.text.default');
   assert.match(issue?.expected ?? '', /at least 4\.5:1 against color\.surface\.default, but it is \d+\.\d\d:1 in any brand, theme light, any density/);
+});
+
+test('a single contrast pair can be written without a list', async () => {
+  const dir = fixture();
+  edit(dir, 'tokens/theme/light.json', /("muted": \{\s*"\$value": "\{palette\.neutral\.500\}",\s*"\$extensions": \{\s*"org\.datum\.contrast": )\[([^\]]*)\]/, '$1$2');
+  assert.deepEqual(await errors(dir), []);
 });
 
 test('a contrast declaration must name an existing color token', async () => {
   const dir = fixture();
   edit(dir, 'tokens/theme/dark.json', /"against": "color\.surface\.default",\s*"min": 4\.5/, '"against": "color.surface.nope", "min": 4.5');
   const [issue] = await errors(dir);
-  assert.equal(issue?.field, 'color.text.default.$extensions.org.datum.contrast');
+  assert.equal(issue?.field, 'color.text.default.$extensions.org.datum.contrast[0]');
   assert.match(issue?.expected ?? '', /"color\.surface\.nope" is not one/);
 });
 

@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-semantic
+next: m2-axes
 
 blockers: []
 
@@ -197,7 +197,10 @@ milestones:
         by: claude-code
       - id: m2-semantic
         title: Semantic tier
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: Status colors (danger, success, warning, info) are left out until a component needs them.
       - id: m2-control
         title: Provisional shared control tier with the admission rule
         status: todo
@@ -508,3 +511,19 @@ sessions:
       is 5.6:1. Added colorjs.io 0.5.2 (owner approved, the version Style Dictionary already uses) and 6
       tests (29 in total). Next is m2-semantic: fill out the semantic color tier.
     files: [tokens/primitives/palette.scales.json, tokens/theme/light.json, tokens/theme/dark.json, tokens/resolver.json, tokens/AGENTS.md, schema/scale.schema.json, cli/src/lib/tokens/, cli/src/stages/validate-tokens.ts, cli/test/scales.test.ts, cli/test/tokens.test.ts, cli/package.json, package-lock.json, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-semantic]
+    summary: >-
+      Filled out the semantic tier with placeholder values. The primitive set gains dimension.json (size,
+      radius, border width), and a new semantic set holds tokens no axis changes (border widths, focus ring
+      width and offset). The theme files now define surface (default, raised, sunken, inverse), text
+      (default, muted, inverse, link, disabled), icon, border, action (primary and secondary with hover and
+      active, plus disabled), and focus ring colors in light and dark; brands gained accent slots 200 to 800
+      and map their control radius to dimension.radius. Density defines semantic spacing (space.2xs to
+      space.2xl). A contrast declaration can now list several surfaces, so a button label is checked on its
+      background, hover, and active colors: 21 pairs pass in every permutation, the lowest at 3.79:1 against
+      a 3:1 minimum. Status colors wait until a component needs them. 106 tokens per permutation, 30 tests.
+      Next is m2-axes: completeness and cross-axis checks.
+    files: [tokens/, cli/src/lib/tokens/contrast.ts, cli/test/tokens.test.ts, cli/test/scales.test.ts, progress.yaml]

@@ -3,6 +3,9 @@
 //
 //   "$extensions": { "org.datum.contrast": { "against": "color.surface.default", "min": 4.5 } }
 //
+// A token that sits on several surfaces (a button label on its background, hover, and active colors)
+// lists them: "org.datum.contrast": [{ "against": ..., "min": 4.5 }, { "against": ..., "min": 4.5 }].
+//
 // Use 4.5 for text and 3 for icons, borders, and focus indicators. The check runs in every permutation,
 // against sRGB, since that is what most screens show and what audits measure.
 
@@ -49,28 +52,35 @@ export function checkContrast(perms: PermutationTokens[]): Issue[] {
   for (const { inputs, tokens } of perms) {
     const byPath = new Map(tokens.map((t) => [t.path, t]));
     for (const t of tokens) {
-      const decl = t.extensions?.[CONTRAST_KEY] as Declaration | undefined;
-      if (!decl) continue;
-      const id = `${t.file}|${t.path}`;
-      const bad = (expected: string, fix: string) => {
+      const raw = t.extensions?.[CONTRAST_KEY] as Declaration | Declaration[] | undefined;
+      if (raw === undefined) continue;
+      const decls = Array.isArray(raw) ? raw : [raw];
+      const field = `${t.path}.$extensions.${CONTRAST_KEY}`;
+      const bad = (at: string, expected: string, fix: string) => {
+        const id = `${t.file}|${at}`;
         if (shape.has(id)) return;
         shape.add(id);
-        issues.push({ severity: 'error', file: t.file, field: `${t.path}.$extensions.${CONTRAST_KEY}`, expected, fix });
+        issues.push({ severity: 'error', file: t.file, field: at, expected, fix });
       };
-      if (t.type !== 'color') { bad('a contrast declaration on a color token only', 'remove it, or move it to the color token it describes'); continue; }
-      if (typeof decl.against !== 'string' || typeof decl.min !== 'number' || decl.min < 1 || decl.min > 21) {
-        bad('{ "against": "<token path>", "min": <ratio from 1 to 21> }', 'set against to the surface token and min to 4.5 for text or 3 for non-text');
-        continue;
-      }
-      const surface = byPath.get(decl.against);
-      if (!surface || surface.type !== 'color') { bad(`against to name an existing color token, but "${decl.against}" is not one`, 'fix the token path'); continue; }
+      if (t.type !== 'color') { bad(field, 'a contrast declaration on a color token only', 'remove it, or move it to the color token it describes'); continue; }
+      if (decls.length === 0) { bad(field, 'at least one { "against", "min" } pair', 'add a pair, or remove the declaration'); continue; }
 
-      const ratio = contrastRatio(String(t.value), String(surface.value));
-      if (ratio + 1e-9 >= decl.min) continue;
-      const f = failures.get(id) ?? { file: t.file, path: t.path, against: decl.against, min: decl.min, worst: Infinity, failed: [] };
-      f.worst = Math.min(f.worst, ratio);
-      f.failed.push(inputs);
-      failures.set(id, f);
+      decls.forEach((decl, i) => {
+        const at = Array.isArray(raw) ? `${field}[${i}]` : field;
+        if (typeof decl?.against !== 'string' || typeof decl.min !== 'number' || decl.min < 1 || decl.min > 21) {
+          return bad(at, '{ "against": "<token path>", "min": <ratio from 1 to 21> }', 'set against to the surface token and min to 4.5 for text or 3 for non-text');
+        }
+        const surface = byPath.get(decl.against);
+        if (!surface || surface.type !== 'color') return bad(at, `against to name an existing color token, but "${decl.against}" is not one`, 'fix the token path');
+
+        const ratio = contrastRatio(String(t.value), String(surface.value));
+        if (ratio + 1e-9 >= decl.min) return;
+        const id = `${t.file}|${t.path}|${decl.against}`;
+        const f = failures.get(id) ?? { file: t.file, path: t.path, against: decl.against, min: decl.min, worst: Infinity, failed: [] };
+        f.worst = Math.min(f.worst, ratio);
+        f.failed.push(inputs);
+        failures.set(id, f);
+      });
     }
   }
 

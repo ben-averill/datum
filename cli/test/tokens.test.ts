@@ -25,6 +25,8 @@ test('later sources win: a modifier context comes after the primitive set', () =
   const files = sourcesFor(resolver, { brand: 'b', theme: 'dark', density: 'compact' }).map((f) => f.replaceAll('\\', '/'));
   assert.deepEqual(files.map((f) => f.slice(f.indexOf('tokens/'))), [
     'tokens/primitives/palette.scales.json',
+    'tokens/primitives/dimension.json',
+    'tokens/semantic/base.json',
     'tokens/brand/b.json',
     'tokens/theme/dark.json',
     'tokens/density/compact.json',
@@ -39,7 +41,7 @@ test('a broken reference names the file, the token, the missing target, and is r
   assert.equal(issues.length, 1, JSON.stringify(issues));
   const [issue] = issues;
   assert.equal(issue?.file, 'tokens/theme/dark.json');
-  assert.equal(issue?.field, 'color.action.primary.background');
+  assert.equal(issue?.field, 'color.text.link');
   assert.match(issue?.expected ?? '', /\{brand\.accent\.3000\} is not defined/);
   assert.match(issue?.fix ?? '', /fix the reference/);
 });

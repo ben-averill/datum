@@ -2,12 +2,22 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
   "name": "Datum",
   "version": "2025.10",
-  "description": "One primitive set and three independent axes: brand, theme, density. Every context of a modifier defines the same token names.",
+  "description": "Two sets (primitives, then axis-independent semantics) and three independent axes: brand, theme, density. Every context of a modifier defines the same token names.",
   "sets": {
     "primitives": {
       "sources": [
         {
           "$ref": "primitives/palette.scales.json"
+        },
+        {
+          "$ref": "primitives/dimension.json"
+        }
+      ]
+    },
+    "semantic": {
+      "sources": [
+        {
+          "$ref": "semantic/base.json"
         }
       ]
     }
@@ -62,6 +72,9 @@
   "resolutionOrder": [
     {
       "$ref": "#/sets/primitives"
+    },
+    {
+      "$ref": "#/sets/semantic"
     },
     {
       "$ref": "#/modifiers/brand"
