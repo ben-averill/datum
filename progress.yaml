@@ -142,8 +142,13 @@ milestones:
         notes: Written and run locally; first GitHub run waits on m1-github.
       - id: m1-handoff-test
         title: Deliberately skip a handoff and confirm the hook and CI catch it
-        status: in_progress
-        notes: The Stop hook and the CI check both block locally; repeat the CI half on GitHub once m1-github is done.
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: >-
+          Both halves caught a README.md change without a progress.yaml update: the Stop hook blocked the
+          session, and CI failed draft pull request 2 on the handoff check (run 47706759987), which was then
+          closed unmerged.
       - id: m1-github
         title: Create the private GitHub repo with branch protection on main
         status: done
@@ -420,4 +425,15 @@ sessions:
       branches, and open pull requests, and a human approves them; with one account that approval is the
       owner's merge. Pushed m1/foundation and opened the milestone 1 pull request so CI runs on GitHub for
       the first time. Next is the owner review of milestone 1 on that pull request.
+    files: [progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m1
+    tasks: [m1-handoff-test]
+    summary: >-
+      The owner merged the milestone 1 pull request after its first CI run passed, and the run on main
+      passed too. Finished the handoff test on GitHub: a branch that changed README.md without updating
+      progress.yaml failed CI with a clear handoff error (draft pull request 2, closed unmerged), and the
+      Stop hook blocked the session on the same change. Every milestone 1 build task is now done; next is
+      the owner review of milestone 1.
     files: [progress.yaml]
