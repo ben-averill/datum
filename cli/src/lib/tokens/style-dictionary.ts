@@ -8,6 +8,8 @@ import StyleDictionary from 'style-dictionary';
 import type { Issue } from '../issues.ts';
 import type { Inputs, Resolver } from './resolver.ts';
 import { sourcesFor } from './resolver.ts';
+import { SCALE_FILE, expandScales } from './scales.ts';
+import type { ScaleDefinition } from './scales.ts';
 
 export interface TokenRecord {
   /** Dotted token path, for example color.action.primary.background. */
@@ -21,9 +23,12 @@ export interface TokenRecord {
   original: unknown;
   /** Repo-relative source file. */
   file: string;
+  /** The token's $extensions, if any (for example org.datum.contrast). */
+  extensions?: Record<string, unknown>;
 }
 
-const rel = (root: string, abs: string) => relative(root, abs).replaceAll('\\', '/');
+// Style Dictionary can report Windows paths with a long-path prefix (//?/C:/...); strip it first.
+const rel = (root: string, abs: string) => relative(root, abs.replace(/^[\\/]{2}\?[\\/]/, '')).replaceAll('\\', '/');
 
 let registered = false;
 function register(): void {
@@ -39,6 +44,12 @@ function register(): void {
       return `${v.value}${v.unit}`;
     },
   });
+  // Scale definitions become ordinary DTCG color tokens as Style Dictionary reads them.
+  StyleDictionary.registerParser({
+    name: 'datum/scales',
+    pattern: SCALE_FILE,
+    parser: ({ contents }) => expandScales(JSON.parse(contents) as ScaleDefinition) as never,
+  });
   StyleDictionary.registerFormat({
     name: 'datum/records',
     format: ({ dictionary }) =>
@@ -50,6 +61,7 @@ function register(): void {
           value: t.$value,
           original: t.original.$value,
           file: t.filePath,
+          extensions: t.$extensions,
         })),
       ),
   });
@@ -63,7 +75,8 @@ export function tokenPaths(file: string): string[] {
     if ('$value' in node) out.push(path.join('.'));
     for (const [k, v] of Object.entries(node)) if (!k.startsWith('$')) walk(v, [...path, k]);
   };
-  walk(JSON.parse(readFileSync(file, 'utf8')), []);
+  const doc = JSON.parse(readFileSync(file, 'utf8'));
+  walk(SCALE_FILE.test(file) ? expandScales(doc as ScaleDefinition) : doc, []);
   return out;
 }
 
@@ -129,6 +142,7 @@ export async function resolvePermutation(
       const sd = new StyleDictionary({
         source: files.map((f) => f.replaceAll('\\', '/')),
         usesDtcg: true,
+        parsers: ['datum/scales'],
         log: { verbosity: 'verbose', warnings: 'error' },
         platforms: {
           records: {

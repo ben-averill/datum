@@ -1,6 +1,7 @@
 // Stage validate-tokens: checks the resolver document, then resolves every permutation of brand, theme,
 // and density through Style Dictionary, so a broken reference in any combination is caught.
-// Later milestone 2 tasks add completeness, the cross-axis rule, contrast, and naming checks here.
+// It also checks scale definitions against their schema and runs the contrast gate.
+// Later milestone 2 tasks add completeness, the cross-axis rule, and naming checks here.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,6 +10,10 @@ import type { Inputs, Resolver } from '../lib/tokens/resolver.ts';
 import { RESOLVER_PATH, loadResolver, permutationKey, permutations } from '../lib/tokens/resolver.ts';
 import type { TokenRecord } from '../lib/tokens/style-dictionary.ts';
 import { resolvePermutation } from '../lib/tokens/style-dictionary.ts';
+import { SCALE_FILE, checkCurves } from '../lib/tokens/scales.ts';
+import type { ScaleDefinition } from '../lib/tokens/scales.ts';
+import { checkContrast } from '../lib/tokens/contrast.ts';
+import { validateAgainstSchema } from '../lib/schema.ts';
 
 export interface Permutation {
   key: string;
@@ -37,11 +42,25 @@ function fileIssues(root: string, resolver: Resolver): Issue[] {
     } catch (e) {
       return [{ severity: 'error', file, field: '', expected: 'valid JSON', fix: `fix the syntax error: ${e instanceof Error ? e.message : String(e)}` }];
     }
+    if (SCALE_FILE.test(abs)) return scaleIssues(root, file, doc);
     if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return [{ severity: 'error', file, field: '', expected: 'a JSON object of token groups', fix: 'wrap the tokens in an object' }];
     return Object.keys(doc)
       .filter((k) => k.startsWith('$'))
       .map((k) => ({ severity: 'error' as const, file, field: k, expected: 'only token groups at the root of a token file', fix: `remove "${k}" from the root; it collides when files merge. Put file notes in tokens/AGENTS.md` }));
   });
+}
+
+// A scale definition is not a token file: it is checked against schema/scale.schema.json instead.
+function scaleIssues(root: string, file: string, doc: unknown): Issue[] {
+  const schema = validateAgainstSchema(root, 'scale.schema.json', { file, data: doc, lineOf: () => undefined, issues: [] });
+  if (schema.length) return schema;
+  return checkCurves(doc as ScaleDefinition).map((field) => ({
+    severity: 'error' as const,
+    file,
+    field,
+    expected: 'the lightness and chroma curves to name the same steps',
+    fix: `add ${field}, or remove that step from the other curve`,
+  }));
 }
 
 export async function validateTokens(root: string): Promise<TokenResult> {
@@ -67,5 +86,6 @@ export async function validateTokens(root: string): Promise<TokenResult> {
       }
     }
   }
+  if (!issues.length) issues.push(...checkContrast(results));
   return { present: true, resolver, permutations: results, issues };
 }

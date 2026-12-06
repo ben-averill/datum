@@ -52,7 +52,7 @@ stages:
   - id: validate-tokens
     kind: validator
     title: Validate tokens
-    description: The resolver document, and every brand, theme, and density resolving. Completeness, the cross-axis rule, contrast, and naming follow in M2.
+    description: The resolver document, scale definitions, every brand, theme, and density resolving, and the WCAG contrast gate. Completeness, the cross-axis rule, and naming follow in M2.
     milestone: m2
     status: implemented
     command: ds validate

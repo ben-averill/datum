@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 2 of 15 tasks done (13%)
-- **Next task:** `m2-oklch` OKLCH primitives with generated scales and contrast checks
+- **Milestone:** M2 Token pipeline, 3 of 15 tasks done (20%)
+- **Next task:** `m2-semantic` Semantic tier
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 24% |
+| Build | in progress | 25% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,11 +49,11 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 2 of 15)
+### M2 Token pipeline (in progress, 3 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
-- [ ] `m2-oklch` OKLCH primitives with generated scales and contrast checks
+- [x] `m2-oklch` OKLCH primitives with generated scales and contrast checks (2026-12-06, claude-code)
 - [ ] `m2-semantic` Semantic tier
 - [ ] `m2-control` Provisional shared control tier with the admission rule
 - [ ] `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Replaced the hand-typed palette with tokens/primitives/palette.scales.json: one lightness curve, one chroma curve, and a hue plus peak chroma for blue, violet, and neutral, with white and black as fixed colors (schema/scale.schema.json). A Style Dictionary parser expands it into 11 OKLCH steps per hue at build time; steps that would leave sRGB keep lightness and hue and get less chroma, recorded in $extensions (13 of 33 steps are held back). Added the WCAG 2.2 contrast gate: foreground tokens declare their surface and minimum in $extensions.org.datum.contrast, checked in every permutation, and a failure names the file, token, ratio, and where it fails. Five pairs are declared per theme; the lowest is 5.6:1. Added colorjs.io 0.5.2 (owner approved, the version Style Dictionary already uses) and 6 tests (29 in total). Next is m2-semantic: fill out the semantic color tier.
+
+- Tasks: `m2-oklch`
+- Files: `tokens/primitives/palette.scales.json`, `tokens/theme/light.json`, `tokens/theme/dark.json`, `tokens/resolver.json`, `tokens/AGENTS.md`, `schema/scale.schema.json`, `cli/src/lib/tokens/`, `cli/src/stages/validate-tokens.ts`, `cli/test/scales.test.ts`, `cli/test/tokens.test.ts`, `cli/package.json`, `package-lock.json`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 

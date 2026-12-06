@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datum.dev/schema/scale.schema.json",
+  "title": "Datum OKLCH scale definition",
+  "description": "Defines tonal color scales that ds expands into DTCG palette primitives at build time. Every hue shares one lightness curve and one chroma curve; chroma is lowered where a step would leave sRGB. Version 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "group", "lightness", "chroma", "hues"],
+  "properties": {
+    "version": { "const": 1 },
+    "group": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Token group the scales are written under, for example palette"
+    },
+    "lightness": {
+      "type": "object",
+      "description": "OKLCH lightness (0 to 1) for each step. Step names are numbers, for example 50 to 950.",
+      "minProperties": 2,
+      "propertyNames": { "pattern": "^[0-9]+$" },
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "chroma": {
+      "type": "object",
+      "description": "Share of each hue's peak chroma (0 to 1) for each step. Must name the same steps as lightness.",
+      "propertyNames": { "pattern": "^[0-9]+$" },
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "hues": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["hue", "chroma"],
+        "properties": {
+          "hue": { "type": "number", "minimum": 0, "maximum": 360, "description": "OKLCH hue angle in degrees" },
+          "chroma": { "type": "number", "minimum": 0, "maximum": 0.4, "description": "Peak OKLCH chroma, reached where the chroma curve is 1" }
+        }
+      }
+    },
+    "fixed": {
+      "type": "object",
+      "description": "Single colors outside any scale, for example white and black, as OKLCH [lightness, chroma, hue].",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": {
+        "type": "array",
+        "prefixItems": [
+          { "type": "number", "minimum": 0, "maximum": 1 },
+          { "type": "number", "minimum": 0, "maximum": 0.4 },
+          { "type": "number", "minimum": 0, "maximum": 360 }
+        ],
+        "items": false,
+        "minItems": 3
+      }
+    }
+  }
+}
