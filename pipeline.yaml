@@ -32,7 +32,7 @@ stages:
     kind: source
     title: DTCG tokens and resolver
     milestone: m2
-    status: planned
+    status: implemented
     paths: [tokens/]
   - id: src-specs
     kind: source
@@ -52,9 +52,9 @@ stages:
   - id: validate-tokens
     kind: validator
     title: Validate tokens
-    description: Schema, naming, completeness across axes, cross-axis rule, contrast.
+    description: The resolver document, and every brand, theme, and density resolving. Completeness, the cross-axis rule, contrast, and naming follow in M2.
     milestone: m2
-    status: planned
+    status: implemented
     command: ds validate
   - id: validate-specs
     kind: validator

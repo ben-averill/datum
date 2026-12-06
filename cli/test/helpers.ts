@@ -10,6 +10,7 @@ export function fixture(): string {
   const dir = mkdtempSync(join(tmpdir(), 'datum-test-'));
   for (const f of ['progress.yaml', 'pipeline.yaml']) cpSync(join(REPO, f), join(dir, f));
   cpSync(join(REPO, 'schema'), join(dir, 'schema'), { recursive: true });
+  cpSync(join(REPO, 'tokens'), join(dir, 'tokens'), { recursive: true });
   mkdirSync(join(dir, 'docs/decisions'), { recursive: true });
   return dir;
 }

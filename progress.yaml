@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-resolver
+next: m2-oklch
 
 blockers: []
 
@@ -186,7 +186,10 @@ milestones:
         notes: Approved as written, all nine recommendations, including colorjs.io as a dependency (docs/proposals/m2-token-pipeline.md).
       - id: m2-resolver
         title: DTCG resolver document and adapter, ported from the spike
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: ds build resolves all 8 permutations and writes nothing yet; outputs arrive with m2-css, m2-ts, m2-figma-vars, and m2-native.
       - id: m2-oklch
         title: OKLCH primitives with generated scales and contrast checks
         status: todo
@@ -475,3 +478,16 @@ sessions:
       colorjs.io as a dependency. Marked the proposal accepted and m2-plan done. Next is m2-resolver: port
       the spike's resolver adapter into the CLI, add tokens/resolver.json, and add ds build.
     files: [progress.yaml, docs/proposals/m2-token-pipeline.md]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-resolver]
+    summary: >-
+      Ported the spike's DTCG resolver adapter into the CLI as a typed module that reports issues instead of
+      throwing, and added tokens/ with the spike's placeholder values, primitives renamed to palette.* per
+      the approved proposal. ds validate now runs a validate-tokens stage: it checks the resolver document
+      and root keys, then resolves all 8 brand, theme, and density permutations through Style Dictionary
+      5.8.0 (added to the CLI), rewriting broken references as file, token, missing target, and fix. New
+      ds build (npm run build) reports each permutation; it writes no outputs yet. Added tokens/AGENTS.md
+      and 7 tests (23 in total). Next is m2-oklch: OKLCH scale definitions, expansion, and the contrast check.
+    files: [tokens/, cli/src/lib/tokens/, cli/src/stages/validate-tokens.ts, cli/src/commands/build.ts, cli/src/main.ts, cli/src/commands/validate.ts, cli/src/stages/registry.ts, cli/test/tokens.test.ts, cli/test/helpers.ts, cli/package.json, package.json, package-lock.json, pipeline.yaml, AGENTS.md, progress.yaml]
