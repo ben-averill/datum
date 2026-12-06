@@ -3,7 +3,7 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M1 Foundation and visibility, 11 of 15 tasks done (73%)
+- **Milestone:** M1 Foundation and visibility, 11 of 14 tasks done (79%)
 - **Next task:** `m1-review` Owner review of milestone 1
 - **Blockers:** none
 
@@ -30,7 +30,7 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 - [x] `m0-adr` Write ADR 001 with spike findings (2026-12-06, claude-code)
 - [x] `m0-review` Owner review and approval of the spike (2026-12-06, Ben Averill)
 
-### M1 Foundation and visibility (in progress, 11 of 15)
+### M1 Foundation and visibility (in progress, 11 of 14)
 
 - [x] `m1-proposal` Propose the repo structure and get approval (2026-12-06, claude-code)
 - [x] `m1-scaffold` Git repo, root files, and npm workspaces (2026-12-06, claude-code)
@@ -45,7 +45,6 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 - [x] `m1-ci` CI skeleton on every pull request (2026-12-06, claude-code)
 - [ ] `m1-handoff-test` Deliberately skip a handoff and confirm the hook and CI catch it (in progress)
 - [ ] `m1-github` Create the private GitHub repo with branch protection on main (assigned to Ben Averill)
-- [ ] `m1-bot` Create the bot GitHub account for agent commits (assigned to Ben Averill)
 - [ ] `m1-review` Owner review of milestone 1 (assigned to Ben Averill)
 
 ### M2 Token pipeline (to do, 0 of 14)
@@ -122,6 +121,13 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M1
+
+Fixed npm run storybook: it now opens a browser (Storybook 11 dropped --no-open and opens nothing by default), and the Claude preview config runs the workspace script directly so it stays headless. The reported failure was most likely port 6006 held by the agent's preview server, now stopped. Dropped the bot account at the owner's request: agents work as ben-averill, branch protection needs a pull request and passing checks with zero approvals, and only the owner merges (ADR 003 revised, m1-bot removed). Next is still the owner review of milestone 1.
+
+- Tasks: `m1-github`
+- Files: `package.json`, `storybook/package.json`, `.claude/launch.json`, `docs/decisions/003-repo-structure.md`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M1
 

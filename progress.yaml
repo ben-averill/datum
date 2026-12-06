@@ -148,11 +148,7 @@ milestones:
         title: Create the private GitHub repo with branch protection on main
         status: todo
         assignee: Ben Averill
-        notes: Needs an explicit go-ahead before an agent creates it.
-      - id: m1-bot
-        title: Create the bot GitHub account for agent commits
-        status: todo
-        assignee: Ben Averill
+        notes: Needs an explicit go-ahead before an agent creates it. Owned by ben-averill, no bot account; protection requires a pull request and passing checks, zero approvals (ADR 003).
       - id: m1-review
         title: Owner review of milestone 1
         status: todo
@@ -384,3 +380,15 @@ sessions:
       locally; CI has not run yet because the GitHub repo does not exist. Next is the owner review of
       milestone 1, plus the GitHub repo (m1-github) and bot account (m1-bot).
     files: [package.json, progress.yaml, pipeline.yaml, schema/, cli/, generators/, storybook/, .claude/, .github/, AGENTS.md, CLAUDE.md, README.md, LICENSE, templates/adr.md, docs/decisions/002-spec-first.md, docs/decisions/003-repo-structure.md]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m1
+    tasks: [m1-github]
+    summary: >-
+      Fixed npm run storybook: it now opens a browser (Storybook 11 dropped --no-open and opens nothing by
+      default), and the Claude preview config runs the workspace script directly so it stays headless. The
+      reported failure was most likely port 6006 held by the agent's preview server, now stopped. Dropped the
+      bot account at the owner's request: agents work as ben-averill, branch protection needs a pull request
+      and passing checks with zero approvals, and only the owner merges (ADR 003 revised, m1-bot removed).
+      Next is still the owner review of milestone 1.
+    files: [package.json, storybook/package.json, .claude/launch.json, docs/decisions/003-repo-structure.md, progress.yaml]

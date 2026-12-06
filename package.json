@@ -18,7 +18,7 @@
     "progress": "ds progress",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"cli/test/**/*.test.ts\"",
-    "storybook": "npm run storybook -w storybook",
+    "storybook": "npm run storybook -w storybook -- --open",
     "build-storybook": "npm run build-storybook -w storybook"
   },
   "devDependencies": {
