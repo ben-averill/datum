@@ -3,7 +3,7 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M1 Foundation and visibility, 12 of 14 tasks done (86%)
+- **Milestone:** M1 Foundation and visibility, 13 of 14 tasks done (93%)
 - **Next task:** `m1-review` Owner review of milestone 1
 - **Blockers:** none
 
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 18% |
+| Build | in progress | 19% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -30,7 +30,7 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 - [x] `m0-adr` Write ADR 001 with spike findings (2026-12-06, claude-code)
 - [x] `m0-review` Owner review and approval of the spike (2026-12-06, Ben Averill)
 
-### M1 Foundation and visibility (in progress, 12 of 14)
+### M1 Foundation and visibility (in progress, 13 of 14)
 
 - [x] `m1-proposal` Propose the repo structure and get approval (2026-12-06, claude-code)
 - [x] `m1-scaffold` Git repo, root files, and npm workspaces (2026-12-06, claude-code)
@@ -43,7 +43,7 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 - [x] `m1-adrs` ADR template, ADR 002 (spec-first), ADR 003 (repo structure) (2026-12-06, claude-code)
 - [x] `m1-license` MIT license file (2026-12-06, claude-code)
 - [x] `m1-ci` CI skeleton on every pull request (2026-12-06, claude-code)
-- [ ] `m1-handoff-test` Deliberately skip a handoff and confirm the hook and CI catch it (in progress)
+- [x] `m1-handoff-test` Deliberately skip a handoff and confirm the hook and CI catch it (2026-12-06, claude-code)
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [ ] `m1-review` Owner review of milestone 1 (assigned to Ben Averill)
 
@@ -121,6 +121,13 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M1
+
+The owner merged the milestone 1 pull request after its first CI run passed, and the run on main passed too. Finished the handoff test on GitHub: a branch that changed README.md without updating progress.yaml failed CI with a clear handoff error (draft pull request 2, closed unmerged), and the Stop hook blocked the session on the same change. Every milestone 1 build task is now done; next is the owner review of milestone 1.
+
+- Tasks: `m1-handoff-test`
+- Files: `progress.yaml`
 
 ### 2026-12-06, claude-code, M1
 
