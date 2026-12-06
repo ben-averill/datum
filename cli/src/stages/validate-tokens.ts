@@ -1,7 +1,7 @@
 // Stage validate-tokens: checks the resolver document, then resolves every permutation of brand, theme,
 // and density through Style Dictionary, so a broken reference in any combination is caught.
-// It also checks scale definitions against their schema and runs the contrast gate.
-// Later milestone 2 tasks add completeness, the cross-axis rule, and naming checks here.
+// It also checks scale definitions against their schema, naming, completeness and the cross-axis rule
+// across the axes, and runs the contrast gate.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,6 +14,7 @@ import { SCALE_FILE, checkCurves } from '../lib/tokens/scales.ts';
 import type { ScaleDefinition } from '../lib/tokens/scales.ts';
 import { checkContrast } from '../lib/tokens/contrast.ts';
 import { validateAgainstSchema } from '../lib/schema.ts';
+import { checkAxes, checkCollisions, checkNames } from '../lib/tokens/axes.ts';
 
 export interface Permutation {
   key: string;
@@ -68,6 +69,10 @@ export async function validateTokens(root: string): Promise<TokenResult> {
   const { resolver, issues } = loadResolver(root);
   if (!resolver) return { present: true, permutations: [], issues };
   issues.push(...fileIssues(root, resolver));
+  if (issues.length) return { present: true, resolver, permutations: [], issues };
+  // Source-level problems are reported before resolving. Collisions in particular must stop here:
+  // Style Dictionary crashes the process on them instead of reporting.
+  issues.push(...checkNames(root, resolver), ...checkCollisions(root, resolver), ...checkAxes(root, resolver));
   if (issues.length) return { present: true, resolver, permutations: [], issues };
 
   const results: Permutation[] = [];
