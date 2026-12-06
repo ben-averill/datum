@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M1 Foundation and visibility, 13 of 14 tasks done (93%)
-- **Next task:** `m1-review` Owner review of milestone 1
+- **Milestone:** M2 Token pipeline, 0 of 15 tasks done (0%)
+- **Next task:** `m2-plan` Propose the milestone 2 token architecture and plan, and get approval
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 19% |
+| Build | in progress | 21% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -30,7 +30,9 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 - [x] `m0-adr` Write ADR 001 with spike findings (2026-12-06, claude-code)
 - [x] `m0-review` Owner review and approval of the spike (2026-12-06, Ben Averill)
 
-### M1 Foundation and visibility (in progress, 13 of 14)
+### M1 Foundation and visibility (done, 14 of 14)
+
+Built the machinery every later milestone runs on: progress.yaml and pipeline.yaml as validated sources, the ds CLI (status, validate, progress, hook), Storybook Start Here and Project Status pages from generated data, AGENTS.md with commands and the write-adr skill, ADRs 002 and 003, and CI on every pull request. Session enforcement is proven both ways: the Stop hook and CI each caught a skipped handoff. The private repo ben-averill/datum protects main; agents push branches and open pull requests, and the owner approves by merging. Node 26 is pinned.
 
 - [x] `m1-proposal` Propose the repo structure and get approval (2026-12-06, claude-code)
 - [x] `m1-scaffold` Git repo, root files, and npm workspaces (2026-12-06, claude-code)
@@ -45,10 +47,11 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 - [x] `m1-ci` CI skeleton on every pull request (2026-12-06, claude-code)
 - [x] `m1-handoff-test` Deliberately skip a handoff and confirm the hook and CI catch it (2026-12-06, claude-code)
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
-- [ ] `m1-review` Owner review of milestone 1 (assigned to Ben Averill)
+- [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (to do, 0 of 14)
+### M2 Token pipeline (in progress, 0 of 15)
 
+- [ ] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (in progress)
 - [ ] `m2-resolver` DTCG resolver document and adapter, ported from the spike
 - [ ] `m2-oklch` OKLCH primitives with generated scales and contrast checks
 - [ ] `m2-semantic` Semantic tier
@@ -121,6 +124,13 @@ Proved both risky tools. Style Dictionary 5.8 resolves brand, theme, and density
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+The owner finished the milestone 1 review, so M1 is marked done with a summary and the current milestone is now M2. Added an m2-plan task and drafted docs/proposals/m2-token-pipeline.md: the token source layout, what carries over from the spike, and nine decisions with recommendations (palette prefix for primitives, OKLCH scales generated from definitions, a WCAG 2.2 contrast gate, colorjs.io as a direct dependency, a committed packages/tokens, Swift as the native format, a fixed type scale with a density step, icon sizes tied to line height, and ADRs 004 to 007). Style Dictionary 5.8.0 is still the latest and still lacks resolver support, so the spike adapter carries forward. Next is the owner's decision on the proposal; no token work starts before it.
+
+- Tasks: `m1-review`, `m2-plan`
+- Files: `progress.yaml`, `docs/proposals/m2-token-pipeline.md`
 
 ### 2026-12-06, claude-code, M1
 
