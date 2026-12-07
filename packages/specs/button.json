@@ -117,7 +117,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -212,7 +213,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -307,7 +309,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -414,7 +417,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -509,7 +513,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -608,7 +613,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -703,7 +709,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -798,7 +805,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -893,7 +901,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1000,7 +1009,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1095,7 +1105,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1194,7 +1205,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1289,7 +1301,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1384,7 +1397,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1479,7 +1493,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1586,7 +1601,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1681,7 +1697,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1780,7 +1797,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1883,7 +1901,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -1986,7 +2005,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2089,7 +2109,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2204,7 +2225,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2307,7 +2329,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2410,7 +2433,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "sm"
+            "size": "sm",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2513,7 +2537,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2616,7 +2641,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2719,7 +2745,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2834,7 +2861,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -2937,7 +2965,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -3040,7 +3069,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "md"
+            "size": "md",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -3143,7 +3173,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -3246,7 +3277,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -3349,7 +3381,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -3464,7 +3497,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -3567,7 +3601,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {
@@ -3670,7 +3705,8 @@
           "when": "loading",
           "props": {
             "name": "loader-circle",
-            "size": "lg"
+            "size": "lg",
+            "label": "{loading-label}"
           },
           "bindings": {
             "foreground": {

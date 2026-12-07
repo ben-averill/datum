@@ -118,14 +118,14 @@ test('Button builds on React Aria: native disabled, pending while loading, and i
   assert.match(tsx, /isDisabled=\{disabled\}\n {6}isPending=\{loading\}\n {6}onPress=\{onPress\}/);
   assert.match(tsx, /The user activated the button, by pointer, touch, Enter, or Space\. Not called while disabled or loading\.\n {3}\*\/\n {2}onPress\?: \(event: PressEvent\) => void;/);
   assert.match(tsx, /iconLeading\?: IconName;/);
-  assert.match(tsx, /emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, onPress, ref/);
+  assert.match(tsx, /emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, onPress, ref/);
   assert.doesNotMatch(tsx, /className\?|style\?/, 'no className or style props (ADR 017)');
 });
 
 test('Button renders its child Icons from the spec, each shown by its when prop and passed its props', () => {
   const tsx = file('src/button/Button.tsx');
   assert.match(tsx, /\{iconLeading && <Icon name=\{iconLeading\} size=\{size\} \/>\}\n {6}<span className="datum-button-label">\n {8}\{label\}\n {6}<\/span>\n {6}\{iconTrailing && <Icon name=\{iconTrailing\} size=\{size\} \/>\}/);
-  assert.match(tsx, /\{loading && \(\n {8}<span className="datum-button-spinner">\n {10}<Icon name="loader-circle" size=\{size\} \/>/);
+  assert.match(tsx, /\{loading && \(\n {8}<span className="datum-button-spinner">\n {10}<Icon name="loader-circle" size=\{size\} label=\{loadingLabel\} \/>/);
 });
 
 test('a loading Button hides its content in place and centers the spinner, which stands still for reduced motion', () => {
@@ -142,4 +142,13 @@ test('the Button template fails, naming what it reads, when its spec stops decla
   delete button.anatomy.spinner;
   delete button.behavior.events;
   assert.throws(() => generate([spec('icon'), button]), /reads the part spinner, event press, which specs\/button\/button\.spec\.yaml no longer declares/);
+});
+
+test('a loading label names the spinner and takes the hidden content out of the name; without one the name stays the label', () => {
+  const tsx = file('src/button/Button.tsx');
+  assert.match(tsx, /loadingLabel\?: string;/);
+  assert.match(tsx, /data-loading-label=\{loadingLabel \? '' : undefined\}/);
+  const css = file('src/button/button.css');
+  // opacity keeps the label in the accessible name; visibility takes it out, leaving the spinner's label.
+  assert.match(css, /\.datum-button\[data-pending\] > :not\(\.datum-button-spinner\) \{\n {4}opacity: 0;\n {2}\}\n {2}\.datum-button\[data-pending\]\[data-loading-label\] > :not\(\.datum-button-spinner\) \{\n {4}visibility: hidden;/);
 });
