@@ -391,11 +391,12 @@ milestones:
   - id: m4
     title: Code generation
     phase: build
-    status: todo
+    status: in_progress
     tasks:
       - id: m4-headless
         title: Choose the headless primitive (React Aria or Radix) with an ADR
-        status: todo
+        status: in_progress
+        notes: docs/proposals/m4-headless.md recommends React Aria Components (components layer), generated CSS on its data attributes, spec props as the whole API, and React Aria's way of announcing loading. ADR 017 is Proposed. Waiting on the owner, who must also approve the react-aria-components dependency.
       - id: m4-icon
         title: Generated Icon component from an open-source icon set
         status: todo
@@ -1126,3 +1127,21 @@ sessions:
       nothing these change. Milestone 3 is done. 162 tests, typecheck, validate, and build --check pass.
       Next is milestone 4, starting with m4-headless.
     files: [specs/button/button.spec.yaml, packages/specs/button.json, docs/decisions/009-icon-set-in-foundations.md, docs/decisions/010-glyph-names-are-an-icon-prop-type.md, docs/decisions/011-icon-strokes-keep-one-width.md, docs/decisions/012-layered-bindings-in-a-fixed-order.md, docs/decisions/013-specs-expand-into-a-resolved-table.md, docs/decisions/014-only-props-cross-a-component-boundary.md, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/016-one-versioned-spec-per-folder-with-a-category.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m4
+    tasks: [m4-headless]
+    summary: >-
+      Started milestone 4 with the headless primitive. At the owner's request, researched what Nathan Curtis,
+      Brad Frost, and TJ Pitre say and do, and the 2026 field: none of the three names a library for
+      generated code, Curtis treats the spec as a platform-neutral hub with React downstream, Frost objects to
+      headless libraries' framework ties (met here because the specs and tokens are the agnostic layer), and
+      Pitre wants role-based part names carried into class names and props; shadcn/ui moved its default from
+      Radix to Base UI in July 2026. docs/proposals/m4-headless.md recommends React Aria Components, because
+      every spec state has one of its data attributes, press is its own event, and its pending Button already
+      does what the milestone 3 review chose. It also recommends the components layer, generated CSS in a
+      datum.components layer keyed on part names and data attributes, no className or style, and changing
+      Button's loading announcement from aria-busy to React Aria's aria-disabled plus live announcement. ADR
+      017 records it as Proposed. Next is the owner's decision, including the react-aria-components dependency;
+      on approval, accept ADR 017, update the brief, and start m4-icon.
+    files: [docs/proposals/m4-headless.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, progress.yaml]

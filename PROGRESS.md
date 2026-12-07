@@ -89,9 +89,9 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
-### M4 Code generation (to do, 0 of 7)
+### M4 Code generation (in progress, 0 of 7)
 
-- [ ] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR
+- [ ] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (in progress)
 - [ ] `m4-icon` Generated Icon component from an open-source icon set
 - [ ] `m4-button` Generated Button component
 - [ ] `m4-rtl` Logical properties for right-to-left layouts
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M4
+
+Started milestone 4 with the headless primitive. At the owner's request, researched what Nathan Curtis, Brad Frost, and TJ Pitre say and do, and the 2026 field: none of the three names a library for generated code, Curtis treats the spec as a platform-neutral hub with React downstream, Frost objects to headless libraries' framework ties (met here because the specs and tokens are the agnostic layer), and Pitre wants role-based part names carried into class names and props; shadcn/ui moved its default from Radix to Base UI in July 2026. docs/proposals/m4-headless.md recommends React Aria Components, because every spec state has one of its data attributes, press is its own event, and its pending Button already does what the milestone 3 review chose. It also recommends the components layer, generated CSS in a datum.components layer keyed on part names and data attributes, no className or style, and changing Button's loading announcement from aria-busy to React Aria's aria-disabled plus live announcement. ADR 017 records it as Proposed. Next is the owner's decision, including the react-aria-components dependency; on approval, accept ADR 017, update the brief, and start m4-icon.
+
+- Tasks: `m4-headless`
+- Files: `docs/proposals/m4-headless.md`, `docs/decisions/017-generated-react-builds-on-react-aria-components.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 
