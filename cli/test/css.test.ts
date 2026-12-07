@@ -42,7 +42,7 @@ test('each token lands where nested axis switching still reaches it', async () =
   };
   const ANY = ':root, [data-brand], [data-theme], [data-density]';
   // A set token with no axis dependency stays on :root, in rem.
-  assert.equal(blockOf('--border-width: var(--dimension-1);'), ':root');
+  assert.equal(blockOf('--border-width: var(--dimension-stroke-1);'), ':root');
   assert.equal(blockOf('--dimension-1: 0.0625rem;'), ':root');
   // Set tokens that depend on an axis, directly or through another token, are re-declared.
   assert.equal(blockOf('--accent-soft: var(--brand-accent);'), ANY);
@@ -111,4 +111,29 @@ test('ds build writes the package, and check mode reports drift and stray files'
   writeOutputs(dir, files);
   assert.equal(existsSync(join(dir, 'packages/tokens/old.css')), false);
   assert.equal(existsSync(join(dir, 'stray.txt')), true, 'only packages/tokens/ is owned by the build');
+});
+
+test('tokens marked px stay px, and a px token must not reference a rem one', async () => {
+  const css = (await build(FIXTURE)).files.get(CSS)!;
+  assert.match(css, /--dimension-stroke-1: 1px;/);
+  assert.match(css, /--border-width: var\(--dimension-stroke-1\);/);
+  assert.match(css, /--dimension-1: 0\.0625rem;/);
+
+  const dir = copyFixture();
+  const semantic = join(dir, 'tokens/semantic.json');
+  const doc = JSON.parse(readFileSync(semantic, 'utf8'));
+  doc.border.width.$value = '{dimension.1}';
+  doc.accent.$extensions = { 'org.datum.css': { unit: 'em' } };
+  writeFileSync(semantic, JSON.stringify(doc));
+  const issues = (await validateTokens(dir)).issues.filter((i) => i.severity === 'error');
+  const by = (field: string) => issues.find((i) => i.field === field);
+  assert.match(by('border.width')?.expected ?? '', /a reference to a px dimension, because org\.datum\.css marks border\.width px, but \{dimension\.1\} is written in rem/);
+  assert.match(by('accent.soft.$extensions.org.datum.css')?.expected ?? '', /\{ "unit": "px" \} or \{ "unit": "rem" \}/);
+
+  doc.accent.$extensions = { 'org.datum.css': { unit: 'px' } };
+  doc.border.width.$value = '{dimension.stroke.1}';
+  writeFileSync(semantic, JSON.stringify(doc));
+  const [color] = (await validateTokens(dir)).issues.filter((i) => i.severity === 'error');
+  assert.equal(color?.field, 'accent.soft');
+  assert.match(color?.expected ?? '', /a dimension token, because org\.datum\.css sets a CSS unit, but it is color/);
 });

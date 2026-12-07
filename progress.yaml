@@ -230,7 +230,7 @@ milestones:
         status: done
         completed: 2026-12-06
         by: claude-code
-        notes: Rem policy (proposed, for the owner to confirm in review) is every px dimension written as rem in CSS only. Record it and the transitive re-declaration rule in the m2-adrs ADRs. build-tokens and out-tokens are now implemented stages, and CI runs ds build --check (the wrap-up task planned both).
+        notes: Rem policy set by the owner in review. Rem for font sizes, line heights, letter spacing, spacing, control sizes, icon sizes, and breakpoints. Px for border, focus ring, and outline widths, hairlines, shadows, and radius, marked with org.datum.css { unit px }. Record it and the transitive re-declaration rule in the m2-adrs ADRs. build-tokens and out-tokens are now implemented stages, and CI runs ds build --check (the wrap-up task planned both).
       - id: m2-ts
         title: TypeScript token output
         status: todo
@@ -618,3 +618,16 @@ sessions:
       drift and stray files, and CI runs it. 6 tests added on a fixture token set with a CSS snapshot (53
       in total). Next is m2-ts: the typed TypeScript map of every permutation.
     files: [cli/src/lib/tokens/css.ts, cli/src/stages/build-tokens.ts, cli/src/stages/registry.ts, cli/src/commands/build.ts, cli/src/main.ts, cli/src/lib/tokens/type-scale.ts, cli/test/css.test.ts, cli/test/type.test.ts, cli/test/validate.test.ts, cli/test/fixtures/css/, packages/tokens/, .github/workflows/ci.yml, pipeline.yaml, AGENTS.md, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-css]
+    summary: >-
+      Applied the owner's rem policy to the CSS output. Dimensions are written in rem by default (type, line
+      heights, letter spacing, spacing, control and icon sizes, later breakpoints); a group or token marked
+      $extensions org.datum.css { unit px } stays px. dimension.border, dimension.radius, border.width, and
+      focus.ring.width are marked, so borders, focus rings, and radius are px; the focus ring offset stays rem
+      as spacing. New check cli/src/lib/tokens/units.ts: the marker's shape, dimension tokens only, the same
+      marker in every context, and a px token may only reference px tokens. These checks now run after
+      naming, collisions, and axes pass. 1 test added (54 in total). Next is still m2-ts.
+    files: [cli/src/lib/tokens/units.ts, cli/src/lib/tokens/axes.ts, cli/src/lib/tokens/css.ts, cli/src/stages/validate-tokens.ts, cli/test/css.test.ts, cli/test/fixtures/css/, tokens/primitives/dimension.json, tokens/semantic/base.json, packages/tokens/, tokens/AGENTS.md, pipeline.yaml, progress.yaml]

@@ -88,6 +88,11 @@
       }
     },
     "radius": {
+      "$extensions": {
+        "org.datum.css": {
+          "unit": "px"
+        }
+      },
       "none": {
         "$value": {
           "value": 0,
@@ -120,6 +125,11 @@
       }
     },
     "border": {
+      "$extensions": {
+        "org.datum.css": {
+          "unit": "px"
+        }
+      },
       "thin": {
         "$value": {
           "value": 1,

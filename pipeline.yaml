@@ -74,7 +74,7 @@ stages:
   - id: build-tokens
     kind: generator
     title: Build tokens
-    description: Writes packages/tokens/ from the validated source. CSS today (layered, light-dark(), axis-dependent tokens re-declared, px written as rem); TypeScript, Figma variables, and Swift follow in M2. ds build --check fails on drift.
+    description: Writes packages/tokens/ from the validated source. CSS today (layered, light-dark(), axis-dependent tokens re-declared, rem except tokens marked px); TypeScript, Figma variables, and Swift follow in M2. ds build --check fails on drift.
     milestone: m2
     status: implemented
     command: ds build

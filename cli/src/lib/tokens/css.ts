@@ -7,8 +7,8 @@
 //   directly or through other tokens, is re-declared on every element that sets any axis. Otherwise a
 //   nested data-brand would not reach it (ADR 001, finding 3). Typography composites and icon sizes
 //   are examples: they live in the semantic set but follow brand and density.
-// - Values keep their references as var(), so the browser resolves them, and literal px dimensions are
-//   written in rem (16px to 1rem), so every size follows the reader's font size setting.
+// - Values keep their references as var(), so the browser resolves them. Literal px dimensions are
+//   written in rem (16px to 1rem), except tokens marked px (units.ts): borders, focus rings, radius.
 // - A typography token becomes a font shorthand plus a separate letter-spacing property, which the
 //   shorthand cannot carry.
 
@@ -17,6 +17,8 @@ import type { ModifierLayer, Resolver } from './resolver.ts';
 import { layerOf } from './resolver.ts';
 import { references } from './axes.ts';
 import type { TokenRecord } from './style-dictionary.ts';
+import type { CssUnit } from './units.ts';
+import { DEFAULT_UNIT, cssUnits } from './units.ts';
 
 export const CSS_LAYER = 'datum.tokens';
 const REM = 16;
@@ -30,13 +32,14 @@ type Decl = [name: string, value: string];
 
 const REF = /^\{([^{}]+)\}$/;
 
-/** "16px" or { value: 16, unit: "px" } as CSS, with px written in rem. */
-export function dimension(v: unknown): string {
+/** "16px" or { value: 16, unit: "px" } as CSS: px written in rem, unless the token is marked px. */
+export function dimension(v: unknown, as: CssUnit = DEFAULT_UNIT): string {
   const m = typeof v === 'string' ? /^(-?\d*\.?\d+)(px|rem)$/.exec(v) : null;
   const value = m ? Number(m[1]) : (v as { value: number }).value;
   const unit = m ? m[2] : (v as { unit: string }).unit;
   if (unit === 'rem') return `${value}rem`;
   if (unit !== 'px' || typeof value !== 'number') throw new Error(`cannot write ${JSON.stringify(v)} as a CSS dimension`);
+  if (as === 'px') return `${value}px`;
   return `${Number((value / REM).toFixed(6))}rem`;
 }
 
@@ -46,10 +49,10 @@ export function fontFamily(v: unknown): string {
   return list.map((f) => (/^[a-z-]+$/i.test(String(f)) ? String(f) : `"${String(f).replaceAll('"', '\\"')}"`)).join(', ');
 }
 
-function literal(type: string, value: unknown): string {
+function literal(type: string, value: unknown, unit?: CssUnit): string {
   switch (type) {
     case 'dimension':
-      return dimension(value);
+      return dimension(value, unit);
     case 'fontFamily':
       return fontFamily(value);
     case 'color':
@@ -66,6 +69,7 @@ const TYPOGRAPHY_PART: Record<string, string> = { fontFamily: 'fontFamily', font
 
 export function buildCss(root: string, resolver: Resolver, perms: PermutationTokens[]): { css: string; issues: Issue[] } {
   const issues: Issue[] = [];
+  const { unitOf } = cssUnits(root, resolver);
   const byFile = new Map([...layerOf(resolver)].map(([abs, l]) => [abs.slice(root.length + 1).replaceAll('\\', '/'), l]));
 
   // Every token, once, with its layer and the per-context authored values for modifier tokens.
@@ -116,9 +120,9 @@ export function buildCss(root: string, resolver: Resolver, perms: PermutationTok
     if (!n) throw new Error(`{${r}} is not a token`);
     return `var(--${n})`;
   };
-  const part = (type: string, original: unknown, value: unknown) => {
+  const part = (type: string, original: unknown, value: unknown, unit?: CssUnit) => {
     const m = typeof original === 'string' ? REF.exec(original) : null;
-    return m ? ref(m[1]!) : literal(type, value);
+    return m ? ref(m[1]!) : literal(type, value, unit);
   };
   const decls = (t: TokenRecord, original = t.original, value = t.value): Decl[] => {
     if (t.type === 'typography' && original && typeof original === 'object') {
@@ -132,7 +136,7 @@ export function buildCss(root: string, resolver: Resolver, perms: PermutationTok
     }
     const m = typeof original === 'string' ? REF.exec(original) : null;
     if (t.type === 'typography' && m) return [[t.name, ref(m[1]!)], [`${t.name}-letter-spacing`, `var(--${name.get(m[1]!)}-letter-spacing)`]];
-    return [[t.name, part(t.type, original, value)]];
+    return [[t.name, part(t.type, original, value, unitOf.get(t.path))]];
   };
   const safe = (t: TokenRecord, run: () => Decl[]): Decl[] => {
     try {

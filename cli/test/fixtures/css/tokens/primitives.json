@@ -73,7 +73,20 @@
         "unit": "px"
       }
     },
-    "$type": "dimension"
+    "$type": "dimension",
+    "stroke": {
+      "1": {
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "org.datum.css": {
+          "unit": "px"
+        }
+      }
+    }
   },
   "font": {
     "family": {

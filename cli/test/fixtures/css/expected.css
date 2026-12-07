@@ -11,6 +11,7 @@
     --dimension-8: 0.5rem;
     --dimension-20: 1.25rem;
     --dimension-24: 1.5rem;
+    --dimension-stroke-1: 1px;
     --font-family-sans: system-ui, "Segoe UI", sans-serif;
     --font-family-serif: "Times New Roman";
     --font-weight-regular: 400;
@@ -22,7 +23,7 @@
 
   /* set: semantic */
   :root {
-    --border-width: var(--dimension-1);
+    --border-width: var(--dimension-stroke-1);
     --typography-fixed: 600 1.5rem/1.25 Georgia, serif;
     --typography-fixed-letter-spacing: var(--font-tracking-tight);
   }

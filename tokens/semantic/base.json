@@ -2,6 +2,11 @@
   "border": {
     "width": {
       "$type": "dimension",
+      "$extensions": {
+        "org.datum.css": {
+          "unit": "px"
+        }
+      },
       "default": {
         "$value": "{dimension.border.thin}"
       },
@@ -14,7 +19,12 @@
     "ring": {
       "$type": "dimension",
       "width": {
-        "$value": "{dimension.border.thick}"
+        "$value": "{dimension.border.thick}",
+        "$extensions": {
+          "org.datum.css": {
+            "unit": "px"
+          }
+        }
       },
       "offset": {
         "$value": "{dimension.size.2}"

@@ -127,6 +127,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-06, claude-code, M2
 
+Applied the owner's rem policy to the CSS output. Dimensions are written in rem by default (type, line heights, letter spacing, spacing, control and icon sizes, later breakpoints); a group or token marked $extensions org.datum.css { unit px } stays px. dimension.border, dimension.radius, border.width, and focus.ring.width are marked, so borders, focus rings, and radius are px; the focus ring offset stays rem as spacing. New check cli/src/lib/tokens/units.ts: the marker's shape, dimension tokens only, the same marker in every context, and a px token may only reference px tokens. These checks now run after naming, collisions, and axes pass. 1 test added (54 in total). Next is still m2-ts.
+
+- Tasks: `m2-css`
+- Files: `cli/src/lib/tokens/units.ts`, `cli/src/lib/tokens/axes.ts`, `cli/src/lib/tokens/css.ts`, `cli/src/stages/validate-tokens.ts`, `cli/test/css.test.ts`, `cli/test/fixtures/css/`, `tokens/primitives/dimension.json`, `tokens/semantic/base.json`, `packages/tokens/`, `tokens/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
+
+### 2026-12-06, claude-code, M2
+
 Added the CSS output. ds build now writes packages/tokens/ (committed, with GENERATED.md): css/datum.css in @layer datum.tokens, with set tokens on :root, one block per brand, theme, and density context (the default also on :root), and theme colors folded into light-dark() with [data-theme] setting color-scheme. Any token that depends on an axis, directly or through other tokens (typography composites, icon sizes, brand-linked colors), is re-declared wherever an axis is set; a per-context token that reaches another axis through a set token now fails the build. References stay var(); px is written as rem; typography becomes a font shorthand plus a letter-spacing property. Verified in a browser that nested brand, theme, and density work in any order. Line-height ratios now round up so text lays out at whole pixels. ds build --check reports drift and stray files, and CI runs it. 6 tests added on a fixture token set with a CSS snapshot (53 in total). Next is m2-ts: the typed TypeScript map of every permutation.
 
 - Tasks: `m2-css`

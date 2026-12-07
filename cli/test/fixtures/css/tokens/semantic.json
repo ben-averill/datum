@@ -2,7 +2,12 @@
   "border": {
     "$type": "dimension",
     "width": {
-      "$value": "{dimension.1}"
+      "$value": "{dimension.stroke.1}",
+      "$extensions": {
+        "org.datum.css": {
+          "unit": "px"
+        }
+      }
     }
   },
   "icon": {
