@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-figma-vars
+next: m2-native
 
 blockers: []
 
@@ -239,7 +239,10 @@ milestones:
         notes: packages/tokens/ts/tokens.ts is typechecked with the repo (tsconfig includes it). The CSS test fixture moved to cli/test/fixtures/outputs, shared by every output's snapshot.
       - id: m2-figma-vars
         title: Figma variable payload
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: Payload only; milestone 6 pushes it. Figma binds line height in px, so a typography lineHeight that references a ratio token binds to its px twin (line-height to leading). font.family.sans resolves to "Segoe UI" in Figma, the first named family of the placeholder stack.
       - id: m2-native
         title: One native output format (Swift)
         status: todo
@@ -657,3 +660,17 @@ sessions:
       module and resolving values, and a cross-check that every custom property the TypeScript names is
       declared in the CSS (57 in total). Next is m2-figma-vars: the Figma variable payload.
     files: [cli/src/lib/tokens/typescript.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/ts.test.ts, cli/test/css.test.ts, cli/test/fixtures/outputs/, packages/tokens/, tsconfig.json, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-figma-vars]
+    summary: >-
+      Added the Figma variable payload, packages/tokens/figma/variables.json (cli/src/lib/tokens/figma.ts).
+      One collection per resolver layer (Primitives, Semantic, Brand, Theme, Density), with a mode per
+      context; references stay aliases, colors are sRGB 0 to 1 (colorjs.io, gamut mapped), dimensions are
+      px numbers, and a font family is the first named family of its stack. Primitives and brand slots are
+      hidden from publishing. Each typography token becomes a text style bound to variables; since Figma
+      binds line height in px, a lineHeight referencing a ratio binds to its px twin (type.md.line-height to
+      type.md.leading), and the build fails without one. The shared fixture now covers that case. 5 tests
+      added (62 in total). Nothing talks to Figma yet; milestone 6 pushes the payload. Next is m2-native.
+    files: [cli/src/lib/tokens/figma.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/figma.test.ts, cli/test/css.test.ts, cli/test/ts.test.ts, cli/test/fixtures/outputs/, packages/tokens/, tokens/AGENTS.md, pipeline.yaml, progress.yaml]

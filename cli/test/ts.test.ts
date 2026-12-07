@@ -43,7 +43,7 @@ test('the generated module resolves tokens per permutation, in the CSS units', a
   assert.equal(m.tokenValue('border.width'), '1px');
   assert.equal(m.tokenValue('color.action', { brand: 'b' }), 'oklch(0.5000 0.2000 298.00)');
   assert.deepEqual(m.tokenValue('typography.body', { brand: 'b', density: 'compact' }), {
-    fontFamily: '"Times New Roman"', fontSize: '0.875rem', fontWeight: 400, letterSpacing: '0rem', lineHeight: 1.5,
+    fontFamily: '"Times New Roman"', fontSize: '0.875rem', fontWeight: 400, letterSpacing: '0rem', lineHeight: 1.4286,
   });
   assert.deepEqual(m.cssVar['typography.body'], { font: 'var(--typography-body)', letterSpacing: 'var(--typography-body-letter-spacing)' });
   assert.equal(m.cssVar['icon.md'], 'var(--icon-md)');
