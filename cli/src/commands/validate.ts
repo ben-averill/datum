@@ -1,6 +1,6 @@
 import { validateProject } from '../stages/validate-project.ts';
 import { validateTokens } from '../stages/validate-tokens.ts';
-import { validateSpecs } from '../stages/validate-specs.ts';
+import { tokensFor, validateSpecs } from '../stages/validate-specs.ts';
 import { validateIcons } from '../stages/validate-icons.ts';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
@@ -30,8 +30,9 @@ export function progressUpdatedIssues(root: string, base: string): Issue[] {
 
 export async function runValidate(root: string, opts: { json: boolean; base?: string }): Promise<number> {
   const { issues } = validateProject(root);
-  issues.push(...(await validateTokens(root)).issues);
-  issues.push(...validateSpecs(root).issues);
+  const tokens = await validateTokens(root);
+  issues.push(...tokens.issues);
+  issues.push(...validateSpecs(root, tokensFor(root, tokens)).issues);
   issues.push(...validateIcons(root).issues);
   if (opts.base) issues.push(...progressUpdatedIssues(root, opts.base));
   const ok = !hasErrors(issues);

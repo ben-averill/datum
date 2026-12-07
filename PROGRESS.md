@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 6 of 12 tasks done (50%)
-- **Next task:** `m3-errors` Validation with agent-actionable errors
+- **Milestone:** M3 Spec schema, 7 of 12 tasks done (58%)
+- **Next task:** `m3-expand` Expansion into a fully resolved combination table
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 51% |
+| Build | in progress | 53% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,7 +71,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 6 of 12)
+### M3 Spec schema (in progress, 7 of 12)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
@@ -79,7 +79,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m3-a11y` Accessibility and behavior contracts (2026-12-07, claude-code)
 - [x] `m3-category` Category metadata driving Storybook navigation (2026-12-07, claude-code)
 - [x] `m3-icon-set` Icon set in Foundations, Icon in a Media category (2026-12-07, claude-code)
-- [ ] `m3-errors` Validation with agent-actionable errors
+- [x] `m3-errors` Validation with agent-actionable errors (2026-12-07, claude-code)
 - [ ] `m3-expand` Expansion into a fully resolved combination table
 - [ ] `m3-icon-spec` Icon spec
 - [ ] `m3-button-spec` Button spec
@@ -130,6 +130,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Added the cross-reference checks to validate-specs (cli/src/lib/references.ts). Layer keys must name what exists: a variant an enum or boolean styling prop and one of its values (a size variant is told to move to tokens.sizes, a state prop to tokens.states), a size layer a value of the size prop, and a state layer a state the spec lists; a state a prop turns on must be listed too. Each binding must name an anatomy part, and each placeholder an enum prop that always has a value. With the resolved tokens, which ds validate now passes in, every token path is filled in with each value its placeholders take (the layer's own value in a variant or size layer) and must exist, with the nearest tokens of the right type suggested; must have the property's type (a new PROPERTY_TYPES map: color, dimension, or typography); and must be semantic or shared tier, never a primitive or brand slot. Tiers come from the resolver layer, now computed once in cli/src/lib/tokens/tiers.ts for both these checks and the token explorer (explorer output unchanged). Two variant props may not set the same part property, and beta and stable specs need usage.do and usage.dont. A spelling-distance helper moved to cli/src/lib/closest.ts for the icon and token suggestions. specs/AGENTS.md and the validate-specs pipeline entry describe the rules. 144 tests (14 new), typecheck, validate, and build --check pass. Checking literal glyph names passed to Icon waits for m3-icon-spec. Next is m3-expand.
+
+- Tasks: `m3-errors`
+- Files: `cli/src/lib/references.ts`, `cli/src/lib/tokens/tiers.ts`, `cli/src/lib/tokens/explorer.ts`, `cli/src/lib/closest.ts`, `cli/src/lib/icons.ts`, `cli/src/lib/specs.ts`, `cli/src/stages/validate-specs.ts`, `cli/src/commands/validate.ts`, `cli/test/references.test.ts`, `specs/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 
