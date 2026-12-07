@@ -1,4 +1,4 @@
-/* Display styles for the project status blocks. Placeholder, unbranded; Datum tokens replace these in M2. */
+/* Display styles for the project status blocks. Placeholder, unbranded, and hand-written: these pages describe the project, so they do not switch with brand, theme, or density. */
 .ds-status {
   --ds-ink: #1d2026;
   --ds-muted: #5b6270;
