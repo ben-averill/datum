@@ -69,7 +69,7 @@ export function checkAccessibility(y: LoadedYaml<Spec>): Issue[] {
   // Every state a prop turns on is announced, and only those.
   const propStates = Object.values(props).flatMap((p) => (p.state ? [p.state] : []));
   for (const st of propStates) {
-    if (!a.states?.[st]) err(['accessibility', 'states'], `an ARIA attribute announcing ${st}, which a prop turns on`, `add ${st}: <attribute>, for example disabled: aria-disabled or loading: aria-busy`);
+    if (!a.states?.[st]) err(['accessibility', 'states'], `an ARIA attribute announcing ${st}, which a prop turns on`, `add ${st}: <attribute>, for example disabled: aria-disabled or loading: aria-disabled`);
   }
   for (const st of Object.keys(a.states ?? {})) {
     if (!propStates.includes(st as (typeof propStates)[number])) {

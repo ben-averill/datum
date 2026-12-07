@@ -10,6 +10,7 @@ every value a Datum token (ADR 017). Import `packages/tokens/css/datum.css`, the
 
 | Component | Files |
 | --- | --- |
+| Button (`specs/button/button.spec.yaml`) | `src/button/` |
 | Icon (`specs/icon/icon.spec.yaml`) | `src/icon/` |
 
 | File | What it is |

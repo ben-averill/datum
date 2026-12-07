@@ -28,8 +28,8 @@ Some facts were already fixed:
    - A tab stop needs the focus-visible state with `focus-ring-color` and `focus-ring-width` bound.
    - A disabled interactive component must say whether it stays focusable or is skipped. The schema sets no default; each spec chooses.
    - Button follows the industry default, the native disabled button: a disabled Button leaves the tab order (`disabled: skipped`), still announced with `aria-disabled` where it is reached. Its usage guidance says to explain nearby what would enable it, and to prefer loading over disabling while an action runs.
-   - A loading Button is not disabled: it keeps its focus, width, and accessible name, ignores presses, and is announced with `aria-busy`, so focus never drops to the page in the middle of an action. Its spinner sits over the label, which stays in place but hidden (MUI, Atlassian, and React Spectrum's pending state do the same).
-6. **Every state a prop turns on is announced by one ARIA attribute** (disabled: `aria-disabled`, loading: `aria-busy`), and only those. Interaction states such as hover are never announced.
+   - A loading Button is not disabled: it keeps its focus, width, and accessible name, ignores presses, and is announced with `aria-disabled` (changed from `aria-busy` in m4-button, as ADR 017 decided, because React Aria announces it that way), so focus never drops to the page in the middle of an action. Its spinner sits over the label, which stays in place but hidden (MUI, Atlassian, and React Spectrum's pending state do the same).
+6. **Every state a prop turns on is announced by one ARIA attribute** (Button's disabled and loading both use `aria-disabled`; ADR 017), and only those. Interaction states such as hover are never announced.
 7. **Contrast minimums are declared per spec in `accessibility.contrast`** and checked on the resolved table (ADR 013). The schema rejects values below WCAG AA, and the AA floor applies when the field is left out.
 8. **The rules are checked for consistency** by `ds validate` (`cli/src/lib/accessibility.ts`):
    - names, roles, and their props
@@ -58,7 +58,7 @@ Some facts were already fixed:
   - A loading button stays focusable, so it must ignore presses in code rather than through the native `disabled` attribute.
 - **Follow-up:**
   - M4's headless primitive ADR maps each pattern used to React Aria or Radix.
-  - M4 renders a disabled Button as a native disabled button, and a loading one with `aria-busy`, its content hidden but laid out, and the spinner centered over it.
+  - M4 renders a disabled Button as a native disabled button, and a loading one with `aria-disabled`, its content hidden but laid out, and the spinner centered over it (done in m4-button).
   - M5's tests verify every rule in every generated state.
 
 ## Links

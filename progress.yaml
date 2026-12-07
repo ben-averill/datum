@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m4-button
+next: m4-rtl
 
 blockers: []
 
@@ -407,8 +407,10 @@ milestones:
         notes: ds generate writes packages/react/ (TypeScript source, drift-checked in CI) from the specs, the icon set, and a template per component in generators/react/. Icon draws Lucide's elements with non-scaling strokes at the icon.stroke-width token, is aria-hidden unless labelled, and mirrors flagged glyphs under :dir(rtl). Checked in the browser. ADR 018 (Proposed).
       - id: m4-button
         title: Generated Button component
-        status: todo
-        notes: Render disabled as a native disabled button. While loading, keep the button focusable with aria-busy, ignore presses in code, hide the icons and label without removing them from layout or the accessible name (opacity 0), and center the spinner, a React Aria ProgressBar, over them (ADR 015). Change accessibility.states.loading from aria-busy to aria-disabled, as React Aria announces it, and add a note to ADR 015 (ADR 017, decision 5).
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: generators/react/button.ts on React Aria's Button. Native disabled (skipped by Tab); loading keeps focus and width, sets aria-disabled, ignores presses, hides the icons and label at opacity 0, and centers a decorative spinner that stands still for reduced motion. Loading is now announced with aria-disabled (spec, ADR 015). The spinner is not a labelled progressbar, which would read the name twice; naming it waits for localized strings (ADR 017, refined). react-aria-components 1.23.0 installed; packages/react is a workspace. Checked in the browser.
       - id: m4-rtl
         title: Logical properties for right-to-left layouts
         status: todo
@@ -1182,3 +1184,22 @@ sessions:
       170 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-button, which
       installs react-aria-components.
     files: [generators/react/, cli/src/commands/generate.ts, cli/src/stages/generate-react.ts, cli/src/stages/registry.ts, cli/src/lib/outputs.ts, cli/src/main.ts, cli/test/react.test.ts, cli/test/validate.test.ts, cli/test/css.test.ts, packages/react/, pipeline.yaml, package.json, .github/workflows/ci.yml, docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md, docs/decisions/011-icon-strokes-keep-one-width.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m4
+    tasks: [m4-button]
+    summary: >-
+      Generated Button on React Aria Components 1.23.0, the dependency the owner approved with ADR 017, pinned in
+      the generated packages/react/package.json; packages/react is now an npm workspace so it installs. The
+      Button template takes markup and the loading layout from generators/react/button.ts and everything else
+      from the spec: props, the onPress event (documented with the states that block it), the child Icons
+      with their when props and passed props, and every token rule. Read React Aria's source to confirm the
+      behavior: isDisabled renders a native disabled button, and isPending keeps focus, sets aria-disabled,
+      drops press handlers, and announces the button's name. The Button spec's loading announcement is now
+      aria-disabled (ADR 015 notes it). One refinement to ADR 017, recorded there: the spinner is decorative,
+      because a progressbar labelled by the button's label would make the name read twice, and naming it
+      ("Save, pending") needs localized strings the system does not have yet. Checked in Storybook on a scratch
+      page (removed): sizes, emphases, icons, mirroring, the disabled colors, Tab skipping disabled, a loading
+      button keeping focus and width and ignoring Enter, and Space and Enter pressing. 174 tests, typecheck,
+      validate, build --check, and generate --check pass. Next is m4-rtl.
+    files: [generators/react/button.ts, generators/react/props.ts, generators/react/index.ts, packages/react/, specs/button/button.spec.yaml, cli/src/lib/accessibility.ts, cli/test/react.test.ts, package.json, package-lock.json, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, README.md, progress.yaml]

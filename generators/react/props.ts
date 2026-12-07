@@ -37,3 +37,31 @@ export function propBindings(spec: Spec): string[] {
 
 /** Whether any prop takes a glyph name, so the file must import IconName. */
 export const usesIcon = (spec: Spec) => Object.values(spec.props ?? {}).some((p) => p.type === 'icon');
+
+/** The guard that shows a part with `when`: the boolean prop, or an optional prop being set. */
+export function whenOf(spec: Spec, part: string): string | undefined {
+  const when = spec.anatomy[part]?.when;
+  return when ? camel(when) : undefined;
+}
+
+/**
+ * A part that is another component, as JSX: the child component with the props the spec passes it, each a
+ * literal or a parent prop ({size} becomes size={size}). Parents never style a child (ADR 014).
+ */
+export function childElement(spec: Spec, part: string): string {
+  const p = spec.anatomy[part]!;
+  const attrs = Object.entries(p.props ?? {}).map(([name, value]) => {
+    const placeholder = typeof value === 'string' ? /^\{([a-z0-9-]+)\}$/.exec(value)?.[1] : undefined;
+    if (placeholder) return `${camel(name)}={${camel(placeholder)}}`;
+    return typeof value === 'string' ? `${camel(name)}="${value}"` : `${camel(name)}={${String(value)}}`;
+  });
+  return `<${pascal(p.component!)} ${attrs.join(' ')} />`;
+}
+
+/** The spec's events as optional handler props, each typed by the platform. */
+export function eventMembers(spec: Spec, typeOf: (event: string) => string): string[] {
+  return Object.entries(spec.behavior.events ?? {}).map(([event, e]) => {
+    const blocked = e['blocked-by']?.length ? ` Not called while ${e['blocked-by'].join(' or ')}.` : '';
+    return `  /**\n   * ${e.description}${blocked}\n   */\n  on${pascal(event)}?: ${typeOf(event)};`;
+  });
+}

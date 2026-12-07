@@ -4,4 +4,5 @@
 
 @layer datum.tokens, datum.components;
 
+@import url('./button/button.css');
 @import url('./icon/icon.css');

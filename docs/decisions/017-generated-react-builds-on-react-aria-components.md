@@ -25,6 +25,8 @@ The proposal `docs/proposals/m4-headless.md` compares the candidates and gives t
 4. **A component's API is its spec's props and events**, plus a forwarded ref and `aria-*` or `data-*` attributes; no `className` or `style`.
 5. **Loading is announced as React Aria announces it:** `aria-disabled` with a live announcement and the spinner's label in the button's name. The Button spec's `accessibility.states.loading` changes from `aria-busy` to `aria-disabled` in m4-button, and its label is hidden with `opacity: 0` so it stays in the accessible name.
 
+   Refined in m4-button: the spinner is decorative, so the button's name stays its label while loading. A progressbar labelled by that label would make the name read twice, and a name such as "Save, pending" needs a translated string, which waits for the system's localized strings. React Aria still sets `aria-disabled` and announces the button's name when loading starts and ends.
+
 ## Alternatives considered
 
 - **Radix Primitives.** Widely used, but it has no Button primitive, no interaction-state attributes, and slowing development; its largest consumer changed its default away from it this year.
@@ -47,7 +49,8 @@ The proposal `docs/proposals/m4-headless.md` compares the candidates and gives t
   - Consumers who need a visual change must ask for a prop or token rather than pass a class.
 - **Follow-up:**
   - m4-icon generates Icon without React Aria (it is not interactive).
-  - m4-button generates Button on React Aria's `Button` and `ProgressBar`, and makes the loading change in decision 5, with a note in ADR 015.
+  - m4-button generates Button on React Aria's `Button`, and makes the loading change in decision 5, with a note in ADR 015 (done).
+  - When the system gains localized strings, the spinner can become a labelled progressbar so the name reads "Save, pending".
   - m4-rtl and m4-stories use React Aria's locale provider for direction.
 
 ## Links

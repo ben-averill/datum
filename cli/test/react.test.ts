@@ -19,13 +19,18 @@ const spec = (name: string) => structuredClone(specs.find((s) => s.name === name
 const generate = (list: Spec[] = specs) => buildReact(list, iconFiles);
 const file = (path: string) => generate().files.get(`${REACT_PACKAGE}/${path}`)!;
 
-test('Icon gets a component, and a spec with no template yet is reported, not generated', () => {
+test('every spec with a template gets a component, and one without a template is reported, not generated', () => {
   const out = generate();
-  assert.deepEqual(out.generated, ['icon']);
-  assert.deepEqual(out.skipped, ['button']);
-  assert.ok(![...out.files.keys()].some((f) => f.includes('/button/')));
-  assert.match(file('src/index.ts'), /export \{ Icon \} from '\.\/icon\/Icon\.tsx';/);
-  assert.match(file('src/styles.css'), /@layer datum\.tokens, datum\.components;\n\n@import url\('\.\/icon\/icon\.css'\);/);
+  assert.deepEqual(out.generated, ['button', 'icon']);
+  assert.deepEqual(out.skipped, []);
+  const card = spec('icon');
+  card.name = 'card';
+  const withCard = generate([...specs, card]);
+  assert.deepEqual(withCard.skipped, ['card']);
+  assert.ok(![...withCard.files.keys()].some((f) => f.includes('/card/')));
+  assert.match(file('src/index.ts'), /export \{ Button \} from '\.\/button\/Button\.tsx';\nexport type \{ ButtonProps \} from '\.\/button\/Button\.tsx';\nexport \{ Icon \}/);
+  assert.match(file('src/styles.css'), /@layer datum\.tokens, datum\.components;\n\n@import url\('\.\/button\/button\.css'\);\n@import url\('\.\/icon\/icon\.css'\);/);
+  assert.deepEqual(JSON.parse(file('package.json')).dependencies, { 'react-aria-components': '1.23.0' });
 });
 
 test('the Icon props come from its spec: types, optionality, defaults, and descriptions', () => {
@@ -95,7 +100,7 @@ test('token layers become rules in resolution order, states last in precedence, 
 test('ds generate --check passes on a fresh write, and reports a changed file and a stray one', () => {
   const dir = mkdtempSync(join(tmpdir(), 'datum-react-'));
   const out = generate();
-  assert.deepEqual(checkReact(dir, out.files).map((i) => i.expected).slice(0, 1), [`${REACT_PACKAGE}/src/icon/Icon.tsx to exist`]);
+  assert.ok(checkReact(dir, out.files).some((i) => i.expected === `${REACT_PACKAGE}/src/icon/Icon.tsx to exist`));
   writeReact(dir, out.files);
   assert.deepEqual(checkReact(dir, out.files), []);
   writeFileSync(join(dir, REACT_PACKAGE, 'src/icon/icon.css'), '/* edited */\n');
@@ -105,4 +110,36 @@ test('ds generate --check passes on a fresh write, and reports a changed file an
     [`${REACT_PACKAGE}/src/stray.ts`, `delete ${REACT_PACKAGE}/src/stray.ts, or run npm run generate`],
   ]);
   assert.deepEqual([...filesOf(out.files, 'icon').keys()].sort(), ['src/icon/Icon.tsx', 'src/icon/LICENSE', 'src/icon/glyphs.ts', 'src/icon/icon.css'].map((f) => `${REACT_PACKAGE}/${f}`).sort());
+});
+
+test('Button builds on React Aria: native disabled, pending while loading, and its press event from the spec', () => {
+  const tsx = file('src/button/Button.tsx');
+  assert.match(tsx, /import \{ Button as AriaButton \} from 'react-aria-components';/);
+  assert.match(tsx, /isDisabled=\{disabled\}\n {6}isPending=\{loading\}\n {6}onPress=\{onPress\}/);
+  assert.match(tsx, /The user activated the button, by pointer, touch, Enter, or Space\. Not called while disabled or loading\.\n {3}\*\/\n {2}onPress\?: \(event: PressEvent\) => void;/);
+  assert.match(tsx, /iconLeading\?: IconName;/);
+  assert.match(tsx, /emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, onPress, ref/);
+  assert.doesNotMatch(tsx, /className\?|style\?/, 'no className or style props (ADR 017)');
+});
+
+test('Button renders its child Icons from the spec, each shown by its when prop and passed its props', () => {
+  const tsx = file('src/button/Button.tsx');
+  assert.match(tsx, /\{iconLeading && <Icon name=\{iconLeading\} size=\{size\} \/>\}\n {6}<span className="datum-button-label">\n {8}\{label\}\n {6}<\/span>\n {6}\{iconTrailing && <Icon name=\{iconTrailing\} size=\{size\} \/>\}/);
+  assert.match(tsx, /\{loading && \(\n {8}<span className="datum-button-spinner">\n {10}<Icon name="loader-circle" size=\{size\} \/>/);
+});
+
+test('a loading Button hides its content in place and centers the spinner, which stands still for reduced motion', () => {
+  const css = file('src/button/button.css');
+  assert.match(css, /\.datum-button\[data-pending\] > :not\(\.datum-button-spinner\) \{\n {4}opacity: 0;/);
+  assert.match(css, /\.datum-button-spinner \{\n {4}position: absolute;\n {4}inset: 0;/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\) \{\n {4}\.datum-button-spinner > \.datum-icon \{\n {6}animation: datum-button-spin/);
+  // Structure comes before every token rule, so a token always wins over it.
+  assert.ok(css.indexOf('border-style: none') < css.indexOf("[data-emphasis='secondary']"));
+});
+
+test('the Button template fails, naming what it reads, when its spec stops declaring a part or event', () => {
+  const button = spec('button');
+  delete button.anatomy.spinner;
+  delete button.behavior.events;
+  assert.throws(() => generate([spec('icon'), button]), /reads the part spinner, event press, which specs\/button\/button\.spec\.yaml no longer declares/);
 });
