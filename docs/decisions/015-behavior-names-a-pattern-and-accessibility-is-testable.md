@@ -2,7 +2,7 @@
 
 - Date: 2026-12-07
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Proposed
+- Status: Accepted (2026-12-07, by Ben Averill, in the milestone 3 review, with Button's disabled and loading behavior set to the industry default)
 
 ## Context
 
@@ -27,7 +27,8 @@ Some facts were already fixed:
 5. **Focus treatment is checked against the bindings.**
    - A tab stop needs the focus-visible state with `focus-ring-color` and `focus-ring-width` bound.
    - A disabled interactive component must say whether it stays focusable or is skipped. The schema sets no default; each spec chooses.
-   - Button stays focusable while disabled, announced with `aria-disabled`, so a screen reader user can find it and learn it is unavailable. Later interactive components follow Button unless their spec says why not.
+   - Button follows the industry default, the native disabled button: a disabled Button leaves the tab order (`disabled: skipped`), still announced with `aria-disabled` where it is reached. Its usage guidance says to explain nearby what would enable it, and to prefer loading over disabling while an action runs.
+   - A loading Button is not disabled: it keeps its focus, width, and accessible name, ignores presses, and is announced with `aria-busy`, so focus never drops to the page in the middle of an action. Its spinner sits over the label, which stays in place but hidden (MUI, Atlassian, and React Spectrum's pending state do the same).
 6. **Every state a prop turns on is announced by one ARIA attribute** (disabled: `aria-disabled`, loading: `aria-busy`), and only those. Interaction states such as hover are never announced.
 7. **Contrast minimums are declared per spec in `accessibility.contrast`** and checked on the resolved table (ADR 013). The schema rejects values below WCAG AA, and the AA floor applies when the field is left out.
 8. **The rules are checked for consistency** by `ds validate` (`cli/src/lib/accessibility.ts`):
@@ -41,8 +42,9 @@ Some facts were already fixed:
 
 - **Name the headless primitive in the spec**, as the brief first said. It is direct for React, but it puts a library name in a platform-neutral file, and it would have to change if M4 picks Radix over React Aria, or for every native generator.
 - **Free-form accessibility notes.** Easier to write, but a test cannot verify prose, and the brief asks for rules the tests read.
-- **A system-wide default for disabled focus.** It is simpler for authors, but the right answer differs between components: a button benefits from staying discoverable, while a disabled option in a long list is often better skipped.
-- **Skip disabled buttons from the tab order** (the native `disabled` attribute's behavior). Simpler to build, but keyboard and screen reader users then cannot find the button or learn why it is unavailable.
+- **A system-wide default for disabled focus.** It is simpler for authors, but the right answer differs between components, and a component that must stay reachable to explain itself needs a way to say so.
+- **Keep disabled buttons focusable with `aria-disabled`.** Keyboard and screen reader users could then find the button and learn why it is unavailable, and some accessibility writers recommend it. But it is the exception in established systems, which use the native disabled button, and every platform would have to block presses and style the state by hand. The owner chose the industry default in the milestone 3 review; a component that must stay reachable can still choose `focusable`.
+- **A spinner beside a visible label while loading.** The label stays readable, but the button changes width when loading starts, moving whatever sits beside it.
 
 ## Consequences
 
@@ -53,10 +55,10 @@ Some facts were already fixed:
 - **Harder:**
   - Each generator owns a pattern-to-primitive mapping.
   - A behavior outside the APG patterns needs a schema change.
-  - Focusable disabled buttons must ignore presses in code, rather than relying on the native `disabled` attribute.
+  - A loading button stays focusable, so it must ignore presses in code rather than through the native `disabled` attribute.
 - **Follow-up:**
   - M4's headless primitive ADR maps each pattern used to React Aria or Radix.
-  - M4 must keep disabled buttons focusable with `aria-disabled`.
+  - M4 renders a disabled Button as a native disabled button, and a loading one with `aria-busy`, its content hidden but laid out, and the spinner centered over it.
   - M5's tests verify every rule in every generated state.
 
 ## Links

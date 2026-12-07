@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m3-review
+next: m4-headless
 
 blockers: []
 
@@ -294,7 +294,7 @@ milestones:
   - id: m3
     title: Spec schema
     phase: build
-    status: in_progress
+    status: done
     summary: >-
       A component is one YAML spec, schema/spec.schema.json version 1, checked by ds validate with errors that
       name the file, line, field, and fix. Token bindings are layered (base, variants, sizes, states) in a
@@ -304,8 +304,9 @@ milestones:
       names a purpose-based category that generates Storybook's Components navigation. ds build expands each
       spec into a committed resolved table (packages/specs/) and checks contrast on every row in all 8
       permutations. The Lucide icon set is a foundation (icons/icons.yaml, ds icon add, packages/icons/,
-      Foundations/Iconography) with one stroke width at every size. The Icon and Button specs exist. ADRs 009
-      to 016 are proposed. The milestone is marked done when m3-review closes.
+      Foundations/Iconography) with one stroke width at every size. The Icon and Button specs exist. The owner
+      approved the milestone, accepting ADRs 009 to 016 and setting Button's disabled and loading behavior to
+      the industry default.
     tasks:
       - id: m3-schema
         title: Spec JSON Schema with layered overrides and fixed resolution order
@@ -363,7 +364,7 @@ milestones:
         by: claude-code
       - id: m3-button-spec
         title: Button spec
-        notes: specs/button/button.spec.yaml, category actions. Composes Icon three times (icon-leading, icon-trailing, and a spinner shown while loading, glyph loader-circle), binds size from the provisional control tier, and stays focusable while disabled (aria-disabled). 36 rows, contrast checked on each.
+        notes: specs/button/button.spec.yaml, category actions. Composes Icon three times (icon-leading, icon-trailing, and a spinner shown while loading, glyph loader-circle), binds size from the provisional control tier, and stays focusable while disabled (aria-disabled). 36 rows, contrast checked on each. In m3-review, disabled became skipped (the native disabled button) and the spinner moved to sit over the hidden content.
         status: done
         completed: 2026-12-07
         by: claude-code
@@ -381,8 +382,11 @@ milestones:
         by: claude-code
       - id: m3-review
         title: Owner review of milestone 3
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: Ben Averill
         assignee: Ben Averill
+        notes: Approved milestone 3 and ADRs 009 to 016, asking that the main decisions follow industry practice (Curtis, Frost, Pitre). Kept the icon prop type, Icon's tone, one stroke width, and disabled rows exempt from contrast, each with its precedent; changed Button to skip the tab order while disabled and to center its spinner over the hidden content while loading (ADR 015).
 
   - id: m4
     title: Code generation
@@ -398,6 +402,7 @@ milestones:
       - id: m4-button
         title: Generated Button component
         status: todo
+        notes: Render disabled as a native disabled button. While loading, keep the button focusable with aria-busy, ignore presses in code, hide the icons and label without removing them from layout or the accessible name, and center the spinner over them (ADR 015).
       - id: m4-rtl
         title: Logical properties for right-to-left layouts
         status: todo
@@ -1104,3 +1109,20 @@ sessions:
       describes milestone 3. The milestone summary is written; next is the owner review, m3-review. 162 tests,
       typecheck, validate, and build --check pass.
     files: [docs/decisions/012-layered-bindings-in-a-fixed-order.md, docs/decisions/013-specs-expand-into-a-resolved-table.md, docs/decisions/014-only-props-cross-a-component-boundary.md, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/016-one-versioned-spec-per-folder-with-a-category.md, cli/src/lib/spec-contrast.ts, cli/test/expand.test.ts, specs/AGENTS.md, docs/product-brief.md, docs/proposals/m3-spec-schema.md, README.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-review]
+    summary: >-
+      The owner approved milestone 3 and asked that its main decisions follow industry practice. Checked each
+      against established systems and writers (Curtis, Frost, Pitre, Polaris, Material, Carbon, MUI, Atlassian,
+      React Spectrum, MDN, WCAG). Kept four, adding their precedent to the ADRs: glyph names as an icon prop
+      type (ADR 010 now weighs Curtis's slot as the general case), Icon's tone with inherit (Polaris), one
+      stroke width at every size (ADR 011 now weighs optical sizes), and disabled rows exempt from contrast
+      (WCAG). Changed Button to the industry default: a disabled Button leaves the tab order (focus disabled:
+      skipped, the native disabled button), and a loading Button keeps its focus, width, and name, with its
+      spinner, now the last part, centered over the hidden icons and label. ADR 015 records both, with
+      focusable disabled buttons as the rejected alternative; ADRs 009 to 016 are Accepted. The brief says
+      nothing these change. Milestone 3 is done. 162 tests, typecheck, validate, and build --check pass.
+      Next is milestone 4, starting with m4-headless.
+    files: [specs/button/button.spec.yaml, packages/specs/button.json, docs/decisions/009-icon-set-in-foundations.md, docs/decisions/010-glyph-names-are-an-icon-prop-type.md, docs/decisions/011-icon-strokes-keep-one-width.md, docs/decisions/012-layered-bindings-in-a-fixed-order.md, docs/decisions/013-specs-expand-into-a-resolved-table.md, docs/decisions/014-only-props-cross-a-component-boundary.md, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/016-one-versioned-spec-per-folder-with-a-category.md, progress.yaml]
