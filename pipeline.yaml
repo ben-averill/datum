@@ -71,6 +71,13 @@ stages:
     milestone: m1
     status: implemented
     command: ds progress
+  - id: generate-navigation
+    kind: generator
+    title: Generate Storybook navigation
+    description: The Components section of the Storybook sidebar, from specs/categories.yaml and each spec's category, written to storybook/.generated/navigation.json.
+    milestone: m3
+    status: implemented
+    command: ds progress
   - id: build-tokens
     kind: generator
     title: Build tokens
@@ -172,6 +179,8 @@ edges:
   - { from: validate-project, to: generate-progress }
   - { from: generate-progress, to: out-progress-md }
   - { from: generate-progress, to: out-storybook-data }
+  - { from: validate-specs, to: generate-navigation }
+  - { from: generate-navigation, to: out-storybook-data }
   - { from: out-storybook-data, to: build-storybook }
   - { from: build-storybook, to: out-storybook }
 

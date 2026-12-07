@@ -4,6 +4,18 @@
 export const SPECS_DIR = 'specs';
 export const SPEC_SCHEMA = 'spec.schema.json';
 export const specFile = (name: string) => `${SPECS_DIR}/${name}/${name}.spec.yaml`;
+export const CATEGORIES_FILE = `${SPECS_DIR}/categories.yaml`;
+export const CATEGORIES_SCHEMA = 'categories.schema.json';
+
+export interface Category {
+  id: string;
+  title: string;
+  description: string;
+}
+export interface Categories {
+  version: 1;
+  categories: Category[];
+}
 
 /** States in precedence order: when several apply at once, a later one wins. */
 export const STATES = ['hover', 'pressed', 'focus-visible', 'loading', 'disabled'] as const;
@@ -78,6 +90,8 @@ export interface Spec {
   title: string;
   description: string;
   status: 'draft' | 'beta' | 'stable';
+  /** An id from specs/categories.yaml. */
+  category: string;
   anatomy: Record<string, Part>;
   props?: Record<string, Prop>;
   states?: State[];
