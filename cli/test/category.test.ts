@@ -26,7 +26,7 @@ test('a category must be one listed in specs/categories.yaml', () => {
   const [issue] = errors(dir);
   assert.equal(issue?.file, BUTTON);
   assert.equal(issue?.field, 'category');
-  assert.match(issue?.expected ?? '', /actions, forms, navigation, feedback, data-display, layout/);
+  assert.match(issue?.expected ?? '', /actions, forms, navigation, feedback, data-display, media, layout/);
   assert.match(issue?.fix ?? '', /add buttons to specs\/categories\.yaml/);
   assert.ok(issue?.line);
 });
@@ -75,7 +75,18 @@ test('ds progress writes the navigation data from the valid specs', () => {
   assert.deepEqual(written, [NAVIGATION_DATA]);
   const nav = JSON.parse(readFileSync(join(dir, NAVIGATION_DATA), 'utf8')) as Navigation;
   const placed = nav.categories.flatMap((c) => c.components.map((s) => `${c.id}/${s.name}`));
-  assert.deepEqual(placed, ['actions/button', 'data-display/icon']);
+  assert.deepEqual(placed, ['actions/button', 'media/icon']);
+});
+
+test('Icon sits under Components/Media, and Button still composes it by name', () => {
+  const dir = withSampleSpecs();
+  const result = validateSpecs(dir);
+  assert.deepEqual(result.issues, []);
+  generateNavigation(dir, result);
+  const nav = JSON.parse(readFileSync(join(dir, NAVIGATION_DATA), 'utf8')) as Navigation;
+  assert.equal(nav.categories.find((c) => c.id === 'media')?.components[0]?.storyTitle, 'Components/Media/Icon');
+  const button = result.specs.find((s) => s.data.name === 'button')!.data;
+  assert.deepEqual(Object.values(button.anatomy).flatMap((p) => (p.component ? [p.component] : [])), ['icon', 'icon']);
 });
 
 test('moving a component is a one-field change', () => {

@@ -3,7 +3,7 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 5 of 11 tasks done (45%)
+- **Milestone:** M3 Spec schema, 6 of 12 tasks done (50%)
 - **Next task:** `m3-errors` Validation with agent-actionable errors
 - **Blockers:** none
 
@@ -71,13 +71,14 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 5 of 11)
+### M3 Spec schema (in progress, 6 of 12)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
 - [x] `m3-composition` Composition with props only across component boundaries (2026-12-07, claude-code)
 - [x] `m3-a11y` Accessibility and behavior contracts (2026-12-07, claude-code)
 - [x] `m3-category` Category metadata driving Storybook navigation (2026-12-07, claude-code)
+- [x] `m3-icon-set` Icon set in Foundations, Icon in a Media category (2026-12-07, claude-code)
 - [ ] `m3-errors` Validation with agent-actionable errors
 - [ ] `m3-expand` Expansion into a fully resolved combination table
 - [ ] `m3-icon-spec` Icon spec
@@ -129,6 +130,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Split icons into a foundation and a component, at the owner's request. specs/categories.yaml gains a media category (icons, images, avatars) after Data Display, which now describes structured content, and the sample Icon moved to it, so Storybook places it at Components/Media/Icon; Button still composes it by name. Categories live in categories.yaml, not a schema enum, so adding media was a data edit. The icon set is new: icons/icons.yaml (schema/icons.schema.json) curates 28 Lucide glyphs, each with a right-to-left mirror flag. lucide-static 1.88.0 is the approved dependency; its license is ISC, plus MIT for the glyphs from Feather. New stages validate-icons (every name a current Lucide glyph, old names reported with their replacement, typos with the closest names) and build-icons (ds build writes the committed packages/icons/ with icons.json and Lucide's LICENSE, checked for drift in CI). New command ds icon add <name...> judges mirror from the name, with --mirror and --no-mirror to override, inserts in order, and rebuilds the package. The token package write and check moved to cli/src/lib/outputs.ts to serve both packages. Foundations/Iconography shows a searchable glyph browser with size and direction toggles, the icon.size tokens per density beside text of the same step, and usage rules (decorative or labeled, RTL mirroring, color, adding a glyph). ADR 009 (Proposed) records the split. Component docs, the manifest, and Button docs do not exist yet (M7 and m3-button-spec), so the links checked are the navigation and composition. 130 tests, both typechecks, validate, build --check, and build-storybook pass; checked in the browser. Next is m3-errors.
+
+- Tasks: `m3-icon-set`
+- Files: `specs/categories.yaml`, `specs/AGENTS.md`, `icons/icons.yaml`, `schema/icons.schema.json`, `cli/package.json`, `package-lock.json`, `cli/src/lib/icons.ts`, `cli/src/lib/icon-package-types.ts`, `cli/src/lib/outputs.ts`, `cli/src/stages/validate-icons.ts`, `cli/src/stages/build-icons.ts`, `cli/src/stages/build-tokens.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/icon.ts`, `cli/src/commands/build.ts`, `cli/src/commands/validate.ts`, `cli/src/main.ts`, `cli/test/icons.test.ts`, `cli/test/category.test.ts`, `cli/test/fixtures/specs/icon/icon.spec.yaml`, `packages/icons/`, `storybook/blocks/icons.tsx`, `storybook/blocks/icons.css`, `storybook/pages/Foundations/Iconography.mdx`, `storybook/.storybook/preview.ts`, `docs/decisions/009-icon-set-in-foundations.md`, `AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 

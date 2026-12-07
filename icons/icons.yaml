@@ -1,0 +1,35 @@
+# Source of truth for the icon set. Schema: schema/icons.schema.json
+# Each entry is a Lucide glyph by its Lucide name (lucide-static, pinned in cli/package.json), with mirror:
+# whether it flips in right-to-left layouts. Add glyphs with `npm run ds -- icon add <name>`, which checks
+# the name against Lucide, sets mirror, and rebuilds packages/icons/. Change a mirror flag here by hand,
+# then run npm run build.
+version: 1
+icons:
+  arrow-left: { mirror: true }
+  arrow-right: { mirror: true }
+  check: { mirror: false }
+  chevron-down: { mirror: false }
+  chevron-left: { mirror: true }
+  chevron-right: { mirror: true }
+  chevron-up: { mirror: false }
+  circle-check: { mirror: false }
+  circle-exclamation-point: { mirror: false }
+  copy: { mirror: false }
+  external-link: { mirror: false }
+  eye: { mirror: false }
+  eye-off: { mirror: false }
+  house: { mirror: false }
+  info: { mirror: false }
+  loader-circle: { mirror: false }
+  log-out: { mirror: true }
+  menu: { mirror: false }
+  minus: { mirror: false }
+  plus: { mirror: false }
+  redo-2: { mirror: true }
+  search: { mirror: false }
+  settings: { mirror: false }
+  trash: { mirror: false }
+  triangle-exclamation-point: { mirror: false }
+  undo-2: { mirror: true }
+  user: { mirror: false }
+  x: { mirror: false }

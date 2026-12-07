@@ -2,4 +2,4 @@
 // directions, so the pipeline diagram can never show a stage that does not exist, or miss one that does.
 // Add a stage id here in the same change that implements it.
 
-export const IMPLEMENTED_STAGES: readonly string[] = ['validate-project', 'validate-tokens', 'validate-specs', 'build-tokens', 'generate-progress', 'generate-navigation'];
+export const IMPLEMENTED_STAGES: readonly string[] = ['validate-project', 'validate-tokens', 'validate-specs', 'validate-icons', 'build-tokens', 'build-icons', 'generate-progress', 'generate-navigation'];

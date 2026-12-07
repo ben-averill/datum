@@ -7,15 +7,20 @@ import { runValidate } from './commands/validate.ts';
 import { runBuild } from './commands/build.ts';
 import { runProgress } from './commands/progress.ts';
 import { runStatus } from './commands/status.ts';
+import { runIconAdd } from './commands/icon.ts';
 import { sessionStart, stop } from './commands/hook.ts';
 
 const HELP = `ds: the Datum pipeline CLI
 
 Usage
   ds status [--since YYYY-MM-DD] [--json]   Phase, milestone, next task, blockers, checks, recent work
-  ds validate [--base <git-ref>] [--json]   Validate progress.yaml, pipeline.yaml, and tokens; with --base,
+  ds validate [--base <git-ref>] [--json]   Validate progress.yaml, pipeline.yaml, tokens, specs, and icons; with --base,
                                             also require progress.yaml to change when work files changed
-  ds build [--check] [--json]               Validate the tokens and write packages/tokens/; --check fails on drift instead
+  ds build [--check] [--json]               Validate tokens and icons, write packages/tokens/ and packages/icons/;
+                                            --check fails on drift instead
+  ds icon add <name...> [--mirror|--no-mirror] [--json]
+                                            Add Lucide glyphs to icons/icons.yaml and rebuild packages/icons/;
+                                            mirror is judged from the name unless a flag says otherwise
   ds progress [--check] [--json]            Regenerate PROGRESS.md and Storybook data; --check reports drift
   ds hook session-start|stop                Claude Code hooks (reads hook JSON on stdin)
 
@@ -36,7 +41,9 @@ async function main(argv: string[]): Promise<number> {
       check: { type: 'boolean', default: false },
       base: { type: 'string' },
       since: { type: 'string' },
+      mirror: { type: 'boolean' },
     },
+    allowNegative: true,
   });
   const root = findRoot();
   switch (command) {
@@ -48,6 +55,10 @@ async function main(argv: string[]): Promise<number> {
       return runBuild(root, { json: values.json, check: values.check });
     case 'progress':
       return runProgress(root, { json: values.json, check: values.check });
+    case 'icon':
+      if (positionals[0] === 'add') return runIconAdd(root, positionals.slice(1), { json: values.json, mirror: values.mirror });
+      console.error('ds icon: expected add <name...>');
+      return 2;
     case 'hook':
       if (positionals[0] === 'session-start') return sessionStart(root);
       if (positionals[0] === 'stop') return stop(root);
