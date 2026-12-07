@@ -2,7 +2,7 @@
 
 - Date: 2026-12-07
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Proposed
+- Status: Accepted (2026-12-07, by Ben Averill, in the milestone 3 review)
 
 ## Context
 
@@ -26,6 +26,7 @@ Some facts were already fixed:
 
 - **A string with a marker, such as `format: glyph`.** It needs the same checks, but the type would still say string, so the same-type rule would let a label be forwarded into a glyph name. Every generator would also have to look at two fields to pick an instance swap or a union type.
 - **An enum listing the glyphs.** Each spec would copy the set's names, and every `ds icon add` would have to edit every spec that takes a glyph. The set would stop being the one place glyphs are listed.
+- **A slot that takes any component** (Nathan Curtis's `leadingVisual`, which could hold an icon, an avatar, or an image; Figma's instance swap). It is more general, but Button needs only a glyph today, and an open slot would let a parent pass a child of any size or color, which ADR 014 keeps out. A glyph prop is the narrow case of a slot: when a component needs more than a glyph, a slot type can be added beside it, and a Figma instance swap already serves both.
 - **No check in the spec, only in generated code.** A misspelled default would pass `ds validate` and fail later in TypeScript, or silently in Figma, far from the line to fix.
 
 ## Consequences

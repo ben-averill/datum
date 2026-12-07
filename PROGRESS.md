@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 12 of 13 tasks done (92%)
-- **Next task:** `m3-review` Owner review of milestone 3
+- **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
+- **Next task:** `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 59% |
+| Build | in progress | 60% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,9 +71,9 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 12 of 13)
+### M3 Spec schema (done, 13 of 13)
 
-A component is one YAML spec, schema/spec.schema.json version 1, checked by ds validate with errors that name the file, line, field, and fix. Token bindings are layered (base, variants, sizes, states) in a fixed order with {prop} placeholders, over 16 platform-neutral properties and five prop types, including icon for glyph names. Composition passes only props across a boundary, with foreground carrying into children; behavior names a WAI-ARIA pattern and accessibility is a set of testable rules; each spec names a purpose-based category that generates Storybook's Components navigation. ds build expands each spec into a committed resolved table (packages/specs/) and checks contrast on every row in all 8 permutations. The Lucide icon set is a foundation (icons/icons.yaml, ds icon add, packages/icons/, Foundations/Iconography) with one stroke width at every size. The Icon and Button specs exist. ADRs 009 to 016 are proposed. The milestone is marked done when m3-review closes.
+A component is one YAML spec, schema/spec.schema.json version 1, checked by ds validate with errors that name the file, line, field, and fix. Token bindings are layered (base, variants, sizes, states) in a fixed order with {prop} placeholders, over 16 platform-neutral properties and five prop types, including icon for glyph names. Composition passes only props across a boundary, with foreground carrying into children; behavior names a WAI-ARIA pattern and accessibility is a set of testable rules; each spec names a purpose-based category that generates Storybook's Components navigation. ds build expands each spec into a committed resolved table (packages/specs/) and checks contrast on every row in all 8 permutations. The Lucide icon set is a foundation (icons/icons.yaml, ds icon add, packages/icons/, Foundations/Iconography) with one stroke width at every size. The Icon and Button specs exist. The owner approved the milestone, accepting ADRs 009 to 016 and setting Button's disabled and loading behavior to the industry default.
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
@@ -87,7 +87,7 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-button-spec` Button spec (2026-12-07, claude-code)
 - [x] `m3-icon-stroke` Icon stroke width token (2026-12-07, claude-code)
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
-- [ ] `m3-review` Owner review of milestone 3 (assigned to Ben Averill)
+- [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
 ### M4 Code generation (to do, 0 of 7)
 
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+The owner approved milestone 3 and asked that its main decisions follow industry practice. Checked each against established systems and writers (Curtis, Frost, Pitre, Polaris, Material, Carbon, MUI, Atlassian, React Spectrum, MDN, WCAG). Kept four, adding their precedent to the ADRs: glyph names as an icon prop type (ADR 010 now weighs Curtis's slot as the general case), Icon's tone with inherit (Polaris), one stroke width at every size (ADR 011 now weighs optical sizes), and disabled rows exempt from contrast (WCAG). Changed Button to the industry default: a disabled Button leaves the tab order (focus disabled: skipped, the native disabled button), and a loading Button keeps its focus, width, and name, with its spinner, now the last part, centered over the hidden icons and label. ADR 015 records both, with focusable disabled buttons as the rejected alternative; ADRs 009 to 016 are Accepted. The brief says nothing these change. Milestone 3 is done. 162 tests, typecheck, validate, and build --check pass. Next is milestone 4, starting with m4-headless.
+
+- Tasks: `m3-review`
+- Files: `specs/button/button.spec.yaml`, `packages/specs/button.json`, `docs/decisions/009-icon-set-in-foundations.md`, `docs/decisions/010-glyph-names-are-an-icon-prop-type.md`, `docs/decisions/011-icon-strokes-keep-one-width.md`, `docs/decisions/012-layered-bindings-in-a-fixed-order.md`, `docs/decisions/013-specs-expand-into-a-resolved-table.md`, `docs/decisions/014-only-props-cross-a-component-boundary.md`, `docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md`, `docs/decisions/016-one-versioned-spec-per-folder-with-a-category.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 

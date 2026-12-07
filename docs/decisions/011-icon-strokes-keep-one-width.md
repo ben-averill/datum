@@ -2,7 +2,7 @@
 
 - Date: 2026-12-07
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Proposed
+- Status: Accepted (2026-12-07, by Ben Averill, in the milestone 3 review)
 
 ## Context
 
@@ -26,6 +26,7 @@ Some facts were already fixed:
 
 - **Lucide's default, a stroke that scales with the icon.** The weight would change with size and density, so a 16px icon beside small text would look lighter than the same icon at 24px, and icons would stop matching the weight of the text beside them.
 - **A stroke width per icon size** (`icon.size.sm.stroke-width` and so on). It could tune weight per size, but each would need a value in every density, the owner asked for one width, and nothing needs the extra control yet.
+- **Optical sizes** (Material Symbols' optical size axis, Carbon's separate 16 and 20 pixel glyphs): a glyph drawn for each size range, with weight and detail tuned to it. It looks best, but Lucide draws one 24 pixel grid, so it would need a second icon source or variable fonts. A constant stroke gets most of the benefit, an even weight beside text, from the one source.
 - **No token, `absoluteStrokeWidth` with Lucide's 2px hardcoded in the generators.** The stroke width would then be a value outside the tokens, which principle 4 forbids, and a brand could not change it.
 - **Filled glyphs for selected states.** Lucide draws outlines only, so a filled set would mean a second icon source and a prop to switch between them. Color and background can show selection with the tokens a component already binds, from one icon source.
 

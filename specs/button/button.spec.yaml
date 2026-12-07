@@ -11,14 +11,7 @@ category: actions
 
 anatomy:
   container:
-    description: The pressable surface that holds the other parts, laid out in a row in reading order.
-  spinner:
-    description: Shows that the action is in progress, before the label. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.
-    component: icon
-    when: loading
-    props:
-      name: loader-circle
-      size: "{size}"
+    description: The pressable surface that holds the other parts. The icons and label sit in a row in reading order; the spinner sits over them.
   icon-leading:
     description: An optional icon before the label.
     component: icon
@@ -34,6 +27,13 @@ anatomy:
     when: icon-trailing
     props:
       name: "{icon-trailing}"
+      size: "{size}"
+  spinner:
+    description: Shows that the action is in progress, centered over the icons and label. They stay in place but hidden, so the button keeps its width and its accessible name. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.
+    component: icon
+    when: loading
+    props:
+      name: loader-circle
       size: "{size}"
 
 props:
@@ -61,12 +61,12 @@ props:
     default: null
   disabled:
     type: boolean
-    description: Prevents the action and shows the disabled state. The button stays focusable, so a reader can find it and learn it is unavailable.
+    description: Prevents the action and shows the disabled state. A disabled button leaves the tab order, as a native disabled button does; say nearby what would enable it.
     default: false
     state: disabled
   loading:
     type: boolean
-    description: Shows that the action is in progress, with a spinner before the label; presses are ignored meanwhile.
+    description: Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width, name, and focus, and ignores presses meanwhile.
     default: false
     state: loading
 
@@ -122,7 +122,7 @@ accessibility:
       fires: press
   focus:
     tab-stop: true
-    disabled: focusable
+    disabled: skipped
   states:
     disabled: aria-disabled
     loading: aria-busy

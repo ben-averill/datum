@@ -69,21 +69,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -117,6 +102,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -164,21 +164,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -212,6 +197,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -259,21 +259,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -307,6 +292,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -366,21 +366,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -414,6 +399,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -461,21 +461,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -509,6 +494,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -560,21 +560,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.disabled.foreground",
-              "from": "states.disabled",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -608,6 +593,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -655,21 +655,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -703,6 +688,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -750,21 +750,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -798,6 +783,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -845,21 +845,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -893,6 +878,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -952,21 +952,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1000,6 +985,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -1047,21 +1047,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1095,6 +1080,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -1146,21 +1146,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.disabled.foreground",
-              "from": "states.disabled",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1194,6 +1179,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -1241,21 +1241,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1289,6 +1274,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -1336,21 +1336,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1384,6 +1369,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -1431,21 +1431,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1479,6 +1464,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -1538,21 +1538,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1586,6 +1571,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -1633,21 +1633,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.primary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1681,6 +1666,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -1732,21 +1732,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.disabled.foreground",
-              "from": "states.disabled",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1780,6 +1765,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -1835,21 +1835,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1883,6 +1868,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -1938,21 +1938,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -1986,6 +1971,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -2041,21 +2041,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2089,6 +2074,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -2156,21 +2156,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2204,6 +2189,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -2259,21 +2259,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2307,6 +2292,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -2362,21 +2362,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "sm"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.disabled.foreground",
-              "from": "states.disabled",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2410,6 +2395,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "sm"
           },
           "bindings": {
@@ -2465,21 +2465,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2513,6 +2498,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -2568,21 +2568,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2616,6 +2601,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -2671,21 +2671,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2719,6 +2704,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -2786,21 +2786,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2834,6 +2819,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -2889,21 +2889,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -2937,6 +2922,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -2992,21 +2992,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "md"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.disabled.foreground",
-              "from": "states.disabled",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -3040,6 +3025,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "md"
           },
           "bindings": {
@@ -3095,21 +3095,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -3143,6 +3128,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -3198,21 +3198,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -3246,6 +3231,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -3301,21 +3301,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -3349,6 +3334,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -3416,21 +3416,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -3464,6 +3449,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -3519,21 +3519,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.secondary.foreground",
-              "from": "base",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -3567,6 +3552,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
@@ -3622,21 +3622,6 @@
             }
           }
         },
-        "spinner": {
-          "component": "icon",
-          "when": "loading",
-          "props": {
-            "name": "loader-circle",
-            "size": "lg"
-          },
-          "bindings": {
-            "foreground": {
-              "token": "color.action.disabled.foreground",
-              "from": "states.disabled",
-              "inherited": "container"
-            }
-          }
-        },
         "icon-leading": {
           "component": "icon",
           "when": "icon-leading",
@@ -3670,6 +3655,21 @@
           "when": "icon-trailing",
           "props": {
             "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
             "size": "lg"
           },
           "bindings": {
