@@ -1,0 +1,47 @@
+/* Display styles for the token explorer. Placeholder, unbranded, like status.css. Previews use the
+   built token CSS; these styles only lay the page out. */
+.ds-tokens h2 { font-size: 18px; margin: 32px 0 8px; }
+.ds-tokens h3 { display: inline; font-size: 15px; margin: 0; }
+.ds-tokens p { margin: 0 0 12px; }
+.ds-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+
+.ds-tk-toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 12px 0; background: #fff; border-bottom: 1px solid var(--ds-line); }
+.ds-tk-axis { display: flex; border: 0; margin: 0; padding: 0; }
+.ds-tk-axis legend { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ds-muted); padding: 0 0 4px; }
+.ds-tk-axis label { padding: 4px 12px; border: 1px solid var(--ds-line); margin-left: -1px; cursor: pointer; background: #fff; }
+.ds-tk-axis label:first-of-type { border-radius: 6px 0 0 6px; margin-left: 0; }
+.ds-tk-axis label:last-of-type { border-radius: 0 6px 6px 0; }
+.ds-tk-axis label.ds-tk-on { background: var(--ds-ink); border-color: var(--ds-ink); color: #fff; }
+.ds-tk-axis label:has(input:focus-visible) { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+.ds-tk-axis input { position: absolute; opacity: 0; pointer-events: none; }
+.ds-tk-search { margin-left: auto; min-width: 220px; padding: 6px 10px; border: 1px solid var(--ds-line); border-radius: 6px; font: inherit; }
+
+.ds-tk-scales { display: grid; gap: 8px; }
+.ds-tk-scale { display: grid; grid-template-columns: 80px repeat(auto-fit, minmax(56px, 1fr)); gap: 4px; align-items: start; }
+.ds-tk-hue { font-weight: 600; padding-top: 8px; }
+.ds-tk-step { display: grid; gap: 2px; font-size: 12px; }
+.ds-tk-step .ds-mono { font-size: 10px; }
+.ds-tk-chip { display: block; width: 100%; min-width: 32px; height: 32px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+
+.ds-tk-tier { border-top: 1px solid var(--ds-line); padding: 12px 0; }
+.ds-tk-tier > summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+.ds-tk-scroll { overflow-x: auto; }
+.ds-tk-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.ds-tk-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ds-muted); padding: 6px 8px; border-bottom: 1px solid var(--ds-line); }
+.ds-tk-table td { padding: 8px; border-bottom: 1px solid var(--ds-line); vertical-align: top; }
+.ds-tk-path { color: var(--ds-ink); font-weight: 600; }
+.ds-tk-table td:nth-child(3) { min-width: 220px; }
+.ds-tk-chain div { overflow-wrap: anywhere; }
+.ds-tk-table .ds-pill { margin: 0 4px 4px 0; }
+
+/* The preview cell is a stage: it carries the chosen data attributes and the surface color, so tokens
+   render exactly as they would in a component under that brand, theme, and density. */
+.ds-tk-stage { width: 120px; min-width: 120px; background: var(--color-surface-default, #fff); color: var(--color-text-default, inherit); }
+.ds-tk-stage .ds-tk-chip { width: 48px; }
+.ds-tk-text { display: inline-block; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 16px; }
+.ds-tk-bar { display: block; height: 8px; max-width: 104px; background: var(--ds-accent); border-radius: 2px; }
+.ds-tk-radius { display: block; width: 40px; height: 40px; border: 2px solid var(--ds-accent); }
+
+.ds-tk-all summary { cursor: pointer; }
+.ds-tk-all ul, .ds-tk-contrast { list-style: none; margin: 4px 0 0; padding: 0; }
+.ds-tk-all li, .ds-tk-contrast li { padding: 2px 0; }

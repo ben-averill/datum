@@ -10,6 +10,7 @@ import { buildCss } from '../lib/tokens/css.ts';
 import { buildTypeScript } from '../lib/tokens/typescript.ts';
 import { buildFigma } from '../lib/tokens/figma.ts';
 import { buildSwift } from '../lib/tokens/swift.ts';
+import { buildExplorer } from '../lib/tokens/explorer.ts';
 import type { TokenResult } from './validate-tokens.ts';
 
 export const TOKENS_PACKAGE = 'packages/tokens';
@@ -27,6 +28,7 @@ fails when this folder does not match the source.
 | \`ts/tokens.ts\` | \`cssVar\` (the custom property for each token), \`tokens\` (every token resolved in every permutation, in the CSS units), types for token names, axes, and permutation keys, and \`tokenValue()\`. |
 | \`figma/variables.json\` | The Figma variable payload for milestone 6: one collection per resolver layer with a mode per context, aliases kept, sRGB colors and px numbers, and a text style per typography token with its properties bound to variables. |
 | \`swift/DatumTokens.swift\` | Native Swift: \`DatumTokens.resolve(brand:theme:density:)\` gives every token resolved for that choice, in points, with sRGB colors, font stacks, and \`DatumTypography\`. Plain Swift that typechecks on any platform, with a SwiftUI \`Color\` accessor where SwiftUI exists. |
+| \`explorer.json\` | Data for the Storybook token explorer: each token's tier, the axes it depends on, its value and alias chain in every permutation, and its WCAG and APCA contrast. Not an API for apps. |
 `;
 
 /** Every file of the token package, by path relative to the repo root. */
@@ -42,6 +44,7 @@ export function buildTokens(root: string, result: TokenResult): { files: Map<str
   files.set(`${TOKENS_PACKAGE}/ts/tokens.ts`, ts.ts);
   files.set(`${TOKENS_PACKAGE}/figma/variables.json`, JSON.stringify(figma.payload, null, 2) + '\n');
   files.set(`${TOKENS_PACKAGE}/swift/DatumTokens.swift`, swift.swift);
+  files.set(`${TOKENS_PACKAGE}/explorer.json`, JSON.stringify(buildExplorer(root, result.resolver, result.permutations), null, 2) + '\n');
   return { files, issues: [...issues, ...ts.issues, ...figma.issues, ...swift.issues] };
 }
 

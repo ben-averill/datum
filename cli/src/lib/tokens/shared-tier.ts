@@ -51,8 +51,8 @@ export function specsUsing(root: string, group: string): string[] {
     .sort();
 }
 
-export function checkSharedTier(root: string, resolver: Resolver): Issue[] {
-  const issues: Issue[] = [];
+/** Every group path in the token source, with its marker in each file that defines it. */
+function groupsOf(root: string, resolver: Resolver): Map<string, { file: string; marker: unknown }[]> {
   const files = [...new Set(resolver.order.flatMap((o) => (o.kind === 'set' ? o.files : Object.values(o.contexts).flat())))];
   const groups = new Map<string, { file: string; marker: unknown }[]>();
   for (const abs of files) {
@@ -62,6 +62,22 @@ export function checkSharedTier(root: string, resolver: Resolver): Issue[] {
       list.push({ file: rel(root, abs), marker });
     }
   }
+  return groups;
+}
+
+/** Shared-tier groups, each with whether it is still provisional. Assumes checkSharedTier passed. */
+export function sharedGroups(root: string, resolver: Resolver): Map<string, { provisional: boolean }> {
+  const out = new Map<string, { provisional: boolean }>();
+  for (const [group, defs] of groupsOf(root, resolver)) {
+    const marker = defs.find((d) => d.marker !== null)?.marker as { provisional?: boolean } | undefined;
+    if (marker && typeof marker === 'object') out.set(group, { provisional: marker.provisional === true });
+  }
+  return out;
+}
+
+export function checkSharedTier(root: string, resolver: Resolver): Issue[] {
+  const issues: Issue[] = [];
+  const groups = groupsOf(root, resolver);
 
   for (const [group, defs] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
     const marked = defs.filter((d) => d.marker !== null);

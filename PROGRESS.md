@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 12 of 15 tasks done (80%)
-- **Next task:** `m2-explorer` Token explorer in Storybook
+- **Milestone:** M2 Token pipeline, 13 of 15 tasks done (87%)
+- **Next task:** `m2-adrs` ADRs for the axis model, hypertokens, and the fixed type scale
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 38% |
+| Build | in progress | 40% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,7 +49,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 12 of 15)
+### M2 Token pipeline (in progress, 13 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -63,7 +63,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m2-ts` TypeScript token output (2026-12-06, claude-code)
 - [x] `m2-figma-vars` Figma variable payload (2026-12-06, claude-code)
 - [x] `m2-native` One native output format (Swift) (2026-12-06, claude-code)
-- [ ] `m2-explorer` Token explorer in Storybook
+- [x] `m2-explorer` Token explorer in Storybook (2026-12-07, claude-code)
 - [ ] `m2-adrs` ADRs for the axis model, hypertokens, and the fixed type scale
 - [ ] `m2-review` Owner review of milestone 2 (assigned to Ben Averill)
 
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M2
+
+PR 15 (Swift) passed CI, so swiftc typechecked the output on the Ubuntu runner, and it is merged. Added the token explorer. ds build now writes packages/tokens/explorer.json (cli/src/lib/tokens/explorer.ts, types in explorer-types.ts so Storybook imports no CLI code): each token's tier (primitive, brand slot, semantic, or shared, with the provisional flag), CSS custom property, the axes its value depends on, its value and alias chain per permutation (stored once when it never varies), and the WCAG 2.2 ratio and APCA Lc for every declared contrast pair. The Storybook page Foundations/Tokens has a brand, theme, and density toolbar, color scale swatches, a filter, and a table per tier whose previews render with the built datum.css under the chosen axes. A browser check found all 1,152 color, size, and radius previews equal to the data in all 8 permutations; it caught a typography literal printed as [object Object] and a negative letter spacing shown as a bar, both fixed. The fixture's color.text now declares contrast. 4 tests added (70 in total). Next is m2-adrs.
+
+- Tasks: `m2-native`, `m2-explorer`
+- Files: `cli/src/lib/tokens/explorer.ts`, `cli/src/lib/tokens/explorer-types.ts`, `cli/src/lib/tokens/contrast.ts`, `cli/src/lib/tokens/shared-tier.ts`, `cli/src/stages/build-tokens.ts`, `cli/test/explorer.test.ts`, `cli/test/fixtures/outputs/`, `packages/tokens/`, `storybook/blocks/tokens.tsx`, `storybook/blocks/tokens.css`, `storybook/pages/Foundations/Tokens.mdx`, `pipeline.yaml`, `AGENTS.md`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 

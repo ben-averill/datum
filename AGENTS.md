@@ -23,7 +23,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `templates/` | source | Templates for ADRs (later: specs, component docs) |
 | `cli/` | tooling | The `ds` CLI: `src/commands`, `src/stages` (one module per pipeline stage), `test` |
 | `generators/` | tooling | Generators; `progress/` renders PROGRESS.md and Storybook data |
-| `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only |
+| `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only (Foundations/Tokens reads `packages/tokens/`) |
 | `spike/` | frozen | Milestone 0 reference. Read it, leave it unchanged; deleted in M2 |
 | `packages/tokens/` | generated | From `tokens/` by `ds build` (committed; see its `GENERATED.md`) |
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |

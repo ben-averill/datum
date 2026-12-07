@@ -32,6 +32,12 @@ export function contrastRatio(a: string, b: string): number {
   return srgb(a).contrast(srgb(b), 'WCAG21');
 }
 
+/** APCA lightness contrast (Lc) of a text color on a background, for information only (proposal decision 3). */
+export function apcaContrast(text: string, background: string): number {
+  const srgb = (c: string) => new Color(c).toGamut({ space: 'srgb' });
+  return srgb(background).contrast(srgb(text), 'APCA');
+}
+
 // Describes the permutations that failed, for example "brand b, theme dark, any density".
 function describe(failed: Inputs[], all: Inputs[]): string {
   const names = Object.keys(all[0] ?? {});
