@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datum.dev/schema/type-scale.schema.json",
+  "title": "Datum type scale definition",
+  "description": "Defines the fixed type scale that ds expands into DTCG font primitives at build time: font.size, font.leading (both in px), and font.line-height (leading divided by size) for each step. Version 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "group", "steps"],
+  "properties": {
+    "version": { "const": 1 },
+    "group": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Token group the steps are written under, for example font"
+    },
+    "steps": {
+      "type": "object",
+      "description": "One entry per step. Step names are numbers, for example 100 to 800, and sizes grow with the number.",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[0-9]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["size", "leading"],
+        "properties": {
+          "size": { "type": "integer", "minimum": 1, "description": "Font size in px" },
+          "leading": { "type": "integer", "minimum": 1, "description": "Line height in px; whole pixels, so text and icons share a row height" }
+        }
+      }
+    }
+  }
+}

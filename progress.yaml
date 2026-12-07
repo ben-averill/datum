@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-type
+next: m2-icon-size
 
 blockers: []
 
@@ -215,7 +215,10 @@ milestones:
         notes: Also added naming and collision checks. A set token that references a modifier axis is allowed; m2-css must re-declare such tokens wherever an axis is set.
       - id: m2-type
         title: Fixed type scale and typography composites
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: Compact tightens line heights through the one-step shift (body md goes from 16/24 to 14/20), not a separate tight leading. The proposal's primitives/typography.json became type-scale.json (a definition) plus font.json. m2-icon-size should alias type.{sm,md,lg}.leading.
       - id: m2-icon-size
         title: Icon size tokens tied to the type scale
         status: todo
@@ -563,3 +566,19 @@ sessions:
       validation, only errors do. 5 tests added (42 in total). Next is m2-type: the fixed type scale, which
       should replace the placeholder control font sizes.
     files: [tokens/density/comfortable.json, tokens/density/compact.json, cli/src/lib/tokens/shared-tier.ts, cli/src/stages/validate-tokens.ts, cli/test/shared-tier.test.ts, cli/test/tokens.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-type]
+    summary: >-
+      Added the fixed type scale. tokens/primitives/type-scale.json defines each step as a font size and a
+      leading in whole pixels; the build expands it into font.size, font.leading, and font.line-height (the
+      ratio DTCG typography expects), so the ratio is never typed by hand. font.json holds families (a
+      system sans and serif stack), weights, and letter spacing. Brands gain brand.font.family.body and
+      heading (brand b uses serif headings, to show a per-brand family). Density gains type.sm, md, and lg,
+      and compact moves each down one step; control font sizes now reference them. Composites
+      typography.body, label, and heading (sm, md, lg) live in the semantic set and reference brand and
+      density, which m2-css re-declares. The palette and type scale now share one definitions module
+      (cli/src/lib/tokens/definitions.ts), and a new check requires all five typography properties. 4 tests
+      added (46 in total). Next is m2-icon-size: icon sizes that alias type.*.leading.
+    files: [tokens/primitives/type-scale.json, tokens/primitives/font.json, tokens/resolver.json, tokens/brand/a.json, tokens/brand/b.json, tokens/density/comfortable.json, tokens/density/compact.json, tokens/semantic/base.json, schema/type-scale.schema.json, cli/src/lib/tokens/definitions.ts, cli/src/lib/tokens/type-scale.ts, cli/src/lib/tokens/composites.ts, cli/src/lib/tokens/axes.ts, cli/src/lib/tokens/shared-tier.ts, cli/src/lib/tokens/style-dictionary.ts, cli/src/stages/validate-tokens.ts, cli/test/type.test.ts, cli/test/tokens.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]

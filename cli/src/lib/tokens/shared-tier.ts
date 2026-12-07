@@ -12,7 +12,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import type { Issue } from '../issues.ts';
 import type { Resolver } from './resolver.ts';
-import { SCALE_FILE } from './scales.ts';
+import { definitionOf } from './definitions.ts';
 
 export const SHARED_KEY = 'org.datum.shared';
 export const SPECS_DIR = 'specs';
@@ -56,7 +56,7 @@ export function checkSharedTier(root: string, resolver: Resolver): Issue[] {
   const files = [...new Set(resolver.order.flatMap((o) => (o.kind === 'set' ? o.files : Object.values(o.contexts).flat())))];
   const groups = new Map<string, { file: string; marker: unknown }[]>();
   for (const abs of files) {
-    if (SCALE_FILE.test(abs)) continue;
+    if (definitionOf(abs)) continue;
     for (const [path, marker] of groupsIn(JSON.parse(readFileSync(abs, 'utf8')))) {
       const list = groups.get(path) ?? (groups.set(path, []), groups.get(path)!);
       list.push({ file: rel(root, abs), marker });

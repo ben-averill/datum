@@ -11,6 +11,12 @@
         },
         {
           "$ref": "primitives/dimension.json"
+        },
+        {
+          "$ref": "primitives/type-scale.json"
+        },
+        {
+          "$ref": "primitives/font.json"
         }
       ]
     },

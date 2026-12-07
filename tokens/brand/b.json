@@ -29,6 +29,17 @@
       "control": {
         "$value": "{dimension.radius.full}"
       }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "body": {
+          "$value": "{font.family.sans}"
+        },
+        "heading": {
+          "$value": "{font.family.serif}"
+        }
+      }
     }
   }
 }

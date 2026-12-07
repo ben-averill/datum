@@ -15,8 +15,7 @@ import { relative } from 'node:path';
 import type { Issue } from '../issues.ts';
 import type { ModifierLayer, Resolver } from './resolver.ts';
 import { layerOf, permutations, sourcesFor } from './resolver.ts';
-import { SCALE_FILE, expandScales } from './scales.ts';
-import type { ScaleDefinition } from './scales.ts';
+import { expandSource } from './definitions.ts';
 
 export interface SourceToken {
   type?: string;
@@ -29,8 +28,7 @@ const rel = (root: string, abs: string) => relative(root, abs).replaceAll('\\', 
 /** Every token in a source file, by dotted path, with its type inherited from enclosing groups. */
 export function readSourceTokens(root: string, file: string): Map<string, SourceToken> {
   const out = new Map<string, SourceToken>();
-  const raw = JSON.parse(readFileSync(file, 'utf8'));
-  const doc = SCALE_FILE.test(file) ? expandScales(raw as ScaleDefinition) : raw;
+  const doc = expandSource(file, JSON.parse(readFileSync(file, 'utf8')));
   const walk = (node: unknown, path: string[], type?: string) => {
     if (!node || typeof node !== 'object') return;
     const n = node as Record<string, unknown>;

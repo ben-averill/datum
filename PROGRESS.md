@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 6 of 15 tasks done (40%)
-- **Next task:** `m2-type` Fixed type scale and typography composites
+- **Milestone:** M2 Token pipeline, 7 of 15 tasks done (47%)
+- **Next task:** `m2-icon-size` Icon size tokens tied to the type scale
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 29% |
+| Build | in progress | 31% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,7 +49,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 6 of 15)
+### M2 Token pipeline (in progress, 7 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -57,7 +57,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m2-semantic` Semantic tier (2026-12-06, claude-code)
 - [x] `m2-control` Provisional shared control tier with the admission rule (2026-12-06, claude-code)
 - [x] `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks (2026-12-06, claude-code)
-- [ ] `m2-type` Fixed type scale and typography composites
+- [x] `m2-type` Fixed type scale and typography composites (2026-12-06, claude-code)
 - [ ] `m2-icon-size` Icon size tokens tied to the type scale
 - [ ] `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration
 - [ ] `m2-ts` TypeScript token output
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Added the fixed type scale. tokens/primitives/type-scale.json defines each step as a font size and a leading in whole pixels; the build expands it into font.size, font.leading, and font.line-height (the ratio DTCG typography expects), so the ratio is never typed by hand. font.json holds families (a system sans and serif stack), weights, and letter spacing. Brands gain brand.font.family.body and heading (brand b uses serif headings, to show a per-brand family). Density gains type.sm, md, and lg, and compact moves each down one step; control font sizes now reference them. Composites typography.body, label, and heading (sm, md, lg) live in the semantic set and reference brand and density, which m2-css re-declares. The palette and type scale now share one definitions module (cli/src/lib/tokens/definitions.ts), and a new check requires all five typography properties. 4 tests added (46 in total). Next is m2-icon-size: icon sizes that alias type.*.leading.
+
+- Tasks: `m2-type`
+- Files: `tokens/primitives/type-scale.json`, `tokens/primitives/font.json`, `tokens/resolver.json`, `tokens/brand/a.json`, `tokens/brand/b.json`, `tokens/density/comfortable.json`, `tokens/density/compact.json`, `tokens/semantic/base.json`, `schema/type-scale.schema.json`, `cli/src/lib/tokens/definitions.ts`, `cli/src/lib/tokens/type-scale.ts`, `cli/src/lib/tokens/composites.ts`, `cli/src/lib/tokens/axes.ts`, `cli/src/lib/tokens/shared-tier.ts`, `cli/src/lib/tokens/style-dictionary.ts`, `cli/src/stages/validate-tokens.ts`, `cli/test/type.test.ts`, `cli/test/tokens.test.ts`, `tokens/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 
