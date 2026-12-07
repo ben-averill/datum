@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-control
+next: m2-type
 
 blockers: []
 
@@ -203,7 +203,10 @@ milestones:
         notes: Status colors (danger, success, warning, info) are left out until a component needs them.
       - id: m2-control
         title: Provisional shared control tier with the admission rule
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: control.sm|md|lg font sizes are placeholder pixels; m2-type should point them at the type scale. Spec usage is counted by a text match on specs/*.yaml until M3 parses size bindings.
       - id: m2-axes
         title: Brand, theme, and density axes with completeness and cross-axis checks
         status: done
@@ -545,3 +548,18 @@ sessions:
       The real tokens pass every check; 7 tests added (37 in total). Next is m2-control: the provisional
       control tier.
     files: [cli/src/lib/tokens/axes.ts, cli/src/stages/validate-tokens.ts, cli/test/axes.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-control]
+    summary: >-
+      Built the provisional shared control tier: control.sm, md, and lg, each with height, padding-inline,
+      gap, font-size, and radius, in both density files (compact moves each size down one step; radius
+      follows brand.radius.control). The group is marked with $extensions org.datum.shared { provisional:
+      true }. New check cli/src/lib/tokens/shared-tier.ts applies the admission rule: a shared group used by
+      fewer than two component specs fails, or warns while provisional, and a provisional group used by two
+      or more warns that the flag should go. Every file defining the group must carry the same marker. The
+      real tokens now pass with one expected warning (no specs until M3). Warnings no longer stop token
+      validation, only errors do. 5 tests added (42 in total). Next is m2-type: the fixed type scale, which
+      should replace the placeholder control font sizes.
+    files: [tokens/density/comfortable.json, tokens/density/compact.json, cli/src/lib/tokens/shared-tier.ts, cli/src/stages/validate-tokens.ts, cli/test/shared-tier.test.ts, cli/test/tokens.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
