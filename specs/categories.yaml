@@ -19,7 +19,10 @@ categories:
     description: Report status, progress, and the results of actions.
   - id: data-display
     title: Data Display
-    description: Present content and information, including icons and imagery.
+    description: Present structured content and information, such as lists, tables, and badges.
+  - id: media
+    title: Media
+    description: Show icons, images, and avatars.
   - id: layout
     title: Layout
     description: Arrange and contain other components.

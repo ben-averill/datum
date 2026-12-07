@@ -326,6 +326,12 @@ milestones:
         completed: 2026-12-07
         by: claude-code
         notes: specs/categories.yaml lists the categories in order; each spec names one; ds progress writes storybook/.generated/navigation.json with a storyTitle per component for the M4 story generator.
+      - id: m3-icon-set
+        title: Icon set in Foundations, Icon in a Media category
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: Owner request. icons/icons.yaml curates Lucide glyphs (lucide-static 1.88.0, approved) with mirror flags; ds icon add grows it; ds build writes packages/icons/; Foundations/Iconography shows it. ADR 009 (Proposed) records the split.
       - id: m3-errors
         title: Validation with agent-actionable errors
         status: todo
@@ -334,6 +340,7 @@ milestones:
         status: todo
       - id: m3-icon-spec
         title: Icon spec
+        notes: category media (ADR 009). Glyph names come from icons/icons.yaml; the Icon reads each glyph's mirror flag rather than taking a prop.
         status: todo
       - id: m3-button-spec
         title: Button spec
@@ -908,3 +915,26 @@ sessions:
       links Foundations and Components. The sample Icon sits in data-display. Checked in the browser with the
       sample specs copied in temporarily; 119 tests, both typechecks, and validate pass. Next is m3-errors.
     files: [specs/categories.yaml, schema/categories.schema.json, schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/stages/validate-specs.ts, cli/src/stages/generate-navigation.ts, cli/src/stages/registry.ts, cli/src/commands/progress.ts, generators/navigation/index.ts, cli/test/category.test.ts, cli/test/helpers.ts, cli/test/specs.test.ts, cli/test/composition.test.ts, cli/test/accessibility.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, cli/test/fixtures/specs/icon/icon.spec.yaml, storybook/.storybook/preview.ts, storybook/blocks/components.tsx, storybook/blocks/status.tsx, storybook/pages/Components/Overview.mdx, specs/AGENTS.md, AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-icon-set]
+    summary: >-
+      Split icons into a foundation and a component, at the owner's request. specs/categories.yaml gains a
+      media category (icons, images, avatars) after Data Display, which now describes structured content,
+      and the sample Icon moved to it, so Storybook places it at Components/Media/Icon; Button still composes
+      it by name. Categories live in categories.yaml, not a schema enum, so adding media was a data edit. The
+      icon set is new: icons/icons.yaml (schema/icons.schema.json) curates 28 Lucide glyphs, each with a
+      right-to-left mirror flag. lucide-static 1.88.0 is the approved dependency; its license is ISC, plus MIT
+      for the glyphs from Feather. New stages validate-icons (every name a current Lucide glyph, old names
+      reported with their replacement, typos with the closest names) and build-icons (ds build writes the
+      committed packages/icons/ with icons.json and Lucide's LICENSE, checked for drift in CI). New command
+      ds icon add <name...> judges mirror from the name, with --mirror and --no-mirror to override, inserts in
+      order, and rebuilds the package. The token package write and check moved to cli/src/lib/outputs.ts to
+      serve both packages. Foundations/Iconography shows a searchable glyph browser with size and direction
+      toggles, the icon.size tokens per density beside text of the same step, and usage rules (decorative or
+      labeled, RTL mirroring, color, adding a glyph). ADR 009 (Proposed) records the split. Component docs,
+      the manifest, and Button docs do not exist yet (M7 and m3-button-spec), so the links checked are the
+      navigation and composition. 130 tests, both typechecks, validate, build --check, and build-storybook
+      pass; checked in the browser. Next is m3-errors.
+    files: [specs/categories.yaml, specs/AGENTS.md, icons/icons.yaml, schema/icons.schema.json, cli/package.json, package-lock.json, cli/src/lib/icons.ts, cli/src/lib/icon-package-types.ts, cli/src/lib/outputs.ts, cli/src/stages/validate-icons.ts, cli/src/stages/build-icons.ts, cli/src/stages/build-tokens.ts, cli/src/stages/registry.ts, cli/src/commands/icon.ts, cli/src/commands/build.ts, cli/src/commands/validate.ts, cli/src/main.ts, cli/test/icons.test.ts, cli/test/category.test.ts, cli/test/fixtures/specs/icon/icon.spec.yaml, packages/icons/, storybook/blocks/icons.tsx, storybook/blocks/icons.css, storybook/pages/Foundations/Iconography.mdx, storybook/.storybook/preview.ts, docs/decisions/009-icon-set-in-foundations.md, AGENTS.md, pipeline.yaml, progress.yaml]

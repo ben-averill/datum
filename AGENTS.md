@@ -18,14 +18,16 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `pipeline.yaml` | source | Every pipeline stage, its command, and its status |
 | `tokens/` | source | DTCG token files and `resolver.json`; read `tokens/AGENTS.md` before editing |
 | `schema/` | source | JSON Schemas for the YAML sources, including `spec.schema.json` for component specs |
+| `icons/` | source | `icons.yaml`: the curated Lucide glyphs and whether each mirrors in right-to-left layouts; grow it with `ds icon add` |
 | `specs/` | source | Component specs, `<name>/<name>.spec.yaml`, and `categories.yaml`; read `specs/AGENTS.md` before editing |
 | `docs/decisions/` | source | ADRs, numbered `NNN-title.md` |
 | `docs/proposals/` | source | Proposals awaiting owner approval |
 | `templates/` | source | Templates for ADRs (later: specs, component docs) |
 | `cli/` | tooling | The `ds` CLI: `src/commands`, `src/stages` (one module per pipeline stage), `src/lib/tokens` (the resolver adapter, token checks, and one module per token output), `test` (snapshots in `test/fixtures/outputs`, a sample spec in `test/fixtures/specs`) |
 | `generators/` | tooling | Generators; `progress/` renders PROGRESS.md and Storybook data |
-| `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only (Foundations/Tokens reads `packages/tokens/`), styled with Datum tokens from `packages/tokens/css/datum.css` |
+| `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only (Foundations/Tokens reads `packages/tokens/`, Foundations/Iconography reads `packages/icons/`), styled with Datum tokens from `packages/tokens/css/datum.css` |
 | `packages/tokens/` | generated | From `tokens/` by `ds build`: CSS, TypeScript, Figma variables, Swift, and the explorer data (committed; see its `GENERATED.md`) |
+| `packages/icons/` | generated | From `icons/` and the pinned Lucide release by `ds build`: `icons.json` and Lucide's `LICENSE` (committed; see its `GENERATED.md`) |
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
 | `storybook/.generated/` | generated | From `progress.yaml`, `pipeline.yaml`, and `specs/` by `ds progress`: status data and the Components navigation (gitignored) |
 
@@ -37,7 +39,8 @@ Run from the repo root. Each command is non-interactive, accepts `--json`, and e
 
 - `npm run status`: phase, milestone, next task, blockers, checks, recent work. `npm run ds -- status --since YYYY-MM-DD` summarizes what changed since a date.
 - `npm run validate`: checks `progress.yaml`, `pipeline.yaml`, the tokens, and the specs. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
-- `npm run build`: validates the tokens, resolves every brand, theme, and density, and writes `packages/tokens/`. Commit the result with the source change; `npm run ds -- build --check` (run in CI) fails when they differ.
+- `npm run build`: validates the tokens and the icon set, resolves every brand, theme, and density, and writes `packages/tokens/` and `packages/icons/`. Commit the result with the source change; `npm run ds -- build --check` (run in CI) fails when they differ.
+- `npm run ds -- icon add <name...>`: adds Lucide glyphs to `icons/icons.yaml` and rebuilds `packages/icons/`. It judges the right-to-left mirror flag from the name and prints why; pass `--mirror` or `--no-mirror` to override.
 - `npm run progress`: regenerates PROGRESS.md and the Storybook data (status and Components navigation). Run it after every edit to `progress.yaml` or a spec.
 - `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`. Each token output has a snapshot built from a small fixture token set; after an intended output change, run `UPDATE_SNAPSHOTS=1 npm test` and review the diff. CI also typechecks the Swift output with `swiftc`, which is not installed locally.
 

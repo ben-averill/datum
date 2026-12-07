@@ -3,9 +3,8 @@
 // check mode reports drift instead of writing. The whole folder is generated: files the build does not
 // produce are removed when writing and reported when checking.
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
 import type { Issue } from '../lib/issues.ts';
+import { checkPackage, writePackage } from '../lib/outputs.ts';
 import { buildCss } from '../lib/tokens/css.ts';
 import { buildTypeScript } from '../lib/tokens/typescript.ts';
 import { buildFigma } from '../lib/tokens/figma.ts';
@@ -48,34 +47,10 @@ export function buildTokens(root: string, result: TokenResult): { files: Map<str
   return { files, issues: [...issues, ...ts.issues, ...figma.issues, ...swift.issues] };
 }
 
-function existing(root: string): string[] {
-  const dir = join(root, TOKENS_PACKAGE);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir, { recursive: true, withFileTypes: true })
-    .filter((e) => e.isFile())
-    .map((e) => join(e.parentPath, e.name).slice(root.length + 1).replaceAll('\\', '/'))
-    .sort();
-}
-
 export function writeOutputs(root: string, files: Map<string, string>): string[] {
-  for (const stale of existing(root).filter((f) => !files.has(f))) rmSync(join(root, stale));
-  for (const [rel, content] of files) {
-    mkdirSync(dirname(join(root, rel)), { recursive: true });
-    writeFileSync(join(root, rel), content);
-  }
-  return [...files.keys()];
+  return writePackage(root, TOKENS_PACKAGE, files);
 }
 
 export function checkOutputs(root: string, files: Map<string, string>): Issue[] {
-  const issues: Issue[] = [];
-  const fix = 'run npm run build and commit the result; never edit packages/tokens/ by hand';
-  for (const [rel, content] of files) {
-    const path = join(root, rel);
-    const current = existsSync(path) ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n') : null;
-    if (current !== content) issues.push({ severity: 'error', file: rel, field: '', expected: current === null ? `${rel} to exist` : `${rel} to match the token source`, fix });
-  }
-  for (const stale of existing(root).filter((f) => !files.has(f))) {
-    issues.push({ severity: 'error', file: stale, field: '', expected: 'only files ds build generates', fix: `delete ${stale}, or ${fix}` });
-  }
-  return issues;
+  return checkPackage(root, TOKENS_PACKAGE, files, 'the token source');
 }

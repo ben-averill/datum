@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datum.local/schema/icons.schema.json",
+  "title": "Datum icon set",
+  "description": "Schema for icons/icons.yaml, the curated list of Lucide glyphs the system ships, each with whether it mirrors in right-to-left layouts. Version 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "icons"],
+  "properties": {
+    "version": { "const": 1, "description": "Schema version of this file." },
+    "icons": {
+      "type": "object",
+      "description": "Glyphs by their Lucide name. ds icon add keeps them in alphabetical order.",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "a Lucide name: lowercase words and numbers joined by hyphens, such as arrow-right or trash-2" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mirror"],
+        "properties": {
+          "mirror": { "type": "boolean", "description": "true when the glyph points along the reading direction and flips in right-to-left layouts, such as arrow-right." }
+        }
+      }
+    }
+  }
+}
