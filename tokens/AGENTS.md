@@ -33,4 +33,6 @@ Components only ever reference semantic and control tokens, never `palette.*`, `
 
 ## After an edit
 
-Run `npm run validate`, then `npm run build`. A broken reference is reported with the file, the token, and the missing target in the combination that fails.
+Run `npm run validate`, then `npm run build`, and commit the regenerated `packages/tokens/` with the source change (CI fails when they differ). A broken reference is reported with the file, the token, and the missing target in the combination that fails.
+
+Author dimensions in px; the CSS output writes them as rem (16px to 1rem), while Figma and native outputs keep px. A token that depends on an axis, even through another token, is re-declared wherever an axis is set, so nested `data-brand`, `data-theme`, and `data-density` regions work in any order.

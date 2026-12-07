@@ -25,10 +25,11 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `generators/` | tooling | Generators; `progress/` renders PROGRESS.md and Storybook data |
 | `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only |
 | `spike/` | frozen | Milestone 0 reference. Read it, leave it unchanged; deleted in M2 |
+| `packages/tokens/` | generated | From `tokens/` by `ds build` (committed; see its `GENERATED.md`) |
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
 | `storybook/.generated/` | generated | From `progress.yaml` and `pipeline.yaml` by `ds progress` (gitignored) |
 
-Later milestones add `specs/` (source) and `packages/` and `stories/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
+Later milestones add `specs/` (source), more of `packages/`, and `stories/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
 
 ## Commands
 
@@ -36,7 +37,7 @@ Run from the repo root. Each command is non-interactive, accepts `--json`, and e
 
 - `npm run status`: phase, milestone, next task, blockers, checks, recent work. `npm run ds -- status --since YYYY-MM-DD` summarizes what changed since a date.
 - `npm run validate`: checks `progress.yaml`, `pipeline.yaml`, and the tokens. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
-- `npm run build`: validates the tokens and resolves every brand, theme, and density (outputs arrive later in M2).
+- `npm run build`: validates the tokens, resolves every brand, theme, and density, and writes `packages/tokens/`. Commit the result with the source change; `npm run ds -- build --check` (run in CI) fails when they differ.
 - `npm run progress`: regenerates PROGRESS.md and the Storybook data. Run it after every edit to `progress.yaml`.
 - `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`.
 

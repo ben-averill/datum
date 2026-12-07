@@ -15,7 +15,7 @@ Usage
   ds status [--since YYYY-MM-DD] [--json]   Phase, milestone, next task, blockers, checks, recent work
   ds validate [--base <git-ref>] [--json]   Validate progress.yaml, pipeline.yaml, and tokens; with --base,
                                             also require progress.yaml to change when work files changed
-  ds build [--json]                         Validate the tokens and resolve every brand, theme, and density
+  ds build [--check] [--json]               Validate the tokens and write packages/tokens/; --check fails on drift instead
   ds progress [--check] [--json]            Regenerate PROGRESS.md and Storybook data; --check reports drift
   ds hook session-start|stop                Claude Code hooks (reads hook JSON on stdin)
 
@@ -45,7 +45,7 @@ async function main(argv: string[]): Promise<number> {
     case 'validate':
       return runValidate(root, { json: values.json, base: values.base });
     case 'build':
-      return runBuild(root, { json: values.json });
+      return runBuild(root, { json: values.json, check: values.check });
     case 'progress':
       return runProgress(root, { json: values.json, check: values.check });
     case 'hook':

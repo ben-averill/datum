@@ -1,0 +1,129 @@
+{
+  "palette": {
+    "$type": "color",
+    "white": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.2,
+          0.01,
+          260
+        ]
+      }
+    },
+    "blue": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5,
+          0.15,
+          256
+        ]
+      }
+    },
+    "violet": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5,
+          0.2,
+          298
+        ]
+      }
+    }
+  },
+  "dimension": {
+    "1": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "20": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "$type": "dimension"
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": [
+          "system-ui",
+          "Segoe UI",
+          "sans-serif"
+        ]
+      },
+      "serif": {
+        "$value": "Times New Roman"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      }
+    },
+    "size": {
+      "14": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "$type": "dimension"
+    },
+    "line-height": {
+      "$type": "number",
+      "normal": {
+        "$value": 1.5
+      }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "tight": {
+        "$value": {
+          "value": -0.25,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

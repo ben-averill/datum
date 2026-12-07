@@ -24,7 +24,7 @@ test('each step expands to a size and leading in px and the line-height ratio be
     assert.deepEqual(font.size[step].$value, { value: size, unit: 'px' });
     assert.deepEqual(font.leading[step].$value, { value: leading, unit: 'px' });
     const ratio = font['line-height'][step].$value as number;
-    assert.ok(Math.abs(ratio * size - leading) < 0.01, `${step}: ${ratio} x ${size} is ${leading}px`);
+    assert.ok(ratio * size >= leading && ratio * size - leading < 0.01, `${step}: ${ratio} x ${size} is just at or over ${leading}px`);
   }
   assert.equal(font['line-height'].$type, 'number');
 });

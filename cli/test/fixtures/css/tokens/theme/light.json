@@ -1,0 +1,23 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "$value": "{palette.white}"
+    },
+    "text": {
+      "$value": "{palette.ink}"
+    },
+    "action": {
+      "$value": "{brand.accent}"
+    },
+    "fixed": {
+      "$value": "{palette.blue}"
+    }
+  },
+  "shadow": {
+    "$type": "dimension",
+    "offset": {
+      "$value": "{dimension.4}"
+    }
+  }
+}

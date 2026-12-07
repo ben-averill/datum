@@ -1,0 +1,50 @@
+{
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "$value": "{dimension.1}"
+    }
+  },
+  "icon": {
+    "$type": "dimension",
+    "md": {
+      "$value": "{text.md.leading}"
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "soft": {
+      "$value": "{brand.accent}"
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "body": {
+      "$value": {
+        "fontFamily": "{brand.family}",
+        "fontSize": "{text.md.size}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": "{font.line-height.normal}"
+      }
+    },
+    "fixed": {
+      "$value": {
+        "fontFamily": [
+          "Georgia",
+          "serif"
+        ],
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": "{font.tracking.tight}",
+        "lineHeight": 1.25
+      }
+    }
+  }
+}
