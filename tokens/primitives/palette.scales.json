@@ -12,7 +12,10 @@
   "hues": {
     "blue": { "hue": 256, "chroma": 0.17 },
     "violet": { "hue": 298, "chroma": 0.2 },
-    "neutral": { "hue": 260, "chroma": 0.012 }
+    "neutral": { "hue": 260, "chroma": 0.012 },
+    "green": { "hue": 150, "chroma": 0.16 },
+    "red": { "hue": 27, "chroma": 0.2 },
+    "amber": { "hue": 75, "chroma": 0.16 }
   },
   "fixed": {
     "white": [1, 0, 0],

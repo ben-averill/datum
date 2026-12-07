@@ -78,6 +78,51 @@
       },
       "disabled": {
         "$value": "{palette.neutral.400}"
+      },
+      "success": {
+        "$value": "{palette.green.700}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 4.5
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 4.5
+            }
+          ]
+        }
+      },
+      "danger": {
+        "$value": "{palette.red.700}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 4.5
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 4.5
+            }
+          ]
+        }
+      },
+      "warning": {
+        "$value": "{palette.amber.700}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 4.5
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 4.5
+            }
+          ]
+        }
       }
     },
     "icon": {

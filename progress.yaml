@@ -9,9 +9,9 @@ project: Datum
 
 current:
   phase: build
-  milestone: m2
+  milestone: m3
 
-next: m2-review
+next: m3-schema
 
 blockers: []
 
@@ -176,7 +176,7 @@ milestones:
   - id: m2
     title: Token pipeline
     phase: build
-    status: in_progress
+    status: done
     summary: >-
       ds build turns the DTCG source in tokens/ into five committed outputs in packages/tokens/: layered CSS
       (light-dark(), nested data-brand, data-theme, and data-density at any depth, rem except borders, focus
@@ -185,8 +185,8 @@ milestones:
       has generated OKLCH scales with a WCAG 2.2 contrast gate, a semantic tier on brand slots, the
       provisional shared control tier with its admission rule, and a fixed type scale that density moves one
       step, with icon sizes tied to leading. ds validate checks completeness, the cross-axis rule, naming,
-      units, composites, and contrast. ADRs 004 to 008 are accepted, and spike/ is deleted. Values are still
-      placeholders.
+      units, composites, and contrast. ADRs 004 to 008 are accepted, spike/ is deleted, and Storybook's own
+      pages are styled with Datum tokens. Values are still placeholders.
     tasks:
       - id: m2-plan
         title: Propose the milestone 2 token architecture and plan, and get approval
@@ -277,10 +277,19 @@ milestones:
         completed: 2026-12-07
         by: claude-code
         notes: spike/ is in git history at 9490dd6 (its Figma generator template is a reference for M6). The token stages were already marked implemented. There is no generators/AGENTS.md, since the token outputs live in cli/src/lib/tokens; the root AGENTS.md map says so.
+      - id: m2-storybook-tokens
+        title: Style the Storybook pages with Datum tokens
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: Asked for in the owner's milestone 2 review. Added placeholder palette hues green, red, and amber and the semantic colors color.text.success, danger, and warning (with contrast declarations) for the status pages.
       - id: m2-review
         title: Owner review of milestone 2
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: Ben Averill
         assignee: Ben Averill
+        notes: Approved milestone 2, asking only that Storybook use Datum tokens (m2-storybook-tokens).
 
   - id: m3
     title: Spec schema
@@ -767,3 +776,19 @@ sessions:
       stale comments. All checks pass: 70 tests, both typechecks, validate, build --check, and the Storybook
       build. Every milestone 2 task but the owner review is done, and the milestone summary is written; the milestone is marked done when m2-review closes.
     files: [spike/, .claude/launch.json, AGENTS.md, README.md, cli/src/lib/tokens/style-dictionary.ts, storybook/blocks/status.css, docs/decisions/008-token-outputs.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m2
+    tasks: [m2-storybook-tokens, m2-review]
+    summary: >-
+      The owner reviewed milestone 2, approved everything, and asked that Storybook use Datum tokens. The
+      Start Here, Project Status, and token explorer styles now use semantic tokens for color, type,
+      spacing, borders, and focus rings, with datum.css loaded once in .storybook/preview.ts and the status
+      blocks opted out of Storybook's docs styles (sb-unstyled), which had overridden their font. The status
+      pages needed success, danger, and warning colors, so the palette gained placeholder green, red, and
+      amber hues and the themes gained color.text.success, danger, and warning (700 in light, 300 in dark,
+      6.7:1 or better on surface.default and surface.raised). Literal sizes remain only for layout and
+      code text (no monospace token yet). Task rows stack below 560px, which fixed a horizontal scroll.
+      Checked in the browser on all three pages; 70 tests, both typechecks, build --check, and the Storybook
+      build pass. Milestone 2 is done; next is m3-schema.
+    files: [tokens/primitives/palette.scales.json, tokens/theme/light.json, tokens/theme/dark.json, packages/tokens/, storybook/.storybook/preview.ts, storybook/blocks/status.css, storybook/blocks/status.tsx, storybook/blocks/tokens.css, storybook/blocks/tokens.tsx, AGENTS.md, progress.yaml]

@@ -407,6 +407,402 @@
           }
         },
         {
+          "name": "palette/green/50",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.9192,
+              "g": 0.98052,
+              "b": 0.92854,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/100",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.82431,
+              "g": 0.94714,
+              "b": 0.84444,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/200",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.67042,
+              "g": 0.89854,
+              "b": 0.71341,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/300",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.51186,
+              "g": 0.82973,
+              "b": 0.58155,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/400",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.31854,
+              "g": 0.71721,
+              "b": 0.4261,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/500",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.1009,
+              "g": 0.61387,
+              "b": 0.29501,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/600",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.00008,
+              "g": 0.49627,
+              "b": 0.22027,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/700",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.00064,
+              "g": 0.39235,
+              "b": 0.1685,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/800",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.00018,
+              "g": 0.26911,
+              "b": 0.10689,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/900",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0,
+              "g": 0.15472,
+              "b": 0.0497,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/green/950",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.00002,
+              "g": 0.08127,
+              "b": 0.01797,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/50",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 1,
+              "g": 0.94755,
+              "b": 0.94027,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/100",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.99984,
+              "g": 0.8766,
+              "b": 0.85983,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/200",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.99996,
+              "g": 0.76658,
+              "b": 0.73642,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/300",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.99988,
+              "g": 0.62949,
+              "b": 0.58689,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/400",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.9815,
+              "g": 0.41207,
+              "b": 0.36917,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/500",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.8866,
+              "g": 0.25041,
+              "b": 0.22807,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/600",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.75959,
+              "g": 0.09527,
+              "b": 0.11404,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/700",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.61992,
+              "g": 0.00011,
+              "b": 0.05409,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/800",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.43391,
+              "g": 0.00027,
+              "b": 0.02584,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/900",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.26137,
+              "g": 0.00002,
+              "b": 0.00905,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/red/950",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.15061,
+              "g": 0,
+              "b": 0.0032,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/50",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.99994,
+              "g": 0.95399,
+              "b": 0.89339,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/100",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.9854,
+              "g": 0.8943,
+              "b": 0.77299,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/200",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.96711,
+              "g": 0.80197,
+              "b": 0.57523,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/300",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.92088,
+              "g": 0.69866,
+              "b": 0.37379,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/400",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.82259,
+              "g": 0.5617,
+              "b": 0.0703,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/500",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.68781,
+              "g": 0.46243,
+              "b": 0.00137,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/600",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.55353,
+              "g": 0.36879,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/700",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.43882,
+              "g": 0.28894,
+              "b": 0.00019,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/800",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.30276,
+              "g": 0.19418,
+              "b": 0.00013,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/900",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.17647,
+              "g": 0.10623,
+              "b": 0.00008,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/amber/950",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.09547,
+              "g": 0.04975,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
           "name": "palette/white",
           "type": "COLOR",
           "valuesByMode": {
@@ -1124,6 +1520,42 @@
             },
             "dark": {
               "alias": "palette/neutral/600"
+            }
+          }
+        },
+        {
+          "name": "color/text/success",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "alias": "palette/green/700"
+            },
+            "dark": {
+              "alias": "palette/green/300"
+            }
+          }
+        },
+        {
+          "name": "color/text/danger",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "alias": "palette/red/700"
+            },
+            "dark": {
+              "alias": "palette/red/300"
+            }
+          }
+        },
+        {
+          "name": "color/text/warning",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "alias": "palette/amber/700"
+            },
+            "dark": {
+              "alias": "palette/amber/300"
             }
           }
         },

@@ -23,7 +23,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `templates/` | source | Templates for ADRs (later: specs, component docs) |
 | `cli/` | tooling | The `ds` CLI: `src/commands`, `src/stages` (one module per pipeline stage), `src/lib/tokens` (the resolver adapter, token checks, and one module per token output), `test` (snapshots in `test/fixtures/outputs`) |
 | `generators/` | tooling | Generators; `progress/` renders PROGRESS.md and Storybook data |
-| `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only (Foundations/Tokens reads `packages/tokens/`) |
+| `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only (Foundations/Tokens reads `packages/tokens/`), styled with Datum tokens from `packages/tokens/css/datum.css` |
 | `packages/tokens/` | generated | From `tokens/` by `ds build`: CSS, TypeScript, Figma variables, Swift, and the explorer data (committed; see its `GENERATED.md`) |
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
 | `storybook/.generated/` | generated | From `progress.yaml` and `pipeline.yaml` by `ds progress` (gitignored) |
