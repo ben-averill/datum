@@ -1,17 +1,20 @@
 # specs/AGENTS.md
 
-Component specs: one YAML file per component, the only place a component is authored. React, stories, Figma, and docs are generated from these by `ds`. The shape is `schema/spec.schema.json` (version 1); the reasoning is in [the spec schema proposal](../docs/proposals/m3-spec-schema.md). A sample that uses every section is `cli/test/fixtures/specs/button/button.spec.yaml`.
+Component specs: one YAML file per component, the only place a component is authored. React, stories, Figma, and docs are generated from these by `ds`. The shape is `schema/spec.schema.json` (version 1); the reasoning is in [the spec schema proposal](../docs/proposals/m3-spec-schema.md). Samples that use every section are in `cli/test/fixtures/specs/`: a Button that composes an Icon.
 
 ## Rules
 
 - **One folder per component**: `specs/<name>/<name>.spec.yaml`, with `name: <name>` inside. Names are lowercase words joined by hyphens, for the component and for every part, prop, and value.
-- **Anatomy names the parts** (container, label, icon-leading). Every other section refers to parts by these names. List the root part first.
-- **Props are the platform-neutral API**: `enum`, `boolean`, `string`, or `number`, each with a description and a default (or `required: true` and no default). No framework terms such as onClick, className, or children.
+- **Anatomy names the parts** (container, label, icon-leading). Every other section refers to parts by these names. List the root part first; the other parts sit inside it.
+- **Props are the platform-neutral API**: `enum`, `boolean`, `string`, or `number`, each with a description and a default (or `required: true` and no default). `default: null` makes an enum, string, or number prop optional and unset until used, such as an icon name. No framework terms such as onClick, className, or children.
 - **hover, pressed, and focus-visible are states, never props.** disabled and loading are states turned on by a boolean prop that says so (`state: disabled`). `states` lists the ones the component has; their precedence is fixed by the schema (hover, pressed, focus-visible, loading, disabled; later wins), so the order you list them in changes nothing.
 - **Token bindings are layered** and resolve in a fixed order: `tokens.base`, then `tokens.variants.<prop>.<value>`, then `tokens.sizes.<value>` (values of the `size` prop), then `tokens.states.<state>`. Each layer names only the part properties it changes, as `<part>.<property>: <token path>`. The properties are a fixed, platform-neutral list in the schema (background, foreground, border-color, padding-inline, typography, and so on).
 - **A value that follows a prop uses a placeholder**: `control.{size}.height`, or `color.action.{emphasis}.background-hover` in a state, so one state override serves every variant. Placeholders name enum props.
+- **A part can be another component**: `component: icon`, with the props it gets under `props`. A value is a literal of the child prop's type, or `{prop}` to pass one of this component's props (the same type, and for an enum, only values the child accepts). Pass every prop the child requires.
+- **Props only across that boundary.** A component part appears in no token layer: the child owns its tokens, and the parent changes it only through props. Color reaches it one way: `foreground` carries into the parts inside a part, child components included, unless they bind their own. So Button binds `container.foreground`, and its label and icons follow it in every state.
+- **`when: <prop>` makes a part optional**: present when that boolean prop is true, or that optional prop is set. A part that passes an optional prop to a prop the child requires needs `when` on that prop.
 - **Bind semantic and control tokens** (`color.*`, `typography.*`, `space.*`, `control.*`), never `palette.*`, `dimension.*`, `font.*`, or `brand.*`. Write paths bare, without braces.
 
 ## After an edit
 
-Run `npm run validate`. Each error names the file, line, field, what was expected, and the fix. Checks that the parts, props, and tokens a binding names exist arrive with m3-errors; the fully resolved combination table arrives with m3-expand.
+Run `npm run validate`. Each error names the file, line, field, what was expected, and the fix. Composition is checked across specs: the child exists, passed props fit, required props are passed, `when` can be off, nothing binds a component part, and no component contains itself. Checks that the parts, props, and tokens a binding names exist arrive with m3-errors; the fully resolved combination table arrives with m3-expand.

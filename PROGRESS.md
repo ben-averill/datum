@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 2 of 11 tasks done (18%)
-- **Next task:** `m3-composition` Composition with props only across component boundaries
+- **Milestone:** M3 Spec schema, 3 of 11 tasks done (27%)
+- **Next task:** `m3-a11y` Accessibility and behavior contracts
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 46% |
+| Build | in progress | 48% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,11 +71,11 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 2 of 11)
+### M3 Spec schema (in progress, 3 of 11)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
-- [ ] `m3-composition` Composition with props only across component boundaries
+- [x] `m3-composition` Composition with props only across component boundaries (2026-12-07, claude-code)
 - [ ] `m3-a11y` Accessibility and behavior contracts
 - [ ] `m3-category` Category metadata driving Storybook navigation
 - [ ] `m3-errors` Validation with agent-actionable errors
@@ -129,6 +129,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Added composition to the spec schema. An anatomy part can be another component (component: icon), with the props passed to it under props: a literal of the child prop's type, or {prop} to pass one of the parent's props. Across that boundary only props pass: validate-specs rejects any token binding on a component part, in every layer. Color reaches a child one way, by the rule that foreground carries into the parts inside a part unless they bind their own, so a button's icons follow its label color in every state. when: <prop> makes a part optional, and default: null makes an enum, string, or number prop optional and unset. New cross-spec checks (cli/src/lib/composition.ts) cover a missing or self-naming child, passed props the child lacks, literals that do not fit, placeholders of the wrong type or with values the child rejects, required child props not passed, an optional prop feeding a required one without when, a when that can never be off, and components containing themselves. The test fixtures now hold a sample Icon that the sample Button composes. 98 tests, typecheck, and validate pass. Next is m3-a11y.
+
+- Tasks: `m3-composition`
+- Files: `schema/spec.schema.json`, `cli/src/lib/specs.ts`, `cli/src/lib/composition.ts`, `cli/src/lib/schema.ts`, `cli/src/stages/validate-specs.ts`, `cli/test/composition.test.ts`, `cli/test/specs.test.ts`, `cli/test/fixtures/specs/button/button.spec.yaml`, `cli/test/fixtures/specs/icon/icon.spec.yaml`, `specs/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 

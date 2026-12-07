@@ -6,13 +6,13 @@ import { validateSpecs } from '../src/stages/validate-specs.ts';
 import { specsUsing } from '../src/lib/tokens/shared-tier.ts';
 import { REPO, fixture, edit } from './helpers.ts';
 
-const SAMPLE = join(REPO, 'cli/test/fixtures/specs/button');
+const SAMPLES = join(REPO, 'cli/test/fixtures/specs');
 const FILE = 'specs/button/button.spec.yaml';
 
-/** A project copy with the sample Button spec in specs/button. */
+/** A project copy with the sample Button and Icon specs in specs/. */
 function withSample(): string {
   const dir = fixture();
-  cpSync(SAMPLE, join(dir, 'specs/button'), { recursive: true });
+  cpSync(SAMPLES, join(dir, 'specs'), { recursive: true });
   return dir;
 }
 const errors = (dir: string) => validateSpecs(dir).issues.filter((i) => i.severity === 'error');
@@ -21,11 +21,11 @@ test('the real repo specs validate with no errors', () => {
   assert.deepEqual(errors(REPO), []);
 });
 
-test('the sample spec, using every section, is valid', () => {
+test('the sample specs, using every section, are valid', () => {
   const dir = withSample();
   const result = validateSpecs(dir);
   assert.deepEqual(result.issues, []);
-  assert.deepEqual(result.specs.map((s) => s.data.name), ['button']);
+  assert.deepEqual(result.specs.map((s) => s.data.name), ['button', 'icon']);
 });
 
 test('a part name that is not lowercase-hyphenated is named, with the rule and a fix', () => {

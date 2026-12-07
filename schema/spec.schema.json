@@ -52,8 +52,18 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["description"],
+      "dependentRequired": { "props": ["component"] },
       "properties": {
-        "description": { "type": "string", "minLength": 1 }
+        "description": { "type": "string", "minLength": 1 },
+        "component": { "$ref": "#/$defs/name", "description": "The spec name of another component this part is, such as icon. Across that boundary the parent passes props and never binds the child's tokens, so a component part appears in no token layer." },
+        "props": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "Props passed to the component. A value is a literal of the child prop's type, or {prop} to pass one of this component's props, as in size: '{size}'.",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "type": ["string", "number", "boolean"] }
+        },
+        "when": { "$ref": "#/$defs/name", "description": "A prop of this component that turns the part on: present when that boolean prop is true, or that optional prop is set (not null)." }
       }
     },
     "state": {
@@ -74,14 +84,14 @@
           "items": { "$ref": "#/$defs/name" },
           "description": "The allowed values of an enum prop."
         },
-        "default": { "description": "The value when the prop is not set. Required unless the prop is required." },
+        "default": { "description": "The value when the prop is not set. null means unset, for an optional enum, string, or number prop such as an icon name. Required unless the prop is required." },
         "required": { "type": "boolean", "description": "True when every use must set this prop (and it then has no default)." },
         "state": { "$ref": "#/$defs/state", "description": "For a boolean prop: the state it turns on, such as disabled." }
       },
       "allOf": [
         {
           "if": { "properties": { "type": { "const": "enum" } } },
-          "then": { "required": ["values"], "properties": { "default": { "$ref": "#/$defs/name" } } },
+          "then": { "required": ["values"], "properties": { "default": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "one of the values, or null" } } },
           "else": { "description": "no values field, since only an enum prop lists values", "not": { "required": ["values"] } }
         },
         {
@@ -91,11 +101,11 @@
         },
         {
           "if": { "properties": { "type": { "const": "string" } } },
-          "then": { "properties": { "default": { "type": "string" } } }
+          "then": { "properties": { "default": { "type": ["string", "null"] } } }
         },
         {
           "if": { "properties": { "type": { "const": "number" } } },
-          "then": { "properties": { "default": { "type": "number" } } }
+          "then": { "properties": { "default": { "type": ["number", "null"] } } }
         },
         {
           "if": { "properties": { "required": { "const": true } }, "required": ["required"] },
@@ -148,7 +158,7 @@
       "description": "Platform-neutral style properties of one part, each bound to a token.",
       "properties": {
         "background": { "$ref": "#/$defs/ref", "description": "Fill color (a color token)." },
-        "foreground": { "$ref": "#/$defs/ref", "description": "Text or icon color (a color token)." },
+        "foreground": { "$ref": "#/$defs/ref", "description": "Text or icon color (a color token). It carries into the parts inside this one, child components included, unless they bind their own." },
         "border-color": { "$ref": "#/$defs/ref", "description": "A color token." },
         "border-width": { "$ref": "#/$defs/ref", "description": "A dimension token." },
         "radius": { "$ref": "#/$defs/ref", "description": "Corner radius (a dimension token)." },
