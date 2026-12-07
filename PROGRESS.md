@@ -131,6 +131,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-07, claude-code, M2
 
+The owner asked that nothing in Storybook be hard coded unless it is arbitrary or outside the system. Added the tokens the pages were missing: a monospace primitive (font.family.mono), a brand slot for it (brand.font.family.code), typography.code.{sm,md,lg} composites, and a semantic radius scale (radius.{sm,md,lg,full}, px, over dimension.radius). status.css and tokens.css now take every radius and the code font from these, and the uppercase tracked labels became plain label.sm. Storybook's own chrome (sidebar, toolbar) and the MDX text around the blocks now use a theme built from the token values in storybook/.storybook/theme.ts (hex fallbacks from explorer.json, since Storybook's theme needs sRGB). The only literals left are page layout: column widths, the progress bar and swatch sizes, and the 560px breakpoint. Checked in the browser; 70 tests, both typechecks, build --check, and the Storybook build pass. Next is m3-schema.
+
+- Tasks: `m2-storybook-tokens`
+- Files: `tokens/primitives/font.json`, `tokens/brand/a.json`, `tokens/brand/b.json`, `tokens/semantic/base.json`, `tokens/AGENTS.md`, `packages/tokens/`, `storybook/.storybook/theme.ts`, `storybook/.storybook/manager.ts`, `storybook/.storybook/preview.ts`, `storybook/blocks/status.css`, `storybook/blocks/tokens.css`, `progress.yaml`
+
+### 2026-12-07, claude-code, M2
+
 The owner reviewed milestone 2, approved everything, and asked that Storybook use Datum tokens. The Start Here, Project Status, and token explorer styles now use semantic tokens for color, type, spacing, borders, and focus rings, with datum.css loaded once in .storybook/preview.ts and the status blocks opted out of Storybook's docs styles (sb-unstyled), which had overridden their font. The status pages needed success, danger, and warning colors, so the palette gained placeholder green, red, and amber hues and the themes gained color.text.success, danger, and warning (700 in light, 300 in dark, 6.7:1 or better on surface.default and surface.raised). Literal sizes remain only for layout and code text (no monospace token yet). Task rows stack below 560px, which fixed a horizontal scroll. Checked in the browser on all three pages; 70 tests, both typechecks, build --check, and the Storybook build pass. Milestone 2 is done; next is m3-schema.
 
 - Tasks: `m2-storybook-tokens`, `m2-review`

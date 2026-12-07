@@ -21,6 +21,16 @@
           "Times New Roman",
           "serif"
         ]
+      },
+      "mono": {
+        "$value": [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "Cascadia Code",
+          "monospace"
+        ]
       }
     },
     "weight": {

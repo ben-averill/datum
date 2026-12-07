@@ -38,6 +38,9 @@
         },
         "heading": {
           "$value": "{font.family.serif}"
+        },
+        "code": {
+          "$value": "{font.family.mono}"
         }
       }
     }

@@ -276,6 +276,8 @@ public struct DatumTokens: Equatable, Sendable {
     public let fontFamilySans: [String]
     /// font.family.serif
     public let fontFamilySerif: [String]
+    /// font.family.mono
+    public let fontFamilyMono: [String]
     /// font.weight.regular
     public let fontWeightRegular: Double
     /// font.weight.medium
@@ -290,6 +292,14 @@ public struct DatumTokens: Equatable, Sendable {
     public let borderWidthDefault: Double
     /// border.width.strong
     public let borderWidthStrong: Double
+    /// radius.sm
+    public let radiusSm: Double
+    /// radius.md
+    public let radiusMd: Double
+    /// radius.lg
+    public let radiusLg: Double
+    /// radius.full
+    public let radiusFull: Double
     /// focus.ring.width
     public let focusRingWidth: Double
     /// focus.ring.offset
@@ -318,6 +328,12 @@ public struct DatumTokens: Equatable, Sendable {
     public let typographyHeadingMd: DatumTypography
     /// typography.heading.lg
     public let typographyHeadingLg: DatumTypography
+    /// typography.code.sm
+    public let typographyCodeSm: DatumTypography
+    /// typography.code.md
+    public let typographyCodeMd: DatumTypography
+    /// typography.code.lg
+    public let typographyCodeLg: DatumTypography
     /// brand.accent.200
     public let brandAccent200: DatumColor
     /// brand.accent.300
@@ -338,6 +354,8 @@ public struct DatumTokens: Equatable, Sendable {
     public let brandFontFamilyBody: [String]
     /// brand.font.family.heading
     public let brandFontFamilyHeading: [String]
+    /// brand.font.family.code
+    public let brandFontFamilyCode: [String]
     /// color.surface.default
     public let colorSurfaceDefault: DatumColor
     /// color.surface.raised
@@ -590,6 +608,7 @@ public struct DatumTokens: Equatable, Sendable {
         fontLineHeight800: 1.2223,
         fontFamilySans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         fontFamilySerif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        fontFamilyMono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightSemibold: 600,
@@ -597,6 +616,10 @@ public struct DatumTokens: Equatable, Sendable {
         fontLetterSpacingTight: -0.25,
         borderWidthDefault: 1,
         borderWidthStrong: 2,
+        radiusSm: 4,
+        radiusMd: 6,
+        radiusLg: 12,
+        radiusFull: 999,
         focusRingWidth: 2,
         focusRingOffset: 2,
         iconSizeSm: 20,
@@ -611,6 +634,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyHeadingSm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 20, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.4),
         typographyHeadingMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.3334),
         typographyHeadingLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 30, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.2),
+        typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
+        typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
+        typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
         brandAccent200: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         brandAccent400: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
@@ -621,6 +647,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandRadiusControl: 6,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         colorSurfaceDefault: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         colorSurfaceRaised: DatumColor(red: 0.95795, green: 0.96089, blue: 0.96563, alpha: 1),
         colorSurfaceSunken: DatumColor(red: 0.90329, green: 0.9091, blue: 0.91848, alpha: 1),
@@ -800,6 +827,7 @@ public struct DatumTokens: Equatable, Sendable {
         fontLineHeight800: 1.2223,
         fontFamilySans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         fontFamilySerif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        fontFamilyMono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightSemibold: 600,
@@ -807,6 +835,10 @@ public struct DatumTokens: Equatable, Sendable {
         fontLetterSpacingTight: -0.25,
         borderWidthDefault: 1,
         borderWidthStrong: 2,
+        radiusSm: 4,
+        radiusMd: 6,
+        radiusLg: 12,
+        radiusFull: 999,
         focusRingWidth: 2,
         focusRingOffset: 2,
         iconSizeSm: 16,
@@ -821,6 +853,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyHeadingSm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 20, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.4),
         typographyHeadingMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.3334),
         typographyHeadingLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 30, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.2),
+        typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
+        typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
+        typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         brandAccent200: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         brandAccent400: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
@@ -831,6 +866,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandRadiusControl: 6,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         colorSurfaceDefault: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         colorSurfaceRaised: DatumColor(red: 0.95795, green: 0.96089, blue: 0.96563, alpha: 1),
         colorSurfaceSunken: DatumColor(red: 0.90329, green: 0.9091, blue: 0.91848, alpha: 1),
@@ -1010,6 +1046,7 @@ public struct DatumTokens: Equatable, Sendable {
         fontLineHeight800: 1.2223,
         fontFamilySans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         fontFamilySerif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        fontFamilyMono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightSemibold: 600,
@@ -1017,6 +1054,10 @@ public struct DatumTokens: Equatable, Sendable {
         fontLetterSpacingTight: -0.25,
         borderWidthDefault: 1,
         borderWidthStrong: 2,
+        radiusSm: 4,
+        radiusMd: 6,
+        radiusLg: 12,
+        radiusFull: 999,
         focusRingWidth: 2,
         focusRingOffset: 2,
         iconSizeSm: 20,
@@ -1031,6 +1072,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyHeadingSm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 20, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.4),
         typographyHeadingMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.3334),
         typographyHeadingLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 30, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.2),
+        typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
+        typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
+        typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
         brandAccent200: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         brandAccent400: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
@@ -1041,6 +1085,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandRadiusControl: 6,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         colorSurfaceDefault: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
         colorSurfaceRaised: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         colorSurfaceSunken: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
@@ -1220,6 +1265,7 @@ public struct DatumTokens: Equatable, Sendable {
         fontLineHeight800: 1.2223,
         fontFamilySans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         fontFamilySerif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        fontFamilyMono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightSemibold: 600,
@@ -1227,6 +1273,10 @@ public struct DatumTokens: Equatable, Sendable {
         fontLetterSpacingTight: -0.25,
         borderWidthDefault: 1,
         borderWidthStrong: 2,
+        radiusSm: 4,
+        radiusMd: 6,
+        radiusLg: 12,
+        radiusFull: 999,
         focusRingWidth: 2,
         focusRingOffset: 2,
         iconSizeSm: 16,
@@ -1241,6 +1291,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyHeadingSm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 20, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.4),
         typographyHeadingMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.3334),
         typographyHeadingLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 30, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.2),
+        typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
+        typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
+        typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         brandAccent200: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         brandAccent400: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
@@ -1251,6 +1304,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandRadiusControl: 6,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         colorSurfaceDefault: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
         colorSurfaceRaised: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         colorSurfaceSunken: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
@@ -1430,6 +1484,7 @@ public struct DatumTokens: Equatable, Sendable {
         fontLineHeight800: 1.2223,
         fontFamilySans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         fontFamilySerif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        fontFamilyMono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightSemibold: 600,
@@ -1437,6 +1492,10 @@ public struct DatumTokens: Equatable, Sendable {
         fontLetterSpacingTight: -0.25,
         borderWidthDefault: 1,
         borderWidthStrong: 2,
+        radiusSm: 4,
+        radiusMd: 6,
+        radiusLg: 12,
+        radiusFull: 999,
         focusRingWidth: 2,
         focusRingOffset: 2,
         iconSizeSm: 20,
@@ -1451,6 +1510,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyHeadingSm: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 20, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.4),
         typographyHeadingMd: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.3334),
         typographyHeadingLg: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 30, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.2),
+        typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
+        typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
+        typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
         brandAccent200: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         brandAccent400: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
@@ -1461,6 +1523,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandRadiusControl: 999,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         colorSurfaceDefault: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         colorSurfaceRaised: DatumColor(red: 0.95795, green: 0.96089, blue: 0.96563, alpha: 1),
         colorSurfaceSunken: DatumColor(red: 0.90329, green: 0.9091, blue: 0.91848, alpha: 1),
@@ -1640,6 +1703,7 @@ public struct DatumTokens: Equatable, Sendable {
         fontLineHeight800: 1.2223,
         fontFamilySans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         fontFamilySerif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        fontFamilyMono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightSemibold: 600,
@@ -1647,6 +1711,10 @@ public struct DatumTokens: Equatable, Sendable {
         fontLetterSpacingTight: -0.25,
         borderWidthDefault: 1,
         borderWidthStrong: 2,
+        radiusSm: 4,
+        radiusMd: 6,
+        radiusLg: 12,
+        radiusFull: 999,
         focusRingWidth: 2,
         focusRingOffset: 2,
         iconSizeSm: 16,
@@ -1661,6 +1729,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyHeadingSm: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 20, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.4),
         typographyHeadingMd: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.3334),
         typographyHeadingLg: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 30, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.2),
+        typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
+        typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
+        typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         brandAccent200: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         brandAccent400: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
@@ -1671,6 +1742,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandRadiusControl: 999,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         colorSurfaceDefault: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         colorSurfaceRaised: DatumColor(red: 0.95795, green: 0.96089, blue: 0.96563, alpha: 1),
         colorSurfaceSunken: DatumColor(red: 0.90329, green: 0.9091, blue: 0.91848, alpha: 1),
@@ -1850,6 +1922,7 @@ public struct DatumTokens: Equatable, Sendable {
         fontLineHeight800: 1.2223,
         fontFamilySans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         fontFamilySerif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        fontFamilyMono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightSemibold: 600,
@@ -1857,6 +1930,10 @@ public struct DatumTokens: Equatable, Sendable {
         fontLetterSpacingTight: -0.25,
         borderWidthDefault: 1,
         borderWidthStrong: 2,
+        radiusSm: 4,
+        radiusMd: 6,
+        radiusLg: 12,
+        radiusFull: 999,
         focusRingWidth: 2,
         focusRingOffset: 2,
         iconSizeSm: 20,
@@ -1871,6 +1948,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyHeadingSm: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 20, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.4),
         typographyHeadingMd: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.3334),
         typographyHeadingLg: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 30, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.2),
+        typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
+        typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
+        typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
         brandAccent200: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         brandAccent400: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
@@ -1881,6 +1961,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandRadiusControl: 999,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         colorSurfaceDefault: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
         colorSurfaceRaised: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         colorSurfaceSunken: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
@@ -2060,6 +2141,7 @@ public struct DatumTokens: Equatable, Sendable {
         fontLineHeight800: 1.2223,
         fontFamilySans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         fontFamilySerif: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        fontFamilyMono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         fontWeightRegular: 400,
         fontWeightMedium: 500,
         fontWeightSemibold: 600,
@@ -2067,6 +2149,10 @@ public struct DatumTokens: Equatable, Sendable {
         fontLetterSpacingTight: -0.25,
         borderWidthDefault: 1,
         borderWidthStrong: 2,
+        radiusSm: 4,
+        radiusMd: 6,
+        radiusLg: 12,
+        radiusFull: 999,
         focusRingWidth: 2,
         focusRingOffset: 2,
         iconSizeSm: 16,
@@ -2081,6 +2167,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyHeadingSm: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 20, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.4),
         typographyHeadingMd: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.3334),
         typographyHeadingLg: DatumTypography(fontFamily: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"], fontSize: 30, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.2),
+        typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
+        typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
+        typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         brandAccent200: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         brandAccent400: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
@@ -2091,6 +2180,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandRadiusControl: 999,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
         colorSurfaceDefault: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
         colorSurfaceRaised: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         colorSurfaceSunken: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),

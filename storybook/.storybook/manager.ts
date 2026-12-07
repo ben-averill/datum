@@ -1,6 +1,4 @@
 import { addons } from 'storybook/manager-api';
-import { create } from 'storybook/theming';
+import { datumTheme } from './theme.ts';
 
-addons.setConfig({
-  theme: create({ base: 'light', brandTitle: 'Datum', brandUrl: './' }),
-});
+addons.setConfig({ theme: datumTheme });

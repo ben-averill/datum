@@ -1163,6 +1163,13 @@
           }
         },
         {
+          "name": "font/family/mono",
+          "type": "STRING",
+          "valuesByMode": {
+            "default": "SFMono-Regular"
+          }
+        },
+        {
           "name": "font/weight/regular",
           "type": "FLOAT",
           "valuesByMode": {
@@ -1223,6 +1230,42 @@
           "valuesByMode": {
             "default": {
               "alias": "dimension/border/thick"
+            }
+          }
+        },
+        {
+          "name": "radius/sm",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/radius/sm"
+            }
+          }
+        },
+        {
+          "name": "radius/md",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/radius/md"
+            }
+          }
+        },
+        {
+          "name": "radius/lg",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/radius/lg"
+            }
+          }
+        },
+        {
+          "name": "radius/full",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/radius/full"
             }
           }
         },
@@ -1400,6 +1443,18 @@
             },
             "b": {
               "alias": "font/family/serif"
+            }
+          }
+        },
+        {
+          "name": "brand/font/family/code",
+          "type": "STRING",
+          "valuesByMode": {
+            "a": {
+              "alias": "font/family/mono"
+            },
+            "b": {
+              "alias": "font/family/mono"
             }
           }
         }
@@ -2311,6 +2366,60 @@
       },
       "lineHeight": {
         "alias": "font/leading/700"
+      }
+    },
+    {
+      "name": "typography/code/sm",
+      "fontFamily": {
+        "alias": "brand/font/family/code"
+      },
+      "fontSize": {
+        "alias": "type/sm/font-size"
+      },
+      "fontWeight": {
+        "alias": "font/weight/regular"
+      },
+      "letterSpacing": {
+        "alias": "font/letter-spacing/normal"
+      },
+      "lineHeight": {
+        "alias": "type/sm/leading"
+      }
+    },
+    {
+      "name": "typography/code/md",
+      "fontFamily": {
+        "alias": "brand/font/family/code"
+      },
+      "fontSize": {
+        "alias": "type/md/font-size"
+      },
+      "fontWeight": {
+        "alias": "font/weight/regular"
+      },
+      "letterSpacing": {
+        "alias": "font/letter-spacing/normal"
+      },
+      "lineHeight": {
+        "alias": "type/md/leading"
+      }
+    },
+    {
+      "name": "typography/code/lg",
+      "fontFamily": {
+        "alias": "brand/font/family/code"
+      },
+      "fontSize": {
+        "alias": "type/lg/font-size"
+      },
+      "fontWeight": {
+        "alias": "font/weight/regular"
+      },
+      "letterSpacing": {
+        "alias": "font/letter-spacing/normal"
+      },
+      "lineHeight": {
+        "alias": "type/lg/leading"
       }
     }
   ]
