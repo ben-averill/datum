@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m3-composition
+next: m3-a11y
 
 blockers: []
 
@@ -310,7 +310,10 @@ milestones:
         notes: Approved as written, all eight recommendations, including {prop} placeholders in token paths and loading as a prop-activated state.
       - id: m3-composition
         title: Composition with props only across component boundaries
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: A part can be a component (component, props, when), a component part takes no bindings, foreground carries into contained parts, and default null marks an optional prop. Decisions for m3-adrs are in the PR 22 description.
       - id: m3-a11y
         title: Accessibility and behavior contracts
         status: todo
@@ -846,3 +849,21 @@ sessions:
       status is Accepted and m3-plan is done. The schema merged in PR 20 already follows every decision, so
       nothing else changes. m3-adrs now notes that its ADRs record these decisions. Next is m3-composition.
     files: [docs/proposals/m3-spec-schema.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-composition]
+    summary: >-
+      Added composition to the spec schema. An anatomy part can be another component (component: icon), with
+      the props passed to it under props: a literal of the child prop's type, or {prop} to pass one of the
+      parent's props. Across that boundary only props pass: validate-specs rejects any token binding on a
+      component part, in every layer. Color reaches a child one way, by the rule that foreground carries into
+      the parts inside a part unless they bind their own, so a button's icons follow its label color in every
+      state. when: <prop> makes a part optional, and default: null makes an enum, string, or number prop
+      optional and unset. New cross-spec checks (cli/src/lib/composition.ts) cover a missing or self-naming
+      child, passed props the child lacks, literals that do not fit, placeholders of the wrong type or with
+      values the child rejects, required child props not passed, an optional prop feeding a required one
+      without when, a when that can never be off, and components containing themselves. The test fixtures
+      now hold a sample Icon that the sample Button composes. 98 tests, typecheck, and validate pass. Next is
+      m3-a11y.
+    files: [schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/lib/composition.ts, cli/src/lib/schema.ts, cli/src/stages/validate-specs.ts, cli/test/composition.test.ts, cli/test/specs.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, cli/test/fixtures/specs/icon/icon.spec.yaml, specs/AGENTS.md, pipeline.yaml, progress.yaml]

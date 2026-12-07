@@ -30,11 +30,13 @@ function describe(e: ErrorObject): { field: Array<string | number>; expected: st
       return { field: path, expected: `a value matching ${p.pattern}${hint ? ` (${hint})` : ''}`, fix: 'change the value to match the pattern' };
     }
     case 'type':
-      return { field: path, expected: `a ${p.type}`, fix: `change the value to a ${p.type}` };
+      return { field: path, expected: `a ${String(p.type).replaceAll(',', ' or ')}`, fix: `change the value to a ${String(p.type).replaceAll(',', ' or ')}` };
     case 'minItems':
       return { field: path, expected: `at least ${p.limit} item(s)`, fix: 'add items' };
     case 'minLength':
       return { field: path, expected: 'a non-empty string', fix: 'fill in a value' };
+    case 'dependentRequired':
+      return { field: [...path, String(p.missingProperty)], expected: `"${p.missingProperty}" alongside "${p.property}"`, fix: `add "${p.missingProperty}", or remove "${p.property}"` };
     case 'propertyNames':
       return null; // reported by the failing name rule, below
     case 'minProperties':
@@ -52,8 +54,8 @@ function describe(e: ErrorObject): { field: Array<string | number>; expected: st
 
 export function validateAgainstSchema<T>(root: string, schemaFile: string, loaded: LoadedYaml<T>): Issue[] {
   const schema = JSON.parse(readFileSync(join(root, 'schema', schemaFile), 'utf8'));
-  // strictRequired is off because `required` inside if/then is the intended pattern for kind-specific fields.
-  const ajv = new Ajv2020({ allErrors: true, verbose: true, strict: true, strictRequired: false });
+  // allowUnionTypes permits a type list such as ["string", "null"]. strictRequired is off because `required` inside if/then is the intended pattern for kind-specific fields.
+  const ajv = new Ajv2020({ allErrors: true, verbose: true, strict: true, strictRequired: false, allowUnionTypes: true });
   const validate = ajv.compile(schema);
   if (validate(loaded.data)) return [];
   return (validate.errors ?? []).flatMap((e: ErrorObject) => {

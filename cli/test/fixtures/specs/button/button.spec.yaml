@@ -1,4 +1,5 @@
-# Test fixture: a sample Button spec that uses every section of schema/spec.schema.json.
+# Test fixture: a sample Button spec that uses every section of schema/spec.schema.json, composing the
+# sample Icon. The container binds the foreground, so the label and both icons take it.
 # The real Button spec is specs/button/button.spec.yaml (m3-button-spec); this one only exercises the schema.
 schema: 1
 name: button
@@ -11,10 +12,20 @@ anatomy:
     description: The pressable surface that holds the other parts.
   icon-leading:
     description: An optional icon before the label.
+    component: icon
+    when: icon-leading
+    props:
+      name: "{icon-leading}"
+      size: "{size}"
   label:
     description: The visible text naming the action.
   icon-trailing:
     description: An optional icon after the label.
+    component: icon
+    when: icon-trailing
+    props:
+      name: "{icon-trailing}"
+      size: "{size}"
 
 props:
   emphasis:
@@ -31,6 +42,14 @@ props:
     type: string
     description: The text naming the action.
     required: true
+  icon-leading:
+    type: string
+    description: The name of an icon to show before the label.
+    default: null
+  icon-trailing:
+    type: string
+    description: The name of an icon to show after the label.
+    default: null
   disabled:
     type: boolean
     description: Prevents interaction and shows the disabled state.
@@ -48,12 +67,12 @@ tokens:
   base:
     container:
       background: color.action.{emphasis}.background
+      foreground: color.action.{emphasis}.foreground
       height: control.{size}.height
       padding-inline: control.{size}.padding-inline
       gap: control.{size}.gap
       radius: control.{size}.radius
     label:
-      foreground: color.action.{emphasis}.foreground
       typography: typography.label.{size}
   variants:
     emphasis:
@@ -77,7 +96,6 @@ tokens:
       container:
         background: color.action.disabled.background
         border-color: color.action.disabled.border
-      label:
         foreground: color.action.disabled.foreground
 
 usage:

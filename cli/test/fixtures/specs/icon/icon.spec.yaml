@@ -1,0 +1,27 @@
+# Test fixture: a sample Icon spec, the child component the sample Button composes.
+# The real Icon spec is specs/icon/icon.spec.yaml (m3-icon-spec); this one only exercises the schema.
+schema: 1
+name: icon
+title: Icon
+description: A symbol from the icon set, sized to sit beside text.
+status: draft
+
+anatomy:
+  glyph:
+    description: The symbol. It binds no color, so it takes the foreground of the part around it.
+
+props:
+  name:
+    type: string
+    description: Which symbol to draw.
+    required: true
+  size:
+    type: enum
+    description: Matches the line height of text at the same size.
+    values: [sm, md, lg]
+    default: md
+
+tokens:
+  base:
+    glyph:
+      size: icon.size.{size}
