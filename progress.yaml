@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-axes
+next: m2-control
 
 blockers: []
 
@@ -206,7 +206,10 @@ milestones:
         status: todo
       - id: m2-axes
         title: Brand, theme, and density axes with completeness and cross-axis checks
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: Also added naming and collision checks. A set token that references a modifier axis is allowed; m2-css must re-declare such tokens wherever an axis is set.
       - id: m2-type
         title: Fixed type scale and typography composites
         status: todo
@@ -527,3 +530,18 @@ sessions:
       a 3:1 minimum. Status colors wait until a component needs them. 106 tokens per permutation, 30 tests.
       Next is m2-axes: completeness and cross-axis checks.
     files: [tokens/, cli/src/lib/tokens/contrast.ts, cli/test/tokens.test.ts, cli/test/scales.test.ts, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-axes]
+    summary: >-
+      Added source-level axis checks to ds validate (cli/src/lib/tokens/axes.ts), run before Style
+      Dictionary. Completeness: every context of a modifier defines the same tokens with the same $type, and
+      one name belongs to one axis. Cross-axis rule from ADR 001: a token that differs between contexts may
+      not reference another modifier axis, except theme colors (light-dark()). Naming: lowercase segments,
+      primitive roots only in the primitive set, brand.* only in the brand files. Collisions: a token defined
+      twice in one combination is reported, because Style Dictionary crashes the process on a collision when
+      warnings are errors instead of reporting it. Source-level errors now stop validation before resolving.
+      The real tokens pass every check; 7 tests added (37 in total). Next is m2-control: the provisional
+      control tier.
+    files: [cli/src/lib/tokens/axes.ts, cli/src/stages/validate-tokens.ts, cli/test/axes.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]

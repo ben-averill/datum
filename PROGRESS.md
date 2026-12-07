@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 4 of 15 tasks done (27%)
-- **Next task:** `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks
+- **Milestone:** M2 Token pipeline, 5 of 15 tasks done (33%)
+- **Next task:** `m2-control` Provisional shared control tier with the admission rule
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 26% |
+| Build | in progress | 28% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,14 +49,14 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 4 of 15)
+### M2 Token pipeline (in progress, 5 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
 - [x] `m2-oklch` OKLCH primitives with generated scales and contrast checks (2026-12-06, claude-code)
 - [x] `m2-semantic` Semantic tier (2026-12-06, claude-code)
 - [ ] `m2-control` Provisional shared control tier with the admission rule
-- [ ] `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks
+- [x] `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks (2026-12-06, claude-code)
 - [ ] `m2-type` Fixed type scale and typography composites
 - [ ] `m2-icon-size` Icon size tokens tied to the type scale
 - [ ] `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Added source-level axis checks to ds validate (cli/src/lib/tokens/axes.ts), run before Style Dictionary. Completeness: every context of a modifier defines the same tokens with the same $type, and one name belongs to one axis. Cross-axis rule from ADR 001: a token that differs between contexts may not reference another modifier axis, except theme colors (light-dark()). Naming: lowercase segments, primitive roots only in the primitive set, brand.* only in the brand files. Collisions: a token defined twice in one combination is reported, because Style Dictionary crashes the process on a collision when warnings are errors instead of reporting it. Source-level errors now stop validation before resolving. The real tokens pass every check; 7 tests added (37 in total). Next is m2-control: the provisional control tier.
+
+- Tasks: `m2-axes`
+- Files: `cli/src/lib/tokens/axes.ts`, `cli/src/stages/validate-tokens.ts`, `cli/test/axes.test.ts`, `tokens/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 
