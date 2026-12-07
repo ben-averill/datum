@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 5 of 15 tasks done (33%)
-- **Next task:** `m2-control` Provisional shared control tier with the admission rule
+- **Milestone:** M2 Token pipeline, 6 of 15 tasks done (40%)
+- **Next task:** `m2-type` Fixed type scale and typography composites
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 28% |
+| Build | in progress | 29% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,13 +49,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 5 of 15)
+### M2 Token pipeline (in progress, 6 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
 - [x] `m2-oklch` OKLCH primitives with generated scales and contrast checks (2026-12-06, claude-code)
 - [x] `m2-semantic` Semantic tier (2026-12-06, claude-code)
-- [ ] `m2-control` Provisional shared control tier with the admission rule
+- [x] `m2-control` Provisional shared control tier with the admission rule (2026-12-06, claude-code)
 - [x] `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks (2026-12-06, claude-code)
 - [ ] `m2-type` Fixed type scale and typography composites
 - [ ] `m2-icon-size` Icon size tokens tied to the type scale
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Built the provisional shared control tier: control.sm, md, and lg, each with height, padding-inline, gap, font-size, and radius, in both density files (compact moves each size down one step; radius follows brand.radius.control). The group is marked with $extensions org.datum.shared { provisional: true }. New check cli/src/lib/tokens/shared-tier.ts applies the admission rule: a shared group used by fewer than two component specs fails, or warns while provisional, and a provisional group used by two or more warns that the flag should go. Every file defining the group must carry the same marker. The real tokens now pass with one expected warning (no specs until M3). Warnings no longer stop token validation, only errors do. 5 tests added (42 in total). Next is m2-type: the fixed type scale, which should replace the placeholder control font sizes.
+
+- Tasks: `m2-control`
+- Files: `tokens/density/comfortable.json`, `tokens/density/compact.json`, `cli/src/lib/tokens/shared-tier.ts`, `cli/src/stages/validate-tokens.ts`, `cli/test/shared-tier.test.ts`, `cli/test/tokens.test.ts`, `tokens/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 

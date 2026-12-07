@@ -24,29 +24,65 @@
     }
   },
   "control": {
-    "md": {
-      "$type": "dimension",
+    "$type": "dimension",
+    "$extensions": {
+      "org.datum.shared": {
+        "provisional": true
+      }
+    },
+    "sm": {
       "height": {
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        }
+        "$value": "{dimension.size.32}"
       },
       "padding-inline": {
+        "$value": "{dimension.size.12}"
+      },
+      "gap": {
+        "$value": "{dimension.size.6}"
+      },
+      "font-size": {
         "$value": {
-          "value": 16,
+          "value": 14,
           "unit": "px"
         }
       },
+      "radius": {
+        "$value": "{brand.radius.control}"
+      }
+    },
+    "md": {
+      "height": {
+        "$value": "{dimension.size.40}"
+      },
+      "padding-inline": {
+        "$value": "{dimension.size.16}"
+      },
       "gap": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{dimension.size.8}"
       },
       "font-size": {
         "$value": {
           "value": 16,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$value": "{brand.radius.control}"
+      }
+    },
+    "lg": {
+      "height": {
+        "$value": "{dimension.size.48}"
+      },
+      "padding-inline": {
+        "$value": "{dimension.size.20}"
+      },
+      "gap": {
+        "$value": "{dimension.size.8}"
+      },
+      "font-size": {
+        "$value": {
+          "value": 18,
           "unit": "px"
         }
       },
