@@ -41,6 +41,9 @@ jobs:
       - name: packages/tokens/ matches the token source
         run: npm run ds -- build --check
 
+      - name: packages/react/ matches the specs
+        run: npm run ds -- generate --check
+
       # The runner image ships Swift. The output has no imports, so it typechecks on Linux.
       - name: Swift tokens typecheck
         run: |
