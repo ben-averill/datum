@@ -9,7 +9,8 @@
   },
   "workspaces": [
     "cli",
-    "storybook"
+    "storybook",
+    "packages/react"
   ],
   "scripts": {
     "ds": "ds",

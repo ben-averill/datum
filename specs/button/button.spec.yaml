@@ -125,7 +125,7 @@ accessibility:
     disabled: skipped
   states:
     disabled: aria-disabled
-    loading: aria-busy
+    loading: aria-disabled
   contrast:
     text: 4.5
     non-text: 3

@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
-- **Next task:** `m4-button` Generated Button component
+- **Next task:** `m4-rtl` Logical properties for right-to-left layouts
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 63% |
+| Build | in progress | 64% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -89,11 +89,11 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
-### M4 Code generation (in progress, 2 of 7)
+### M4 Code generation (in progress, 3 of 7)
 
 - [x] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (2026-12-07, claude-code)
 - [x] `m4-icon` Generated Icon component from an open-source icon set (2026-12-07, claude-code)
-- [ ] `m4-button` Generated Button component
+- [x] `m4-button` Generated Button component (2026-12-07, claude-code)
 - [ ] `m4-rtl` Logical properties for right-to-left layouts
 - [ ] `m4-container` Container queries for component-level responsiveness
 - [ ] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M4
+
+Generated Button on React Aria Components 1.23.0, the dependency the owner approved with ADR 017, pinned in the generated packages/react/package.json; packages/react is now an npm workspace so it installs. The Button template takes markup and the loading layout from generators/react/button.ts and everything else from the spec: props, the onPress event (documented with the states that block it), the child Icons with their when props and passed props, and every token rule. Read React Aria's source to confirm the behavior: isDisabled renders a native disabled button, and isPending keeps focus, sets aria-disabled, drops press handlers, and announces the button's name. The Button spec's loading announcement is now aria-disabled (ADR 015 notes it). One refinement to ADR 017, recorded there: the spinner is decorative, because a progressbar labelled by the button's label would make the name read twice, and naming it ("Save, pending") needs localized strings the system does not have yet. Checked in Storybook on a scratch page (removed): sizes, emphases, icons, mirroring, the disabled colors, Tab skipping disabled, a loading button keeping focus and width and ignoring Enter, and Space and Enter pressing. 174 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-rtl.
+
+- Tasks: `m4-button`
+- Files: `generators/react/button.ts`, `generators/react/props.ts`, `generators/react/index.ts`, `packages/react/`, `specs/button/button.spec.yaml`, `cli/src/lib/accessibility.ts`, `cli/test/react.test.ts`, `package.json`, `package-lock.json`, `docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md`, `docs/decisions/017-generated-react-builds-on-react-aria-components.md`, `README.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M4
 

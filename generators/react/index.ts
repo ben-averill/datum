@@ -7,6 +7,7 @@ import type { Spec } from '../../cli/src/lib/specs.ts';
 import type { IconPackage } from '../../cli/src/lib/icon-package-types.ts';
 import { banner } from './banner.ts';
 import { iconFiles } from './icon.ts';
+import { buttonFiles } from './button.ts';
 import { pascal } from './props.ts';
 
 export interface ReactOutput {
@@ -28,6 +29,7 @@ type Template = (spec: Spec, inputs: ReactInputs) => Map<string, string>;
 
 const TEMPLATES: Record<string, Template> = {
   icon: (spec, inputs) => iconFiles(spec, inputs.icons, inputs.lucideLicense),
+  button: (spec) => buttonFiles(spec),
 };
 
 /** Extra named exports a component's folder offers beside the component and its props type. */
@@ -44,7 +46,9 @@ const PACKAGE_JSON = {
   license: 'MIT',
   sideEffects: ['*.css'],
   exports: { '.': './src/index.ts', './styles.css': './src/styles.css' },
-  peerDependencies: { react: '^19.0.0' },
+  // Pinned exactly, approved by the owner with ADR 017. Interactive components build on it.
+  dependencies: { 'react-aria-components': '1.23.0' },
+  peerDependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
 };
 
 // The package is TypeScript source; its own tsconfig typechecks it with the DOM and JSX (npm run typecheck).
