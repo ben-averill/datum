@@ -18,7 +18,7 @@ npm run storybook        # http://localhost:6006, Start Here and Project Status
 
 - `progress.yaml` and `pipeline.yaml` are the sources for project status and the pipeline; `npm run progress` regenerates PROGRESS.md and the Storybook data from them.
 - `npm run validate` checks both against their schemas, with errors that name the file, field, expected value, and fix.
-- Decisions are recorded as ADRs in [docs/decisions](docs/decisions). Start with [ADR 002](docs/decisions/002-spec-first.md) (why spec-first) and [ADR 003](docs/decisions/003-repo-structure.md) (repo structure).
+- Decisions are recorded as ADRs in [docs/decisions](docs/decisions). Start with [ADR 002](docs/decisions/002-spec-first.md) (why spec-first), [ADR 003](docs/decisions/003-repo-structure.md) (repo structure), and for tokens, [ADR 004](docs/decisions/004-axis-model.md) (brand, theme, and density axes) and [ADR 008](docs/decisions/008-token-outputs.md) (outputs and units).
 - Agents start at [AGENTS.md](AGENTS.md).
 
 ## License

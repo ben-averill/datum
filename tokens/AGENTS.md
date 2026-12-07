@@ -2,6 +2,8 @@
 
 DTCG 2025.10 token source. This folder and `resolver.json` are the only places token values are authored; every output is built from them by `ds build`. All values are throwaway placeholders until the owner makes real color and type decisions.
 
+Before changing how tokens are organized, read the ADR behind it: [004](../docs/decisions/004-axis-model.md) axes and tiers, [005](../docs/decisions/005-shared-control-tier.md) the shared control tier, [006](../docs/decisions/006-fixed-type-scale.md) the type scale and icon sizes, [007](../docs/decisions/007-oklch-scales-and-contrast.md) palette scales and contrast, [008](../docs/decisions/008-token-outputs.md) outputs and units.
+
 ## How the files combine
 
 `resolver.json` lists two sets and three modifiers, merged in this order (later files win):
