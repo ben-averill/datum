@@ -13,8 +13,18 @@ Component specs: one YAML file per component, the only place a component is auth
 - **A part can be another component**: `component: icon`, with the props it gets under `props`. A value is a literal of the child prop's type, or `{prop}` to pass one of this component's props (the same type, and for an enum, only values the child accepts). Pass every prop the child requires.
 - **Props only across that boundary.** A component part appears in no token layer: the child owns its tokens, and the parent changes it only through props. Color reaches it one way: `foreground` carries into the parts inside a part, child components included, unless they bind their own. So Button binds `container.foreground`, and its label and icons follow it in every state.
 - **`when: <prop>` makes a part optional**: present when that boolean prop is true, or that optional prop is set. A part that passes an optional prop to a prop the child requires needs `when` on that prop.
+- **`behavior` names what the component does**: `pattern`, a WAI-ARIA Authoring Practices pattern (button, link, dialog) or `none`, and the `events` it reports (press), each with the states that block it. Name the pattern, never a library: each platform's generator maps the pattern to its headless primitive.
+- **`accessibility` holds the rules the generated tests verify**:
+  - `role`: the ARIA role of the root part.
+  - `name`: the string prop that labels the component. It is required on an interactive component. On a non-interactive one it may be optional, and when unset the component is decorative and hidden.
+  - `keyboard`: the keys, and the event each fires.
+  - `focus`: whether Tab reaches the component, and whether it keeps focus while disabled.
+  - `states`: the ARIA attribute announcing each state a prop turns on (disabled: aria-disabled).
+  - `contrast`: minimums, at least WCAG AA (4.5 text, 3 non-text).
+
+  A tab stop needs the focus-visible state with `focus-ring-color` and `focus-ring-width` bound.
 - **Bind semantic and control tokens** (`color.*`, `typography.*`, `space.*`, `control.*`), never `palette.*`, `dimension.*`, `font.*`, or `brand.*`. Write paths bare, without braces.
 
 ## After an edit
 
-Run `npm run validate`. Each error names the file, line, field, what was expected, and the fix. Composition is checked across specs: the child exists, passed props fit, required props are passed, `when` can be off, nothing binds a component part, and no component contains itself. Checks that the parts, props, and tokens a binding names exist arrive with m3-errors; the fully resolved combination table arrives with m3-expand.
+Run `npm run validate`. Each error names the file, line, field, what was expected, and the fix. The accessibility contract is checked for consistency: names, keys against events, focus treatment, and announced states. Composition is checked across specs: the child exists, passed props fit, required props are passed, `when` can be off, nothing binds a component part, and no component contains itself. Checks that the parts, props, and tokens a binding names exist arrive with m3-errors; the fully resolved combination table arrives with m3-expand.

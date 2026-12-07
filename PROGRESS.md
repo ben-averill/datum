@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 3 of 11 tasks done (27%)
-- **Next task:** `m3-a11y` Accessibility and behavior contracts
+- **Milestone:** M3 Spec schema, 4 of 11 tasks done (36%)
+- **Next task:** `m3-category` Category metadata driving Storybook navigation
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 48% |
+| Build | in progress | 49% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,12 +71,12 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 3 of 11)
+### M3 Spec schema (in progress, 4 of 11)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
 - [x] `m3-composition` Composition with props only across component boundaries (2026-12-07, claude-code)
-- [ ] `m3-a11y` Accessibility and behavior contracts
+- [x] `m3-a11y` Accessibility and behavior contracts (2026-12-07, claude-code)
 - [ ] `m3-category` Category metadata driving Storybook navigation
 - [ ] `m3-errors` Validation with agent-actionable errors
 - [ ] `m3-expand` Expansion into a fully resolved combination table
@@ -129,6 +129,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Added the accessibility and behavior contract to the spec schema, required in every spec. behavior names a WAI-ARIA Authoring Practices pattern (or none) and the events the component reports, each with the states that block it; specs name the pattern rather than a library primitive so they stay platform neutral, and the M4 headless-primitive ADR maps patterns to React Aria or Radix. accessibility holds the rules the M5 tests will verify: the ARIA role, the string prop that gives the accessible name, keys and the event each fires, focus (tab stop, and whether a disabled component keeps focus), the ARIA attribute announcing each prop-driven state, and contrast minimums no lower than WCAG AA. New checks (cli/src/lib/accessibility.ts) keep a contract consistent: interactive components have a required name and a focus rule, keys fire declared events, a tab stop has a focus-visible ring bound, non-interactive components have no keys, events, or tab stop, and every prop-driven state is announced. The sample Button and Icon carry full contracts (the Icon's optional label makes it decorative when unset). 111 tests, typecheck, and validate pass. Contrast is checked against resolved bindings in m3-expand. Next is m3-category.
+
+- Tasks: `m3-a11y`
+- Files: `schema/spec.schema.json`, `cli/src/lib/specs.ts`, `cli/src/lib/accessibility.ts`, `cli/src/lib/composition.ts`, `cli/src/lib/schema.ts`, `cli/src/stages/validate-specs.ts`, `cli/test/accessibility.test.ts`, `cli/test/composition.test.ts`, `cli/test/fixtures/specs/button/button.spec.yaml`, `cli/test/fixtures/specs/icon/icon.spec.yaml`, `specs/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 

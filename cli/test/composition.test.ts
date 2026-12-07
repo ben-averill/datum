@@ -58,7 +58,7 @@ test('a passed prop must be one the child declares', () => {
   edit(dir, BUTTON, '      name: "{icon-leading}"\n', '      name: "{icon-leading}"\n      tone: muted\n');
   const issue = only(dir);
   assert.equal(issue.field, 'anatomy.icon-leading.props.tone');
-  assert.match(issue.expected, /a prop of icon \(name, size\)/);
+  assert.match(issue.expected, /a prop of icon \(name, label, size\)/);
 });
 
 test('a literal must fit the child prop', () => {

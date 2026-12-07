@@ -5,7 +5,7 @@
   "description": "Schema for specs/<name>/<name>.spec.yaml, the source of truth for one component. Token bindings are layered: base, then variants, then sizes, then states, each layer overriding only what changes. Version 1.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "name", "title", "description", "status", "anatomy", "tokens"],
+  "required": ["schema", "name", "title", "description", "status", "anatomy", "tokens", "behavior", "accessibility"],
   "properties": {
     "schema": { "const": 1, "description": "Version of this schema the spec is written against." },
     "name": { "$ref": "#/$defs/name", "description": "The component name, matching its folder and file name (button for specs/button/button.spec.yaml)." },
@@ -32,6 +32,8 @@
       "items": { "$ref": "#/$defs/state" }
     },
     "tokens": { "$ref": "#/$defs/tokens" },
+    "behavior": { "$ref": "#/$defs/behavior" },
+    "accessibility": { "$ref": "#/$defs/accessibility" },
     "usage": {
       "type": "object",
       "additionalProperties": false,
@@ -43,6 +45,108 @@
     }
   },
   "$defs": {
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pattern"],
+      "description": "What the component does, in platform-neutral terms. Generators map the pattern to a headless primitive on each platform (for React, the choice recorded in M4).",
+      "properties": {
+        "pattern": {
+          "enum": ["none", "button", "link", "checkbox", "switch", "radio-group", "toggle-button", "tabs", "dialog", "disclosure", "menu", "listbox", "combobox", "tooltip", "slider"],
+          "description": "The WAI-ARIA Authoring Practices pattern the component follows, or none for a component with no interaction of its own."
+        },
+        "events": {
+          "type": "object",
+          "description": "What the component reports to its user, such as press. Each platform names the handler its own way (onPress in React).",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "$ref": "#/$defs/event" }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "blocked-by": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/state" },
+          "description": "States during which the event never fires, such as disabled and loading."
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role"],
+      "description": "How the component reaches assistive technology and the keyboard. Every rule here is one the generated tests verify.",
+      "properties": {
+        "role": {
+          "enum": ["none", "button", "link", "img", "checkbox", "switch", "radio", "radiogroup", "tab", "tablist", "tabpanel", "dialog", "menu", "menuitem", "listbox", "option", "combobox", "tooltip", "slider", "progressbar", "status", "group", "heading"],
+          "description": "The ARIA role of the root part. none means the component adds no semantics of its own."
+        },
+        "name": {
+          "$ref": "#/$defs/name",
+          "description": "The string prop that gives the accessible name, such as label. When that prop is optional and unset, the component is decorative and hidden from assistive technology."
+        },
+        "keyboard": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/keyRule" },
+          "description": "Keys and the event each fires while the component has focus."
+        },
+        "focus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tab-stop"],
+          "properties": {
+            "tab-stop": {
+              "type": "boolean",
+              "description": "True when Tab reaches the component. It then needs the focus-visible state, with a focus ring bound."
+            },
+            "disabled": {
+              "enum": ["focusable", "skipped"],
+              "description": "Whether a disabled component stays in the tab order (focusable, announced as disabled) or leaves it (skipped)."
+            }
+          }
+        },
+        "states": {
+          "type": "object",
+          "description": "The ARIA attribute that announces each state a prop turns on, such as disabled: aria-disabled.",
+          "propertyNames": { "$ref": "#/$defs/state" },
+          "additionalProperties": {
+            "enum": ["aria-disabled", "aria-busy", "aria-pressed", "aria-checked", "aria-selected", "aria-expanded", "aria-invalid"]
+          }
+        },
+        "contrast": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Minimum contrast between each part's foreground and the background behind it, in every combination except disabled. WCAG 2.2 AA (4.5 and 3) applies when this is left out.",
+          "properties": {
+            "text": { "type": "number", "minimum": 4.5, "description": "For text, at least 4.5." },
+            "non-text": { "type": "number", "minimum": 3, "description": "For icons, borders, and focus rings, at least 3." }
+          }
+        }
+      }
+    },
+    "keyRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keys", "fires"],
+      "properties": {
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["Enter", "Space", "Escape", "Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"]
+          }
+        },
+        "fires": { "$ref": "#/$defs/name", "description": "The event the keys fire, declared in behavior.events." }
+      }
+    },
     "name": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
