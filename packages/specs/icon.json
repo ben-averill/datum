@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "component": "icon",
+  "precedence": [
+    "hover",
+    "pressed",
+    "focus-visible",
+    "loading",
+    "disabled"
+  ],
+  "dimensions": [
+    {
+      "prop": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    {
+      "prop": "tone",
+      "values": [
+        "inherit",
+        "default",
+        "muted"
+      ]
+    }
+  ],
+  "states": [
+    "rest"
+  ],
+  "rows": [
+    {
+      "props": {
+        "size": "sm",
+        "tone": "inherit"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "sm",
+        "tone": "default"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.icon.default",
+              "from": "variants.tone.default"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "sm",
+        "tone": "muted"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.icon.muted",
+              "from": "variants.tone.muted"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "md",
+        "tone": "inherit"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.md",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "md",
+        "tone": "default"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.icon.default",
+              "from": "variants.tone.default"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "md",
+        "tone": "muted"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.icon.muted",
+              "from": "variants.tone.muted"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "lg",
+        "tone": "inherit"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.lg",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "lg",
+        "tone": "default"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.icon.default",
+              "from": "variants.tone.default"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "lg",
+        "tone": "muted"
+      },
+      "state": "rest",
+      "parts": {
+        "glyph": {
+          "bindings": {
+            "size": {
+              "token": "icon.size.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.icon.muted",
+              "from": "variants.tone.muted"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

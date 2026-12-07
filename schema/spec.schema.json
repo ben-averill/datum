@@ -180,7 +180,7 @@
       "additionalProperties": false,
       "required": ["type", "description"],
       "properties": {
-        "type": { "enum": ["enum", "boolean", "string", "number"] },
+        "type": { "enum": ["enum", "boolean", "string", "number", "icon"], "description": "icon: the name of a glyph in icons/icons.yaml." },
         "description": { "type": "string", "minLength": 1 },
         "values": {
           "type": "array",
@@ -189,7 +189,7 @@
           "items": { "$ref": "#/$defs/name" },
           "description": "The allowed values of an enum prop."
         },
-        "default": { "description": "The value when the prop is not set. null means unset, for an optional enum, string, or number prop such as an icon name. Required unless the prop is required." },
+        "default": { "description": "The value when the prop is not set. null means unset, for an optional enum, string, number, or icon prop. Required unless the prop is required." },
         "required": { "type": "boolean", "description": "True when every use must set this prop (and it then has no default)." },
         "state": { "$ref": "#/$defs/state", "description": "For a boolean prop: the state it turns on, such as disabled." }
       },
@@ -211,6 +211,10 @@
         {
           "if": { "properties": { "type": { "const": "number" } } },
           "then": { "properties": { "default": { "type": ["number", "null"] } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "icon" } } },
+          "then": { "properties": { "default": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "a glyph name, or null" } } }
         },
         {
           "if": { "properties": { "required": { "const": true } }, "required": ["required"] },

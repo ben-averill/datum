@@ -13,7 +13,7 @@ anatomy:
 
 props:
   name:
-    type: string
+    type: icon
     description: Which symbol to draw.
     required: true
   label:

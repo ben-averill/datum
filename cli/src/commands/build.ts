@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateTokens } from '../stages/validate-tokens.ts';
 import { buildTokens, checkOutputs, writeOutputs } from '../stages/build-tokens.ts';
-import { validateIcons } from '../stages/validate-icons.ts';
+import { glyphsOf, validateIcons } from '../stages/validate-icons.ts';
 import { buildIcons, checkIcons, writeIcons } from '../stages/build-icons.ts';
 import { tokensFor, validateSpecs } from '../stages/validate-specs.ts';
 import { buildSpecTables, checkSpecTables, writeSpecTables } from '../stages/expand-specs.ts';
@@ -27,7 +27,7 @@ export async function runBuild(root: string, opts: { json: boolean; check?: bool
   const tokens = await validateTokens(root);
   const icons = validateIcons(root);
   const specsPresent = existsSync(join(root, SPECS_DIR));
-  const specs = specsPresent ? validateSpecs(root, tokensFor(root, tokens)) : undefined;
+  const specs = specsPresent ? validateSpecs(root, tokensFor(root, tokens), glyphsOf(icons)) : undefined;
   const issues = [...tokens.issues, ...icons.issues, ...(specs?.issues ?? [])];
   const packages: Package[] = [];
 

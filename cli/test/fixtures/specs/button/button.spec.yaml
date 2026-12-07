@@ -44,11 +44,11 @@ props:
     description: The text naming the action.
     required: true
   icon-leading:
-    type: string
+    type: icon
     description: The name of an icon to show before the label.
     default: null
   icon-trailing:
-    type: string
+    type: icon
     description: The name of an icon to show after the label.
     default: null
   disabled:

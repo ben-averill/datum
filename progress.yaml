@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m3-icon-spec
+next: m3-button-spec
 
 blockers: []
 
@@ -346,14 +346,17 @@ milestones:
         notes: lib/expand.ts resolves every combination of the props the layers depend on, in rest and each state; ds build writes packages/specs/<name>.json. Contrast is checked on every row and permutation (disabled exempt) against accessibility.contrast. Stacked on PR 26 (m3/errors).
       - id: m3-icon-spec
         title: Icon spec
-        notes: category media (ADR 009). Glyph names come from icons/icons.yaml; the Icon reads each glyph's mirror flag rather than taking a prop. Decide how the spec marks its name prop as a glyph name, so ds validate can check literal names passed to Icon against the icon set.
-        status: todo
+        notes: specs/icon/icon.spec.yaml, category media (ADR 009). Glyph names are a fifth prop type, icon (ADR 010, Proposed), checked against icons/icons.yaml wherever a spec writes one out (cli/src/lib/glyphs.ts). A tone prop (inherit, default, muted) binds color.icon.* for an icon on its own surface; inherit binds nothing, so inside Button the icon follows the container's foreground.
+        status: done
+        completed: 2026-12-07
+        by: claude-code
       - id: m3-button-spec
         title: Button spec
+        notes: Start from the sample in cli/test/fixtures/specs/button. icon-leading and icon-trailing are icon props (ADR 010) passed to Icon as name, with size; leave Icon's tone unset so it inherits the container foreground. Binding control.* from Button is the first real use of the provisional shared tier.
         status: todo
       - id: m3-adrs
         title: ADRs for layered overrides and props across boundaries
-        notes: Include the accepted spec format decisions in docs/proposals/m3-spec-schema.md (placeholders, fixed states and precedence, the closed property list), plus what m3-errors enforces (one variant prop per part property, placeholders only on enum props with a value, bindable tiers derived from the resolver layers), and the brief's layered-spec and resolved-table rationale with what m3-expand decided (single-state rows merged by precedence, foreground inherited from the root, disabled rows exempt from contrast).
+        notes: Include the accepted spec format decisions in docs/proposals/m3-spec-schema.md (placeholders, fixed states and precedence, the closed property list), plus what m3-errors enforces (one variant prop per part property, placeholders only on enum props with a value, bindable tiers derived from the resolver layers), and the brief's layered-spec and resolved-table rationale with what m3-expand decided (single-state rows merged by precedence, foreground inherited from the root, disabled rows exempt from contrast). ADR 010 (icon prop type) already covers glyph names.
         status: todo
       - id: m3-review
         title: Owner review of milestone 3
@@ -986,3 +989,23 @@ sessions:
       validateSpecs now takes the resolved tokens with their values (SpecTokens). 155 tests (11 new),
       typecheck, validate, and build --check pass. Next is m3-icon-spec.
     files: [cli/src/lib/expand.ts, cli/src/lib/spec-contrast.ts, cli/src/lib/tokens/contrast.ts, cli/src/stages/expand-specs.ts, cli/src/stages/validate-specs.ts, cli/src/stages/registry.ts, cli/src/commands/build.ts, cli/test/expand.test.ts, packages/specs/GENERATED.md, specs/AGENTS.md, AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-icon-spec]
+    summary: >-
+      Added the first real component spec, specs/icon/icon.spec.yaml (category media): a glyph part sized
+      by icon.size.{size}, a required name, an optional label that makes a standalone icon an img and
+      leaves it decorative when unset, and a tone prop (inherit, default, muted) whose variants bind
+      color.icon.default and color.icon.muted. inherit binds nothing, so inside Button the icon follows the
+      container's foreground. It expands to 9 rows (3 sizes by 3 tones). To let ds validate check glyph
+      names, props gain a fifth type, icon (ADR 010, Proposed): its value is a name in icons/icons.yaml.
+      cli/src/lib/glyphs.ts checks every name a spec writes out (an icon prop's default, or a literal passed
+      to a child's icon prop), suggesting ds icon add for a Lucide glyph missing from the set and the
+      closest set glyphs otherwise; forwarding with {prop} needs an icon prop, so the existing same-type
+      rule carries the check down. validateSpecs takes the glyph names as a third input from validate and
+      build, and pipeline.yaml gains the validate-icons to validate-specs edge. The fixtures' name and
+      icon-leading/icon-trailing props are now icon props. Storybook's Components overview lists Icon under
+      Media (and says "1 category"). 160 tests (5 new), typecheck, validate, build --check, and the
+      Storybook typecheck pass. Next is m3-button-spec.
+    files: [specs/icon/icon.spec.yaml, packages/specs/icon.json, schema/spec.schema.json, cli/src/lib/glyphs.ts, cli/src/lib/specs.ts, cli/src/lib/composition.ts, cli/src/stages/validate-specs.ts, cli/src/stages/validate-icons.ts, cli/src/commands/validate.ts, cli/src/commands/build.ts, cli/test/glyphs.test.ts, cli/test/expand.test.ts, cli/test/composition.test.ts, cli/test/fixtures/specs/icon/icon.spec.yaml, cli/test/fixtures/specs/button/button.spec.yaml, storybook/blocks/components.tsx, docs/decisions/010-glyph-names-are-an-icon-prop-type.md, specs/AGENTS.md, pipeline.yaml, progress.yaml]
