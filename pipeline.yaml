@@ -66,7 +66,7 @@ stages:
   - id: validate-specs
     kind: validator
     title: Validate specs
-    description: Every specs/<name>/<name>.spec.yaml against schema/spec.schema.json (anatomy, props, states, and layered token bindings), with the name matching its folder, composition across specs (component parts get props and no bindings), each accessibility and behavior contract (names, keys and events, focus treatment, announced states), and cross-references (layer keys name props, values, and listed states; bindings name anatomy parts and enum placeholders with a value; each filled-in token path is an existing semantic or shared-tier token of the property's type; no two variant props set one part property; beta and stable specs carry usage guidance).
+    description: Every specs/<name>/<name>.spec.yaml against schema/spec.schema.json (anatomy, props, states, and layered token bindings), with the name matching its folder, composition across specs (component parts get props and no bindings), each accessibility and behavior contract (names, keys and events, focus treatment, announced states), and cross-references (layer keys name props, values, and listed states; bindings name anatomy parts and enum placeholders with a value; each filled-in token path is an existing semantic or shared-tier token of the property's type; no two variant props set one part property; beta and stable specs carry usage guidance), then contrast on each spec's resolved table, in every combination and permutation except disabled rows, at the minimums the spec declares.
     milestone: m3
     status: implemented
     command: ds validate
@@ -97,6 +97,13 @@ stages:
     title: Build tokens
     description: Writes packages/tokens/ from the validated source. CSS (layered, light-dark(), axis-dependent tokens re-declared, rem except tokens marked px), TypeScript (cssVar and every permutation resolved), the Figma variable payload (a collection per resolver layer, aliases kept, text styles bound to variables), Swift (one resolved value set per permutation, typechecked in CI), and the token explorer data. ds build --check fails on drift.
     milestone: m2
+    status: implemented
+    command: ds build
+  - id: expand-specs
+    kind: generator
+    title: Expand specs
+    description: Writes packages/specs/, each valid spec's resolved table. One row per combination of the props its token layers depend on, in rest and each state, with every part property resolved to a token and the layer that set it, and the root's foreground filled into the parts inside it. ds build --check fails on drift.
+    milestone: m3
     status: implemented
     command: ds build
   - id: build-icons
@@ -163,6 +170,13 @@ stages:
     milestone: m2
     status: implemented
     paths: [packages/tokens/]
+  - id: out-specs
+    kind: output
+    title: Resolved spec tables
+    description: Committed, with GENERATED.md. <name>.json per spec, read by Figma generation, docs, and the manifest.
+    milestone: m3
+    status: implemented
+    paths: [packages/specs/]
   - id: out-icons
     kind: output
     title: Icon package
@@ -232,11 +246,14 @@ edges:
   - { from: out-react, to: build-storybook }
   - { from: out-stories, to: build-storybook }
   - { from: build-tokens, to: figma-sync }
-  - { from: validate-specs, to: figma-sync }
+  - { from: validate-specs, to: expand-specs }
+  - { from: validate-tokens, to: expand-specs }
+  - { from: expand-specs, to: out-specs }
+  - { from: out-specs, to: figma-sync }
   - { from: figma-sync, to: out-figma }
-  - { from: validate-specs, to: generate-docs }
+  - { from: out-specs, to: generate-docs }
   - { from: src-adrs, to: generate-docs }
   - { from: generate-docs, to: build-storybook }
-  - { from: validate-specs, to: generate-manifest }
+  - { from: out-specs, to: generate-manifest }
   - { from: build-tokens, to: generate-manifest }
   - { from: generate-manifest, to: out-manifest }

@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 7 of 12 tasks done (58%)
-- **Next task:** `m3-expand` Expansion into a fully resolved combination table
+- **Milestone:** M3 Spec schema, 8 of 12 tasks done (67%)
+- **Next task:** `m3-icon-spec` Icon spec
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 53% |
+| Build | in progress | 54% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,7 +71,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 7 of 12)
+### M3 Spec schema (in progress, 8 of 12)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
@@ -80,7 +80,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m3-category` Category metadata driving Storybook navigation (2026-12-07, claude-code)
 - [x] `m3-icon-set` Icon set in Foundations, Icon in a Media category (2026-12-07, claude-code)
 - [x] `m3-errors` Validation with agent-actionable errors (2026-12-07, claude-code)
-- [ ] `m3-expand` Expansion into a fully resolved combination table
+- [x] `m3-expand` Expansion into a fully resolved combination table (2026-12-07, claude-code)
 - [ ] `m3-icon-spec` Icon spec
 - [ ] `m3-button-spec` Button spec
 - [ ] `m3-adrs` ADRs for layered overrides and props across boundaries
@@ -130,6 +130,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Added expansion into a fully resolved table, stacked on the m3-errors branch (PR 26 was waiting on a stuck CI queue). cli/src/lib/expand.ts turns each spec that passes validation into rows: one per combination of the props its token layers depend on (enum props that key a variant or fill a placeholder, size when sizes are bound, boolean styling props), in rest and each listed state. Each part property resolves to a token with the layer that set it; parts inside the root take its foreground, marked inherited; component parts get their props with the row's values. Rows hold one state each, and the table carries the precedence for merging states that apply together. The sample Button expands to 36 rows, as the proposal predicted. cli/src/lib/spec-contrast.ts checks contrast on every row in every brand, theme, and density at the spec's accessibility.contrast minimums (text parts at the text minimum, child components and sized parts at non-text), skipping disabled rows as WCAG allows, and reports each failing token pair once with the rows and axes. A new expand-specs stage in ds build writes the committed packages/specs/ (GENERATED.md plus <name>.json per spec; none yet in the repo), checked for drift in CI; pipeline.yaml routes Figma sync, docs, and the manifest through it. validateSpecs now takes the resolved tokens with their values (SpecTokens). 155 tests (11 new), typecheck, validate, and build --check pass. Next is m3-icon-spec.
+
+- Tasks: `m3-expand`
+- Files: `cli/src/lib/expand.ts`, `cli/src/lib/spec-contrast.ts`, `cli/src/lib/tokens/contrast.ts`, `cli/src/stages/expand-specs.ts`, `cli/src/stages/validate-specs.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/build.ts`, `cli/test/expand.test.ts`, `packages/specs/GENERATED.md`, `specs/AGENTS.md`, `AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 
