@@ -41,6 +41,13 @@ jobs:
       - name: packages/tokens/ matches the token source
         run: npm run ds -- build --check
 
+      # The runner image ships Swift. The output has no imports, so it typechecks on Linux.
+      - name: Swift tokens typecheck
+        run: |
+          swiftc --version
+          swiftc -typecheck packages/tokens/swift/DatumTokens.swift
+          swiftc -typecheck cli/test/fixtures/outputs/expected.swift
+
       - name: Typecheck
         run: npm run typecheck
 

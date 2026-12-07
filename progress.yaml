@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-native
+next: m2-explorer
 
 blockers: []
 
@@ -245,7 +245,10 @@ milestones:
         notes: Payload only; milestone 6 pushes it. Figma binds line height in px, so a typography lineHeight that references a ratio token binds to its px twin (line-height to leading). font.family.sans resolves to "Segoe UI" in Figma, the first named family of the placeholder stack.
       - id: m2-native
         title: One native output format (Swift)
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: Written by the CLI rather than Style Dictionary's Swift formats, so it matches the resolver permutations. CI runs swiftc -typecheck (stricter than the -parse the proposal named) on the output and the fixture snapshot; there is no local Swift toolchain, so CI is the only compile check.
       - id: m2-explorer
         title: Token explorer in Storybook
         status: todo
@@ -674,3 +677,17 @@ sessions:
       type.md.leading), and the build fails without one. The shared fixture now covers that case. 5 tests
       added (62 in total). Nothing talks to Figma yet; milestone 6 pushes the payload. Next is m2-native.
     files: [cli/src/lib/tokens/figma.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/figma.test.ts, cli/test/css.test.ts, cli/test/ts.test.ts, cli/test/fixtures/outputs/, packages/tokens/, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-native]
+    summary: >-
+      Added the Swift output, packages/tokens/swift/DatumTokens.swift (cli/src/lib/tokens/swift.ts), the
+      native format the brief asks for. DatumTokens has one property per token in lower camel case
+      (color.action.primary.background becomes colorActionPrimaryBackground), one resolved value set per
+      permutation, and DatumTokens.resolve(brand:theme:density:) with the resolver defaults. Values are
+      points, sRGB colors (DatumColor), font stacks, and DatumTypography with a ratio line height and a
+      lineHeightPoints helper. It has no imports, so it typechecks on Linux; a SwiftUI Color accessor is
+      added where SwiftUI exists. Two paths with one Swift name fail the build. CI runs swiftc -typecheck on
+      the output and the fixture snapshot. 4 tests added (66 in total). Next is m2-explorer.
+    files: [cli/src/lib/tokens/swift.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/swift.test.ts, cli/test/fixtures/outputs/expected.swift, packages/tokens/, .github/workflows/ci.yml, pipeline.yaml, progress.yaml]

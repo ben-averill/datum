@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 11 of 15 tasks done (73%)
-- **Next task:** `m2-native` One native output format (Swift)
+- **Milestone:** M2 Token pipeline, 12 of 15 tasks done (80%)
+- **Next task:** `m2-explorer` Token explorer in Storybook
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 37% |
+| Build | in progress | 38% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,7 +49,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 11 of 15)
+### M2 Token pipeline (in progress, 12 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -62,7 +62,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration (2026-12-06, claude-code)
 - [x] `m2-ts` TypeScript token output (2026-12-06, claude-code)
 - [x] `m2-figma-vars` Figma variable payload (2026-12-06, claude-code)
-- [ ] `m2-native` One native output format (Swift)
+- [x] `m2-native` One native output format (Swift) (2026-12-06, claude-code)
 - [ ] `m2-explorer` Token explorer in Storybook
 - [ ] `m2-adrs` ADRs for the axis model, hypertokens, and the fixed type scale
 - [ ] `m2-review` Owner review of milestone 2 (assigned to Ben Averill)
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Added the Swift output, packages/tokens/swift/DatumTokens.swift (cli/src/lib/tokens/swift.ts), the native format the brief asks for. DatumTokens has one property per token in lower camel case (color.action.primary.background becomes colorActionPrimaryBackground), one resolved value set per permutation, and DatumTokens.resolve(brand:theme:density:) with the resolver defaults. Values are points, sRGB colors (DatumColor), font stacks, and DatumTypography with a ratio line height and a lineHeightPoints helper. It has no imports, so it typechecks on Linux; a SwiftUI Color accessor is added where SwiftUI exists. Two paths with one Swift name fail the build. CI runs swiftc -typecheck on the output and the fixture snapshot. 4 tests added (66 in total). Next is m2-explorer.
+
+- Tasks: `m2-native`
+- Files: `cli/src/lib/tokens/swift.ts`, `cli/src/stages/build-tokens.ts`, `cli/src/commands/build.ts`, `cli/test/swift.test.ts`, `cli/test/fixtures/outputs/expected.swift`, `packages/tokens/`, `.github/workflows/ci.yml`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 
