@@ -127,6 +127,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-06, claude-code, M2
 
+The focus ring offset is now px, as the owner asked in review. A new px primitive group dimension.offset (offset.2 is 2px) backs it, and the px marker moved from focus.ring.width to the focus.ring group, so width and offset are both px. Next is still m2-ts.
+
+- Tasks: `m2-css`
+- Files: `tokens/primitives/dimension.json`, `tokens/semantic/base.json`, `packages/tokens/`, `tokens/AGENTS.md`, `progress.yaml`
+
+### 2026-12-06, claude-code, M2
+
 Applied the owner's rem policy to the CSS output. Dimensions are written in rem by default (type, line heights, letter spacing, spacing, control and icon sizes, later breakpoints); a group or token marked $extensions org.datum.css { unit px } stays px. dimension.border, dimension.radius, border.width, and focus.ring.width are marked, so borders, focus rings, and radius are px; the focus ring offset stays rem as spacing. New check cli/src/lib/tokens/units.ts: the marker's shape, dimension tokens only, the same marker in every context, and a px token may only reference px tokens. These checks now run after naming, collisions, and axes pass. 1 test added (54 in total). Next is still m2-ts.
 
 - Tasks: `m2-css`

@@ -18,16 +18,16 @@
   "focus": {
     "ring": {
       "$type": "dimension",
-      "width": {
-        "$value": "{dimension.border.thick}",
-        "$extensions": {
-          "org.datum.css": {
-            "unit": "px"
-          }
+      "$extensions": {
+        "org.datum.css": {
+          "unit": "px"
         }
       },
+      "width": {
+        "$value": "{dimension.border.thick}"
+      },
       "offset": {
-        "$value": "{dimension.size.2}"
+        "$value": "{dimension.offset.2}"
       }
     }
   },

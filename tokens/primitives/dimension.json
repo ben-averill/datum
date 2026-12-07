@@ -142,6 +142,20 @@
           "unit": "px"
         }
       }
+    },
+    "offset": {
+      "2": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "$type": "dimension",
+      "$extensions": {
+        "org.datum.css": {
+          "unit": "px"
+        }
+      }
     }
   }
 }

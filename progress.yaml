@@ -230,7 +230,7 @@ milestones:
         status: done
         completed: 2026-12-06
         by: claude-code
-        notes: Rem policy set by the owner in review. Rem for font sizes, line heights, letter spacing, spacing, control sizes, icon sizes, and breakpoints. Px for border, focus ring, and outline widths, hairlines, shadows, and radius, marked with org.datum.css { unit px }. Record it and the transitive re-declaration rule in the m2-adrs ADRs. build-tokens and out-tokens are now implemented stages, and CI runs ds build --check (the wrap-up task planned both).
+        notes: Rem policy set by the owner in review. Rem for font sizes, line heights, letter spacing, spacing, control sizes, icon sizes, and breakpoints. Px for border, focus ring, and outline widths, the focus ring offset, hairlines, shadows, and radius, marked with org.datum.css { unit px }. Record it and the transitive re-declaration rule in the m2-adrs ADRs. build-tokens and out-tokens are now implemented stages, and CI runs ds build --check (the wrap-up task planned both).
       - id: m2-ts
         title: TypeScript token output
         status: todo
@@ -631,3 +631,12 @@ sessions:
       marker in every context, and a px token may only reference px tokens. These checks now run after
       naming, collisions, and axes pass. 1 test added (54 in total). Next is still m2-ts.
     files: [cli/src/lib/tokens/units.ts, cli/src/lib/tokens/axes.ts, cli/src/lib/tokens/css.ts, cli/src/stages/validate-tokens.ts, cli/test/css.test.ts, cli/test/fixtures/css/, tokens/primitives/dimension.json, tokens/semantic/base.json, packages/tokens/, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-css]
+    summary: >-
+      The focus ring offset is now px, as the owner asked in review. A new px primitive group
+      dimension.offset (offset.2 is 2px) backs it, and the px marker moved from focus.ring.width to the
+      focus.ring group, so width and offset are both px. Next is still m2-ts.
+    files: [tokens/primitives/dimension.json, tokens/semantic/base.json, packages/tokens/, tokens/AGENTS.md, progress.yaml]

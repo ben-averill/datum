@@ -58,6 +58,7 @@
     --dimension-radius-full: 999px;
     --dimension-border-thin: 1px;
     --dimension-border-thick: 2px;
+    --dimension-offset-2: 2px;
     --font-size-100: 0.75rem;
     --font-size-200: 0.875rem;
     --font-size-300: 1rem;
@@ -96,7 +97,7 @@
     --border-width-default: var(--dimension-border-thin);
     --border-width-strong: var(--dimension-border-thick);
     --focus-ring-width: var(--dimension-border-thick);
-    --focus-ring-offset: var(--dimension-size-2);
+    --focus-ring-offset: var(--dimension-offset-2);
   }
 
   /* brand: a (default) */
