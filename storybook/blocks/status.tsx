@@ -95,7 +95,7 @@ export function StartHere() {
   const { current, next } = data;
   const m = current.milestone;
   return (
-    <div className="ds-status">
+    <div className="sb-unstyled ds-status">
       <div className="ds-grid">
         <div className="ds-card">
           <p className="ds-kicker">Phase</p>
@@ -166,7 +166,7 @@ function SinceLastVisit() {
 
 export function ProjectStatus() {
   return (
-    <div className="ds-status">
+    <div className="sb-unstyled ds-status">
       <SinceLastVisit />
 
       <h2>Phases</h2>

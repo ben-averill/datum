@@ -7,7 +7,6 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { ExplorerData, ExplorerToken, Tier } from '../../cli/src/lib/tokens/explorer-types.ts';
 import raw from '../../packages/tokens/explorer.json';
-import '../../packages/tokens/css/datum.css';
 import './status.css';
 import './tokens.css';
 

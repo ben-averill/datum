@@ -589,6 +589,501 @@
       ]
     },
     {
+      "path": "palette.green.50",
+      "cssVar": "--palette-green-50",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0240 150.00)",
+          "hex": "#eafaed",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.100",
+      "cssVar": "--palette-green-100",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0480 150.00)",
+          "hex": "#d2f2d7",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.200",
+      "cssVar": "--palette-green-200",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0880 150.00)",
+          "hex": "#abe5b6",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.300",
+      "cssVar": "--palette-green-300",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8000 0.1200 150.00)",
+          "hex": "#83d494",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.400",
+      "cssVar": "--palette-green-400",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.1440 150.00)",
+          "hex": "#51b76d",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.500",
+      "cssVar": "--palette-green-500",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.1600 150.00)",
+          "hex": "#1a9d4b",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.600",
+      "cssVar": "--palette-green-600",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1432 150.00)",
+          "hex": "#007f38",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.700",
+      "cssVar": "--palette-green-700",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1211 150.00)",
+          "hex": "#00642b",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.800",
+      "cssVar": "--palette-green-800",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.0936 150.00)",
+          "hex": "#00451b",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.900",
+      "cssVar": "--palette-green-900",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.2400 0.0661 150.00)",
+          "hex": "#00270d",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.green.950",
+      "cssVar": "--palette-green-950",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.1700 0.0468 150.00)",
+          "hex": "#001505",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.50",
+      "cssVar": "--palette-red-50",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0147 27.00)",
+          "hex": "#fff2f0",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.100",
+      "cssVar": "--palette-red-100",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0354 27.00)",
+          "hex": "#ffe0db",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.200",
+      "cssVar": "--palette-red-200",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0695 27.00)",
+          "hex": "#ffc3bc",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.300",
+      "cssVar": "--palette-red-300",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8000 0.1144 27.00)",
+          "hex": "#ffa196",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.400",
+      "cssVar": "--palette-red-400",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.1800 27.00)",
+          "hex": "#fa695e",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.500",
+      "cssVar": "--palette-red-500",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.2000 27.00)",
+          "hex": "#e2403a",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.600",
+      "cssVar": "--palette-red-600",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.2000 27.00)",
+          "hex": "#c2181d",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.700",
+      "cssVar": "--palette-red-700",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1793 27.00)",
+          "hex": "#9e000e",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.800",
+      "cssVar": "--palette-red-800",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.1385 27.00)",
+          "hex": "#6f0007",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.900",
+      "cssVar": "--palette-red-900",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.2400 0.0978 27.00)",
+          "hex": "#430002",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.red.950",
+      "cssVar": "--palette-red-950",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.1700 0.0693 27.00)",
+          "hex": "#260001",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.50",
+      "cssVar": "--palette-amber-50",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0240 75.00)",
+          "hex": "#fff3e4",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.100",
+      "cssVar": "--palette-amber-100",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0480 75.00)",
+          "hex": "#fbe4c5",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.200",
+      "cssVar": "--palette-amber-200",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0880 75.00)",
+          "hex": "#f7cd93",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.300",
+      "cssVar": "--palette-amber-300",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8000 0.1200 75.00)",
+          "hex": "#ebb25f",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.400",
+      "cssVar": "--palette-amber-400",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.1440 75.00)",
+          "hex": "#d28f12",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.500",
+      "cssVar": "--palette-amber-500",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.1286 75.00)",
+          "hex": "#af7600",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.600",
+      "cssVar": "--palette-amber-600",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1097 75.00)",
+          "hex": "#8d5e00",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.700",
+      "cssVar": "--palette-amber-700",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.0928 75.00)",
+          "hex": "#704a00",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.800",
+      "cssVar": "--palette-amber-800",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.0717 75.00)",
+          "hex": "#4d3200",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.900",
+      "cssVar": "--palette-amber-900",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.2400 0.0506 75.00)",
+          "hex": "#2d1b00",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.amber.950",
+      "cssVar": "--palette-amber-950",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.1700 0.0359 75.00)",
+          "hex": "#180d00",
+          "chain": []
+        }
+      ]
+    },
+    {
       "path": "palette.white",
       "cssVar": "--palette-white",
       "type": "color",
@@ -3453,6 +3948,360 @@
           "hex": "#656970",
           "chain": [
             "palette.neutral.600"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.text.success",
+      "cssVar": "--color-text-success",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1211 150.00)",
+          "hex": "#00642b",
+          "chain": [
+            "palette.green.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1211 150.00)",
+          "hex": "#00642b",
+          "chain": [
+            "palette.green.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1200 150.00)",
+          "hex": "#83d494",
+          "chain": [
+            "palette.green.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1200 150.00)",
+          "hex": "#83d494",
+          "chain": [
+            "palette.green.300"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1211 150.00)",
+          "hex": "#00642b",
+          "chain": [
+            "palette.green.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1211 150.00)",
+          "hex": "#00642b",
+          "chain": [
+            "palette.green.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1200 150.00)",
+          "hex": "#83d494",
+          "chain": [
+            "palette.green.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1200 150.00)",
+          "hex": "#83d494",
+          "chain": [
+            "palette.green.300"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5,
+          "ratio": [
+            7.34,
+            7.34,
+            10.71,
+            10.71,
+            7.34,
+            7.34,
+            10.71,
+            10.71
+          ],
+          "apca": [
+            84.9,
+            84.9,
+            -69.4,
+            -69.4,
+            84.9,
+            84.9,
+            -69.4,
+            -69.4
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5,
+          "ratio": [
+            6.73,
+            6.73,
+            9.21,
+            9.21,
+            6.73,
+            6.73,
+            9.21,
+            9.21
+          ],
+          "apca": [
+            78.9,
+            78.9,
+            -67.8,
+            -67.8,
+            78.9,
+            78.9,
+            -67.8,
+            -67.8
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.text.danger",
+      "cssVar": "--color-text-danger",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1793 27.00)",
+          "hex": "#9e000e",
+          "chain": [
+            "palette.red.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1793 27.00)",
+          "hex": "#9e000e",
+          "chain": [
+            "palette.red.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1144 27.00)",
+          "hex": "#ffa196",
+          "chain": [
+            "palette.red.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1144 27.00)",
+          "hex": "#ffa196",
+          "chain": [
+            "palette.red.300"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1793 27.00)",
+          "hex": "#9e000e",
+          "chain": [
+            "palette.red.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1793 27.00)",
+          "hex": "#9e000e",
+          "chain": [
+            "palette.red.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1144 27.00)",
+          "hex": "#ffa196",
+          "chain": [
+            "palette.red.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1144 27.00)",
+          "hex": "#ffa196",
+          "chain": [
+            "palette.red.300"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5,
+          "ratio": [
+            8.53,
+            8.53,
+            9.79,
+            9.79,
+            8.53,
+            8.53,
+            9.79,
+            9.79
+          ],
+          "apca": [
+            86.8,
+            86.8,
+            -64.7,
+            -64.7,
+            86.8,
+            86.8,
+            -64.7,
+            -64.7
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5,
+          "ratio": [
+            7.82,
+            7.82,
+            8.42,
+            8.42,
+            7.82,
+            7.82,
+            8.42,
+            8.42
+          ],
+          "apca": [
+            80.8,
+            80.8,
+            -63.1,
+            -63.1,
+            80.8,
+            80.8,
+            -63.1,
+            -63.1
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.text.warning",
+      "cssVar": "--color-text-warning",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.0928 75.00)",
+          "hex": "#704a00",
+          "chain": [
+            "palette.amber.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.0928 75.00)",
+          "hex": "#704a00",
+          "chain": [
+            "palette.amber.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1200 75.00)",
+          "hex": "#ebb25f",
+          "chain": [
+            "palette.amber.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1200 75.00)",
+          "hex": "#ebb25f",
+          "chain": [
+            "palette.amber.300"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.0928 75.00)",
+          "hex": "#704a00",
+          "chain": [
+            "palette.amber.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.0928 75.00)",
+          "hex": "#704a00",
+          "chain": [
+            "palette.amber.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1200 75.00)",
+          "hex": "#ebb25f",
+          "chain": [
+            "palette.amber.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1200 75.00)",
+          "hex": "#ebb25f",
+          "chain": [
+            "palette.amber.300"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5,
+          "ratio": [
+            7.9,
+            7.9,
+            10.08,
+            10.08,
+            7.9,
+            7.9,
+            10.08,
+            10.08
+          ],
+          "apca": [
+            87.1,
+            87.1,
+            -66.2,
+            -66.2,
+            87.1,
+            87.1,
+            -66.2,
+            -66.2
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5,
+          "ratio": [
+            7.24,
+            7.24,
+            8.67,
+            8.67,
+            7.24,
+            7.24,
+            8.67,
+            8.67
+          ],
+          "apca": [
+            81.1,
+            81.1,
+            -64.5,
+            -64.5,
+            81.1,
+            81.1,
+            -64.5,
+            -64.5
           ]
         }
       ]

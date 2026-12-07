@@ -110,6 +110,72 @@ public struct DatumTokens: Equatable, Sendable {
     public let paletteNeutral900: DatumColor
     /// palette.neutral.950
     public let paletteNeutral950: DatumColor
+    /// palette.green.50
+    public let paletteGreen50: DatumColor
+    /// palette.green.100
+    public let paletteGreen100: DatumColor
+    /// palette.green.200
+    public let paletteGreen200: DatumColor
+    /// palette.green.300
+    public let paletteGreen300: DatumColor
+    /// palette.green.400
+    public let paletteGreen400: DatumColor
+    /// palette.green.500
+    public let paletteGreen500: DatumColor
+    /// palette.green.600
+    public let paletteGreen600: DatumColor
+    /// palette.green.700
+    public let paletteGreen700: DatumColor
+    /// palette.green.800
+    public let paletteGreen800: DatumColor
+    /// palette.green.900
+    public let paletteGreen900: DatumColor
+    /// palette.green.950
+    public let paletteGreen950: DatumColor
+    /// palette.red.50
+    public let paletteRed50: DatumColor
+    /// palette.red.100
+    public let paletteRed100: DatumColor
+    /// palette.red.200
+    public let paletteRed200: DatumColor
+    /// palette.red.300
+    public let paletteRed300: DatumColor
+    /// palette.red.400
+    public let paletteRed400: DatumColor
+    /// palette.red.500
+    public let paletteRed500: DatumColor
+    /// palette.red.600
+    public let paletteRed600: DatumColor
+    /// palette.red.700
+    public let paletteRed700: DatumColor
+    /// palette.red.800
+    public let paletteRed800: DatumColor
+    /// palette.red.900
+    public let paletteRed900: DatumColor
+    /// palette.red.950
+    public let paletteRed950: DatumColor
+    /// palette.amber.50
+    public let paletteAmber50: DatumColor
+    /// palette.amber.100
+    public let paletteAmber100: DatumColor
+    /// palette.amber.200
+    public let paletteAmber200: DatumColor
+    /// palette.amber.300
+    public let paletteAmber300: DatumColor
+    /// palette.amber.400
+    public let paletteAmber400: DatumColor
+    /// palette.amber.500
+    public let paletteAmber500: DatumColor
+    /// palette.amber.600
+    public let paletteAmber600: DatumColor
+    /// palette.amber.700
+    public let paletteAmber700: DatumColor
+    /// palette.amber.800
+    public let paletteAmber800: DatumColor
+    /// palette.amber.900
+    public let paletteAmber900: DatumColor
+    /// palette.amber.950
+    public let paletteAmber950: DatumColor
     /// palette.white
     public let paletteWhite: DatumColor
     /// palette.black
@@ -290,6 +356,12 @@ public struct DatumTokens: Equatable, Sendable {
     public let colorTextLink: DatumColor
     /// color.text.disabled
     public let colorTextDisabled: DatumColor
+    /// color.text.success
+    public let colorTextSuccess: DatumColor
+    /// color.text.danger
+    public let colorTextDanger: DatumColor
+    /// color.text.warning
+    public let colorTextWarning: DatumColor
     /// color.icon.default
     public let colorIconDefault: DatumColor
     /// color.icon.muted
@@ -435,6 +507,39 @@ public struct DatumTokens: Equatable, Sendable {
         paletteNeutral800: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         paletteNeutral900: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         paletteNeutral950: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
+        paletteGreen50: DatumColor(red: 0.9192, green: 0.98052, blue: 0.92854, alpha: 1),
+        paletteGreen100: DatumColor(red: 0.82431, green: 0.94714, blue: 0.84444, alpha: 1),
+        paletteGreen200: DatumColor(red: 0.67042, green: 0.89854, blue: 0.71341, alpha: 1),
+        paletteGreen300: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        paletteGreen400: DatumColor(red: 0.31854, green: 0.71721, blue: 0.4261, alpha: 1),
+        paletteGreen500: DatumColor(red: 0.1009, green: 0.61387, blue: 0.29501, alpha: 1),
+        paletteGreen600: DatumColor(red: 0.00008, green: 0.49627, blue: 0.22027, alpha: 1),
+        paletteGreen700: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        paletteGreen800: DatumColor(red: 0.00018, green: 0.26911, blue: 0.10689, alpha: 1),
+        paletteGreen900: DatumColor(red: 0, green: 0.15472, blue: 0.0497, alpha: 1),
+        paletteGreen950: DatumColor(red: 0.00002, green: 0.08127, blue: 0.01797, alpha: 1),
+        paletteRed50: DatumColor(red: 1, green: 0.94755, blue: 0.94027, alpha: 1),
+        paletteRed100: DatumColor(red: 0.99984, green: 0.8766, blue: 0.85983, alpha: 1),
+        paletteRed200: DatumColor(red: 0.99996, green: 0.76658, blue: 0.73642, alpha: 1),
+        paletteRed300: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        paletteRed400: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
+        paletteRed500: DatumColor(red: 0.8866, green: 0.25041, blue: 0.22807, alpha: 1),
+        paletteRed600: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
+        paletteRed700: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        paletteRed800: DatumColor(red: 0.43391, green: 0.00027, blue: 0.02584, alpha: 1),
+        paletteRed900: DatumColor(red: 0.26137, green: 0.00002, blue: 0.00905, alpha: 1),
+        paletteRed950: DatumColor(red: 0.15061, green: 0, blue: 0.0032, alpha: 1),
+        paletteAmber50: DatumColor(red: 0.99994, green: 0.95399, blue: 0.89339, alpha: 1),
+        paletteAmber100: DatumColor(red: 0.9854, green: 0.8943, blue: 0.77299, alpha: 1),
+        paletteAmber200: DatumColor(red: 0.96711, green: 0.80197, blue: 0.57523, alpha: 1),
+        paletteAmber300: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
+        paletteAmber400: DatumColor(red: 0.82259, green: 0.5617, blue: 0.0703, alpha: 1),
+        paletteAmber500: DatumColor(red: 0.68781, green: 0.46243, blue: 0.00137, alpha: 1),
+        paletteAmber600: DatumColor(red: 0.55353, green: 0.36879, blue: 0, alpha: 1),
+        paletteAmber700: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
+        paletteAmber800: DatumColor(red: 0.30276, green: 0.19418, blue: 0.00013, alpha: 1),
+        paletteAmber900: DatumColor(red: 0.17647, green: 0.10623, blue: 0.00008, alpha: 1),
+        paletteAmber950: DatumColor(red: 0.09547, green: 0.04975, blue: 0, alpha: 1),
         paletteWhite: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         paletteBlack: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
         dimensionSize0: 0,
@@ -525,6 +630,9 @@ public struct DatumTokens: Equatable, Sendable {
         colorTextInverse: DatumColor(red: 0.95795, green: 0.96089, blue: 0.96563, alpha: 1),
         colorTextLink: DatumColor(red: 0.05451, green: 0.39986, blue: 0.78257, alpha: 1),
         colorTextDisabled: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
+        colorTextSuccess: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        colorTextDanger: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        colorTextWarning: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
         colorIconDefault: DatumColor(red: 0.30973, green: 0.3244, blue: 0.34806, alpha: 1),
         colorIconMuted: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
@@ -609,6 +717,39 @@ public struct DatumTokens: Equatable, Sendable {
         paletteNeutral800: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         paletteNeutral900: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         paletteNeutral950: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
+        paletteGreen50: DatumColor(red: 0.9192, green: 0.98052, blue: 0.92854, alpha: 1),
+        paletteGreen100: DatumColor(red: 0.82431, green: 0.94714, blue: 0.84444, alpha: 1),
+        paletteGreen200: DatumColor(red: 0.67042, green: 0.89854, blue: 0.71341, alpha: 1),
+        paletteGreen300: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        paletteGreen400: DatumColor(red: 0.31854, green: 0.71721, blue: 0.4261, alpha: 1),
+        paletteGreen500: DatumColor(red: 0.1009, green: 0.61387, blue: 0.29501, alpha: 1),
+        paletteGreen600: DatumColor(red: 0.00008, green: 0.49627, blue: 0.22027, alpha: 1),
+        paletteGreen700: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        paletteGreen800: DatumColor(red: 0.00018, green: 0.26911, blue: 0.10689, alpha: 1),
+        paletteGreen900: DatumColor(red: 0, green: 0.15472, blue: 0.0497, alpha: 1),
+        paletteGreen950: DatumColor(red: 0.00002, green: 0.08127, blue: 0.01797, alpha: 1),
+        paletteRed50: DatumColor(red: 1, green: 0.94755, blue: 0.94027, alpha: 1),
+        paletteRed100: DatumColor(red: 0.99984, green: 0.8766, blue: 0.85983, alpha: 1),
+        paletteRed200: DatumColor(red: 0.99996, green: 0.76658, blue: 0.73642, alpha: 1),
+        paletteRed300: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        paletteRed400: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
+        paletteRed500: DatumColor(red: 0.8866, green: 0.25041, blue: 0.22807, alpha: 1),
+        paletteRed600: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
+        paletteRed700: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        paletteRed800: DatumColor(red: 0.43391, green: 0.00027, blue: 0.02584, alpha: 1),
+        paletteRed900: DatumColor(red: 0.26137, green: 0.00002, blue: 0.00905, alpha: 1),
+        paletteRed950: DatumColor(red: 0.15061, green: 0, blue: 0.0032, alpha: 1),
+        paletteAmber50: DatumColor(red: 0.99994, green: 0.95399, blue: 0.89339, alpha: 1),
+        paletteAmber100: DatumColor(red: 0.9854, green: 0.8943, blue: 0.77299, alpha: 1),
+        paletteAmber200: DatumColor(red: 0.96711, green: 0.80197, blue: 0.57523, alpha: 1),
+        paletteAmber300: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
+        paletteAmber400: DatumColor(red: 0.82259, green: 0.5617, blue: 0.0703, alpha: 1),
+        paletteAmber500: DatumColor(red: 0.68781, green: 0.46243, blue: 0.00137, alpha: 1),
+        paletteAmber600: DatumColor(red: 0.55353, green: 0.36879, blue: 0, alpha: 1),
+        paletteAmber700: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
+        paletteAmber800: DatumColor(red: 0.30276, green: 0.19418, blue: 0.00013, alpha: 1),
+        paletteAmber900: DatumColor(red: 0.17647, green: 0.10623, blue: 0.00008, alpha: 1),
+        paletteAmber950: DatumColor(red: 0.09547, green: 0.04975, blue: 0, alpha: 1),
         paletteWhite: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         paletteBlack: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
         dimensionSize0: 0,
@@ -699,6 +840,9 @@ public struct DatumTokens: Equatable, Sendable {
         colorTextInverse: DatumColor(red: 0.95795, green: 0.96089, blue: 0.96563, alpha: 1),
         colorTextLink: DatumColor(red: 0.05451, green: 0.39986, blue: 0.78257, alpha: 1),
         colorTextDisabled: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
+        colorTextSuccess: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        colorTextDanger: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        colorTextWarning: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
         colorIconDefault: DatumColor(red: 0.30973, green: 0.3244, blue: 0.34806, alpha: 1),
         colorIconMuted: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
@@ -783,6 +927,39 @@ public struct DatumTokens: Equatable, Sendable {
         paletteNeutral800: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         paletteNeutral900: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         paletteNeutral950: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
+        paletteGreen50: DatumColor(red: 0.9192, green: 0.98052, blue: 0.92854, alpha: 1),
+        paletteGreen100: DatumColor(red: 0.82431, green: 0.94714, blue: 0.84444, alpha: 1),
+        paletteGreen200: DatumColor(red: 0.67042, green: 0.89854, blue: 0.71341, alpha: 1),
+        paletteGreen300: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        paletteGreen400: DatumColor(red: 0.31854, green: 0.71721, blue: 0.4261, alpha: 1),
+        paletteGreen500: DatumColor(red: 0.1009, green: 0.61387, blue: 0.29501, alpha: 1),
+        paletteGreen600: DatumColor(red: 0.00008, green: 0.49627, blue: 0.22027, alpha: 1),
+        paletteGreen700: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        paletteGreen800: DatumColor(red: 0.00018, green: 0.26911, blue: 0.10689, alpha: 1),
+        paletteGreen900: DatumColor(red: 0, green: 0.15472, blue: 0.0497, alpha: 1),
+        paletteGreen950: DatumColor(red: 0.00002, green: 0.08127, blue: 0.01797, alpha: 1),
+        paletteRed50: DatumColor(red: 1, green: 0.94755, blue: 0.94027, alpha: 1),
+        paletteRed100: DatumColor(red: 0.99984, green: 0.8766, blue: 0.85983, alpha: 1),
+        paletteRed200: DatumColor(red: 0.99996, green: 0.76658, blue: 0.73642, alpha: 1),
+        paletteRed300: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        paletteRed400: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
+        paletteRed500: DatumColor(red: 0.8866, green: 0.25041, blue: 0.22807, alpha: 1),
+        paletteRed600: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
+        paletteRed700: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        paletteRed800: DatumColor(red: 0.43391, green: 0.00027, blue: 0.02584, alpha: 1),
+        paletteRed900: DatumColor(red: 0.26137, green: 0.00002, blue: 0.00905, alpha: 1),
+        paletteRed950: DatumColor(red: 0.15061, green: 0, blue: 0.0032, alpha: 1),
+        paletteAmber50: DatumColor(red: 0.99994, green: 0.95399, blue: 0.89339, alpha: 1),
+        paletteAmber100: DatumColor(red: 0.9854, green: 0.8943, blue: 0.77299, alpha: 1),
+        paletteAmber200: DatumColor(red: 0.96711, green: 0.80197, blue: 0.57523, alpha: 1),
+        paletteAmber300: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
+        paletteAmber400: DatumColor(red: 0.82259, green: 0.5617, blue: 0.0703, alpha: 1),
+        paletteAmber500: DatumColor(red: 0.68781, green: 0.46243, blue: 0.00137, alpha: 1),
+        paletteAmber600: DatumColor(red: 0.55353, green: 0.36879, blue: 0, alpha: 1),
+        paletteAmber700: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
+        paletteAmber800: DatumColor(red: 0.30276, green: 0.19418, blue: 0.00013, alpha: 1),
+        paletteAmber900: DatumColor(red: 0.17647, green: 0.10623, blue: 0.00008, alpha: 1),
+        paletteAmber950: DatumColor(red: 0.09547, green: 0.04975, blue: 0, alpha: 1),
         paletteWhite: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         paletteBlack: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
         dimensionSize0: 0,
@@ -873,6 +1050,9 @@ public struct DatumTokens: Equatable, Sendable {
         colorTextInverse: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         colorTextLink: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         colorTextDisabled: DatumColor(red: 0.3957, green: 0.41239, blue: 0.43931, alpha: 1),
+        colorTextSuccess: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        colorTextDanger: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        colorTextWarning: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
         colorIconDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
         colorIconMuted: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
@@ -957,6 +1137,39 @@ public struct DatumTokens: Equatable, Sendable {
         paletteNeutral800: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         paletteNeutral900: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         paletteNeutral950: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
+        paletteGreen50: DatumColor(red: 0.9192, green: 0.98052, blue: 0.92854, alpha: 1),
+        paletteGreen100: DatumColor(red: 0.82431, green: 0.94714, blue: 0.84444, alpha: 1),
+        paletteGreen200: DatumColor(red: 0.67042, green: 0.89854, blue: 0.71341, alpha: 1),
+        paletteGreen300: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        paletteGreen400: DatumColor(red: 0.31854, green: 0.71721, blue: 0.4261, alpha: 1),
+        paletteGreen500: DatumColor(red: 0.1009, green: 0.61387, blue: 0.29501, alpha: 1),
+        paletteGreen600: DatumColor(red: 0.00008, green: 0.49627, blue: 0.22027, alpha: 1),
+        paletteGreen700: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        paletteGreen800: DatumColor(red: 0.00018, green: 0.26911, blue: 0.10689, alpha: 1),
+        paletteGreen900: DatumColor(red: 0, green: 0.15472, blue: 0.0497, alpha: 1),
+        paletteGreen950: DatumColor(red: 0.00002, green: 0.08127, blue: 0.01797, alpha: 1),
+        paletteRed50: DatumColor(red: 1, green: 0.94755, blue: 0.94027, alpha: 1),
+        paletteRed100: DatumColor(red: 0.99984, green: 0.8766, blue: 0.85983, alpha: 1),
+        paletteRed200: DatumColor(red: 0.99996, green: 0.76658, blue: 0.73642, alpha: 1),
+        paletteRed300: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        paletteRed400: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
+        paletteRed500: DatumColor(red: 0.8866, green: 0.25041, blue: 0.22807, alpha: 1),
+        paletteRed600: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
+        paletteRed700: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        paletteRed800: DatumColor(red: 0.43391, green: 0.00027, blue: 0.02584, alpha: 1),
+        paletteRed900: DatumColor(red: 0.26137, green: 0.00002, blue: 0.00905, alpha: 1),
+        paletteRed950: DatumColor(red: 0.15061, green: 0, blue: 0.0032, alpha: 1),
+        paletteAmber50: DatumColor(red: 0.99994, green: 0.95399, blue: 0.89339, alpha: 1),
+        paletteAmber100: DatumColor(red: 0.9854, green: 0.8943, blue: 0.77299, alpha: 1),
+        paletteAmber200: DatumColor(red: 0.96711, green: 0.80197, blue: 0.57523, alpha: 1),
+        paletteAmber300: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
+        paletteAmber400: DatumColor(red: 0.82259, green: 0.5617, blue: 0.0703, alpha: 1),
+        paletteAmber500: DatumColor(red: 0.68781, green: 0.46243, blue: 0.00137, alpha: 1),
+        paletteAmber600: DatumColor(red: 0.55353, green: 0.36879, blue: 0, alpha: 1),
+        paletteAmber700: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
+        paletteAmber800: DatumColor(red: 0.30276, green: 0.19418, blue: 0.00013, alpha: 1),
+        paletteAmber900: DatumColor(red: 0.17647, green: 0.10623, blue: 0.00008, alpha: 1),
+        paletteAmber950: DatumColor(red: 0.09547, green: 0.04975, blue: 0, alpha: 1),
         paletteWhite: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         paletteBlack: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
         dimensionSize0: 0,
@@ -1047,6 +1260,9 @@ public struct DatumTokens: Equatable, Sendable {
         colorTextInverse: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         colorTextLink: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         colorTextDisabled: DatumColor(red: 0.3957, green: 0.41239, blue: 0.43931, alpha: 1),
+        colorTextSuccess: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        colorTextDanger: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        colorTextWarning: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
         colorIconDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
         colorIconMuted: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
@@ -1131,6 +1347,39 @@ public struct DatumTokens: Equatable, Sendable {
         paletteNeutral800: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         paletteNeutral900: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         paletteNeutral950: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
+        paletteGreen50: DatumColor(red: 0.9192, green: 0.98052, blue: 0.92854, alpha: 1),
+        paletteGreen100: DatumColor(red: 0.82431, green: 0.94714, blue: 0.84444, alpha: 1),
+        paletteGreen200: DatumColor(red: 0.67042, green: 0.89854, blue: 0.71341, alpha: 1),
+        paletteGreen300: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        paletteGreen400: DatumColor(red: 0.31854, green: 0.71721, blue: 0.4261, alpha: 1),
+        paletteGreen500: DatumColor(red: 0.1009, green: 0.61387, blue: 0.29501, alpha: 1),
+        paletteGreen600: DatumColor(red: 0.00008, green: 0.49627, blue: 0.22027, alpha: 1),
+        paletteGreen700: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        paletteGreen800: DatumColor(red: 0.00018, green: 0.26911, blue: 0.10689, alpha: 1),
+        paletteGreen900: DatumColor(red: 0, green: 0.15472, blue: 0.0497, alpha: 1),
+        paletteGreen950: DatumColor(red: 0.00002, green: 0.08127, blue: 0.01797, alpha: 1),
+        paletteRed50: DatumColor(red: 1, green: 0.94755, blue: 0.94027, alpha: 1),
+        paletteRed100: DatumColor(red: 0.99984, green: 0.8766, blue: 0.85983, alpha: 1),
+        paletteRed200: DatumColor(red: 0.99996, green: 0.76658, blue: 0.73642, alpha: 1),
+        paletteRed300: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        paletteRed400: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
+        paletteRed500: DatumColor(red: 0.8866, green: 0.25041, blue: 0.22807, alpha: 1),
+        paletteRed600: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
+        paletteRed700: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        paletteRed800: DatumColor(red: 0.43391, green: 0.00027, blue: 0.02584, alpha: 1),
+        paletteRed900: DatumColor(red: 0.26137, green: 0.00002, blue: 0.00905, alpha: 1),
+        paletteRed950: DatumColor(red: 0.15061, green: 0, blue: 0.0032, alpha: 1),
+        paletteAmber50: DatumColor(red: 0.99994, green: 0.95399, blue: 0.89339, alpha: 1),
+        paletteAmber100: DatumColor(red: 0.9854, green: 0.8943, blue: 0.77299, alpha: 1),
+        paletteAmber200: DatumColor(red: 0.96711, green: 0.80197, blue: 0.57523, alpha: 1),
+        paletteAmber300: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
+        paletteAmber400: DatumColor(red: 0.82259, green: 0.5617, blue: 0.0703, alpha: 1),
+        paletteAmber500: DatumColor(red: 0.68781, green: 0.46243, blue: 0.00137, alpha: 1),
+        paletteAmber600: DatumColor(red: 0.55353, green: 0.36879, blue: 0, alpha: 1),
+        paletteAmber700: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
+        paletteAmber800: DatumColor(red: 0.30276, green: 0.19418, blue: 0.00013, alpha: 1),
+        paletteAmber900: DatumColor(red: 0.17647, green: 0.10623, blue: 0.00008, alpha: 1),
+        paletteAmber950: DatumColor(red: 0.09547, green: 0.04975, blue: 0, alpha: 1),
         paletteWhite: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         paletteBlack: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
         dimensionSize0: 0,
@@ -1221,6 +1470,9 @@ public struct DatumTokens: Equatable, Sendable {
         colorTextInverse: DatumColor(red: 0.95795, green: 0.96089, blue: 0.96563, alpha: 1),
         colorTextLink: DatumColor(red: 0.47884, green: 0.25838, blue: 0.79223, alpha: 1),
         colorTextDisabled: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
+        colorTextSuccess: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        colorTextDanger: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        colorTextWarning: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
         colorIconDefault: DatumColor(red: 0.30973, green: 0.3244, blue: 0.34806, alpha: 1),
         colorIconMuted: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
@@ -1305,6 +1557,39 @@ public struct DatumTokens: Equatable, Sendable {
         paletteNeutral800: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         paletteNeutral900: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         paletteNeutral950: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
+        paletteGreen50: DatumColor(red: 0.9192, green: 0.98052, blue: 0.92854, alpha: 1),
+        paletteGreen100: DatumColor(red: 0.82431, green: 0.94714, blue: 0.84444, alpha: 1),
+        paletteGreen200: DatumColor(red: 0.67042, green: 0.89854, blue: 0.71341, alpha: 1),
+        paletteGreen300: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        paletteGreen400: DatumColor(red: 0.31854, green: 0.71721, blue: 0.4261, alpha: 1),
+        paletteGreen500: DatumColor(red: 0.1009, green: 0.61387, blue: 0.29501, alpha: 1),
+        paletteGreen600: DatumColor(red: 0.00008, green: 0.49627, blue: 0.22027, alpha: 1),
+        paletteGreen700: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        paletteGreen800: DatumColor(red: 0.00018, green: 0.26911, blue: 0.10689, alpha: 1),
+        paletteGreen900: DatumColor(red: 0, green: 0.15472, blue: 0.0497, alpha: 1),
+        paletteGreen950: DatumColor(red: 0.00002, green: 0.08127, blue: 0.01797, alpha: 1),
+        paletteRed50: DatumColor(red: 1, green: 0.94755, blue: 0.94027, alpha: 1),
+        paletteRed100: DatumColor(red: 0.99984, green: 0.8766, blue: 0.85983, alpha: 1),
+        paletteRed200: DatumColor(red: 0.99996, green: 0.76658, blue: 0.73642, alpha: 1),
+        paletteRed300: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        paletteRed400: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
+        paletteRed500: DatumColor(red: 0.8866, green: 0.25041, blue: 0.22807, alpha: 1),
+        paletteRed600: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
+        paletteRed700: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        paletteRed800: DatumColor(red: 0.43391, green: 0.00027, blue: 0.02584, alpha: 1),
+        paletteRed900: DatumColor(red: 0.26137, green: 0.00002, blue: 0.00905, alpha: 1),
+        paletteRed950: DatumColor(red: 0.15061, green: 0, blue: 0.0032, alpha: 1),
+        paletteAmber50: DatumColor(red: 0.99994, green: 0.95399, blue: 0.89339, alpha: 1),
+        paletteAmber100: DatumColor(red: 0.9854, green: 0.8943, blue: 0.77299, alpha: 1),
+        paletteAmber200: DatumColor(red: 0.96711, green: 0.80197, blue: 0.57523, alpha: 1),
+        paletteAmber300: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
+        paletteAmber400: DatumColor(red: 0.82259, green: 0.5617, blue: 0.0703, alpha: 1),
+        paletteAmber500: DatumColor(red: 0.68781, green: 0.46243, blue: 0.00137, alpha: 1),
+        paletteAmber600: DatumColor(red: 0.55353, green: 0.36879, blue: 0, alpha: 1),
+        paletteAmber700: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
+        paletteAmber800: DatumColor(red: 0.30276, green: 0.19418, blue: 0.00013, alpha: 1),
+        paletteAmber900: DatumColor(red: 0.17647, green: 0.10623, blue: 0.00008, alpha: 1),
+        paletteAmber950: DatumColor(red: 0.09547, green: 0.04975, blue: 0, alpha: 1),
         paletteWhite: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         paletteBlack: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
         dimensionSize0: 0,
@@ -1395,6 +1680,9 @@ public struct DatumTokens: Equatable, Sendable {
         colorTextInverse: DatumColor(red: 0.95795, green: 0.96089, blue: 0.96563, alpha: 1),
         colorTextLink: DatumColor(red: 0.47884, green: 0.25838, blue: 0.79223, alpha: 1),
         colorTextDisabled: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
+        colorTextSuccess: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        colorTextDanger: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        colorTextWarning: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
         colorIconDefault: DatumColor(red: 0.30973, green: 0.3244, blue: 0.34806, alpha: 1),
         colorIconMuted: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
@@ -1479,6 +1767,39 @@ public struct DatumTokens: Equatable, Sendable {
         paletteNeutral800: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         paletteNeutral900: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         paletteNeutral950: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
+        paletteGreen50: DatumColor(red: 0.9192, green: 0.98052, blue: 0.92854, alpha: 1),
+        paletteGreen100: DatumColor(red: 0.82431, green: 0.94714, blue: 0.84444, alpha: 1),
+        paletteGreen200: DatumColor(red: 0.67042, green: 0.89854, blue: 0.71341, alpha: 1),
+        paletteGreen300: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        paletteGreen400: DatumColor(red: 0.31854, green: 0.71721, blue: 0.4261, alpha: 1),
+        paletteGreen500: DatumColor(red: 0.1009, green: 0.61387, blue: 0.29501, alpha: 1),
+        paletteGreen600: DatumColor(red: 0.00008, green: 0.49627, blue: 0.22027, alpha: 1),
+        paletteGreen700: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        paletteGreen800: DatumColor(red: 0.00018, green: 0.26911, blue: 0.10689, alpha: 1),
+        paletteGreen900: DatumColor(red: 0, green: 0.15472, blue: 0.0497, alpha: 1),
+        paletteGreen950: DatumColor(red: 0.00002, green: 0.08127, blue: 0.01797, alpha: 1),
+        paletteRed50: DatumColor(red: 1, green: 0.94755, blue: 0.94027, alpha: 1),
+        paletteRed100: DatumColor(red: 0.99984, green: 0.8766, blue: 0.85983, alpha: 1),
+        paletteRed200: DatumColor(red: 0.99996, green: 0.76658, blue: 0.73642, alpha: 1),
+        paletteRed300: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        paletteRed400: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
+        paletteRed500: DatumColor(red: 0.8866, green: 0.25041, blue: 0.22807, alpha: 1),
+        paletteRed600: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
+        paletteRed700: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        paletteRed800: DatumColor(red: 0.43391, green: 0.00027, blue: 0.02584, alpha: 1),
+        paletteRed900: DatumColor(red: 0.26137, green: 0.00002, blue: 0.00905, alpha: 1),
+        paletteRed950: DatumColor(red: 0.15061, green: 0, blue: 0.0032, alpha: 1),
+        paletteAmber50: DatumColor(red: 0.99994, green: 0.95399, blue: 0.89339, alpha: 1),
+        paletteAmber100: DatumColor(red: 0.9854, green: 0.8943, blue: 0.77299, alpha: 1),
+        paletteAmber200: DatumColor(red: 0.96711, green: 0.80197, blue: 0.57523, alpha: 1),
+        paletteAmber300: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
+        paletteAmber400: DatumColor(red: 0.82259, green: 0.5617, blue: 0.0703, alpha: 1),
+        paletteAmber500: DatumColor(red: 0.68781, green: 0.46243, blue: 0.00137, alpha: 1),
+        paletteAmber600: DatumColor(red: 0.55353, green: 0.36879, blue: 0, alpha: 1),
+        paletteAmber700: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
+        paletteAmber800: DatumColor(red: 0.30276, green: 0.19418, blue: 0.00013, alpha: 1),
+        paletteAmber900: DatumColor(red: 0.17647, green: 0.10623, blue: 0.00008, alpha: 1),
+        paletteAmber950: DatumColor(red: 0.09547, green: 0.04975, blue: 0, alpha: 1),
         paletteWhite: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         paletteBlack: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
         dimensionSize0: 0,
@@ -1569,6 +1890,9 @@ public struct DatumTokens: Equatable, Sendable {
         colorTextInverse: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         colorTextLink: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         colorTextDisabled: DatumColor(red: 0.3957, green: 0.41239, blue: 0.43931, alpha: 1),
+        colorTextSuccess: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        colorTextDanger: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        colorTextWarning: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
         colorIconDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
         colorIconMuted: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
@@ -1653,6 +1977,39 @@ public struct DatumTokens: Equatable, Sendable {
         paletteNeutral800: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         paletteNeutral900: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         paletteNeutral950: DatumColor(red: 0.0544, green: 0.0607, blue: 0.07086, alpha: 1),
+        paletteGreen50: DatumColor(red: 0.9192, green: 0.98052, blue: 0.92854, alpha: 1),
+        paletteGreen100: DatumColor(red: 0.82431, green: 0.94714, blue: 0.84444, alpha: 1),
+        paletteGreen200: DatumColor(red: 0.67042, green: 0.89854, blue: 0.71341, alpha: 1),
+        paletteGreen300: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        paletteGreen400: DatumColor(red: 0.31854, green: 0.71721, blue: 0.4261, alpha: 1),
+        paletteGreen500: DatumColor(red: 0.1009, green: 0.61387, blue: 0.29501, alpha: 1),
+        paletteGreen600: DatumColor(red: 0.00008, green: 0.49627, blue: 0.22027, alpha: 1),
+        paletteGreen700: DatumColor(red: 0.00064, green: 0.39235, blue: 0.1685, alpha: 1),
+        paletteGreen800: DatumColor(red: 0.00018, green: 0.26911, blue: 0.10689, alpha: 1),
+        paletteGreen900: DatumColor(red: 0, green: 0.15472, blue: 0.0497, alpha: 1),
+        paletteGreen950: DatumColor(red: 0.00002, green: 0.08127, blue: 0.01797, alpha: 1),
+        paletteRed50: DatumColor(red: 1, green: 0.94755, blue: 0.94027, alpha: 1),
+        paletteRed100: DatumColor(red: 0.99984, green: 0.8766, blue: 0.85983, alpha: 1),
+        paletteRed200: DatumColor(red: 0.99996, green: 0.76658, blue: 0.73642, alpha: 1),
+        paletteRed300: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        paletteRed400: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
+        paletteRed500: DatumColor(red: 0.8866, green: 0.25041, blue: 0.22807, alpha: 1),
+        paletteRed600: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
+        paletteRed700: DatumColor(red: 0.61992, green: 0.00011, blue: 0.05409, alpha: 1),
+        paletteRed800: DatumColor(red: 0.43391, green: 0.00027, blue: 0.02584, alpha: 1),
+        paletteRed900: DatumColor(red: 0.26137, green: 0.00002, blue: 0.00905, alpha: 1),
+        paletteRed950: DatumColor(red: 0.15061, green: 0, blue: 0.0032, alpha: 1),
+        paletteAmber50: DatumColor(red: 0.99994, green: 0.95399, blue: 0.89339, alpha: 1),
+        paletteAmber100: DatumColor(red: 0.9854, green: 0.8943, blue: 0.77299, alpha: 1),
+        paletteAmber200: DatumColor(red: 0.96711, green: 0.80197, blue: 0.57523, alpha: 1),
+        paletteAmber300: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
+        paletteAmber400: DatumColor(red: 0.82259, green: 0.5617, blue: 0.0703, alpha: 1),
+        paletteAmber500: DatumColor(red: 0.68781, green: 0.46243, blue: 0.00137, alpha: 1),
+        paletteAmber600: DatumColor(red: 0.55353, green: 0.36879, blue: 0, alpha: 1),
+        paletteAmber700: DatumColor(red: 0.43882, green: 0.28894, blue: 0.00019, alpha: 1),
+        paletteAmber800: DatumColor(red: 0.30276, green: 0.19418, blue: 0.00013, alpha: 1),
+        paletteAmber900: DatumColor(red: 0.17647, green: 0.10623, blue: 0.00008, alpha: 1),
+        paletteAmber950: DatumColor(red: 0.09547, green: 0.04975, blue: 0, alpha: 1),
         paletteWhite: DatumColor(red: 1, green: 1, blue: 1, alpha: 1),
         paletteBlack: DatumColor(red: 0, green: 0, blue: 0, alpha: 1),
         dimensionSize0: 0,
@@ -1743,6 +2100,9 @@ public struct DatumTokens: Equatable, Sendable {
         colorTextInverse: DatumColor(red: 0.11407, green: 0.123, blue: 0.1374, alpha: 1),
         colorTextLink: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         colorTextDisabled: DatumColor(red: 0.3957, green: 0.41239, blue: 0.43931, alpha: 1),
+        colorTextSuccess: DatumColor(red: 0.51186, green: 0.82973, blue: 0.58155, alpha: 1),
+        colorTextDanger: DatumColor(red: 0.99988, green: 0.62949, blue: 0.58689, alpha: 1),
+        colorTextWarning: DatumColor(red: 0.92088, green: 0.69866, blue: 0.37379, alpha: 1),
         colorIconDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
         colorIconMuted: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),

@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 15 of 16 tasks done (94%)
-- **Next task:** `m2-review` Owner review of milestone 2
+- **Milestone:** M3 Spec schema, 0 of 10 tasks done (0%)
+- **Next task:** `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 42% |
+| Build | in progress | 44% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,9 +49,9 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 15 of 16)
+### M2 Token pipeline (done, 17 of 17)
 
-ds build turns the DTCG source in tokens/ into five committed outputs in packages/tokens/: layered CSS (light-dark(), nested data-brand, data-theme, and data-density at any depth, rem except borders, focus rings, and radius), a TypeScript map of all 8 permutations, a Figma variable payload for M6, Swift typechecked in CI, and the data for the Storybook token explorer (Foundations/Tokens). The source has generated OKLCH scales with a WCAG 2.2 contrast gate, a semantic tier on brand slots, the provisional shared control tier with its admission rule, and a fixed type scale that density moves one step, with icon sizes tied to leading. ds validate checks completeness, the cross-axis rule, naming, units, composites, and contrast. ADRs 004 to 008 are accepted, and spike/ is deleted. Values are still placeholders.
+ds build turns the DTCG source in tokens/ into five committed outputs in packages/tokens/: layered CSS (light-dark(), nested data-brand, data-theme, and data-density at any depth, rem except borders, focus rings, and radius), a TypeScript map of all 8 permutations, a Figma variable payload for M6, Swift typechecked in CI, and the data for the Storybook token explorer (Foundations/Tokens). The source has generated OKLCH scales with a WCAG 2.2 contrast gate, a semantic tier on brand slots, the provisional shared control tier with its admission rule, and a fixed type scale that density moves one step, with icon sizes tied to leading. ds validate checks completeness, the cross-axis rule, naming, units, composites, and contrast. ADRs 004 to 008 are accepted, spike/ is deleted, and Storybook's own pages are styled with Datum tokens. Values are still placeholders.
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -68,7 +68,8 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-explorer` Token explorer in Storybook (2026-12-07, claude-code)
 - [x] `m2-adrs` ADRs for the axis model, hypertokens, and the fixed type scale (2026-12-07, claude-code)
 - [x] `m2-wrapup` Wrap-up: delete spike/, update the AGENTS files, check pipeline statuses (2026-12-07, claude-code)
-- [ ] `m2-review` Owner review of milestone 2 (assigned to Ben Averill)
+- [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
+- [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
 ### M3 Spec schema (to do, 0 of 10)
 
@@ -127,6 +128,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M2
+
+The owner reviewed milestone 2, approved everything, and asked that Storybook use Datum tokens. The Start Here, Project Status, and token explorer styles now use semantic tokens for color, type, spacing, borders, and focus rings, with datum.css loaded once in .storybook/preview.ts and the status blocks opted out of Storybook's docs styles (sb-unstyled), which had overridden their font. The status pages needed success, danger, and warning colors, so the palette gained placeholder green, red, and amber hues and the themes gained color.text.success, danger, and warning (700 in light, 300 in dark, 6.7:1 or better on surface.default and surface.raised). Literal sizes remain only for layout and code text (no monospace token yet). Task rows stack below 560px, which fixed a horizontal scroll. Checked in the browser on all three pages; 70 tests, both typechecks, build --check, and the Storybook build pass. Milestone 2 is done; next is m3-schema.
+
+- Tasks: `m2-storybook-tokens`, `m2-review`
+- Files: `tokens/primitives/palette.scales.json`, `tokens/theme/light.json`, `tokens/theme/dark.json`, `packages/tokens/`, `storybook/.storybook/preview.ts`, `storybook/blocks/status.css`, `storybook/blocks/status.tsx`, `storybook/blocks/tokens.css`, `storybook/blocks/tokens.tsx`, `AGENTS.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M2
 
