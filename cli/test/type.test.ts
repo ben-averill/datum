@@ -73,3 +73,14 @@ test('a typography composite names all five properties', async () => {
   assert.match(by('typography.body.md')?.expected ?? '', /but lineHeight is missing/);
   assert.match(by('typography.label.sm')?.expected ?? '', /but textTransform is not one of them/);
 });
+
+test('icon sizes match the leading of their text step, so an icon and its label share a row', async () => {
+  const r = await validateTokens(REPO);
+  for (const p of r.permutations) {
+    const v = (path: string) => p.tokens.find((t) => t.path === path)?.value;
+    for (const s of ['sm', 'md', 'lg']) assert.equal(v(`icon.size.${s}`), v(`type.${s}.leading`), `${p.key} icon.size.${s}`);
+  }
+  const at = (key: string) => r.permutations.find((p) => p.key === key)?.tokens.find((t) => t.path === 'icon.size.md')?.value;
+  assert.equal(at('brand-a.theme-light.density-comfortable'), '24px');
+  assert.equal(at('brand-a.theme-light.density-compact'), '20px');
+});
