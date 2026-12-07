@@ -39,7 +39,7 @@ export function apcaContrast(text: string, background: string): number {
 }
 
 // Describes the permutations that failed, for example "brand b, theme dark, any density".
-function describe(failed: Inputs[], all: Inputs[]): string {
+export function describe(failed: Inputs[], all: Inputs[]): string {
   const names = Object.keys(all[0] ?? {});
   return names
     .map((name) => {

@@ -25,6 +25,14 @@ export type Property =
   | 'background' | 'foreground' | 'border-color' | 'border-width' | 'radius' | 'height' | 'min-width' | 'size'
   | 'padding-inline' | 'padding-block' | 'gap' | 'typography' | 'focus-ring-color' | 'focus-ring-width' | 'focus-ring-offset';
 
+/** The DTCG token type each binding property takes. */
+export const PROPERTY_TYPES: Record<Property, 'color' | 'dimension' | 'typography'> = {
+  background: 'color', foreground: 'color', 'border-color': 'color', 'focus-ring-color': 'color',
+  'border-width': 'dimension', radius: 'dimension', height: 'dimension', 'min-width': 'dimension', size: 'dimension',
+  'padding-inline': 'dimension', 'padding-block': 'dimension', gap: 'dimension', 'focus-ring-width': 'dimension', 'focus-ring-offset': 'dimension',
+  typography: 'typography',
+};
+
 /** Token paths per property of one part, such as { background: 'color.action.{emphasis}.background' }. */
 export type Bindings = Partial<Record<Property, string>>;
 /** Bindings keyed by anatomy part. */

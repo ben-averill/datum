@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
+import { distance } from './closest.ts';
 
 export const ICONS_FILE = 'icons/icons.yaml';
 export const ICONS_SCHEMA = 'icons.schema.json';
@@ -81,16 +82,6 @@ export function closestNames(name: string): string[] {
     return shared * 100 - distance(name, n);
   };
   return Object.keys(nodes).map((n) => [n, score(n)] as const).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5).map(([n]) => n);
-}
-
-function distance(a: string, b: string): number {
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const row = [i];
-    for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j]! + 1, row[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
-    prev = row;
-  }
-  return prev[b.length]!;
 }
 
 // Words in a Lucide name that point along the reading direction. A glyph named with one mirrors in

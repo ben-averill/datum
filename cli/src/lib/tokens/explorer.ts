@@ -9,11 +9,11 @@
 
 import Color from 'colorjs.io';
 import type { Inputs, Resolver } from './resolver.ts';
-import { layerOf, modifiers } from './resolver.ts';
+import { modifiers } from './resolver.ts';
 import type { TokenRecord } from './style-dictionary.ts';
 import { CONTRAST_KEY, apcaContrast, contrastRatio } from './contrast.ts';
-import { sharedGroups } from './shared-tier.ts';
-import type { ExplorerData, ExplorerToken, ExplorerValue, Tier } from './explorer-types.ts';
+import { tokenInfo } from './tiers.ts';
+import type { ExplorerData, ExplorerToken, ExplorerValue } from './explorer-types.ts';
 
 export type * from './explorer-types.ts';
 
@@ -41,8 +41,7 @@ function show(type: string, value: unknown): string {
 
 export function buildExplorer(root: string, resolver: Resolver, perms: { key: string; inputs: Inputs; tokens: TokenRecord[] }[]): ExplorerData {
   const mods = modifiers(resolver);
-  const shared = sharedGroups(root, resolver);
-  const byFile = new Map([...layerOf(resolver)].map(([abs, l]) => [abs.slice(root.length + 1).replaceAll('\\', '/'), l]));
+  const info = tokenInfo(root, resolver, perms[0]?.tokens ?? []);
   const maps = perms.map((p) => new Map(p.tokens.map((t) => [t.path, t])));
 
   const valueIn = (i: number, t: TokenRecord): ExplorerValue => {
@@ -60,10 +59,7 @@ export function buildExplorer(root: string, resolver: Resolver, perms: { key: st
 
   const tokens: ExplorerToken[] = [];
   for (const t of perms[0]?.tokens ?? []) {
-    const l = byFile.get(t.file);
-    const layer = l ? `${l.kind}:${l.name}` : 'unknown';
-    const group = [...shared.keys()].find((g) => t.path.startsWith(`${g}.`));
-    const tier: Tier = layer === 'set:primitives' ? 'primitive' : layer === 'modifier:brand' ? 'brand' : group ? 'shared' : 'semantic';
+    const { layer, tier } = info.get(t.path)!;
     const all = perms.map((_, i) => valueIn(i, maps[i]!.get(t.path) ?? t));
     const same = all.every((v) => JSON.stringify(v) === JSON.stringify(all[0]));
 
@@ -81,7 +77,7 @@ export function buildExplorer(root: string, resolver: Resolver, perms: { key: st
       .map((m) => m.name);
 
     const entry: ExplorerToken = { path: t.path, cssVar: `--${t.name}`, type: t.type, tier, layer, dependsOn, values: same ? [all[0]!] : all };
-    if (group && shared.get(group)!.provisional) entry.provisional = true;
+    if (info.get(t.path)!.provisional) entry.provisional = true;
 
     const raw = t.extensions?.[CONTRAST_KEY] as { against: string; min: number } | { against: string; min: number }[] | undefined;
     if (raw && t.type === 'color') {

@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m3-errors
+next: m3-icon-spec
 
 blockers: []
 
@@ -334,20 +334,26 @@ milestones:
         notes: Owner request. icons/icons.yaml curates Lucide glyphs (lucide-static 1.88.0, approved) with mirror flags; ds icon add grows it; ds build writes packages/icons/; Foundations/Iconography shows it. ADR 009 (Proposed) records the split.
       - id: m3-errors
         title: Validation with agent-actionable errors
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: lib/references.ts checks layer keys, parts, placeholders, token existence for every placeholder value, token type per property, tier (no primitives or brand slots), the variant-prop conflict rule, listed states, and usage on beta and stable specs. Token checks run in ds validate with the resolved tokens.
       - id: m3-expand
         title: Expansion into a fully resolved combination table
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: lib/expand.ts resolves every combination of the props the layers depend on, in rest and each state; ds build writes packages/specs/<name>.json. Contrast is checked on every row and permutation (disabled exempt) against accessibility.contrast. Stacked on PR 26 (m3/errors).
       - id: m3-icon-spec
         title: Icon spec
-        notes: category media (ADR 009). Glyph names come from icons/icons.yaml; the Icon reads each glyph's mirror flag rather than taking a prop.
+        notes: category media (ADR 009). Glyph names come from icons/icons.yaml; the Icon reads each glyph's mirror flag rather than taking a prop. Decide how the spec marks its name prop as a glyph name, so ds validate can check literal names passed to Icon against the icon set.
         status: todo
       - id: m3-button-spec
         title: Button spec
         status: todo
       - id: m3-adrs
         title: ADRs for layered overrides and props across boundaries
-        notes: Include the accepted spec format decisions in docs/proposals/m3-spec-schema.md (placeholders, fixed states and precedence, the closed property list).
+        notes: Include the accepted spec format decisions in docs/proposals/m3-spec-schema.md (placeholders, fixed states and precedence, the closed property list), plus what m3-errors enforces (one variant prop per part property, placeholders only on enum props with a value, bindable tiers derived from the resolver layers), and the brief's layered-spec and resolved-table rationale with what m3-expand decided (single-state rows merged by precedence, foreground inherited from the root, disabled rows exempt from contrast).
         status: todo
       - id: m3-review
         title: Owner review of milestone 3
@@ -938,3 +944,45 @@ sessions:
       navigation and composition. 130 tests, both typechecks, validate, build --check, and build-storybook
       pass; checked in the browser. Next is m3-errors.
     files: [specs/categories.yaml, specs/AGENTS.md, icons/icons.yaml, schema/icons.schema.json, cli/package.json, package-lock.json, cli/src/lib/icons.ts, cli/src/lib/icon-package-types.ts, cli/src/lib/outputs.ts, cli/src/stages/validate-icons.ts, cli/src/stages/build-icons.ts, cli/src/stages/build-tokens.ts, cli/src/stages/registry.ts, cli/src/commands/icon.ts, cli/src/commands/build.ts, cli/src/commands/validate.ts, cli/src/main.ts, cli/test/icons.test.ts, cli/test/category.test.ts, cli/test/fixtures/specs/icon/icon.spec.yaml, packages/icons/, storybook/blocks/icons.tsx, storybook/blocks/icons.css, storybook/pages/Foundations/Iconography.mdx, storybook/.storybook/preview.ts, docs/decisions/009-icon-set-in-foundations.md, AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-errors]
+    summary: >-
+      Added the cross-reference checks to validate-specs (cli/src/lib/references.ts). Layer keys must name
+      what exists: a variant an enum or boolean styling prop and one of its values (a size variant is told to
+      move to tokens.sizes, a state prop to tokens.states), a size layer a value of the size prop, and a state
+      layer a state the spec lists; a state a prop turns on must be listed too. Each binding must name an
+      anatomy part, and each placeholder an enum prop that always has a value. With the resolved tokens, which
+      ds validate now passes in, every token path is filled in with each value its placeholders take (the
+      layer's own value in a variant or size layer) and must exist, with the nearest tokens of the right type
+      suggested; must have the property's type (a new PROPERTY_TYPES map: color, dimension, or typography);
+      and must be semantic or shared tier, never a primitive or brand slot. Tiers come from the resolver
+      layer, now computed once in cli/src/lib/tokens/tiers.ts for both these checks and the token explorer
+      (explorer output unchanged). Two variant props may not set the same part property, and beta and stable
+      specs need usage.do and usage.dont. A spelling-distance helper moved to cli/src/lib/closest.ts for the
+      icon and token suggestions. specs/AGENTS.md and the validate-specs pipeline entry describe the rules.
+      144 tests (14 new), typecheck, validate, and build --check pass. Checking literal glyph names passed to
+      Icon waits for m3-icon-spec. Next is m3-expand.
+    files: [cli/src/lib/references.ts, cli/src/lib/tokens/tiers.ts, cli/src/lib/tokens/explorer.ts, cli/src/lib/closest.ts, cli/src/lib/icons.ts, cli/src/lib/specs.ts, cli/src/stages/validate-specs.ts, cli/src/commands/validate.ts, cli/test/references.test.ts, specs/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-expand]
+    summary: >-
+      Added expansion into a fully resolved table, stacked on the m3-errors branch (PR 26 was waiting on a
+      stuck CI queue). cli/src/lib/expand.ts turns each spec that passes validation into rows: one per
+      combination of the props its token layers depend on (enum props that key a variant or fill a
+      placeholder, size when sizes are bound, boolean styling props), in rest and each listed state. Each
+      part property resolves to a token with the layer that set it; parts inside the root take its
+      foreground, marked inherited; component parts get their props with the row's values. Rows hold one
+      state each, and the table carries the precedence for merging states that apply together. The sample
+      Button expands to 36 rows, as the proposal predicted. cli/src/lib/spec-contrast.ts checks contrast on
+      every row in every brand, theme, and density at the spec's accessibility.contrast minimums (text parts
+      at the text minimum, child components and sized parts at non-text), skipping disabled rows as WCAG
+      allows, and reports each failing token pair once with the rows and axes. A new expand-specs stage in
+      ds build writes the committed packages/specs/ (GENERATED.md plus <name>.json per spec; none yet in the
+      repo), checked for drift in CI; pipeline.yaml routes Figma sync, docs, and the manifest through it.
+      validateSpecs now takes the resolved tokens with their values (SpecTokens). 155 tests (11 new),
+      typecheck, validate, and build --check pass. Next is m3-icon-spec.
+    files: [cli/src/lib/expand.ts, cli/src/lib/spec-contrast.ts, cli/src/lib/tokens/contrast.ts, cli/src/stages/expand-specs.ts, cli/src/stages/validate-specs.ts, cli/src/stages/registry.ts, cli/src/commands/build.ts, cli/test/expand.test.ts, packages/specs/GENERATED.md, specs/AGENTS.md, AGENTS.md, pipeline.yaml, progress.yaml]
