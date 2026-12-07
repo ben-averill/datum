@@ -21,11 +21,10 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `docs/decisions/` | source | ADRs, numbered `NNN-title.md` |
 | `docs/proposals/` | source | Proposals awaiting owner approval |
 | `templates/` | source | Templates for ADRs (later: specs, component docs) |
-| `cli/` | tooling | The `ds` CLI: `src/commands`, `src/stages` (one module per pipeline stage), `test` |
+| `cli/` | tooling | The `ds` CLI: `src/commands`, `src/stages` (one module per pipeline stage), `src/lib/tokens` (the resolver adapter, token checks, and one module per token output), `test` (snapshots in `test/fixtures/outputs`) |
 | `generators/` | tooling | Generators; `progress/` renders PROGRESS.md and Storybook data |
 | `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only (Foundations/Tokens reads `packages/tokens/`) |
-| `spike/` | frozen | Milestone 0 reference. Read it, leave it unchanged; deleted in M2 |
-| `packages/tokens/` | generated | From `tokens/` by `ds build` (committed; see its `GENERATED.md`) |
+| `packages/tokens/` | generated | From `tokens/` by `ds build`: CSS, TypeScript, Figma variables, Swift, and the explorer data (committed; see its `GENERATED.md`) |
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
 | `storybook/.generated/` | generated | From `progress.yaml` and `pipeline.yaml` by `ds progress` (gitignored) |
 
@@ -39,7 +38,7 @@ Run from the repo root. Each command is non-interactive, accepts `--json`, and e
 - `npm run validate`: checks `progress.yaml`, `pipeline.yaml`, and the tokens. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
 - `npm run build`: validates the tokens, resolves every brand, theme, and density, and writes `packages/tokens/`. Commit the result with the source change; `npm run ds -- build --check` (run in CI) fails when they differ.
 - `npm run progress`: regenerates PROGRESS.md and the Storybook data. Run it after every edit to `progress.yaml`.
-- `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`.
+- `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`. Each token output has a snapshot built from a small fixture token set; after an intended output change, run `UPDATE_SNAPSHOTS=1 npm test` and review the diff. CI also typechecks the Swift output with `swiftc`, which is not installed locally.
 
 A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `pipeline.yaml`; `ds validate` fails when they disagree.
 

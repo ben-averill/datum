@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 14 of 16 tasks done (88%)
-- **Next task:** `m2-wrapup` Wrap-up: delete spike/, update the AGENTS files, check pipeline statuses
+- **Milestone:** M2 Token pipeline, 15 of 16 tasks done (94%)
+- **Next task:** `m2-review` Owner review of milestone 2
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 41% |
+| Build | in progress | 42% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,7 +49,9 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 14 of 16)
+### M2 Token pipeline (in progress, 15 of 16)
+
+ds build turns the DTCG source in tokens/ into five committed outputs in packages/tokens/: layered CSS (light-dark(), nested data-brand, data-theme, and data-density at any depth, rem except borders, focus rings, and radius), a TypeScript map of all 8 permutations, a Figma variable payload for M6, Swift typechecked in CI, and the data for the Storybook token explorer (Foundations/Tokens). The source has generated OKLCH scales with a WCAG 2.2 contrast gate, a semantic tier on brand slots, the provisional shared control tier with its admission rule, and a fixed type scale that density moves one step, with icon sizes tied to leading. ds validate checks completeness, the cross-axis rule, naming, units, composites, and contrast. ADRs 004 to 008 are accepted, and spike/ is deleted. Values are still placeholders.
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -65,7 +67,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m2-native` One native output format (Swift) (2026-12-06, claude-code)
 - [x] `m2-explorer` Token explorer in Storybook (2026-12-07, claude-code)
 - [x] `m2-adrs` ADRs for the axis model, hypertokens, and the fixed type scale (2026-12-07, claude-code)
-- [ ] `m2-wrapup` Wrap-up: delete spike/, update the AGENTS files, check pipeline statuses
+- [x] `m2-wrapup` Wrap-up: delete spike/, update the AGENTS files, check pipeline statuses (2026-12-07, claude-code)
 - [ ] `m2-review` Owner review of milestone 2 (assigned to Ben Averill)
 
 ### M3 Spec schema (to do, 0 of 10)
@@ -125,6 +127,20 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M2
+
+PR 17 merged with only its first commit, so the ADR 008 acceptance (pushed after the merge) was cherry-picked here; ADR 008 is now Accepted on main with this PR. Wrapped up milestone 2: deleted spike/ (ADR 003; it stays in git history at 9490dd6) and its launch.json entry; updated AGENTS.md (no spike row, cli/src/lib/tokens and the package outputs in the map, snapshot updating and the CI Swift check under Commands), the README (milestone 2 status, npm run build, tokens/ and its outputs), and two stale comments. All checks pass: 70 tests, both typechecks, validate, build --check, and the Storybook build. Every milestone 2 task but the owner review is done, and the milestone summary is written; the milestone is marked done when m2-review closes.
+
+- Tasks: `m2-adrs`, `m2-wrapup`
+- Files: `spike/`, `.claude/launch.json`, `AGENTS.md`, `README.md`, `cli/src/lib/tokens/style-dictionary.ts`, `storybook/blocks/status.css`, `docs/decisions/008-token-outputs.md`, `progress.yaml`
+
+### 2026-12-07, claude-code, M2
+
+The owner accepted ADR 008 (token outputs and units) as written, so its status is now Accepted (2026-12-07, by Ben Averill). All five milestone 2 ADRs are accepted. Next is m2-wrapup.
+
+- Tasks: `m2-adrs`
+- Files: `docs/decisions/008-token-outputs.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M2
 

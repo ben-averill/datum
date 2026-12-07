@@ -33,7 +33,7 @@ let registered = false;
 function register(): void {
   if (registered) return;
   registered = true;
-  // Dimensions stay in their authored unit for now; the rem policy is decided with the CSS output (m2-css).
+  // Dimensions stay in their authored unit here; each output converts them (CSS to rem unless marked px, ADR 008).
   StyleDictionary.registerTransform({
     name: 'datum/dimension/css',
     type: 'value',
