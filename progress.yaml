@@ -617,4 +617,4 @@ sessions:
       order. Line-height ratios now round up so text lays out at whole pixels. ds build --check reports
       drift and stray files, and CI runs it. 6 tests added on a fixture token set with a CSS snapshot (53
       in total). Next is m2-ts: the typed TypeScript map of every permutation.
-    files: [cli/src/lib/tokens/css.ts, cli/src/stages/build-tokens.ts, cli/src/stages/registry.ts, cli/src/commands/build.ts, cli/src/main.ts, cli/src/lib/tokens/type-scale.ts, cli/test/css.test.ts, cli/test/type.test.ts, cli/test/fixtures/css/, packages/tokens/, .github/workflows/ci.yml, pipeline.yaml, AGENTS.md, tokens/AGENTS.md, progress.yaml]
+    files: [cli/src/lib/tokens/css.ts, cli/src/stages/build-tokens.ts, cli/src/stages/registry.ts, cli/src/commands/build.ts, cli/src/main.ts, cli/src/lib/tokens/type-scale.ts, cli/test/css.test.ts, cli/test/type.test.ts, cli/test/validate.test.ts, cli/test/fixtures/css/, packages/tokens/, .github/workflows/ci.yml, pipeline.yaml, AGENTS.md, tokens/AGENTS.md, progress.yaml]
