@@ -118,6 +118,7 @@
     --font-line-height-800: 1.2223;
     --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-family-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Cascadia Code", monospace;
     --font-weight-regular: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -129,6 +130,10 @@
   :root {
     --border-width-default: var(--dimension-border-thin);
     --border-width-strong: var(--dimension-border-thick);
+    --radius-sm: var(--dimension-radius-sm);
+    --radius-md: var(--dimension-radius-md);
+    --radius-lg: var(--dimension-radius-lg);
+    --radius-full: var(--dimension-radius-full);
     --focus-ring-width: var(--dimension-border-thick);
     --focus-ring-offset: var(--dimension-offset-2);
   }
@@ -145,6 +150,7 @@
     --brand-radius-control: var(--dimension-radius-md);
     --brand-font-family-body: var(--font-family-sans);
     --brand-font-family-heading: var(--font-family-sans);
+    --brand-font-family-code: var(--font-family-mono);
   }
 
   /* brand: b */
@@ -159,6 +165,7 @@
     --brand-radius-control: var(--dimension-radius-full);
     --brand-font-family-body: var(--font-family-sans);
     --brand-font-family-heading: var(--font-family-serif);
+    --brand-font-family-code: var(--font-family-mono);
   }
 
   /* theme: colors, light and dark in one value */
@@ -284,6 +291,12 @@
     --typography-heading-md-letter-spacing: var(--font-letter-spacing-tight);
     --typography-heading-lg: var(--font-weight-semibold) var(--font-size-700)/var(--font-line-height-700) var(--brand-font-family-heading);
     --typography-heading-lg-letter-spacing: var(--font-letter-spacing-tight);
+    --typography-code-sm: var(--font-weight-regular) var(--type-sm-font-size)/var(--type-sm-line-height) var(--brand-font-family-code);
+    --typography-code-sm-letter-spacing: var(--font-letter-spacing-normal);
+    --typography-code-md: var(--font-weight-regular) var(--type-md-font-size)/var(--type-md-line-height) var(--brand-font-family-code);
+    --typography-code-md-letter-spacing: var(--font-letter-spacing-normal);
+    --typography-code-lg: var(--font-weight-regular) var(--type-lg-font-size)/var(--type-lg-line-height) var(--brand-font-family-code);
+    --typography-code-lg-letter-spacing: var(--font-letter-spacing-normal);
     --color-text-link: light-dark(var(--brand-accent-600), var(--brand-accent-300));
     --color-action-primary-background: light-dark(var(--brand-accent-600), var(--brand-accent-300));
     --color-action-primary-background-hover: light-dark(var(--brand-accent-700), var(--brand-accent-400));

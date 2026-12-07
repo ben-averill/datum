@@ -1786,6 +1786,20 @@
       ]
     },
     {
+      "path": "font.family.mono",
+      "cssVar": "--font-family-mono",
+      "type": "fontFamily",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace",
+          "chain": []
+        }
+      ]
+    },
+    {
       "path": "font.weight.regular",
       "cssVar": "--font-weight-regular",
       "type": "fontWeight",
@@ -1883,6 +1897,70 @@
           "value": "2px",
           "chain": [
             "dimension.border.thick"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "radius.sm",
+      "cssVar": "--radius-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.radius.sm"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "radius.md",
+      "cssVar": "--radius-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.radius.md"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "radius.lg",
+      "cssVar": "--radius-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.radius.lg"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "radius.full",
+      "cssVar": "--radius-full",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "999px",
+          "chain": [
+            "dimension.radius.full"
           ]
         }
       ]
@@ -2520,6 +2598,138 @@
       ]
     },
     {
+      "path": "typography.code.sm",
+      "cssVar": "--typography-code-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "400 14px/1.4286 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 12px/1.3334 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 12px/1.3334 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 12px/1.3334 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 12px/1.3334 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.code.md",
+      "cssVar": "--typography-code-md",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.code.lg",
+      "cssVar": "--typography-code-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "400 18px/1.5556 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 18px/1.5556 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 18px/1.5556 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 18px/1.5556 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
       "path": "brand.accent.200",
       "cssVar": "--brand-accent-200",
       "type": "color",
@@ -3127,6 +3337,22 @@
           "value": "ui-serif, Georgia, Cambria, Times New Roman, serif",
           "chain": [
             "font.family.serif"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.font.family.code",
+      "cssVar": "--brand-font-family-code",
+      "type": "fontFamily",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace",
+          "chain": [
+            "font.family.mono"
           ]
         }
       ]

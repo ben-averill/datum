@@ -15,6 +15,26 @@
       }
     }
   },
+  "radius": {
+    "$type": "dimension",
+    "$extensions": {
+      "org.datum.css": {
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": "{dimension.radius.sm}"
+    },
+    "md": {
+      "$value": "{dimension.radius.md}"
+    },
+    "lg": {
+      "$value": "{dimension.radius.lg}"
+    },
+    "full": {
+      "$value": "{dimension.radius.full}"
+    }
+  },
   "focus": {
     "ring": {
       "$type": "dimension",
@@ -131,6 +151,35 @@
           "fontWeight": "{font.weight.semibold}",
           "letterSpacing": "{font.letter-spacing.tight}",
           "lineHeight": "{font.line-height.700}"
+        }
+      }
+    },
+    "code": {
+      "sm": {
+        "$value": {
+          "fontFamily": "{brand.font.family.code}",
+          "fontSize": "{type.sm.font-size}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{type.sm.line-height}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{brand.font.family.code}",
+          "fontSize": "{type.md.font-size}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{type.md.line-height}"
+        }
+      },
+      "lg": {
+        "$value": {
+          "fontFamily": "{brand.font.family.code}",
+          "fontSize": "{type.lg.font-size}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{type.lg.line-height}"
         }
       }
     }

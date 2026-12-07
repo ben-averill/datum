@@ -13,9 +13,9 @@ import { join, relative } from 'node:path';
 import type { Issue } from '../issues.ts';
 import type { Resolver } from './resolver.ts';
 import { definitionOf } from './definitions.ts';
+import { SPECS_DIR } from '../specs.ts';
 
 export const SHARED_KEY = 'org.datum.shared';
-export const SPECS_DIR = 'specs';
 const MIN_USERS = 2;
 
 interface Marker {
@@ -38,11 +38,11 @@ function groupsIn(doc: unknown): Map<string, unknown> {
   return out;
 }
 
-/** Spec files that name a token under the group, for example control.md for the group control. */
+/** Spec files that name a token under the group, for example control.md (or control.{size}) for the group control. */
 export function specsUsing(root: string, group: string): string[] {
   const dir = join(root, SPECS_DIR);
   if (!existsSync(dir)) return [];
-  const name = new RegExp(`(^|[^\\w.-])${group.replaceAll('.', '\\.')}\\.[a-z0-9]`, 'm');
+  const name = new RegExp(`(^|[^\\w.-])${group.replaceAll('.', '\\.')}\\.([a-z0-9]|\\{)`, 'm');
   return readdirSync(dir, { recursive: true, encoding: 'utf8' })
     .filter((f) => /\.ya?ml$/.test(f))
     .map((f) => join(dir, f))

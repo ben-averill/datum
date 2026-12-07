@@ -1,29 +1,30 @@
 /* Display styles for the token explorer, on Datum tokens like status.css (whose --ds-* aliases these
    reuse). The page chrome uses the default brand, theme, and density; only the preview cells (.ds-tk-stage)
-   and the scales switch with the toolbar. Literal sizes are layout: column widths, swatch and bar sizes. */
+   and the scales switch with the toolbar. The only literals are this page's own layout: column widths and
+   the sizes of the swatches and preview shapes. */
 .ds-tokens h2 { font: var(--typography-heading-sm); letter-spacing: var(--typography-heading-sm-letter-spacing); margin: var(--space-2xl) 0 var(--space-sm); }
 .ds-tokens h3 { display: inline; font: var(--typography-label-md); letter-spacing: var(--typography-label-md-letter-spacing); margin: 0; }
 .ds-tokens p { margin: 0 0 var(--space-md); }
-.ds-tokens .ds-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.ds-tokens .ds-mono { font: var(--typography-code-sm); letter-spacing: var(--typography-code-sm-letter-spacing); }
 
 .ds-tk-toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-lg); padding: var(--space-md) 0; background: var(--color-surface-default); border-bottom: var(--ds-border); }
 .ds-tk-axis { display: flex; border: 0; margin: 0; padding: 0; }
-.ds-tk-axis legend { font: var(--typography-label-sm); text-transform: uppercase; letter-spacing: .04em; color: var(--ds-muted); padding: 0 0 var(--space-xs); }
+.ds-tk-axis legend { font: var(--typography-label-sm); letter-spacing: var(--typography-label-sm-letter-spacing); color: var(--ds-muted); padding: 0 0 var(--space-xs); }
 .ds-tk-axis label { padding: var(--space-xs) var(--space-md); border: var(--ds-border); margin-left: calc(-1 * var(--border-width-default)); cursor: pointer; background: var(--color-surface-default); }
-.ds-tk-axis label:first-of-type { border-radius: 6px 0 0 6px; margin-left: 0; }
-.ds-tk-axis label:last-of-type { border-radius: 0 6px 6px 0; }
+.ds-tk-axis label:first-of-type { border-radius: var(--radius-md) 0 0 var(--radius-md); margin-left: 0; }
+.ds-tk-axis label:last-of-type { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
 .ds-tk-axis label.ds-tk-on { background: var(--color-action-primary-background); border-color: var(--color-action-primary-background); color: var(--color-action-primary-foreground); }
 .ds-tk-axis label:has(input:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
 .ds-tk-axis input { position: absolute; opacity: 0; pointer-events: none; }
-.ds-tk-search { margin-left: auto; min-width: 220px; padding: var(--space-xs) var(--space-md); border: var(--ds-border); border-radius: 6px; font: inherit; color: inherit; background: var(--color-surface-default); }
+.ds-tk-search { margin-left: auto; min-width: 220px; padding: var(--space-xs) var(--space-md); border: var(--ds-border); border-radius: var(--radius-md); font: inherit; color: inherit; background: var(--color-surface-default); }
 .ds-tk-search:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
 
-.ds-tk-scales { display: grid; gap: var(--space-sm); }
-.ds-tk-scale { display: grid; grid-template-columns: 80px repeat(auto-fit, minmax(56px, 1fr)); gap: var(--space-xs); align-items: start; }
+/* One row per hue: the steps share the width and scroll sideways on a narrow screen rather than wrap. */
+.ds-tk-scales { display: grid; gap: var(--space-sm); overflow-x: auto; }
+.ds-tk-scale { display: grid; grid-template-columns: 80px; grid-auto-flow: column; grid-auto-columns: minmax(64px, 1fr); gap: var(--space-xs); align-items: start; }
 .ds-tk-hue { font-weight: var(--font-weight-semibold); padding-top: var(--space-sm); }
 .ds-tk-step { display: grid; gap: var(--space-2xs); font: var(--typography-label-sm); }
-.ds-tk-step .ds-mono { font-size: 10px; }
-.ds-tk-chip { display: block; width: 100%; min-width: 32px; height: 32px; border-radius: 4px; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
+.ds-tk-chip { display: block; width: 100%; min-width: 32px; height: 32px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-default); }
 
 .ds-tk-tier { border-top: var(--ds-border); padding: var(--space-md) 0; }
 .ds-tk-tier > summary { cursor: pointer; display: flex; gap: var(--space-sm); align-items: baseline; margin-bottom: var(--space-sm); }
@@ -40,8 +41,8 @@
    render exactly as they would in a component under that brand, theme, and density. */
 .ds-tk-stage { width: 120px; min-width: 120px; background: var(--color-surface-default); color: var(--color-text-default); }
 .ds-tk-stage .ds-tk-chip { width: 48px; }
-.ds-tk-text { display: inline-block; padding: var(--space-xs) var(--space-md); border-radius: 4px; font: var(--typography-label-md); font-weight: var(--font-weight-semibold); }
-.ds-tk-bar { display: block; height: 8px; max-width: 104px; background: var(--color-action-primary-background); border-radius: 2px; }
+.ds-tk-text { display: inline-block; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-sm); font: var(--typography-label-md); font-weight: var(--font-weight-semibold); }
+.ds-tk-bar { display: block; height: 8px; max-width: 104px; background: var(--color-action-primary-background); border-radius: var(--radius-sm); }
 .ds-tk-radius { display: block; width: 40px; height: 40px; border: var(--border-width-strong) solid var(--color-action-primary-background); }
 
 .ds-tk-all summary { cursor: pointer; }

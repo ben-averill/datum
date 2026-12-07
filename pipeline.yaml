@@ -38,7 +38,7 @@ stages:
     kind: source
     title: Component specs
     milestone: m3
-    status: planned
+    status: implemented
     paths: [specs/]
 
   # ---- validators
@@ -59,9 +59,9 @@ stages:
   - id: validate-specs
     kind: validator
     title: Validate specs
-    description: Spec schema, token references, stable components have usage guidance.
+    description: Every specs/<name>/<name>.spec.yaml against schema/spec.schema.json (anatomy, props, states, and layered token bindings), with the name matching its folder. Token references and stable components having usage guidance follow in m3-errors.
     milestone: m3
-    status: planned
+    status: implemented
     command: ds validate
 
   # ---- generators

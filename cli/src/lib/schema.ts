@@ -24,6 +24,9 @@ function describe(e: ErrorObject): { field: Array<string | number>; expected: st
       return { field: path, expected: JSON.stringify(p.allowedValue), fix: `set it to ${JSON.stringify(p.allowedValue)}` };
     case 'pattern': {
       const hint = (e.parentSchema as { description?: string })?.description;
+      // Under propertyNames, the failing value is a key of the object at instancePath.
+      const key = (e as ErrorObject & { propertyName?: string }).propertyName;
+      if (key !== undefined) return { field: [...path, key], expected: `a name matching ${p.pattern}${hint ? ` (${hint})` : ''}`, fix: `rename "${key}"` };
       return { field: path, expected: `a value matching ${p.pattern}${hint ? ` (${hint})` : ''}`, fix: 'change the value to match the pattern' };
     }
     case 'type':
@@ -32,6 +35,14 @@ function describe(e: ErrorObject): { field: Array<string | number>; expected: st
       return { field: path, expected: `at least ${p.limit} item(s)`, fix: 'add items' };
     case 'minLength':
       return { field: path, expected: 'a non-empty string', fix: 'fill in a value' };
+    case 'propertyNames':
+      return null; // reported by the failing name rule, below
+    case 'minProperties':
+      return { field: path, expected: `at least ${p.limit} entr${p.limit === 1 ? 'y' : 'ies'}`, fix: 'add an entry, or remove the empty field' };
+    case 'uniqueItems':
+      return { field: path, expected: 'no repeated items', fix: `remove the repeat at index ${p.j}` };
+    case 'not':
+      return { field: path, expected: (e.parentSchema as { description?: string })?.description ?? 'not this combination of fields', fix: 'remove the field it names' };
     case 'if':
       return null; // the failing "then" branch is reported on its own
     default:

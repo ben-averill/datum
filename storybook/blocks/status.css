@@ -1,6 +1,7 @@
 /* Display styles for the project status blocks, built on Datum tokens (packages/tokens/css/datum.css,
-   loaded in .storybook/preview.ts). Colors, type, spacing, and borders are semantic tokens; the few
-   literal sizes below are layout (column widths, bar height, corner radius) with no semantic token. */
+   loaded in .storybook/preview.ts). Every color, font, size of type, space, border, radius, and focus ring
+   is a semantic token. The only literals are this page's own layout: column widths, the progress bar's
+   height, and the breakpoint where task rows stack (a custom property cannot set a media query). */
 .ds-status {
   --ds-ink: var(--color-text-default);
   --ds-muted: var(--color-text-muted);
@@ -13,7 +14,7 @@
   --ds-bad: var(--color-text-danger);
   --ds-warn: var(--color-text-warning);
   --ds-border: var(--border-width-default) solid var(--ds-line);
-  --ds-radius: 8px;
+  --ds-radius: var(--radius-lg);
   color: var(--ds-ink);
   font: var(--typography-body-sm);
   letter-spacing: var(--typography-body-sm-letter-spacing);
@@ -29,14 +30,14 @@
 .ds-grid { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .ds-card { border: var(--ds-border); border-radius: var(--ds-radius); padding: var(--space-lg); background: var(--ds-card); }
 .ds-card h3 + * { margin-top: var(--space-sm); }
-.ds-status .ds-kicker { font: var(--typography-label-sm); text-transform: uppercase; letter-spacing: .04em; color: var(--ds-muted); margin: 0 0 var(--space-xs); }
+.ds-status .ds-kicker { font: var(--typography-label-sm); letter-spacing: var(--typography-label-sm-letter-spacing); color: var(--ds-muted); margin: 0 0 var(--space-xs); }
 .ds-status .ds-big { font: var(--typography-heading-sm); letter-spacing: var(--typography-heading-sm-letter-spacing); margin: 0 0 var(--space-xs); }
 .ds-bar { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 52px; align-items: center; gap: var(--space-md); padding: var(--space-xs) 0; }
-.ds-track { height: 8px; border-radius: 4px; background: var(--ds-soft); overflow: hidden; border: var(--ds-border); }
+.ds-track { height: 8px; border-radius: var(--radius-full); background: var(--ds-soft); overflow: hidden; border: var(--ds-border); }
 .ds-fill { height: 100%; background: var(--ds-fill); }
 .ds-fill[data-status='done'] { background: var(--ds-ok); }
 .ds-current { font-weight: var(--font-weight-semibold); }
-.ds-pill { display: inline-block; font: var(--typography-label-sm); padding: 0 var(--space-sm); border-radius: 999px; border: var(--ds-border); background: var(--ds-soft); white-space: nowrap; }
+.ds-pill { display: inline-block; font: var(--typography-label-sm); padding: 0 var(--space-sm); border-radius: var(--radius-full); border: var(--ds-border); background: var(--ds-soft); white-space: nowrap; }
 .ds-pill[data-status='done'] { color: var(--ds-ok); border-color: currentColor; background: var(--ds-card); }
 .ds-pill[data-status='in_progress'] { color: var(--ds-accent); border-color: currentColor; background: var(--ds-card); }
 .ds-pill[data-status='blocked'] { color: var(--ds-bad); border-color: currentColor; background: var(--ds-card); }
@@ -45,9 +46,8 @@
 .ds-list { list-style: none; padding: 0; margin: 0; }
 .ds-list li { padding: var(--space-sm) 0; border-top: var(--ds-border); }
 .ds-list li:first-child { border-top: 0; }
-.ds-task { display: grid; grid-template-columns: 136px 1fr auto; gap: var(--space-md); align-items: baseline; }
-/* No monospace family token exists yet; code stays on the system monospace stack at the small text size. */
-.ds-task code, .ds-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; line-height: 1.4; }
+.ds-task { display: grid; grid-template-columns: 176px 1fr auto; gap: var(--space-md); align-items: baseline; }
+.ds-task code, .ds-mono { font: var(--typography-code-sm); letter-spacing: var(--typography-code-sm-letter-spacing); }
 .ds-task code { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .ds-task { grid-template-columns: 1fr; gap: var(--space-2xs); } }
 .ds-details { border: var(--ds-border); border-radius: var(--ds-radius); margin: var(--space-sm) 0; background: var(--ds-card); }

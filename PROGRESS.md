@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 0 of 10 tasks done (0%)
-- **Next task:** `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order
+- **Milestone:** M3 Spec schema, 1 of 11 tasks done (9%)
+- **Next task:** `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md)
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 44% |
+| Build | in progress | 45% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,9 +71,10 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (to do, 0 of 10)
+### M3 Spec schema (in progress, 1 of 11)
 
-- [ ] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order
+- [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
+- [ ] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (assigned to Ben Averill)
 - [ ] `m3-composition` Composition with props only across component boundaries
 - [ ] `m3-a11y` Accessibility and behavior contracts
 - [ ] `m3-category` Category metadata driving Storybook navigation
@@ -128,6 +129,20 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Started milestone 3 with the spec schema. schema/spec.schema.json (version 1) defines a component spec: schema version, name, title, description, status, anatomy, props (enum, boolean, string, number, with type-specific rules), states from a fixed set with fixed precedence, layered token bindings (base, variants, sizes, states) over a fixed list of 15 platform-neutral properties, and optional usage. Token paths may use {prop} placeholders, so a state override can follow the variant (hover per emphasis) without nested or conditional overrides; this is the one addition to the brief's model and is decision 3 in docs/proposals/m3-spec-schema.md, which asks the owner to approve eight decisions (new task m3-plan). The new validate-specs stage checks every specs/<name>/<name>.spec.yaml against the schema and that each name matches its folder, with errors in the usual file, line, field, expected, fix shape; pipeline.yaml marks src-specs and validate-specs implemented. specs/AGENTS.md holds the authoring rules, a sample Button spec in cli/test/fixtures/specs exercises every section, and the shared-tier count now sees control.{size}. Cross-reference checks wait for m3-errors. Next: the owner's decision on the proposal, then m3-composition.
+
+- Tasks: `m3-schema`
+- Files: `schema/spec.schema.json`, `cli/src/lib/specs.ts`, `cli/src/stages/validate-specs.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/validate.ts`, `cli/src/lib/schema.ts`, `cli/src/lib/tokens/shared-tier.ts`, `cli/test/specs.test.ts`, `cli/test/fixtures/specs/button/button.spec.yaml`, `specs/AGENTS.md`, `docs/proposals/m3-spec-schema.md`, `pipeline.yaml`, `AGENTS.md`, `progress.yaml`
+
+### 2026-12-07, claude-code, M2
+
+The owner asked that nothing in Storybook be hard coded unless it is arbitrary or outside the system. Added the tokens the pages were missing: a monospace primitive (font.family.mono), a brand slot for it (brand.font.family.code), typography.code.{sm,md,lg} composites, and a semantic radius scale (radius.{sm,md,lg,full}, px, over dimension.radius). status.css and tokens.css now take every radius and the code font from these, and the uppercase tracked labels became plain label.sm. Storybook's own chrome (sidebar, toolbar) and the MDX text around the blocks now use a theme built from the token values in storybook/.storybook/theme.ts (hex fallbacks from explorer.json, since Storybook's theme needs sRGB). The only literals left are page layout: column widths, the progress bar and swatch sizes, and the 560px breakpoint. Checked in the browser; 70 tests, both typechecks, build --check, and the Storybook build pass. Next is m3-schema.
+
+- Tasks: `m2-storybook-tokens`
+- Files: `tokens/primitives/font.json`, `tokens/brand/a.json`, `tokens/brand/b.json`, `tokens/semantic/base.json`, `tokens/AGENTS.md`, `packages/tokens/`, `storybook/.storybook/theme.ts`, `storybook/.storybook/manager.ts`, `storybook/.storybook/preview.ts`, `storybook/blocks/status.css`, `storybook/blocks/tokens.css`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M2
 
