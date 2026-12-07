@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-css
+next: m2-ts
 
 blockers: []
 
@@ -227,7 +227,10 @@ milestones:
         notes: icon.size lives in the semantic set, not the density files the proposal named, because its authored value is the same in both densities; m2-css re-declares it with the other set tokens that reference an axis.
       - id: m2-css
         title: CSS output with cascade layers, light-dark(), and cross-axis re-declaration
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: Rem policy set by the owner in review. Rem for font sizes, line heights, letter spacing, spacing, control sizes, icon sizes, and breakpoints. Px for border, focus ring, and outline widths, the focus ring offset, hairlines, shadows, and radius, marked with org.datum.css { unit px }. Record it and the transitive re-declaration rule in the m2-adrs ADRs. build-tokens and out-tokens are now implemented stages, and CI runs ds build --check (the wrap-up task planned both).
       - id: m2-ts
         title: TypeScript token output
         status: todo
@@ -598,3 +601,42 @@ sessions:
       light-dark(), and re-declaration of set tokens that reference an axis (typography composites and icon
       sizes among them), plus the rem policy.
     files: [tokens/semantic/base.json, cli/test/type.test.ts, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-css]
+    summary: >-
+      Added the CSS output. ds build now writes packages/tokens/ (committed, with GENERATED.md):
+      css/datum.css in @layer datum.tokens, with set tokens on :root, one block per brand, theme, and
+      density context (the default also on :root), and theme colors folded into light-dark() with
+      [data-theme] setting color-scheme. Any token that depends on an axis, directly or through other
+      tokens (typography composites, icon sizes, brand-linked colors), is re-declared wherever an axis is
+      set; a per-context token that reaches another axis through a set token now fails the build.
+      References stay var(); px is written as rem; typography becomes a font shorthand plus a
+      letter-spacing property. Verified in a browser that nested brand, theme, and density work in any
+      order. Line-height ratios now round up so text lays out at whole pixels. ds build --check reports
+      drift and stray files, and CI runs it. 6 tests added on a fixture token set with a CSS snapshot (53
+      in total). Next is m2-ts: the typed TypeScript map of every permutation.
+    files: [cli/src/lib/tokens/css.ts, cli/src/stages/build-tokens.ts, cli/src/stages/registry.ts, cli/src/commands/build.ts, cli/src/main.ts, cli/src/lib/tokens/type-scale.ts, cli/test/css.test.ts, cli/test/type.test.ts, cli/test/validate.test.ts, cli/test/fixtures/css/, packages/tokens/, .github/workflows/ci.yml, pipeline.yaml, AGENTS.md, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-css]
+    summary: >-
+      Applied the owner's rem policy to the CSS output. Dimensions are written in rem by default (type, line
+      heights, letter spacing, spacing, control and icon sizes, later breakpoints); a group or token marked
+      $extensions org.datum.css { unit px } stays px. dimension.border, dimension.radius, border.width, and
+      focus.ring.width are marked, so borders, focus rings, and radius are px; the focus ring offset stays rem
+      as spacing. New check cli/src/lib/tokens/units.ts: the marker's shape, dimension tokens only, the same
+      marker in every context, and a px token may only reference px tokens. These checks now run after
+      naming, collisions, and axes pass. 1 test added (54 in total). Next is still m2-ts.
+    files: [cli/src/lib/tokens/units.ts, cli/src/lib/tokens/axes.ts, cli/src/lib/tokens/css.ts, cli/src/stages/validate-tokens.ts, cli/test/css.test.ts, cli/test/fixtures/css/, tokens/primitives/dimension.json, tokens/semantic/base.json, packages/tokens/, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-css]
+    summary: >-
+      The focus ring offset is now px, as the owner asked in review. A new px primitive group
+      dimension.offset (offset.2 is 2px) backs it, and the px marker moved from focus.ring.width to the
+      focus.ring group, so width and offset are both px. Next is still m2-ts.
+    files: [tokens/primitives/dimension.json, tokens/semantic/base.json, packages/tokens/, tokens/AGENTS.md, progress.yaml]

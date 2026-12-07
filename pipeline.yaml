@@ -74,8 +74,9 @@ stages:
   - id: build-tokens
     kind: generator
     title: Build tokens
+    description: Writes packages/tokens/ from the validated source. CSS today (layered, light-dark(), axis-dependent tokens re-declared, rem except tokens marked px); TypeScript, Figma variables, and Swift follow in M2. ds build --check fails on drift.
     milestone: m2
-    status: planned
+    status: implemented
     command: ds build
   - id: generate-react
     kind: generator
@@ -130,8 +131,9 @@ stages:
   - id: out-tokens
     kind: output
     title: Token package (CSS, TypeScript, Swift)
+    description: Committed, with GENERATED.md. css/datum.css exists; the other formats follow in M2.
     milestone: m2
-    status: planned
+    status: implemented
     paths: [packages/tokens/]
   - id: out-react
     kind: output

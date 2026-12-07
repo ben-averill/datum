@@ -21,23 +21,29 @@ export interface SourceToken {
   type?: string;
   value: unknown;
   file: string;
+  /** The org.datum.css marker, inherited from enclosing groups; the nearest one wins. */
+  css?: unknown;
 }
+
+export const CSS_KEY = 'org.datum.css';
 
 const rel = (root: string, abs: string) => relative(root, abs).replaceAll('\\', '/');
 
-/** Every token in a source file, by dotted path, with its type inherited from enclosing groups. */
+/** Every token in a source file, by dotted path, with its type and CSS marker inherited from enclosing groups. */
 export function readSourceTokens(root: string, file: string): Map<string, SourceToken> {
   const out = new Map<string, SourceToken>();
   const doc = expandSource(file, JSON.parse(readFileSync(file, 'utf8')));
-  const walk = (node: unknown, path: string[], type?: string) => {
+  const walk = (node: unknown, path: string[], type?: string, css?: unknown) => {
     if (!node || typeof node !== 'object') return;
     const n = node as Record<string, unknown>;
     const t = typeof n.$type === 'string' ? n.$type : type;
+    const ext = n.$extensions as Record<string, unknown> | undefined;
+    const c = ext && CSS_KEY in ext ? ext[CSS_KEY] : css;
     if ('$value' in n) {
-      out.set(path.join('.'), { type: t, value: n.$value, file: rel(root, file) });
+      out.set(path.join('.'), { type: t, value: n.$value, file: rel(root, file), ...(c === undefined ? {} : { css: c }) });
       return;
     }
-    for (const [k, v] of Object.entries(n)) if (!k.startsWith('$')) walk(v, [...path, k], t);
+    for (const [k, v] of Object.entries(n)) if (!k.startsWith('$')) walk(v, [...path, k], t, c);
   };
   walk(doc, []);
   return out;

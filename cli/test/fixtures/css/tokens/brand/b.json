@@ -1,0 +1,20 @@
+{
+  "brand": {
+    "accent": {
+      "$type": "color",
+      "$value": "{palette.violet}"
+    },
+    "family": {
+      "$type": "fontFamily",
+      "$value": "{font.family.serif}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{dimension.8}"
+    },
+    "same": {
+      "$type": "dimension",
+      "$value": "{dimension.8}"
+    }
+  }
+}

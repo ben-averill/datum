@@ -38,6 +38,9 @@ jobs:
       - name: PROGRESS.md matches progress.yaml
         run: npm run ds -- progress --check
 
+      - name: packages/tokens/ matches the token source
+        run: npm run ds -- build --check
+
       - name: Typecheck
         run: npm run typecheck
 

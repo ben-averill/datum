@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 8 of 15 tasks done (53%)
-- **Next task:** `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration
+- **Milestone:** M2 Token pipeline, 9 of 15 tasks done (60%)
+- **Next task:** `m2-ts` TypeScript token output
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 32% |
+| Build | in progress | 34% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,7 +49,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 8 of 15)
+### M2 Token pipeline (in progress, 9 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -59,7 +59,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks (2026-12-06, claude-code)
 - [x] `m2-type` Fixed type scale and typography composites (2026-12-06, claude-code)
 - [x] `m2-icon-size` Icon size tokens tied to the type scale (2026-12-06, claude-code)
-- [ ] `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration
+- [x] `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration (2026-12-06, claude-code)
 - [ ] `m2-ts` TypeScript token output
 - [ ] `m2-figma-vars` Figma variable payload
 - [ ] `m2-native` One native output format (Swift)
@@ -124,6 +124,27 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+The focus ring offset is now px, as the owner asked in review. A new px primitive group dimension.offset (offset.2 is 2px) backs it, and the px marker moved from focus.ring.width to the focus.ring group, so width and offset are both px. Next is still m2-ts.
+
+- Tasks: `m2-css`
+- Files: `tokens/primitives/dimension.json`, `tokens/semantic/base.json`, `packages/tokens/`, `tokens/AGENTS.md`, `progress.yaml`
+
+### 2026-12-06, claude-code, M2
+
+Applied the owner's rem policy to the CSS output. Dimensions are written in rem by default (type, line heights, letter spacing, spacing, control and icon sizes, later breakpoints); a group or token marked $extensions org.datum.css { unit px } stays px. dimension.border, dimension.radius, border.width, and focus.ring.width are marked, so borders, focus rings, and radius are px; the focus ring offset stays rem as spacing. New check cli/src/lib/tokens/units.ts: the marker's shape, dimension tokens only, the same marker in every context, and a px token may only reference px tokens. These checks now run after naming, collisions, and axes pass. 1 test added (54 in total). Next is still m2-ts.
+
+- Tasks: `m2-css`
+- Files: `cli/src/lib/tokens/units.ts`, `cli/src/lib/tokens/axes.ts`, `cli/src/lib/tokens/css.ts`, `cli/src/stages/validate-tokens.ts`, `cli/test/css.test.ts`, `cli/test/fixtures/css/`, `tokens/primitives/dimension.json`, `tokens/semantic/base.json`, `packages/tokens/`, `tokens/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
+
+### 2026-12-06, claude-code, M2
+
+Added the CSS output. ds build now writes packages/tokens/ (committed, with GENERATED.md): css/datum.css in @layer datum.tokens, with set tokens on :root, one block per brand, theme, and density context (the default also on :root), and theme colors folded into light-dark() with [data-theme] setting color-scheme. Any token that depends on an axis, directly or through other tokens (typography composites, icon sizes, brand-linked colors), is re-declared wherever an axis is set; a per-context token that reaches another axis through a set token now fails the build. References stay var(); px is written as rem; typography becomes a font shorthand plus a letter-spacing property. Verified in a browser that nested brand, theme, and density work in any order. Line-height ratios now round up so text lays out at whole pixels. ds build --check reports drift and stray files, and CI runs it. 6 tests added on a fixture token set with a CSS snapshot (53 in total). Next is m2-ts: the typed TypeScript map of every permutation.
+
+- Tasks: `m2-css`
+- Files: `cli/src/lib/tokens/css.ts`, `cli/src/stages/build-tokens.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/build.ts`, `cli/src/main.ts`, `cli/src/lib/tokens/type-scale.ts`, `cli/test/css.test.ts`, `cli/test/type.test.ts`, `cli/test/validate.test.ts`, `cli/test/fixtures/css/`, `packages/tokens/`, `.github/workflows/ci.yml`, `pipeline.yaml`, `AGENTS.md`, `tokens/AGENTS.md`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 

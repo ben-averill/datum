@@ -8,7 +8,7 @@ DTCG 2025.10 token source. This folder and `resolver.json` are the only places t
 
 | Layer | Files | Holds |
 | --- | --- | --- |
-| set `primitives` | `primitives/palette.scales.json`, `primitives/dimension.json`, `primitives/type-scale.json`, `primitives/font.json` | `palette.*` colors, expanded from OKLCH scale definitions at build time; `dimension.size.*`, `dimension.radius.*`, `dimension.border.*`; `font.size.*`, `font.leading.*`, `font.line-height.*`, expanded from the type scale definition; `font.family.*`, `font.weight.*`, `font.letter-spacing.*` |
+| set `primitives` | `primitives/palette.scales.json`, `primitives/dimension.json`, `primitives/type-scale.json`, `primitives/font.json` | `palette.*` colors, expanded from OKLCH scale definitions at build time; `dimension.size.*`, `dimension.radius.*`, `dimension.border.*`, `dimension.offset.*`; `font.size.*`, `font.leading.*`, `font.line-height.*`, expanded from the type scale definition; `font.family.*`, `font.weight.*`, `font.letter-spacing.*` |
 | set `semantic` | `semantic/base.json` | semantic tokens whose authored value no axis changes: `border.width.*`, `focus.ring.*`, `icon.size.{sm,md,lg}`, and the typography composites `typography.{body,label,heading}.{sm,md,lg}`, which reference brand families and density steps |
 | modifier `brand` (a, b) | `brand/a.json`, `brand/b.json` | brand slots: `brand.accent.*`, `brand.radius.*`, `brand.font.family.{body,heading}`, pointing at primitives |
 | modifier `theme` (light, dark) | `theme/light.json`, `theme/dark.json` | semantic colors: `color.surface.*`, `color.text.*`, `color.icon.*`, `color.border.*`, `color.action.*`, `color.focus.ring` |
@@ -33,4 +33,6 @@ Components only ever reference semantic and control tokens, never `palette.*`, `
 
 ## After an edit
 
-Run `npm run validate`, then `npm run build`. A broken reference is reported with the file, the token, and the missing target in the combination that fails.
+Run `npm run validate`, then `npm run build`, and commit the regenerated `packages/tokens/` with the source change (CI fails when they differ). A broken reference is reported with the file, the token, and the missing target in the combination that fails.
+
+Author dimensions in px. The CSS output writes them as rem (16px to 1rem), so type, line heights, letter spacing, spacing, control sizes, icon sizes, and breakpoints follow the reader's font size. Border widths, focus ring and outline widths, hairlines, shadows, and radius stay px: their group (or token) carries `"$extensions": { "org.datum.css": { "unit": "px" } }`, as `dimension.border`, `dimension.radius`, `dimension.offset`, `border.width`, and `focus.ring` (width and offset) do. A token marked px must reference px tokens, which `ds validate` checks. Figma and native outputs keep px everywhere. A token that depends on an axis, even through another token, is re-declared wherever an axis is set, so nested `data-brand`, `data-theme`, and `data-density` regions work in any order.

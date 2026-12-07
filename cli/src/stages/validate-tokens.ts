@@ -1,8 +1,8 @@
 // Stage validate-tokens: checks the resolver document, then resolves every permutation of brand, theme,
 // and density through Style Dictionary, so a broken reference in any combination is caught.
 // It also checks definition files (palette scales, the type scale) against their schemas, naming,
-// completeness and the cross-axis rule across the axes, typography composites, the shared-tier
-// admission rule, and the contrast gate.
+// completeness and the cross-axis rule across the axes, typography composites, CSS unit markers,
+// the shared-tier admission rule, and the contrast gate.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,6 +19,7 @@ import { validateAgainstSchema } from '../lib/schema.ts';
 import { checkAxes, checkCollisions, checkNames } from '../lib/tokens/axes.ts';
 import { checkSharedTier } from '../lib/tokens/shared-tier.ts';
 import { checkComposites } from '../lib/tokens/composites.ts';
+import { cssUnits } from '../lib/tokens/units.ts';
 
 export interface Permutation {
   key: string;
@@ -71,7 +72,10 @@ export async function validateTokens(root: string): Promise<TokenResult> {
   if (hasErrors(issues)) return { present: true, resolver, permutations: [], issues };
   // Source-level problems are reported before resolving. Collisions in particular must stop here:
   // Style Dictionary crashes the process on them instead of reporting.
-  issues.push(...checkNames(root, resolver), ...checkCollisions(root, resolver), ...checkAxes(root, resolver), ...checkComposites(root, resolver), ...checkSharedTier(root, resolver));
+  issues.push(...checkNames(root, resolver), ...checkCollisions(root, resolver), ...checkAxes(root, resolver));
+  if (hasErrors(issues)) return { present: true, resolver, permutations: [], issues };
+  // These read each token as defined once, so they run after the structure checks pass.
+  issues.push(...checkComposites(root, resolver), ...cssUnits(root, resolver).issues, ...checkSharedTier(root, resolver));
   if (hasErrors(issues)) return { present: true, resolver, permutations: [], issues };
 
   const results: Permutation[] = [];

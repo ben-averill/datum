@@ -1,0 +1,27 @@
+{
+  "text": {
+    "md": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.14}"
+      },
+      "leading": {
+        "$type": "dimension",
+        "$value": "{dimension.20}"
+      }
+    }
+  },
+  "control": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{brand.radius}"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 35,
+        "unit": "px"
+      }
+    }
+  }
+}

@@ -14,6 +14,9 @@ export interface TypeScaleDefinition {
 
 const px = (value: number) => ({ $value: { value, unit: 'px' } });
 const byStep = (a: string, b: string) => Number(a) - Number(b);
+// The ratio rounds up, so size times ratio never falls below the leading: browsers lay text out in
+// fractions of a pixel, and 1.3333 x 24px would come out just under 32px.
+const ceil4 = (n: number) => Math.ceil(Number((n * 1e4).toFixed(6))) / 1e4;
 
 /** Expands a definition into { <group>: { size, leading, line-height } }, each keyed by step. */
 export function expandTypeScale(def: TypeScaleDefinition): Record<string, unknown> {
@@ -24,7 +27,7 @@ export function expandTypeScale(def: TypeScaleDefinition): Record<string, unknow
     const s = def.steps[step]!;
     size[step] = px(s.size);
     leading[step] = px(s.leading);
-    lineHeight[step] = { $value: Number((s.leading / s.size).toFixed(4)) };
+    lineHeight[step] = { $value: ceil4(s.leading / s.size) };
   }
   return { [def.group]: { size, leading, 'line-height': lineHeight } };
 }
