@@ -27,6 +27,8 @@ test('later sources win: a modifier context comes after the primitive set', () =
   assert.deepEqual(files.map((f) => f.slice(f.indexOf('tokens/'))), [
     'tokens/primitives/palette.scales.json',
     'tokens/primitives/dimension.json',
+    'tokens/primitives/type-scale.json',
+    'tokens/primitives/font.json',
     'tokens/semantic/base.json',
     'tokens/brand/b.json',
     'tokens/theme/dark.json',

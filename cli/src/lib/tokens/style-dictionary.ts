@@ -8,8 +8,7 @@ import StyleDictionary from 'style-dictionary';
 import type { Issue } from '../issues.ts';
 import type { Inputs, Resolver } from './resolver.ts';
 import { sourcesFor } from './resolver.ts';
-import { SCALE_FILE, expandScales } from './scales.ts';
-import type { ScaleDefinition } from './scales.ts';
+import { DEFINITIONS, expandSource } from './definitions.ts';
 
 export interface TokenRecord {
   /** Dotted token path, for example color.action.primary.background. */
@@ -44,12 +43,14 @@ function register(): void {
       return `${v.value}${v.unit}`;
     },
   });
-  // Scale definitions become ordinary DTCG color tokens as Style Dictionary reads them.
-  StyleDictionary.registerParser({
-    name: 'datum/scales',
-    pattern: SCALE_FILE,
-    parser: ({ contents }) => expandScales(JSON.parse(contents) as ScaleDefinition) as never,
-  });
+  // Definition files (palette scales, the type scale) become ordinary DTCG tokens as Style Dictionary reads them.
+  for (const kind of DEFINITIONS) {
+    StyleDictionary.registerParser({
+      name: kind.name,
+      pattern: kind.pattern,
+      parser: ({ contents }) => kind.expand(JSON.parse(contents)) as never,
+    });
+  }
   StyleDictionary.registerFormat({
     name: 'datum/records',
     format: ({ dictionary }) =>
@@ -76,7 +77,7 @@ export function tokenPaths(file: string): string[] {
     for (const [k, v] of Object.entries(node)) if (!k.startsWith('$')) walk(v, [...path, k]);
   };
   const doc = JSON.parse(readFileSync(file, 'utf8'));
-  walk(SCALE_FILE.test(file) ? expandScales(doc as ScaleDefinition) : doc, []);
+  walk(expandSource(file, doc), []);
   return out;
 }
 
@@ -142,7 +143,7 @@ export async function resolvePermutation(
       const sd = new StyleDictionary({
         source: files.map((f) => f.replaceAll('\\', '/')),
         usesDtcg: true,
-        parsers: ['datum/scales'],
+        parsers: DEFINITIONS.map((k) => k.name),
         log: { verbosity: 'verbose', warnings: 'error' },
         platforms: {
           records: {

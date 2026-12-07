@@ -23,6 +23,50 @@
       "$value": "{dimension.size.24}"
     }
   },
+  "type": {
+    "sm": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font.size.100}"
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{font.line-height.100}"
+      },
+      "leading": {
+        "$type": "dimension",
+        "$value": "{font.leading.100}"
+      }
+    },
+    "md": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font.size.200}"
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{font.line-height.200}"
+      },
+      "leading": {
+        "$type": "dimension",
+        "$value": "{font.leading.200}"
+      }
+    },
+    "lg": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font.size.300}"
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{font.line-height.300}"
+      },
+      "leading": {
+        "$type": "dimension",
+        "$value": "{font.leading.300}"
+      }
+    }
+  },
   "control": {
     "$type": "dimension",
     "$extensions": {
@@ -41,10 +85,7 @@
         "$value": "{dimension.size.4}"
       },
       "font-size": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{type.sm.font-size}"
       },
       "radius": {
         "$value": "{brand.radius.control}"
@@ -61,10 +102,7 @@
         "$value": "{dimension.size.6}"
       },
       "font-size": {
-        "$value": {
-          "value": 14,
-          "unit": "px"
-        }
+        "$value": "{type.md.font-size}"
       },
       "radius": {
         "$value": "{brand.radius.control}"
@@ -81,10 +119,7 @@
         "$value": "{dimension.size.8}"
       },
       "font-size": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{type.lg.font-size}"
       },
       "radius": {
         "$value": "{brand.radius.control}"
