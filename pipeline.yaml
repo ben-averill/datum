@@ -74,7 +74,7 @@ stages:
   - id: build-tokens
     kind: generator
     title: Build tokens
-    description: Writes packages/tokens/ from the validated source. CSS (layered, light-dark(), axis-dependent tokens re-declared, rem except tokens marked px), TypeScript (cssVar and every permutation resolved), the Figma variable payload (a collection per resolver layer, aliases kept, text styles bound to variables), and Swift (one resolved value set per permutation, typechecked in CI). ds build --check fails on drift.
+    description: Writes packages/tokens/ from the validated source. CSS (layered, light-dark(), axis-dependent tokens re-declared, rem except tokens marked px), TypeScript (cssVar and every permutation resolved), the Figma variable payload (a collection per resolver layer, aliases kept, text styles bound to variables), Swift (one resolved value set per permutation, typechecked in CI), and the token explorer data. ds build --check fails on drift.
     milestone: m2
     status: implemented
     command: ds build
@@ -131,7 +131,7 @@ stages:
   - id: out-tokens
     kind: output
     title: Token package (CSS, TypeScript, Figma variables, Swift)
-    description: Committed, with GENERATED.md. css/datum.css, ts/tokens.ts, figma/variables.json, and swift/DatumTokens.swift.
+    description: Committed, with GENERATED.md. css/datum.css, ts/tokens.ts, figma/variables.json, swift/DatumTokens.swift, and explorer.json (data for the Storybook token explorer, Foundations/Tokens).
     milestone: m2
     status: implemented
     paths: [packages/tokens/]
@@ -178,6 +178,7 @@ edges:
   - { from: src-tokens, to: validate-tokens }
   - { from: validate-tokens, to: build-tokens }
   - { from: build-tokens, to: out-tokens }
+  - { from: out-tokens, to: build-storybook }
   - { from: src-specs, to: validate-specs }
   - { from: validate-tokens, to: validate-specs }
   - { from: validate-specs, to: generate-react }

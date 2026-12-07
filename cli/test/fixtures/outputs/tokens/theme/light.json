@@ -5,7 +5,13 @@
       "$value": "{palette.white}"
     },
     "text": {
-      "$value": "{palette.ink}"
+      "$value": "{palette.ink}",
+      "$extensions": {
+        "org.datum.contrast": {
+          "against": "color.surface",
+          "min": 4.5
+        }
+      }
     },
     "action": {
       "$value": "{brand.accent}"

@@ -1,0 +1,6876 @@
+{
+  "version": 1,
+  "axes": [
+    {
+      "name": "brand",
+      "contexts": [
+        "a",
+        "b"
+      ],
+      "default": "a"
+    },
+    {
+      "name": "theme",
+      "contexts": [
+        "light",
+        "dark"
+      ],
+      "default": "light"
+    },
+    {
+      "name": "density",
+      "contexts": [
+        "comfortable",
+        "compact"
+      ],
+      "default": "comfortable"
+    }
+  ],
+  "permutations": [
+    {
+      "key": "brand-a.theme-light.density-comfortable",
+      "inputs": {
+        "brand": "a",
+        "theme": "light",
+        "density": "comfortable"
+      }
+    },
+    {
+      "key": "brand-a.theme-light.density-compact",
+      "inputs": {
+        "brand": "a",
+        "theme": "light",
+        "density": "compact"
+      }
+    },
+    {
+      "key": "brand-a.theme-dark.density-comfortable",
+      "inputs": {
+        "brand": "a",
+        "theme": "dark",
+        "density": "comfortable"
+      }
+    },
+    {
+      "key": "brand-a.theme-dark.density-compact",
+      "inputs": {
+        "brand": "a",
+        "theme": "dark",
+        "density": "compact"
+      }
+    },
+    {
+      "key": "brand-b.theme-light.density-comfortable",
+      "inputs": {
+        "brand": "b",
+        "theme": "light",
+        "density": "comfortable"
+      }
+    },
+    {
+      "key": "brand-b.theme-light.density-compact",
+      "inputs": {
+        "brand": "b",
+        "theme": "light",
+        "density": "compact"
+      }
+    },
+    {
+      "key": "brand-b.theme-dark.density-comfortable",
+      "inputs": {
+        "brand": "b",
+        "theme": "dark",
+        "density": "comfortable"
+      }
+    },
+    {
+      "key": "brand-b.theme-dark.density-compact",
+      "inputs": {
+        "brand": "b",
+        "theme": "dark",
+        "density": "compact"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "path": "palette.blue.50",
+      "cssVar": "--palette-blue-50",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0143 256.00)",
+          "hex": "#eff6ff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.100",
+      "cssVar": "--palette-blue-100",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0340 256.00)",
+          "hex": "#d9e9ff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.200",
+      "cssVar": "--palette-blue-200",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.300",
+      "cssVar": "--palette-blue-300",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.400",
+      "cssVar": "--palette-blue-400",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.500",
+      "cssVar": "--palette-blue-500",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.1700 256.00)",
+          "hex": "#3282e6",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.600",
+      "cssVar": "--palette-blue-600",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.700",
+      "cssVar": "--palette-blue-700",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.800",
+      "cssVar": "--palette-blue-800",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.900",
+      "cssVar": "--palette-blue-900",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.2400 0.0819 256.00)",
+          "hex": "#001e45",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.blue.950",
+      "cssVar": "--palette-blue-950",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.1700 0.0581 256.00)",
+          "hex": "#000e28",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.50",
+      "cssVar": "--palette-violet-50",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0162 298.00)",
+          "hex": "#f6f3ff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.100",
+      "cssVar": "--palette-violet-100",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0385 298.00)",
+          "hex": "#ebe3ff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.200",
+      "cssVar": "--palette-violet-200",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.300",
+      "cssVar": "--palette-violet-300",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.400",
+      "cssVar": "--palette-violet-400",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.500",
+      "cssVar": "--palette-violet-500",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.2000 298.00)",
+          "hex": "#945fe9",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.600",
+      "cssVar": "--palette-violet-600",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.700",
+      "cssVar": "--palette-violet-700",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.800",
+      "cssVar": "--palette-violet-800",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.900",
+      "cssVar": "--palette-violet-900",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.2400 0.1295 298.00)",
+          "hex": "#290053",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.violet.950",
+      "cssVar": "--palette-violet-950",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.1700 0.0918 298.00)",
+          "hex": "#160031",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.50",
+      "cssVar": "--palette-neutral-50",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.100",
+      "cssVar": "--palette-neutral-100",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.200",
+      "cssVar": "--palette-neutral-200",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.300",
+      "cssVar": "--palette-neutral-300",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.8000 0.0090 260.00)",
+          "hex": "#babec4",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.400",
+      "cssVar": "--palette-neutral-400",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.500",
+      "cssVar": "--palette-neutral-500",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.600",
+      "cssVar": "--palette-neutral-600",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.700",
+      "cssVar": "--palette-neutral-700",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.800",
+      "cssVar": "--palette-neutral-800",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.900",
+      "cssVar": "--palette-neutral-900",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.neutral.950",
+      "cssVar": "--palette-neutral-950",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.white",
+      "cssVar": "--palette-white",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "palette.black",
+      "cssVar": "--palette-black",
+      "type": "color",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "oklch(0.0000 0.0000 0.00)",
+          "hex": "#000",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.0",
+      "cssVar": "--dimension-size-0",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.1",
+      "cssVar": "--dimension-size-1",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.2",
+      "cssVar": "--dimension-size-2",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.4",
+      "cssVar": "--dimension-size-4",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "4px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.6",
+      "cssVar": "--dimension-size-6",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "6px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.8",
+      "cssVar": "--dimension-size-8",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "8px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.12",
+      "cssVar": "--dimension-size-12",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "12px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.16",
+      "cssVar": "--dimension-size-16",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "16px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.20",
+      "cssVar": "--dimension-size-20",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "20px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.24",
+      "cssVar": "--dimension-size-24",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "24px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.32",
+      "cssVar": "--dimension-size-32",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "32px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.40",
+      "cssVar": "--dimension-size-40",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "40px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.48",
+      "cssVar": "--dimension-size-48",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "48px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.size.64",
+      "cssVar": "--dimension-size-64",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "64px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.radius.none",
+      "cssVar": "--dimension-radius-none",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.radius.sm",
+      "cssVar": "--dimension-radius-sm",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "4px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.radius.md",
+      "cssVar": "--dimension-radius-md",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "6px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.radius.lg",
+      "cssVar": "--dimension-radius-lg",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "12px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.radius.full",
+      "cssVar": "--dimension-radius-full",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "999px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.border.thin",
+      "cssVar": "--dimension-border-thin",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.border.thick",
+      "cssVar": "--dimension-border-thick",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.offset.2",
+      "cssVar": "--dimension-offset-2",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.size.100",
+      "cssVar": "--font-size-100",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "12px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.size.200",
+      "cssVar": "--font-size-200",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "14px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.size.300",
+      "cssVar": "--font-size-300",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "16px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.size.400",
+      "cssVar": "--font-size-400",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "18px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.size.500",
+      "cssVar": "--font-size-500",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "20px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.size.600",
+      "cssVar": "--font-size-600",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "24px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.size.700",
+      "cssVar": "--font-size-700",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "30px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.size.800",
+      "cssVar": "--font-size-800",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "36px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.leading.100",
+      "cssVar": "--font-leading-100",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "16px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.leading.200",
+      "cssVar": "--font-leading-200",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "20px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.leading.300",
+      "cssVar": "--font-leading-300",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "24px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.leading.400",
+      "cssVar": "--font-leading-400",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "28px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.leading.500",
+      "cssVar": "--font-leading-500",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "28px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.leading.600",
+      "cssVar": "--font-leading-600",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "32px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.leading.700",
+      "cssVar": "--font-leading-700",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "36px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.leading.800",
+      "cssVar": "--font-leading-800",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "44px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.line-height.100",
+      "cssVar": "--font-line-height-100",
+      "type": "number",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1.3334",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.line-height.200",
+      "cssVar": "--font-line-height-200",
+      "type": "number",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1.4286",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.line-height.300",
+      "cssVar": "--font-line-height-300",
+      "type": "number",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1.5",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.line-height.400",
+      "cssVar": "--font-line-height-400",
+      "type": "number",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1.5556",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.line-height.500",
+      "cssVar": "--font-line-height-500",
+      "type": "number",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1.4",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.line-height.600",
+      "cssVar": "--font-line-height-600",
+      "type": "number",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1.3334",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.line-height.700",
+      "cssVar": "--font-line-height-700",
+      "type": "number",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1.2",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.line-height.800",
+      "cssVar": "--font-line-height-800",
+      "type": "number",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1.2223",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.family.sans",
+      "cssVar": "--font-family-sans",
+      "type": "fontFamily",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.family.serif",
+      "cssVar": "--font-family-serif",
+      "type": "fontFamily",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "ui-serif, Georgia, Cambria, Times New Roman, serif",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.weight.regular",
+      "cssVar": "--font-weight-regular",
+      "type": "fontWeight",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "400",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.weight.medium",
+      "cssVar": "--font-weight-medium",
+      "type": "fontWeight",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "500",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.weight.semibold",
+      "cssVar": "--font-weight-semibold",
+      "type": "fontWeight",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "600",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.letter-spacing.normal",
+      "cssVar": "--font-letter-spacing-normal",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "font.letter-spacing.tight",
+      "cssVar": "--font-letter-spacing-tight",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "-0.25px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "border.width.default",
+      "cssVar": "--border-width-default",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1px",
+          "chain": [
+            "dimension.border.thin"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "border.width.strong",
+      "cssVar": "--border-width-strong",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.border.thick"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "focus.ring.width",
+      "cssVar": "--focus-ring-width",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.border.thick"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "focus.ring.offset",
+      "cssVar": "--focus-ring-offset",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.offset.2"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "icon.size.sm",
+      "cssVar": "--icon-size-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "20px",
+          "chain": [
+            "type.sm.leading",
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.sm.leading",
+            "font.leading.100"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "type.sm.leading",
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.sm.leading",
+            "font.leading.100"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "type.sm.leading",
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.sm.leading",
+            "font.leading.100"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "type.sm.leading",
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.sm.leading",
+            "font.leading.100"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "icon.size.md",
+      "cssVar": "--icon-size-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "24px",
+          "chain": [
+            "type.md.leading",
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "type.md.leading",
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "type.md.leading",
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "type.md.leading",
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "type.md.leading",
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "type.md.leading",
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "type.md.leading",
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "type.md.leading",
+            "font.leading.200"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "icon.size.lg",
+      "cssVar": "--icon-size-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "28px",
+          "chain": [
+            "type.lg.leading",
+            "font.leading.400"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "type.lg.leading",
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "28px",
+          "chain": [
+            "type.lg.leading",
+            "font.leading.400"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "type.lg.leading",
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "28px",
+          "chain": [
+            "type.lg.leading",
+            "font.leading.400"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "type.lg.leading",
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "28px",
+          "chain": [
+            "type.lg.leading",
+            "font.leading.400"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "type.lg.leading",
+            "font.leading.300"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "typography.body.sm",
+      "cssVar": "--typography-body-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.body.md",
+      "cssVar": "--typography-body-md",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.body.lg",
+      "cssVar": "--typography-body-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "400 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.label.sm",
+      "cssVar": "--typography-label-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.label.md",
+      "cssVar": "--typography-label-md",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.label.lg",
+      "cssVar": "--typography-label-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.heading.sm",
+      "cssVar": "--typography-heading-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "600 20px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 20px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 20px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 20px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 20px/1.4 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 20px/1.4 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 20px/1.4 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 20px/1.4 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.heading.md",
+      "cssVar": "--typography-heading-md",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "600 24px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 24px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 24px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 24px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 24px/1.3334 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 24px/1.3334 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 24px/1.3334 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 24px/1.3334 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "typography.heading.lg",
+      "cssVar": "--typography-heading-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "600 30px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 30px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 30px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 30px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 30px/1.2 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 30px/1.2 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 30px/1.2 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        },
+        {
+          "value": "600 30px/1.2 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "brand.accent.200",
+      "cssVar": "--brand-accent-200",
+      "type": "color",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff",
+          "chain": [
+            "palette.blue.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff",
+          "chain": [
+            "palette.blue.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff",
+          "chain": [
+            "palette.blue.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff",
+          "chain": [
+            "palette.blue.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff",
+          "chain": [
+            "palette.violet.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff",
+          "chain": [
+            "palette.violet.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff",
+          "chain": [
+            "palette.violet.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff",
+          "chain": [
+            "palette.violet.200"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.accent.300",
+      "cssVar": "--brand-accent-300",
+      "type": "color",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "palette.violet.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "palette.violet.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "palette.violet.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "palette.violet.300"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.accent.400",
+      "cssVar": "--brand-accent-400",
+      "type": "color",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb",
+          "chain": [
+            "palette.blue.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb",
+          "chain": [
+            "palette.blue.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb",
+          "chain": [
+            "palette.blue.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb",
+          "chain": [
+            "palette.blue.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe",
+          "chain": [
+            "palette.violet.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe",
+          "chain": [
+            "palette.violet.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe",
+          "chain": [
+            "palette.violet.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe",
+          "chain": [
+            "palette.violet.400"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.accent.500",
+      "cssVar": "--brand-accent-500",
+      "type": "color",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.1700 256.00)",
+          "hex": "#3282e6",
+          "chain": [
+            "palette.blue.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.1700 256.00)",
+          "hex": "#3282e6",
+          "chain": [
+            "palette.blue.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.1700 256.00)",
+          "hex": "#3282e6",
+          "chain": [
+            "palette.blue.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.1700 256.00)",
+          "hex": "#3282e6",
+          "chain": [
+            "palette.blue.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.2000 298.00)",
+          "hex": "#945fe9",
+          "chain": [
+            "palette.violet.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.2000 298.00)",
+          "hex": "#945fe9",
+          "chain": [
+            "palette.violet.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.2000 298.00)",
+          "hex": "#945fe9",
+          "chain": [
+            "palette.violet.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.2000 298.00)",
+          "hex": "#945fe9",
+          "chain": [
+            "palette.violet.500"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.accent.600",
+      "cssVar": "--brand-accent-600",
+      "type": "color",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "palette.violet.600"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.accent.700",
+      "cssVar": "--brand-accent-700",
+      "type": "color",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": [
+            "palette.blue.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": [
+            "palette.blue.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": [
+            "palette.blue.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": [
+            "palette.blue.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": [
+            "palette.violet.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": [
+            "palette.violet.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": [
+            "palette.violet.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": [
+            "palette.violet.700"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.accent.800",
+      "cssVar": "--brand-accent-800",
+      "type": "color",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672",
+          "chain": [
+            "palette.blue.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672",
+          "chain": [
+            "palette.blue.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672",
+          "chain": [
+            "palette.blue.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672",
+          "chain": [
+            "palette.blue.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d",
+          "chain": [
+            "palette.violet.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d",
+          "chain": [
+            "palette.violet.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d",
+          "chain": [
+            "palette.violet.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d",
+          "chain": [
+            "palette.violet.800"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.radius.control",
+      "cssVar": "--brand-radius-control",
+      "type": "dimension",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "dimension.radius.full"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.font.family.body",
+      "cssVar": "--brand-font-family-body",
+      "type": "fontFamily",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
+          "chain": [
+            "font.family.sans"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "brand.font.family.heading",
+      "cssVar": "--brand-font-family-heading",
+      "type": "fontFamily",
+      "tier": "brand",
+      "layer": "modifier:brand",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
+          "chain": [
+            "font.family.sans"
+          ]
+        },
+        {
+          "value": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
+          "chain": [
+            "font.family.sans"
+          ]
+        },
+        {
+          "value": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
+          "chain": [
+            "font.family.sans"
+          ]
+        },
+        {
+          "value": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
+          "chain": [
+            "font.family.sans"
+          ]
+        },
+        {
+          "value": "ui-serif, Georgia, Cambria, Times New Roman, serif",
+          "chain": [
+            "font.family.serif"
+          ]
+        },
+        {
+          "value": "ui-serif, Georgia, Cambria, Times New Roman, serif",
+          "chain": [
+            "font.family.serif"
+          ]
+        },
+        {
+          "value": "ui-serif, Georgia, Cambria, Times New Roman, serif",
+          "chain": [
+            "font.family.serif"
+          ]
+        },
+        {
+          "value": "ui-serif, Georgia, Cambria, Times New Roman, serif",
+          "chain": [
+            "font.family.serif"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.surface.default",
+      "cssVar": "--color-surface-default",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.surface.raised",
+      "cssVar": "--color-surface-raised",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.surface.sunken",
+      "cssVar": "--color-surface-sunken",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.0000 0.0000 0.00)",
+          "hex": "#000",
+          "chain": [
+            "palette.black"
+          ]
+        },
+        {
+          "value": "oklch(0.0000 0.0000 0.00)",
+          "hex": "#000",
+          "chain": [
+            "palette.black"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.0000 0.0000 0.00)",
+          "hex": "#000",
+          "chain": [
+            "palette.black"
+          ]
+        },
+        {
+          "value": "oklch(0.0000 0.0000 0.00)",
+          "hex": "#000",
+          "chain": [
+            "palette.black"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.surface.inverse",
+      "cssVar": "--color-surface-inverse",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.text.default",
+      "cssVar": "--color-text-default",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5,
+          "ratio": [
+            16.45,
+            16.45,
+            17.53,
+            17.53,
+            16.45,
+            16.45,
+            17.53,
+            17.53
+          ],
+          "apca": [
+            103.4,
+            103.4,
+            -100.9,
+            -100.9,
+            103.4,
+            103.4,
+            -100.9,
+            -100.9
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5,
+          "ratio": [
+            15.08,
+            15.08,
+            15.08,
+            15.08,
+            15.08,
+            15.08,
+            15.08,
+            15.08
+          ],
+          "apca": [
+            97.4,
+            97.4,
+            -99.3,
+            -99.3,
+            97.4,
+            97.4,
+            -99.3,
+            -99.3
+          ]
+        },
+        {
+          "against": "color.surface.sunken",
+          "min": 4.5,
+          "ratio": [
+            13.39,
+            13.39,
+            19.25,
+            19.25,
+            13.39,
+            13.39,
+            19.25,
+            19.25
+          ],
+          "apca": [
+            89.6,
+            89.6,
+            -101.3,
+            -101.3,
+            89.6,
+            89.6,
+            -101.3,
+            -101.3
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.text.muted",
+      "cssVar": "--color-text-muted",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5,
+          "ratio": [
+            5.51,
+            5.51,
+            7.16,
+            7.16,
+            5.51,
+            5.51,
+            7.16,
+            7.16
+          ],
+          "apca": [
+            77.5,
+            77.5,
+            -49.5,
+            -49.5,
+            77.5,
+            77.5,
+            -49.5,
+            -49.5
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5,
+          "ratio": [
+            5.05,
+            5.05,
+            6.16,
+            6.16,
+            5.05,
+            5.05,
+            6.16,
+            6.16
+          ],
+          "apca": [
+            71.5,
+            71.5,
+            -47.9,
+            -47.9,
+            71.5,
+            71.5,
+            -47.9,
+            -47.9
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.text.inverse",
+      "cssVar": "--color-text-inverse",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.inverse",
+          "min": 4.5,
+          "ratio": [
+            15.08,
+            15.08,
+            15.08,
+            15.08,
+            15.08,
+            15.08,
+            15.08,
+            15.08
+          ],
+          "apca": [
+            -99.3,
+            -99.3,
+            97.4,
+            97.4,
+            -99.3,
+            -99.3,
+            97.4,
+            97.4
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.text.link",
+      "cssVar": "--color-text-link",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "brand.accent.600",
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "brand.accent.600",
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "brand.accent.600",
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "brand.accent.600",
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5,
+          "ratio": [
+            5.6,
+            5.6,
+            10.25,
+            10.25,
+            6.07,
+            6.07,
+            9.89,
+            9.89
+          ],
+          "apca": [
+            77.3,
+            77.3,
+            -67,
+            -67,
+            79.7,
+            79.7,
+            -65.1,
+            -65.1
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5,
+          "ratio": [
+            5.14,
+            5.14,
+            8.81,
+            8.81,
+            5.57,
+            5.57,
+            8.51,
+            8.51
+          ],
+          "apca": [
+            71.3,
+            71.3,
+            -65.3,
+            -65.3,
+            73.7,
+            73.7,
+            -63.5,
+            -63.5
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.text.disabled",
+      "cssVar": "--color-text-disabled",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.icon.default",
+      "cssVar": "--color-icon-default",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359",
+          "chain": [
+            "palette.neutral.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359",
+          "chain": [
+            "palette.neutral.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359",
+          "chain": [
+            "palette.neutral.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359",
+          "chain": [
+            "palette.neutral.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3,
+          "ratio": [
+            7.76,
+            7.76,
+            12.9,
+            12.9,
+            7.76,
+            7.76,
+            12.9,
+            12.9
+          ],
+          "apca": [
+            87,
+            87,
+            -80.1,
+            -80.1,
+            87,
+            87,
+            -80.1,
+            -80.1
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 3,
+          "ratio": [
+            7.12,
+            7.12,
+            11.1,
+            11.1,
+            7.12,
+            7.12,
+            11.1,
+            11.1
+          ],
+          "apca": [
+            81,
+            81,
+            -78.5,
+            -78.5,
+            81,
+            81,
+            -78.5,
+            -78.5
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.icon.muted",
+      "cssVar": "--color-icon-muted",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": [
+            "palette.neutral.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": [
+            "palette.neutral.500"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": [
+            "palette.neutral.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": [
+            "palette.neutral.500"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3,
+          "ratio": [
+            3.79,
+            3.79,
+            7.16,
+            7.16,
+            3.79,
+            3.79,
+            7.16,
+            7.16
+          ],
+          "apca": [
+            65.5,
+            65.5,
+            -49.5,
+            -49.5,
+            65.5,
+            65.5,
+            -49.5,
+            -49.5
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.border.default",
+      "cssVar": "--color-border-default",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.border.strong",
+      "cssVar": "--color-border-strong",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": [
+            "palette.neutral.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": [
+            "palette.neutral.500"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": [
+            "palette.neutral.500"
+          ]
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b",
+          "chain": [
+            "palette.neutral.500"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3,
+          "ratio": [
+            3.79,
+            3.79,
+            7.16,
+            7.16,
+            3.79,
+            3.79,
+            7.16,
+            7.16
+          ],
+          "apca": [
+            65.5,
+            65.5,
+            -49.5,
+            -49.5,
+            65.5,
+            65.5,
+            -49.5,
+            -49.5
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.primary.background",
+      "cssVar": "--color-action-primary-background",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "brand.accent.600",
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "brand.accent.600",
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "brand.accent.600",
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "brand.accent.600",
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.primary.background-hover",
+      "cssVar": "--color-action-primary-background-hover",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": [
+            "brand.accent.700",
+            "palette.blue.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": [
+            "brand.accent.700",
+            "palette.blue.700"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb",
+          "chain": [
+            "brand.accent.400",
+            "palette.blue.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb",
+          "chain": [
+            "brand.accent.400",
+            "palette.blue.400"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": [
+            "brand.accent.700",
+            "palette.violet.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": [
+            "brand.accent.700",
+            "palette.violet.700"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe",
+          "chain": [
+            "brand.accent.400",
+            "palette.violet.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe",
+          "chain": [
+            "brand.accent.400",
+            "palette.violet.400"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.primary.background-active",
+      "cssVar": "--color-action-primary-background-active",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672",
+          "chain": [
+            "brand.accent.800",
+            "palette.blue.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672",
+          "chain": [
+            "brand.accent.800",
+            "palette.blue.800"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff",
+          "chain": [
+            "brand.accent.200",
+            "palette.blue.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff",
+          "chain": [
+            "brand.accent.200",
+            "palette.blue.200"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d",
+          "chain": [
+            "brand.accent.800",
+            "palette.violet.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d",
+          "chain": [
+            "brand.accent.800",
+            "palette.violet.800"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff",
+          "chain": [
+            "brand.accent.200",
+            "palette.violet.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff",
+          "chain": [
+            "brand.accent.200",
+            "palette.violet.200"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.primary.foreground",
+      "cssVar": "--color-action-primary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.action.primary.background",
+          "min": 4.5,
+          "ratio": [
+            5.6,
+            5.6,
+            10.25,
+            10.25,
+            6.07,
+            6.07,
+            9.89,
+            9.89
+          ],
+          "apca": [
+            -82.6,
+            -82.6,
+            68.2,
+            68.2,
+            -84.9,
+            -84.9,
+            66.4,
+            66.4
+          ]
+        },
+        {
+          "against": "color.action.primary.background-hover",
+          "min": 4.5,
+          "ratio": [
+            7.9,
+            7.9,
+            7.12,
+            7.12,
+            8.53,
+            8.53,
+            6.7,
+            6.7
+          ],
+          "apca": [
+            -91.4,
+            -91.4,
+            51.6,
+            51.6,
+            -93.2,
+            -93.2,
+            49.1,
+            49.1
+          ]
+        },
+        {
+          "against": "color.action.primary.background-active",
+          "min": 4.5,
+          "ratio": [
+            11.89,
+            11.89,
+            12.93,
+            12.93,
+            12.69,
+            12.69,
+            12.66,
+            12.66
+          ],
+          "apca": [
+            -100.3,
+            -100.3,
+            80.6,
+            80.6,
+            -101.2,
+            -101.2,
+            79.4,
+            79.4
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.secondary.background",
+      "cssVar": "--color-action-secondary-background",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff",
+          "chain": [
+            "palette.white"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12",
+          "chain": [
+            "palette.neutral.950"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.secondary.background-hover",
+      "cssVar": "--color-action-secondary-background-hover",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6",
+          "chain": [
+            "palette.neutral.50"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23",
+          "chain": [
+            "palette.neutral.900"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.secondary.background-active",
+      "cssVar": "--color-action-secondary-background-active",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.secondary.border",
+      "cssVar": "--color-action-secondary-border",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "brand.accent.600",
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "brand.accent.600",
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "brand.accent.600",
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "brand.accent.600",
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3,
+          "ratio": [
+            5.6,
+            5.6,
+            10.25,
+            10.25,
+            6.07,
+            6.07,
+            9.89,
+            9.89
+          ],
+          "apca": [
+            77.3,
+            77.3,
+            -67,
+            -67,
+            79.7,
+            79.7,
+            -65.1,
+            -65.1
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.secondary.foreground",
+      "cssVar": "--color-action-secondary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": [
+            "brand.accent.700",
+            "palette.blue.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3",
+          "chain": [
+            "brand.accent.700",
+            "palette.blue.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": [
+            "brand.accent.700",
+            "palette.violet.700"
+          ]
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8",
+          "chain": [
+            "brand.accent.700",
+            "palette.violet.700"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.action.secondary.background",
+          "min": 4.5,
+          "ratio": [
+            7.9,
+            7.9,
+            10.25,
+            10.25,
+            8.53,
+            8.53,
+            9.89,
+            9.89
+          ],
+          "apca": [
+            86.6,
+            86.6,
+            -67,
+            -67,
+            88.5,
+            88.5,
+            -65.1,
+            -65.1
+          ]
+        },
+        {
+          "against": "color.action.secondary.background-hover",
+          "min": 4.5,
+          "ratio": [
+            7.24,
+            7.24,
+            8.81,
+            8.81,
+            7.82,
+            7.82,
+            8.51,
+            8.51
+          ],
+          "apca": [
+            80.7,
+            80.7,
+            -65.3,
+            -65.3,
+            82.6,
+            82.6,
+            -63.5,
+            -63.5
+          ]
+        },
+        {
+          "against": "color.action.secondary.background-active",
+          "min": 4.5,
+          "ratio": [
+            6.43,
+            6.43,
+            6.3,
+            6.3,
+            6.94,
+            6.94,
+            6.08,
+            6.08
+          ],
+          "apca": [
+            72.9,
+            72.9,
+            -60.1,
+            -60.1,
+            74.8,
+            74.8,
+            -58.2,
+            -58.2
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.disabled.background",
+      "cssVar": "--color-action-disabled-background",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea",
+          "chain": [
+            "palette.neutral.100"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.disabled.foreground",
+      "cssVar": "--color-action-disabled-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5",
+          "chain": [
+            "palette.neutral.400"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970",
+          "chain": [
+            "palette.neutral.600"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.action.disabled.border",
+      "cssVar": "--color-action-disabled-border",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9",
+          "chain": [
+            "palette.neutral.200"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d",
+          "chain": [
+            "palette.neutral.800"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.focus.ring",
+      "cssVar": "--color-focus-ring",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "brand.accent.600",
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8",
+          "chain": [
+            "brand.accent.600",
+            "palette.blue.600"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff",
+          "chain": [
+            "brand.accent.300",
+            "palette.blue.300"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "brand.accent.600",
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca",
+          "chain": [
+            "brand.accent.600",
+            "palette.violet.600"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff",
+          "chain": [
+            "brand.accent.300",
+            "palette.violet.300"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3,
+          "ratio": [
+            5.6,
+            5.6,
+            10.25,
+            10.25,
+            6.07,
+            6.07,
+            9.89,
+            9.89
+          ],
+          "apca": [
+            77.3,
+            77.3,
+            -67,
+            -67,
+            79.7,
+            79.7,
+            -65.1,
+            -65.1
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 3,
+          "ratio": [
+            5.14,
+            5.14,
+            8.81,
+            8.81,
+            5.57,
+            5.57,
+            8.51,
+            8.51
+          ],
+          "apca": [
+            71.3,
+            71.3,
+            -65.3,
+            -65.3,
+            73.7,
+            73.7,
+            -63.5,
+            -63.5
+          ]
+        }
+      ]
+    },
+    {
+      "path": "space.2xs",
+      "cssVar": "--space-2xs",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.size.2"
+          ]
+        },
+        {
+          "value": "1px",
+          "chain": [
+            "dimension.size.1"
+          ]
+        },
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.size.2"
+          ]
+        },
+        {
+          "value": "1px",
+          "chain": [
+            "dimension.size.1"
+          ]
+        },
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.size.2"
+          ]
+        },
+        {
+          "value": "1px",
+          "chain": [
+            "dimension.size.1"
+          ]
+        },
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.size.2"
+          ]
+        },
+        {
+          "value": "1px",
+          "chain": [
+            "dimension.size.1"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "space.xs",
+      "cssVar": "--space-xs",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.size.2"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.size.2"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.size.2"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.size.2"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "space.sm",
+      "cssVar": "--space-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "space.md",
+      "cssVar": "--space-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "space.lg",
+      "cssVar": "--space-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "space.xl",
+      "cssVar": "--space-xl",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "space.2xl",
+      "cssVar": "--space-2xl",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.sm.font-size",
+      "cssVar": "--type-sm-font-size",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "14px",
+          "chain": [
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "font.size.100"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "font.size.100"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "font.size.100"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "font.size.100"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.sm.line-height",
+      "cssVar": "--type-sm-line-height",
+      "type": "number",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "1.4286",
+          "chain": [
+            "font.line-height.200"
+          ]
+        },
+        {
+          "value": "1.3334",
+          "chain": [
+            "font.line-height.100"
+          ]
+        },
+        {
+          "value": "1.4286",
+          "chain": [
+            "font.line-height.200"
+          ]
+        },
+        {
+          "value": "1.3334",
+          "chain": [
+            "font.line-height.100"
+          ]
+        },
+        {
+          "value": "1.4286",
+          "chain": [
+            "font.line-height.200"
+          ]
+        },
+        {
+          "value": "1.3334",
+          "chain": [
+            "font.line-height.100"
+          ]
+        },
+        {
+          "value": "1.4286",
+          "chain": [
+            "font.line-height.200"
+          ]
+        },
+        {
+          "value": "1.3334",
+          "chain": [
+            "font.line-height.100"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.sm.leading",
+      "cssVar": "--type-sm-leading",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "20px",
+          "chain": [
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.leading.100"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.leading.100"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.leading.100"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.leading.100"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.md.font-size",
+      "cssVar": "--type-md-font-size",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "16px",
+          "chain": [
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "font.size.200"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.md.line-height",
+      "cssVar": "--type-md-line-height",
+      "type": "number",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "1.5",
+          "chain": [
+            "font.line-height.300"
+          ]
+        },
+        {
+          "value": "1.4286",
+          "chain": [
+            "font.line-height.200"
+          ]
+        },
+        {
+          "value": "1.5",
+          "chain": [
+            "font.line-height.300"
+          ]
+        },
+        {
+          "value": "1.4286",
+          "chain": [
+            "font.line-height.200"
+          ]
+        },
+        {
+          "value": "1.5",
+          "chain": [
+            "font.line-height.300"
+          ]
+        },
+        {
+          "value": "1.4286",
+          "chain": [
+            "font.line-height.200"
+          ]
+        },
+        {
+          "value": "1.5",
+          "chain": [
+            "font.line-height.300"
+          ]
+        },
+        {
+          "value": "1.4286",
+          "chain": [
+            "font.line-height.200"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.md.leading",
+      "cssVar": "--type-md-leading",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "24px",
+          "chain": [
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "font.leading.200"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "font.leading.200"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.lg.font-size",
+      "cssVar": "--type-lg-font-size",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "18px",
+          "chain": [
+            "font.size.400"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "18px",
+          "chain": [
+            "font.size.400"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "18px",
+          "chain": [
+            "font.size.400"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "18px",
+          "chain": [
+            "font.size.400"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "font.size.300"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.lg.line-height",
+      "cssVar": "--type-lg-line-height",
+      "type": "number",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "1.5556",
+          "chain": [
+            "font.line-height.400"
+          ]
+        },
+        {
+          "value": "1.5",
+          "chain": [
+            "font.line-height.300"
+          ]
+        },
+        {
+          "value": "1.5556",
+          "chain": [
+            "font.line-height.400"
+          ]
+        },
+        {
+          "value": "1.5",
+          "chain": [
+            "font.line-height.300"
+          ]
+        },
+        {
+          "value": "1.5556",
+          "chain": [
+            "font.line-height.400"
+          ]
+        },
+        {
+          "value": "1.5",
+          "chain": [
+            "font.line-height.300"
+          ]
+        },
+        {
+          "value": "1.5556",
+          "chain": [
+            "font.line-height.400"
+          ]
+        },
+        {
+          "value": "1.5",
+          "chain": [
+            "font.line-height.300"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "type.lg.leading",
+      "cssVar": "--type-lg-leading",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "28px",
+          "chain": [
+            "font.leading.400"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "28px",
+          "chain": [
+            "font.leading.400"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "28px",
+          "chain": [
+            "font.leading.400"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "font.leading.300"
+          ]
+        },
+        {
+          "value": "28px",
+          "chain": [
+            "font.leading.400"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "font.leading.300"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "control.sm.height",
+      "cssVar": "--control-sm-height",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "24px",
+          "chain": [
+            "dimension.size.24"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.sm.padding-inline",
+      "cssVar": "--control-sm-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.sm.gap",
+      "cssVar": "--control-sm-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.sm.font-size",
+      "cssVar": "--control-sm-font-size",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "14px",
+          "chain": [
+            "type.sm.font-size",
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "type.sm.font-size",
+            "font.size.100"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "type.sm.font-size",
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "type.sm.font-size",
+            "font.size.100"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "type.sm.font-size",
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "type.sm.font-size",
+            "font.size.100"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "type.sm.font-size",
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "type.sm.font-size",
+            "font.size.100"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.sm.radius",
+      "cssVar": "--control-sm-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.md.height",
+      "cssVar": "--control-md-height",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "40px",
+          "chain": [
+            "dimension.size.40"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "40px",
+          "chain": [
+            "dimension.size.40"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "40px",
+          "chain": [
+            "dimension.size.40"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        },
+        {
+          "value": "40px",
+          "chain": [
+            "dimension.size.40"
+          ]
+        },
+        {
+          "value": "32px",
+          "chain": [
+            "dimension.size.32"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.md.padding-inline",
+      "cssVar": "--control-md-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "12px",
+          "chain": [
+            "dimension.size.12"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.md.gap",
+      "cssVar": "--control-md-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.md.font-size",
+      "cssVar": "--control-md-font-size",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "16px",
+          "chain": [
+            "type.md.font-size",
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "type.md.font-size",
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.md.font-size",
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "type.md.font-size",
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.md.font-size",
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "type.md.font-size",
+            "font.size.200"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.md.font-size",
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "14px",
+          "chain": [
+            "type.md.font-size",
+            "font.size.200"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.md.radius",
+      "cssVar": "--control-md-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.lg.height",
+      "cssVar": "--control-lg-height",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "48px",
+          "chain": [
+            "dimension.size.48"
+          ]
+        },
+        {
+          "value": "40px",
+          "chain": [
+            "dimension.size.40"
+          ]
+        },
+        {
+          "value": "48px",
+          "chain": [
+            "dimension.size.48"
+          ]
+        },
+        {
+          "value": "40px",
+          "chain": [
+            "dimension.size.40"
+          ]
+        },
+        {
+          "value": "48px",
+          "chain": [
+            "dimension.size.48"
+          ]
+        },
+        {
+          "value": "40px",
+          "chain": [
+            "dimension.size.40"
+          ]
+        },
+        {
+          "value": "48px",
+          "chain": [
+            "dimension.size.48"
+          ]
+        },
+        {
+          "value": "40px",
+          "chain": [
+            "dimension.size.40"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.lg.padding-inline",
+      "cssVar": "--control-lg-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "20px",
+          "chain": [
+            "dimension.size.20"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "dimension.size.20"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "dimension.size.20"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        },
+        {
+          "value": "20px",
+          "chain": [
+            "dimension.size.20"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "dimension.size.16"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.lg.gap",
+      "cssVar": "--control-lg-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.lg.font-size",
+      "cssVar": "--control-lg-font-size",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "18px",
+          "chain": [
+            "type.lg.font-size",
+            "font.size.400"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.lg.font-size",
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "18px",
+          "chain": [
+            "type.lg.font-size",
+            "font.size.400"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.lg.font-size",
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "18px",
+          "chain": [
+            "type.lg.font-size",
+            "font.size.400"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.lg.font-size",
+            "font.size.300"
+          ]
+        },
+        {
+          "value": "18px",
+          "chain": [
+            "type.lg.font-size",
+            "font.size.400"
+          ]
+        },
+        {
+          "value": "16px",
+          "chain": [
+            "type.lg.font-size",
+            "font.size.300"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.lg.radius",
+      "cssVar": "--control-lg-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.md"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        },
+        {
+          "value": "999px",
+          "chain": [
+            "brand.radius.control",
+            "dimension.radius.full"
+          ]
+        }
+      ],
+      "provisional": true
+    }
+  ]
+}

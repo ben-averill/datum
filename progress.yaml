@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-explorer
+next: m2-adrs
 
 blockers: []
 
@@ -251,7 +251,10 @@ milestones:
         notes: Written by the CLI rather than Style Dictionary's Swift formats, so it matches the resolver permutations. CI runs swiftc -typecheck (stricter than the -parse the proposal named) on the output and the fixture snapshot; there is no local Swift toolchain, so CI is the only compile check.
       - id: m2-explorer
         title: Token explorer in Storybook
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: The axis toolbar is on the page itself, not Storybook's global toolbar, which docs pages do not show. Previews render with the built datum.css; a browser check compared 1,152 color, size, and radius previews in all 8 permutations against explorer.json and found them equal.
       - id: m2-adrs
         title: ADRs for the axis model, hypertokens, and the fixed type scale
         status: todo
@@ -691,3 +694,20 @@ sessions:
       added where SwiftUI exists. Two paths with one Swift name fail the build. CI runs swiftc -typecheck on
       the output and the fixture snapshot. 4 tests added (66 in total). Next is m2-explorer.
     files: [cli/src/lib/tokens/swift.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/swift.test.ts, cli/test/fixtures/outputs/expected.swift, packages/tokens/, .github/workflows/ci.yml, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m2
+    tasks: [m2-native, m2-explorer]
+    summary: >-
+      PR 15 (Swift) passed CI, so swiftc typechecked the output on the Ubuntu runner, and it is merged.
+      Added the token explorer. ds build now writes packages/tokens/explorer.json
+      (cli/src/lib/tokens/explorer.ts, types in explorer-types.ts so Storybook imports no CLI code): each
+      token's tier (primitive, brand slot, semantic, or shared, with the provisional flag), CSS custom
+      property, the axes its value depends on, its value and alias chain per permutation (stored once when
+      it never varies), and the WCAG 2.2 ratio and APCA Lc for every declared contrast pair. The Storybook
+      page Foundations/Tokens has a brand, theme, and density toolbar, color scale swatches, a filter, and a
+      table per tier whose previews render with the built datum.css under the chosen axes. A browser check
+      found all 1,152 color, size, and radius previews equal to the data in all 8 permutations; it caught a
+      typography literal printed as [object Object] and a negative letter spacing shown as a bar, both
+      fixed. The fixture's color.text now declares contrast. 4 tests added (70 in total). Next is m2-adrs.
+    files: [cli/src/lib/tokens/explorer.ts, cli/src/lib/tokens/explorer-types.ts, cli/src/lib/tokens/contrast.ts, cli/src/lib/tokens/shared-tier.ts, cli/src/stages/build-tokens.ts, cli/test/explorer.test.ts, cli/test/fixtures/outputs/, packages/tokens/, storybook/blocks/tokens.tsx, storybook/blocks/tokens.css, storybook/pages/Foundations/Tokens.mdx, pipeline.yaml, AGENTS.md, progress.yaml]
