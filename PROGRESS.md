@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 1 of 11 tasks done (9%)
-- **Next task:** `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md)
+- **Milestone:** M3 Spec schema, 2 of 11 tasks done (18%)
+- **Next task:** `m3-composition` Composition with props only across component boundaries
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 45% |
+| Build | in progress | 46% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,10 +71,10 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 1 of 11)
+### M3 Spec schema (in progress, 2 of 11)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
-- [ ] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (assigned to Ben Averill)
+- [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
 - [ ] `m3-composition` Composition with props only across component boundaries
 - [ ] `m3-a11y` Accessibility and behavior contracts
 - [ ] `m3-category` Category metadata driving Storybook navigation
@@ -129,6 +129,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+The owner approved the spec format proposal as written, all eight recommendations, so the proposal's status is Accepted and m3-plan is done. The schema merged in PR 20 already follows every decision, so nothing else changes. m3-adrs now notes that its ADRs record these decisions. Next is m3-composition.
+
+- Tasks: `m3-plan`
+- Files: `docs/proposals/m3-spec-schema.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 
