@@ -9,6 +9,7 @@ import type { Issue } from '../lib/issues.ts';
 import { buildCss } from '../lib/tokens/css.ts';
 import { buildTypeScript } from '../lib/tokens/typescript.ts';
 import { buildFigma } from '../lib/tokens/figma.ts';
+import { buildSwift } from '../lib/tokens/swift.ts';
 import type { TokenResult } from './validate-tokens.ts';
 
 export const TOKENS_PACKAGE = 'packages/tokens';
@@ -25,6 +26,7 @@ fails when this folder does not match the source.
 | \`css/datum.css\` | CSS custom properties in \`@layer datum.tokens\`. Brand, theme, and density combine at runtime through \`data-brand\`, \`data-theme\`, and \`data-density\` attributes, at any depth. |
 | \`ts/tokens.ts\` | \`cssVar\` (the custom property for each token), \`tokens\` (every token resolved in every permutation, in the CSS units), types for token names, axes, and permutation keys, and \`tokenValue()\`. |
 | \`figma/variables.json\` | The Figma variable payload for milestone 6: one collection per resolver layer with a mode per context, aliases kept, sRGB colors and px numbers, and a text style per typography token with its properties bound to variables. |
+| \`swift/DatumTokens.swift\` | Native Swift: \`DatumTokens.resolve(brand:theme:density:)\` gives every token resolved for that choice, in points, with sRGB colors, font stacks, and \`DatumTypography\`. Plain Swift that typechecks on any platform, with a SwiftUI \`Color\` accessor where SwiftUI exists. |
 `;
 
 /** Every file of the token package, by path relative to the repo root. */
@@ -34,11 +36,13 @@ export function buildTokens(root: string, result: TokenResult): { files: Map<str
   const { css, issues } = buildCss(root, result.resolver, result.permutations);
   const ts = buildTypeScript(root, result.resolver, result.permutations);
   const figma = buildFigma(root, result.resolver, result.permutations);
+  const swift = buildSwift(result.resolver, result.permutations);
   files.set(`${TOKENS_PACKAGE}/GENERATED.md`, GENERATED_MD);
   files.set(`${TOKENS_PACKAGE}/css/datum.css`, css);
   files.set(`${TOKENS_PACKAGE}/ts/tokens.ts`, ts.ts);
   files.set(`${TOKENS_PACKAGE}/figma/variables.json`, JSON.stringify(figma.payload, null, 2) + '\n');
-  return { files, issues: [...issues, ...ts.issues, ...figma.issues] };
+  files.set(`${TOKENS_PACKAGE}/swift/DatumTokens.swift`, swift.swift);
+  return { files, issues: [...issues, ...ts.issues, ...figma.issues, ...swift.issues] };
 }
 
 function existing(root: string): string[] {
