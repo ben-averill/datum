@@ -122,6 +122,6 @@ test('the Button spec expands with its spinner on while loading, following the c
   const t = validateSpecs(REPO, tokens).tables.get('button')!;
   assert.equal(t.rows.length, 2 * 3 * 6);
   const spinner = row(t, { emphasis: 'primary', size: 'sm' }, 'disabled').parts.spinner!;
-  assert.deepEqual({ when: spinner.when, props: spinner.props }, { when: 'loading', props: { name: 'loader-circle', size: 'sm' } });
+  assert.deepEqual({ when: spinner.when, props: spinner.props }, { when: 'loading', props: { name: 'loader-circle', size: 'sm', label: '{loading-label}' } });
   assert.deepEqual(spinner.bindings.foreground, { token: 'color.action.disabled.foreground', from: 'states.disabled', inherited: 'container' });
 });
