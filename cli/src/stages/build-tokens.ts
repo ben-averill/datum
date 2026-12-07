@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from 'node:path';
 import type { Issue } from '../lib/issues.ts';
 import { buildCss } from '../lib/tokens/css.ts';
+import { buildTypeScript } from '../lib/tokens/typescript.ts';
 import type { TokenResult } from './validate-tokens.ts';
 
 export const TOKENS_PACKAGE = 'packages/tokens';
@@ -21,6 +22,7 @@ fails when this folder does not match the source.
 | File | What it is |
 | --- | --- |
 | \`css/datum.css\` | CSS custom properties in \`@layer datum.tokens\`. Brand, theme, and density combine at runtime through \`data-brand\`, \`data-theme\`, and \`data-density\` attributes, at any depth. |
+| \`ts/tokens.ts\` | \`cssVar\` (the custom property for each token), \`tokens\` (every token resolved in every permutation, in the CSS units), types for token names, axes, and permutation keys, and \`tokenValue()\`. |
 `;
 
 /** Every file of the token package, by path relative to the repo root. */
@@ -28,9 +30,11 @@ export function buildTokens(root: string, result: TokenResult): { files: Map<str
   const files = new Map<string, string>();
   if (!result.resolver) return { files, issues: [] };
   const { css, issues } = buildCss(root, result.resolver, result.permutations);
+  const ts = buildTypeScript(root, result.resolver, result.permutations);
   files.set(`${TOKENS_PACKAGE}/GENERATED.md`, GENERATED_MD);
   files.set(`${TOKENS_PACKAGE}/css/datum.css`, css);
-  return { files, issues };
+  files.set(`${TOKENS_PACKAGE}/ts/tokens.ts`, ts.ts);
+  return { files, issues: [...issues, ...ts.issues] };
 }
 
 function existing(root: string): string[] {

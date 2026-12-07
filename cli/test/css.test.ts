@@ -10,7 +10,7 @@ import { REPO } from './helpers.ts';
 
 // A small token set that exercises every placement rule of the CSS build. Its expected output is a
 // snapshot: after an intended change, run UPDATE_SNAPSHOTS=1 npm test and review the diff.
-const FIXTURE = join(REPO, 'cli/test/fixtures/css');
+const FIXTURE = join(REPO, 'cli/test/fixtures/outputs');
 const SNAPSHOT = join(FIXTURE, 'expected.css');
 const CSS = 'packages/tokens/css/datum.css';
 
@@ -99,7 +99,7 @@ test('a token that differs per context and depends on another axis through a set
 test('ds build writes the package, and check mode reports drift and stray files', async () => {
   const dir = copyFixture();
   const { files } = await build(dir);
-  assert.deepEqual(checkOutputs(dir, files).map((i) => i.expected), ['packages/tokens/GENERATED.md to exist', `${CSS} to exist`]);
+  assert.deepEqual(checkOutputs(dir, files).map((i) => i.expected), [...files.keys()].map((f) => `${f} to exist`));
   writeFileSync(join(dir, 'stray.txt'), '');
   writeOutputs(dir, files);
   assert.deepEqual(checkOutputs(dir, files), []);

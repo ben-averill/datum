@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 9 of 15 tasks done (60%)
-- **Next task:** `m2-ts` TypeScript token output
+- **Milestone:** M2 Token pipeline, 10 of 15 tasks done (67%)
+- **Next task:** `m2-figma-vars` Figma variable payload
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 34% |
+| Build | in progress | 35% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,7 +49,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 9 of 15)
+### M2 Token pipeline (in progress, 10 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -60,7 +60,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m2-type` Fixed type scale and typography composites (2026-12-06, claude-code)
 - [x] `m2-icon-size` Icon size tokens tied to the type scale (2026-12-06, claude-code)
 - [x] `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration (2026-12-06, claude-code)
-- [ ] `m2-ts` TypeScript token output
+- [x] `m2-ts` TypeScript token output (2026-12-06, claude-code)
 - [ ] `m2-figma-vars` Figma variable payload
 - [ ] `m2-native` One native output format (Swift)
 - [ ] `m2-explorer` Token explorer in Storybook
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Added the TypeScript output, packages/tokens/ts/tokens.ts. It exports cssVar (the custom property for each token; typography gives { font, letterSpacing }), tokens (every token resolved in all 8 permutations, in the same units as the CSS, with a reference taking the unit of the token it resolves to; typography as a style object), typed axes, defaults, TokenName, and PermutationKey, and permutationKey() and tokenValue(). The repo typecheck now includes the generated file. 3 tests: a snapshot on the shared fixture token set (now cli/test/fixtures/outputs), importing the generated module and resolving values, and a cross-check that every custom property the TypeScript names is declared in the CSS (57 in total). Next is m2-figma-vars: the Figma variable payload.
+
+- Tasks: `m2-ts`
+- Files: `cli/src/lib/tokens/typescript.ts`, `cli/src/stages/build-tokens.ts`, `cli/src/commands/build.ts`, `cli/test/ts.test.ts`, `cli/test/css.test.ts`, `cli/test/fixtures/outputs/`, `packages/tokens/`, `tsconfig.json`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 

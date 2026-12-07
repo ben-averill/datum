@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-ts
+next: m2-figma-vars
 
 blockers: []
 
@@ -233,7 +233,10 @@ milestones:
         notes: Rem policy set by the owner in review. Rem for font sizes, line heights, letter spacing, spacing, control sizes, icon sizes, and breakpoints. Px for border, focus ring, and outline widths, the focus ring offset, hairlines, shadows, and radius, marked with org.datum.css { unit px }. Record it and the transitive re-declaration rule in the m2-adrs ADRs. build-tokens and out-tokens are now implemented stages, and CI runs ds build --check (the wrap-up task planned both).
       - id: m2-ts
         title: TypeScript token output
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: packages/tokens/ts/tokens.ts is typechecked with the repo (tsconfig includes it). The CSS test fixture moved to cli/test/fixtures/outputs, shared by every output's snapshot.
       - id: m2-figma-vars
         title: Figma variable payload
         status: todo
@@ -640,3 +643,17 @@ sessions:
       dimension.offset (offset.2 is 2px) backs it, and the px marker moved from focus.ring.width to the
       focus.ring group, so width and offset are both px. Next is still m2-ts.
     files: [tokens/primitives/dimension.json, tokens/semantic/base.json, packages/tokens/, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-ts]
+    summary: >-
+      Added the TypeScript output, packages/tokens/ts/tokens.ts. It exports cssVar (the custom property for
+      each token; typography gives { font, letterSpacing }), tokens (every token resolved in all 8
+      permutations, in the same units as the CSS, with a reference taking the unit of the token it resolves
+      to; typography as a style object), typed axes, defaults, TokenName, and PermutationKey, and
+      permutationKey() and tokenValue(). The repo typecheck now includes the generated file. 3 tests: a
+      snapshot on the shared fixture token set (now cli/test/fixtures/outputs), importing the generated
+      module and resolving values, and a cross-check that every custom property the TypeScript names is
+      declared in the CSS (57 in total). Next is m2-figma-vars: the Figma variable payload.
+    files: [cli/src/lib/tokens/typescript.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/ts.test.ts, cli/test/css.test.ts, cli/test/fixtures/outputs/, packages/tokens/, tsconfig.json, pipeline.yaml, progress.yaml]
