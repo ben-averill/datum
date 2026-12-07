@@ -81,8 +81,8 @@ function Blockers() {
 const SECTIONS: Array<{ title: string; id?: string; when: string }> = [
   { title: 'Start Here', id: 'start-here', when: 'M1' },
   { title: 'Project Status', id: 'project-status', when: 'M1' },
-  { title: 'Foundations', when: 'M2' },
-  { title: 'Components', when: 'M4' },
+  { title: 'Foundations', id: 'foundations-tokens', when: 'M2' },
+  { title: 'Components', id: 'components-overview', when: 'M3' },
   { title: 'Architecture', when: 'M7' },
   { title: 'Decisions', when: 'M7' },
   { title: 'Releases', when: 'M7' },

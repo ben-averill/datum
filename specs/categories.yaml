@@ -1,0 +1,25 @@
+# Source of truth for component categories. Schema: schema/categories.schema.json
+# Each spec names one of these ids as its category. Storybook lists them under Components in this order,
+# with each component inside its category (ds progress writes storybook/.generated/navigation.json).
+# Categories group components by purpose, never by atomic level. Recategorizing a component is a change
+# to its spec's category field alone.
+version: 1
+categories:
+  - id: actions
+    title: Actions
+    description: Start something, such as submitting a form or opening a dialog.
+  - id: forms
+    title: Forms
+    description: Collect and edit input.
+  - id: navigation
+    title: Navigation
+    description: Move between places and views.
+  - id: feedback
+    title: Feedback
+    description: Report status, progress, and the results of actions.
+  - id: data-display
+    title: Data Display
+    description: Present content and information, including icons and imagery.
+  - id: layout
+    title: Layout
+    description: Arrange and contain other components.

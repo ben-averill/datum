@@ -1,19 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync } from 'node:fs';
-import { join } from 'node:path';
 import { validateSpecs } from '../src/stages/validate-specs.ts';
-import { REPO, fixture, edit } from './helpers.ts';
+import { withSampleSpecs, edit } from './helpers.ts';
 
 const BUTTON = 'specs/button/button.spec.yaml';
 const ICON = 'specs/icon/icon.spec.yaml';
 
 /** A project copy with the sample Button, which composes the sample Icon. */
-function withSamples(): string {
-  const dir = fixture();
-  cpSync(join(REPO, 'cli/test/fixtures/specs'), join(dir, 'specs'), { recursive: true });
-  return dir;
-}
+const withSamples = withSampleSpecs;
 const errors = (dir: string) => validateSpecs(dir).issues.filter((i) => i.severity === 'error');
 const only = (dir: string) => {
   const all = errors(dir);

@@ -1,20 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateSpecs } from '../src/stages/validate-specs.ts';
 import { specsUsing } from '../src/lib/tokens/shared-tier.ts';
-import { REPO, fixture, edit } from './helpers.ts';
+import { REPO, fixture, edit, withSampleSpecs } from './helpers.ts';
 
-const SAMPLES = join(REPO, 'cli/test/fixtures/specs');
 const FILE = 'specs/button/button.spec.yaml';
 
-/** A project copy with the sample Button and Icon specs in specs/. */
-function withSample(): string {
-  const dir = fixture();
-  cpSync(SAMPLES, join(dir, 'specs'), { recursive: true });
-  return dir;
-}
+const withSample = withSampleSpecs;
 const errors = (dir: string) => validateSpecs(dir).issues.filter((i) => i.severity === 'error');
 
 test('the real repo specs validate with no errors', () => {

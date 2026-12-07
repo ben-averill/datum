@@ -6,6 +6,7 @@ name: button
 title: Button
 description: Starts an action, such as saving a form or opening a dialog.
 status: draft
+category: actions
 
 anatomy:
   container:

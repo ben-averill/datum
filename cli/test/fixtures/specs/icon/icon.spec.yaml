@@ -5,6 +5,7 @@ name: icon
 title: Icon
 description: A symbol from the icon set, sized to sit beside text.
 status: draft
+category: data-display
 
 anatomy:
   glyph:

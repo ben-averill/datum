@@ -15,6 +15,14 @@ export function fixture(): string {
   return dir;
 }
 
+/** A project copy with the sample Button and Icon specs and the real category list in specs/. */
+export function withSampleSpecs(): string {
+  const dir = fixture();
+  cpSync(join(REPO, 'cli/test/fixtures/specs'), join(dir, 'specs'), { recursive: true });
+  cpSync(join(REPO, 'specs/categories.yaml'), join(dir, 'specs/categories.yaml'));
+  return dir;
+}
+
 export function edit(dir: string, file: string, from: string | RegExp, to: string): void {
   const path = join(dir, file);
   const before = readFileSync(path, 'utf8');

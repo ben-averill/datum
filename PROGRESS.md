@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 4 of 11 tasks done (36%)
-- **Next task:** `m3-category` Category metadata driving Storybook navigation
+- **Milestone:** M3 Spec schema, 5 of 11 tasks done (45%)
+- **Next task:** `m3-errors` Validation with agent-actionable errors
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 49% |
+| Build | in progress | 51% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,13 +71,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 4 of 11)
+### M3 Spec schema (in progress, 5 of 11)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
 - [x] `m3-composition` Composition with props only across component boundaries (2026-12-07, claude-code)
 - [x] `m3-a11y` Accessibility and behavior contracts (2026-12-07, claude-code)
-- [ ] `m3-category` Category metadata driving Storybook navigation
+- [x] `m3-category` Category metadata driving Storybook navigation (2026-12-07, claude-code)
 - [ ] `m3-errors` Validation with agent-actionable errors
 - [ ] `m3-expand` Expansion into a fully resolved combination table
 - [ ] `m3-icon-spec` Icon spec
@@ -129,6 +129,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Added category metadata. specs/categories.yaml (schema/categories.schema.json) lists the brief's six purpose categories in sidebar order (actions, forms, navigation, feedback, data-display, layout), and every spec now has a required category that validate-specs checks against that list, reporting a broken list once rather than on every spec. A new generate-navigation stage, run by ds progress, writes storybook/.generated/navigation.json: each category with its components and a storyTitle such as Components/Actions/Button, which the M4 story generator will use, so moving a component is a one-field change. Storybook sorts the Components section by category order, a new Components/Overview page lists every category and its components (empty until the Icon and Button specs land), and Start Here now links Foundations and Components. The sample Icon sits in data-display. Checked in the browser with the sample specs copied in temporarily; 119 tests, both typechecks, and validate pass. Next is m3-errors.
+
+- Tasks: `m3-category`
+- Files: `specs/categories.yaml`, `schema/categories.schema.json`, `schema/spec.schema.json`, `cli/src/lib/specs.ts`, `cli/src/stages/validate-specs.ts`, `cli/src/stages/generate-navigation.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/progress.ts`, `generators/navigation/index.ts`, `cli/test/category.test.ts`, `cli/test/helpers.ts`, `cli/test/specs.test.ts`, `cli/test/composition.test.ts`, `cli/test/accessibility.test.ts`, `cli/test/fixtures/specs/button/button.spec.yaml`, `cli/test/fixtures/specs/icon/icon.spec.yaml`, `storybook/.storybook/preview.ts`, `storybook/blocks/components.tsx`, `storybook/blocks/status.tsx`, `storybook/pages/Components/Overview.mdx`, `specs/AGENTS.md`, `AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 

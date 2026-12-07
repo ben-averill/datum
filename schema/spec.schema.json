@@ -5,13 +5,14 @@
   "description": "Schema for specs/<name>/<name>.spec.yaml, the source of truth for one component. Token bindings are layered: base, then variants, then sizes, then states, each layer overriding only what changes. Version 1.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "name", "title", "description", "status", "anatomy", "tokens", "behavior", "accessibility"],
+  "required": ["schema", "name", "title", "description", "status", "category", "anatomy", "tokens", "behavior", "accessibility"],
   "properties": {
     "schema": { "const": 1, "description": "Version of this schema the spec is written against." },
     "name": { "$ref": "#/$defs/name", "description": "The component name, matching its folder and file name (button for specs/button/button.spec.yaml)." },
     "title": { "type": "string", "minLength": 1, "description": "Display name, such as Button." },
     "description": { "type": "string", "minLength": 1, "description": "What the component is for, in a sentence or two." },
     "status": { "enum": ["draft", "beta", "stable"] },
+    "category": { "$ref": "#/$defs/name", "description": "The id of a category in specs/categories.yaml, such as actions. Storybook lists the component under it." },
     "anatomy": {
       "type": "object",
       "minProperties": 1,
