@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
-- **Next task:** `m4-rtl` Logical properties for right-to-left layouts
+- **Next task:** `m4-container` Container queries for component-level responsiveness
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 64% |
+| Build | in progress | 66% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -89,12 +89,12 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
-### M4 Code generation (in progress, 3 of 7)
+### M4 Code generation (in progress, 4 of 7)
 
 - [x] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (2026-12-07, claude-code)
 - [x] `m4-icon` Generated Icon component from an open-source icon set (2026-12-07, claude-code)
 - [x] `m4-button` Generated Button component (2026-12-07, claude-code)
-- [ ] `m4-rtl` Logical properties for right-to-left layouts
+- [x] `m4-rtl` Logical properties for right-to-left layouts (2026-12-07, claude-code)
 - [ ] `m4-container` Container queries for component-level responsiveness
 - [ ] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles
 - [ ] `m4-review` Owner review of milestone 4 (assigned to Ben Averill)
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M4
+
+Made right-to-left a checked rule. The generated CSS already used logical properties, so the work was keeping it that way: cli/src/lib/direction.ts finds any declaration that names a left or right side (margin-left, left, text-align: left, a shorthand or radius whose two sides differ) with its logical replacement, componentCss fails ds generate on one, and a test runs it over every generated and Storybook stylesheet. The token explorer had seven such declarations and now uses logical properties, so its segmented control rounds the right ends in a right-to-left page. React Aria reads direction from its locale, not the dir attribute, so packages/react/GENERATED.md tells apps to set dir and lang and the same locale in I18nProvider, and the schema says arrow keys swap in right-to-left. Checked on a scratch Storybook page (removed): in rtl the leading icon sits at the inline start (right), the trailing at the left, and arrows mirror. ADR 019 (Proposed); the brief cites it. 179 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-container.
+
+- Tasks: `m4-rtl`
+- Files: `cli/src/lib/direction.ts`, `cli/test/direction.test.ts`, `generators/react/css.ts`, `generators/react/index.ts`, `packages/react/GENERATED.md`, `storybook/blocks/tokens.css`, `schema/spec.schema.json`, `docs/decisions/019-components-follow-the-reading-direction.md`, `docs/product-brief.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M4
 

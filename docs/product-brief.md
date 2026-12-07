@@ -380,7 +380,8 @@ These are part of v1.
 
 ### Internationalization
 
-- Components use CSS logical properties (inline-start and inline-end instead of left and right), so right-to-left layouts work without extra code.
+- Components use CSS logical properties (inline-start and inline-end instead of left and right), so right-to-left layouts work without extra code. ds generate fails on a component stylesheet that names a left or right side, and a test holds Storybook's own stylesheets to the same rule (ADR 019).
+- Layout follows the page's dir attribute; keyboard direction (which arrow key moves forward) follows React Aria's locale. Apps set dir and lang on the page and the same locale in React Aria's I18nProvider (ADR 019). Specs name arrow keys as in a left-to-right layout, and they swap in a right-to-left one.
 - Storybook includes a direction toggle (LTR and RTL) and a pseudo-locale toggle with expanded text to test truncation and wrapping.
 - Icons that imply direction (arrows, chevrons) declare whether they mirror in RTL in the icon set (icons/icons.yaml), one flag per glyph. The Icon component reads the flag; no prop sets it.
 

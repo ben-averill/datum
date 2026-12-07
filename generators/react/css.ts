@@ -6,6 +6,7 @@
 
 import { STATES } from '../../cli/src/lib/specs.ts';
 import type { Layer, Property, Spec, State } from '../../cli/src/lib/specs.ts';
+import { physicalDeclarations } from '../../cli/src/lib/direction.ts';
 
 /** The React Aria data attribute that marks each spec state on the rendered element (ADR 017, decision 2). */
 export const STATE_ATTRIBUTES: Record<State, string> = {
@@ -102,9 +103,16 @@ export function tokenRules(spec: Spec): Rule[] {
 /**
  * The component's stylesheet. `structure` is the template's layout mechanics (display, alignment), which are
  * not design values and so are not tokens; it comes first so the token rules can never be overridden by it.
+ * It fails on a declaration that names a left or right side, which a right-to-left layout would not follow
+ * (ADR 019).
  */
 export function componentCss(spec: Spec, header: string, structure: string): string {
   const rules = tokenRules(spec).map((r) => `  ${selector(spec, r)} {\n${r.declarations.map((d) => `    ${d};`).join('\n')}\n  }`);
   const body = [structure.trim().split('\n').map((l) => `  ${l}`).join('\n'), ...rules].filter(Boolean).join('\n');
-  return `${header}\n\n@layer datum.components {\n${body}\n}\n`;
+  const css = `${header}\n\n@layer datum.components {\n${body}\n}\n`;
+  const physical = physicalDeclarations(css).map((p) => `line ${p.line}, ${p.declaration} (use ${p.use})`);
+  if (physical.length) {
+    throw new Error(`the ${spec.name} stylesheet names a left or right side, which a right-to-left layout would not follow: ${physical.join('; ')}; fix its template in generators/react/`);
+  }
+  return css;
 }
