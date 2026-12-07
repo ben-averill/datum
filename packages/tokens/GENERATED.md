@@ -8,3 +8,4 @@ fails when this folder does not match the source.
 | File | What it is |
 | --- | --- |
 | `css/datum.css` | CSS custom properties in `@layer datum.tokens`. Brand, theme, and density combine at runtime through `data-brand`, `data-theme`, and `data-density` attributes, at any depth. |
+| `ts/tokens.ts` | `cssVar` (the custom property for each token), `tokens` (every token resolved in every permutation, in the CSS units), types for token names, axes, and permutation keys, and `tokenValue()`. |

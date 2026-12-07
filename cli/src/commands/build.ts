@@ -1,6 +1,6 @@
 // ds build: validates the tokens, resolves every permutation of the resolver, and writes the token
 // package (packages/tokens/). With --check it writes nothing and fails when the committed package does
-// not match the source. The CSS output exists today; TypeScript, Figma, and Swift follow in milestone 2.
+// not match the source. CSS and TypeScript exist today; Figma variables and Swift follow in milestone 2.
 
 import { validateTokens } from '../stages/validate-tokens.ts';
 import { buildTokens, checkOutputs, writeOutputs } from '../stages/build-tokens.ts';

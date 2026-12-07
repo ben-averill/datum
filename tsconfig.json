@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": { "types": ["node"] },
-  "include": ["cli/src", "cli/test", "generators"]
+  "include": ["cli/src", "cli/test", "generators", "packages/tokens/ts"]
 }
