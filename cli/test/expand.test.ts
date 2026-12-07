@@ -112,3 +112,11 @@ test('ds build writes a table per spec, and check mode reports a hand edit', () 
   writeFileSync(path, readFileSync(path, 'utf8').replace('icon.size.sm', 'icon.size.md'));
   assert.match(checkSpecTables(dir, files)[0]?.expected ?? '', /to match the specs/);
 });
+
+test('the Button spec expands with its spinner on while loading, following the container in every state', () => {
+  const t = validateSpecs(REPO, tokens).tables.get('button')!;
+  assert.equal(t.rows.length, 2 * 3 * 6);
+  const spinner = row(t, { emphasis: 'primary', size: 'sm' }, 'disabled').parts.spinner!;
+  assert.deepEqual({ when: spinner.when, props: spinner.props }, { when: 'loading', props: { name: 'loader-circle', size: 'sm' } });
+  assert.deepEqual(spinner.bindings.foreground, { token: 'color.action.disabled.foreground', from: 'states.disabled', inherited: 'container' });
+});

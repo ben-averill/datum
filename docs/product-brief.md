@@ -24,6 +24,7 @@ Inspiration: Nathan Curtis's spec-first component authoring work (see his Substa
 - Modes: brand, theme (light, dark), and density axes, detailed under Multi-Brand Theming.
 - Outputs: CSS custom properties, a TypeScript token map, and Figma variables (collections and modes).
 - Tooling: Style Dictionary (v4 or later, with DTCG support). Decided.
+- Units (ADR 008): CSS sizes are rem for font sizes, line heights, letter spacing, spacing, control and icon sizes, and breakpoints, so they follow the reader's font size setting. Borders, focus ring width and offset, hairlines, shadows, and radius stay px. Figma and Swift keep px (points) everywhere.
 
 ### Shared Control Tier (Hypertokens)
 
@@ -69,7 +70,7 @@ Each component has one YAML file describing:
 - anatomy (named parts, such as container, label, icon-leading, icon-trailing)
 - props (name, type, allowed values, default)
 - variants and sizes
-- states (default, hover, active, focus-visible, disabled, loading)
+- states (rest, hover, pressed, focus-visible, loading, disabled)
 - token bindings per part, per variant, per state
 - accessibility requirements (role, keyboard behavior, focus treatment, minimum contrast)
 - usage guidance (do and don't, short)
@@ -91,7 +92,7 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 
 - Composition: specs can reference other components (Button uses Icon) and pass props to them.
 - Props only across component boundaries: a parent passes props such as size or tone to a child and never overrides the child's tokens directly. Each component owns its own styling. Record this in an ADR.
-- Behavior contract: each spec names the headless primitive it wraps (for example React Aria button) and lists the specific keyboard, focus, and ARIA rules the tests verify.
+- Behavior contract: each spec names the WAI-ARIA Authoring Practices pattern it follows (for example button) and lists the specific keyboard, focus, and ARIA rules the tests verify. The spec never names a library: each platform's generator maps the pattern to its headless primitive (React Aria or Radix for React, chosen in an ADR in milestone 4), so the spec stays platform neutral.
 - Storybook tests read those rules from the spec, so accessibility requirements are checked automatically for every generated state.
 
 ### Layer 3: Generators
@@ -114,7 +115,7 @@ Storybook contains:
 2. Project Status: full progress by phase and milestone, blockers, and the since-you-were-away summary.
 3. Architecture: the interactive living pipeline diagram with state overlay, change scenarios, and lifecycle playbooks.
 4. Decisions: the full ADR log, filterable by status, with links to related specs.
-5. Foundations: token explorer showing every token across brand, theme, and density, with tier and references.
+5. Foundations: token explorer showing every token across brand, theme, and density, with tier and references; and Iconography, showing the icon set with its size tokens and usage rules.
 6. Components: generated docs, stories, resolved token tables, and accessibility test results.
 7. Patterns: documented combinations.
 8. Releases: changelog, migration guides, and deprecations.
@@ -127,8 +128,8 @@ Components are grouped by purpose, not by atomic level. Atomic design informs ho
 
 Storybook top-level sections:
 
-1. Foundations: tokens, color, typography, spacing, motion.
-2. Components: grouped by purpose, such as Actions, Forms, Navigation, Feedback, Data Display, Layout. Button lives in Actions.
+1. Foundations: tokens, color, typography, spacing, iconography, motion. The icon set is a foundation (ADR 009): it is shared by every component that draws a symbol and changes one glyph at a time.
+2. Components: grouped by purpose: Actions, Forms, Navigation, Feedback, Data Display, Media, Layout (listed in specs/categories.yaml). Button lives in Actions; the Icon component lives in Media.
 3. Patterns: documented combinations of components.
 4. Architecture: pipeline overview, token axes, spec schema, and the ADR log.
 
@@ -174,22 +175,28 @@ Each change type has a documented playbook, a matching CLI path, and a scenario 
 
 Deprecate and remove are two separate steps. Deprecation is the warning: the item still works, builds warn, docs flag it, and the replacement is named. Removal is the deletion: any remaining reference fails the build. Nothing can be removed without first being deprecated, and the deprecation lasts at least one minor release so consumers have time to migrate. Validation enforces this by refusing to remove anything not already marked deprecated.
 
-## Proposed Repo Structure
+## Repo Structure
+
+Approved in ADR 003; the full map, with what each folder holds, is the table in AGENTS.md.
 
 - /tokens (DTCG JSON source)
-- /specs (component YAML source)
-- /schema (JSON Schema for specs)
-- /generators (code, figma, docs)
-- /packages/react (generated components, do not edit)
-- /stories (generated Storybook stories, do not edit)
-- /docs/decisions (ADRs)
+- /icons (the curated icon set, icons.yaml)
+- /specs (component YAML source, and categories.yaml)
+- /schema (JSON Schemas for every YAML source and the specs)
+- /cli (the ds CLI, one module per pipeline stage)
+- /generators (progress and navigation today; code, figma, and docs later)
+- /storybook (the Storybook app, display only)
+- /packages/tokens, /packages/icons, /packages/specs (generated and committed, do not edit)
+- /packages/react (generated components, do not edit; milestone 4)
+- /stories (generated Storybook stories, do not edit; milestone 4)
+- /docs/decisions (ADRs), /docs/proposals (proposals awaiting approval), /templates
 
 ## Agent-Friendly Repo Conventions
 
 No official Anthropic or OpenAI folder standard exists. These conventions follow their published guidance and common practice so agents can navigate the repo predictably.
 
 - Root AGENTS.md (open standard backed by OpenAI and others) as the primary agent entry point: what the repo is, the source of truth rule, the CLI commands, and a map of every top-level folder. A short CLAUDE.md at the root points to AGENTS.md.
-- Nested AGENTS.md files in /tokens, /specs, /schema, and /generators with local rules only, such as naming conventions and how to add a new file there.
+- Nested AGENTS.md files in /tokens, /specs, /schema, and /generators with local rules only, such as naming conventions and how to add a new file there. Each is added when its folder first gains local rules, never as a placeholder (ADR 003); /tokens and /specs have them today.
 - A .claude folder for Claude Code: /commands (reusable slash commands such as new-component and release), /skills (packaged workflows such as writing a spec or an ADR), and /agents (subagents such as a spec reviewer or accessibility checker).
 - One component per folder in /specs (for example /specs/button/button.spec.yaml), with matching names in every generated output.
 - Generated folders carry a GENERATED.md stating they are build output and must not be edited, and are listed in AGENTS.md as read-only.
@@ -261,8 +268,8 @@ Instructions alone cannot guarantee handoffs, because agents do not reliably kno
 No code reaches main without a human reviewing it.
 
 - Agents always work on branches and open pull requests. They never push to main and never merge.
-- Branch protection on main requires a pull request, all CI checks passing, and an approval.
-- Agents commit through a separate bot account so the owner can formally approve their pull requests (GitHub does not let you approve your own).
+- Branch protection on main requires a pull request and all CI checks passing, with zero required approvals: agents commit as the owner's own account, and GitHub does not let an account approve its own pull request. The human gate is the merge itself, which only the owner performs (ADR 003, revised in the milestone 1 review; there is no separate bot account).
+- Agent work stays identifiable through its m<N>/ branch, its pull request, and the by field of its progress.yaml session entry.
 - Claude Code permission settings deny git push to main, merging, and force pushes, so the rule holds even if instructions are ignored.
 - Every pull request includes a generated summary: what changed, why, the related milestone, and screenshots or visual regression diffs for UI changes.
 
@@ -331,6 +338,9 @@ A lightweight CLI wraps the pipeline so humans and agents use the same commands.
 5. ds new component <name>: scaffold a new YAML spec from a template.
 6. ds manifest: regenerate manifest.json for agents.
 7. ds check: run validate, build, and generate in dry-run mode and report what would change.
+8. ds status [--since date]: print the phase, milestone, next task, blockers, and checks, or what changed since a date (see Resuming Work).
+9. ds progress: regenerate PROGRESS.md and the Storybook status and navigation data from progress.yaml and the specs.
+10. ds icon add <name>: add Lucide glyphs to the icon set, judging each one's right-to-left mirror flag from its name.
 
 All commands support a --json flag for machine-readable output. v1 needs only validate, build, and generate; the rest can follow.
 
@@ -371,13 +381,18 @@ These are part of v1.
 
 - Components use CSS logical properties (inline-start and inline-end instead of left and right), so right-to-left layouts work without extra code.
 - Storybook includes a direction toggle (LTR and RTL) and a pseudo-locale toggle with expanded text to test truncation and wrapping.
-- Icons that imply direction (arrows, chevrons) declare in their spec whether they mirror in RTL.
+- Icons that imply direction (arrows, chevrons) declare whether they mirror in RTL in the icon set (icons/icons.yaml), one flag per glyph. The Icon component reads the flag; no prop sets it.
 
 ### Icon and Typography Tokens
 
 - Typography tokens: font family, size scale, line height, weight, and letter spacing as primitives, combined into semantic composite tokens (for example typography.body.medium) per the DTCG typography type. Each brand may map to its own families.
 - Fixed type scale, not fluid: sizes are identical in Figma and code. The density axis (compact, comfortable) adjusts sizes and line heights. Record the decision against fluid type in an ADR.
-- Icons: use an open-source set (Lucide or Phosphor; confirm the license permits redistribution). Size tokens tie to the type scale, color binds through semantic tokens, and the pipeline generates an Icon component and Figma components. Button consumes Icon through composition.
+- Icons: Lucide (lucide-static, pinned; ISC licensed, with MIT for the glyphs from Feather, both permitting redistribution), chosen by the owner and recorded in ADR 009.
+  - A curated list in icons/icons.yaml, about 20 glyphs to start, grown with ds icon add <name>. ds validate checks every name against the pinned release, and ds build writes the set with Lucide's license to packages/icons/.
+  - Size tokens (icon.size.*) tie to the line heights of the type scale. Stroke width is its own token, icon.stroke-width, in px, with Lucide's absoluteStrokeWidth on, so strokes keep the same width at every icon size.
+  - Color binds through semantic tokens (color.icon.*), or follows the foreground of the part an icon sits in, as inside a button.
+  - Selected and active states change color or background, never swap to a filled glyph.
+  - The pipeline generates an Icon component and Figma components. Button consumes Icon through composition, passing a glyph name and a size.
 
 ### License and Name
 
