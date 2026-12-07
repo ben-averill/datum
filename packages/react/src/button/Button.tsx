@@ -37,10 +37,14 @@ export interface ButtonProps extends AriaAttributes {
    */
   disabled?: boolean;
   /**
-   * Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width, name, and focus, and ignores presses meanwhile.
+   * Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile.
    * @default false
    */
   loading?: boolean;
+  /**
+   * What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends.
+   */
+  loadingLabel?: string;
   /**
    * The user activated the button, by pointer, touch, Enter, or Space. Not called while disabled or loading.
    */
@@ -54,10 +58,11 @@ export interface ButtonProps extends AriaAttributes {
 /**
  * Starts an action, such as saving a form or opening a dialog.
  *
- * Disabled, it leaves the tab order as a native disabled button does. Loading, it keeps its focus, width, and
- * name, ignores presses, and shows the spinner over its hidden icons and label.
+ * Disabled, it leaves the tab order as a native disabled button does. Loading, it keeps its focus and width,
+ * ignores presses, and shows the spinner over its hidden icons and label; with a loading label, that label is
+ * its accessible name until loading ends.
  */
-export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, onPress, ref, ...attributes }: ButtonProps) {
+export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, onPress, ref, ...attributes }: ButtonProps) {
   return (
     <AriaButton
       {...attributes}
@@ -65,6 +70,7 @@ export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, 
       className="datum-button"
       data-emphasis={emphasis}
       data-size={size}
+      data-loading-label={loadingLabel ? '' : undefined}
       isDisabled={disabled}
       isPending={loading}
       onPress={onPress}
@@ -76,7 +82,7 @@ export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, 
       {iconTrailing && <Icon name={iconTrailing} size={size} />}
       {loading && (
         <span className="datum-button-spinner">
-          <Icon name="loader-circle" size={size} />
+          <Icon name="loader-circle" size={size} label={loadingLabel} />
         </span>
       )}
     </AriaButton>

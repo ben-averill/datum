@@ -29,12 +29,13 @@ anatomy:
       name: "{icon-trailing}"
       size: "{size}"
   spinner:
-    description: Shows that the action is in progress, centered over the icons and label. They stay in place but hidden, so the button keeps its width and its accessible name. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.
+    description: Shows that the action is in progress, centered over the icons and label, which stay in place but hidden so the button keeps its width. With a loading label, the spinner is named by it and the hidden content leaves the accessible name, so the button is announced by what is happening (Saving); without one, the spinner is decorative and the name stays the label. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.
     component: icon
     when: loading
     props:
       name: loader-circle
       size: "{size}"
+      label: "{loading-label}"
 
 props:
   emphasis:
@@ -66,9 +67,13 @@ props:
     state: disabled
   loading:
     type: boolean
-    description: Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width, name, and focus, and ignores presses meanwhile.
+    description: Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile.
     default: false
     state: loading
+  loading-label:
+    type: string
+    description: What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends.
+    default: null
 
 states: [hover, pressed, focus-visible, loading, disabled]
 
@@ -135,6 +140,7 @@ usage:
     - Name the action with a verb, such as Save or Delete, in a word or two.
     - Use one primary button per view, for the action most people take next; make the others secondary.
     - Show loading while the action runs, rather than disabling the button.
+    - Give a button that can load a loading label saying what is happening, such as Saving.
   dont:
     - Use a button to go to another page; use a link.
     - Disable a button without saying nearby what would enable it.

@@ -410,7 +410,7 @@ milestones:
         status: done
         completed: 2026-12-07
         by: claude-code
-        notes: generators/react/button.ts on React Aria's Button. Native disabled (skipped by Tab); loading keeps focus and width, sets aria-disabled, ignores presses, hides the icons and label at opacity 0, and centers a decorative spinner that stands still for reduced motion. Loading is now announced with aria-disabled (spec, ADR 015). The spinner is not a labelled progressbar, which would read the name twice; naming it waits for localized strings (ADR 017, refined). react-aria-components 1.23.0 installed; packages/react is a workspace. Checked in the browser.
+        notes: generators/react/button.ts on React Aria's Button. Native disabled (skipped by Tab); loading keeps focus and width, sets aria-disabled, ignores presses, hides the icons and label, and centers a spinner that stands still for reduced motion. Loading is now announced with aria-disabled (spec, ADR 015). An optional loading-label prop, chosen with the owner after Curtis and Pitre, names the spinner and becomes the button's name while loading (Saving); without it the spinner is decorative and the name stays the label (ADR 017, refined). react-aria-components 1.23.0 installed; packages/react is a workspace. Checked in the browser.
       - id: m4-rtl
         title: Logical properties for right-to-left layouts
         status: todo
@@ -1203,3 +1203,19 @@ sessions:
       button keeping focus and width and ignoring Enter, and Space and Enter pressing. 174 tests, typecheck,
       validate, build --check, and generate --check pass. Next is m4-rtl.
     files: [generators/react/button.ts, generators/react/props.ts, generators/react/index.ts, packages/react/, specs/button/button.spec.yaml, cli/src/lib/accessibility.ts, cli/test/react.test.ts, package.json, package-lock.json, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, README.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m4
+    tasks: [m4-button]
+    summary: >-
+      Settled the loading button's name with the owner, who asked what the gurus would recommend. Nathan
+      Curtis treats text as content declared in the spec, TJ Pitre wants explicit, described contracts, and
+      Brad Frost's view that the system carries the burden points to a built-in translated default, which
+      Datum cannot ship without translations. The Button spec gains an optional string prop, loading-label
+      (such as Saving), passed to the spinner Icon as its label. The template marks the root
+      data-loading-label, and a loading button with one hides its content with visibility, so the name is the
+      loading label; without one the content stays at opacity 0 and the name stays the label. Width is kept
+      either way. Usage guidance asks for a loading label. Checked in the browser on a scratch page (removed):
+      the computed names are Saving and Save, both 98px wide. ADRs 015 and 017 record it. PR 36 merged before
+      this commit, so it has its own pull request. 175 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-rtl.
+    files: [specs/button/button.spec.yaml, generators/react/button.ts, packages/react/, packages/specs/button.json, cli/test/react.test.ts, cli/test/expand.test.ts, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, progress.yaml]

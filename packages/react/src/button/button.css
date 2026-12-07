@@ -16,6 +16,9 @@
   .datum-button[data-pending] > :not(.datum-button-spinner) {
     opacity: 0;
   }
+  .datum-button[data-pending][data-loading-label] > :not(.datum-button-spinner) {
+    visibility: hidden;
+  }
   .datum-button-spinner {
     position: absolute;
     inset: 0;

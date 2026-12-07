@@ -1,11 +1,12 @@
 // React generator, the Button template, on React Aria's Button (ADR 017). The spec gives the props, the press
 // event, the child Icons and the props each gets, and every styled value; this template gives the markup and
-// the loading layout the milestone 3 review chose (ADR 015): the icons and label stay in place but hidden,
-// keeping the button's width and accessible name, with the spinner centered over them.
+// the loading layout (ADR 015): the icons and label stay in place but hidden, keeping the button's width, with
+// the spinner centered over them. With a loading label the spinner is named by it and the hidden content
+// leaves the accessible tree (visibility), so the button's name is the loading label; without one the content
+// stays in the name (opacity) and the spinner is decorative. The label is the app's text, like the button's
+// label, so the system ships no words of its own to translate.
 // React Aria supplies the behavior: a native disabled button, and a pending one that keeps focus, sets
-// aria-disabled, ignores presses, and announces its name when loading starts and ends. The spinner is
-// decorative: a progressbar labelled by the button's own label would make the button's name read twice, and
-// naming it ("Save, pending") needs a translated string, which waits for the system's localized strings.
+// aria-disabled, ignores presses, and announces its name when loading starts and ends.
 
 import type { Spec } from '../../cli/src/lib/specs.ts';
 import { componentCss } from './css.ts';
@@ -13,7 +14,7 @@ import { childElement, eventMembers, propBindings, propMembers, whenOf } from '.
 import { banner } from './banner.ts';
 
 /** The props and parts the template's render code reads. The generator fails if the spec stops declaring one. */
-const NEEDS = { props: ['emphasis', 'size', 'label', 'icon-leading', 'icon-trailing', 'disabled', 'loading'], parts: ['container', 'icon-leading', 'label', 'icon-trailing', 'spinner'], events: ['press'] };
+const NEEDS = { props: ['emphasis', 'size', 'label', 'icon-leading', 'icon-trailing', 'disabled', 'loading', 'loading-label'], parts: ['container', 'icon-leading', 'label', 'icon-trailing', 'spinner'], events: ['press'] };
 
 function buttonTsx(spec: Spec): string {
   const child = (part: string) => {
@@ -41,8 +42,9 @@ ${eventMembers(spec, () => '(event: PressEvent) => void').join('\n')}
 /**
  * ${spec.description}
  *
- * Disabled, it leaves the tab order as a native disabled button does. Loading, it keeps its focus, width, and
- * name, ignores presses, and shows the spinner over its hidden icons and label.
+ * Disabled, it leaves the tab order as a native disabled button does. Loading, it keeps its focus and width,
+ * ignores presses, and shows the spinner over its hidden icons and label; with a loading label, that label is
+ * its accessible name until loading ends.
  */
 export function Button({ ${propBindings(spec).join(', ')}, onPress, ref, ...attributes }: ButtonProps) {
   return (
@@ -52,6 +54,7 @@ export function Button({ ${propBindings(spec).join(', ')}, onPress, ref, ...attr
       className="datum-button"
       data-emphasis={emphasis}
       data-size={size}
+      data-loading-label={loadingLabel ? '' : undefined}
       isDisabled={disabled}
       isPending={loading}
       onPress={onPress}
@@ -89,6 +92,9 @@ const STRUCTURE = `
 }
 .datum-button[data-pending] > :not(.datum-button-spinner) {
   opacity: 0;
+}
+.datum-button[data-pending][data-loading-label] > :not(.datum-button-spinner) {
+  visibility: hidden;
 }
 .datum-button-spinner {
   position: absolute;
