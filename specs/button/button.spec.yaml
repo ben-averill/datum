@@ -1,0 +1,141 @@
+# Button: starts an action. It composes Icon for its optional icons and its loading spinner, and binds
+# its size from the shared control tier (control.*), the first component to use it (provisional until a
+# second control such as Input does). The container binds the foreground, so the label and every icon
+# follow it in each state.
+schema: 1
+name: button
+title: Button
+description: Starts an action, such as saving a form or opening a dialog.
+status: draft
+category: actions
+
+anatomy:
+  container:
+    description: The pressable surface that holds the other parts, laid out in a row in reading order.
+  spinner:
+    description: Shows that the action is in progress, before the label. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.
+    component: icon
+    when: loading
+    props:
+      name: loader-circle
+      size: "{size}"
+  icon-leading:
+    description: An optional icon before the label.
+    component: icon
+    when: icon-leading
+    props:
+      name: "{icon-leading}"
+      size: "{size}"
+  label:
+    description: The visible text naming the action, on one line.
+  icon-trailing:
+    description: An optional icon after the label.
+    component: icon
+    when: icon-trailing
+    props:
+      name: "{icon-trailing}"
+      size: "{size}"
+
+props:
+  emphasis:
+    type: enum
+    description: How much attention the button draws. Use one primary button per view; secondary for the actions beside it.
+    values: [primary, secondary]
+    default: primary
+  size:
+    type: enum
+    description: Height, padding, gap, corner radius, and text size, from the shared control tier. Match the size of the controls around it.
+    values: [sm, md, lg]
+    default: md
+  label:
+    type: string
+    description: The text naming the action, a verb such as Save. It is also the accessible name.
+    required: true
+  icon-leading:
+    type: icon
+    description: A glyph to show before the label, reinforcing what the action does.
+    default: null
+  icon-trailing:
+    type: icon
+    description: A glyph to show after the label, such as a chevron for an action that opens something.
+    default: null
+  disabled:
+    type: boolean
+    description: Prevents the action and shows the disabled state. The button stays focusable, so a reader can find it and learn it is unavailable.
+    default: false
+    state: disabled
+  loading:
+    type: boolean
+    description: Shows that the action is in progress, with a spinner before the label; presses are ignored meanwhile.
+    default: false
+    state: loading
+
+states: [hover, pressed, focus-visible, loading, disabled]
+
+tokens:
+  base:
+    container:
+      background: color.action.{emphasis}.background
+      foreground: color.action.{emphasis}.foreground
+      height: control.{size}.height
+      padding-inline: control.{size}.padding-inline
+      gap: control.{size}.gap
+      radius: control.{size}.radius
+    label:
+      typography: typography.label.{size}
+  variants:
+    emphasis:
+      secondary:
+        container:
+          border-color: color.action.secondary.border
+          border-width: border.width.default
+  states:
+    hover:
+      container:
+        background: color.action.{emphasis}.background-hover
+    pressed:
+      container:
+        background: color.action.{emphasis}.background-active
+    focus-visible:
+      container:
+        focus-ring-color: color.focus.ring
+        focus-ring-width: focus.ring.width
+        focus-ring-offset: focus.ring.offset
+    disabled:
+      container:
+        background: color.action.disabled.background
+        border-color: color.action.disabled.border
+        foreground: color.action.disabled.foreground
+
+behavior:
+  pattern: button
+  events:
+    press:
+      description: The user activated the button, by pointer, touch, Enter, or Space.
+      blocked-by: [disabled, loading]
+
+accessibility:
+  role: button
+  name: label
+  keyboard:
+    - keys: [Enter, Space]
+      fires: press
+  focus:
+    tab-stop: true
+    disabled: focusable
+  states:
+    disabled: aria-disabled
+    loading: aria-busy
+  contrast:
+    text: 4.5
+    non-text: 3
+
+usage:
+  do:
+    - Name the action with a verb, such as Save or Delete, in a word or two.
+    - Use one primary button per view, for the action most people take next; make the others secondary.
+    - Show loading while the action runs, rather than disabling the button.
+  dont:
+    - Use a button to go to another page; use a link.
+    - Disable a button without saying nearby what would enable it.
+    - Put an icon on every button in a group; save icons for the ones they make easier to tell apart.
