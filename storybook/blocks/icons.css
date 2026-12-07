@@ -1,6 +1,9 @@
 /* Foundations/Iconography. Every value is a Datum token from packages/tokens/css/datum.css. */
 
-.ds-ic-glyph { display: inline-block; flex: none; vertical-align: middle; color: var(--color-icon-default); }
+.ds-ic-glyph { display: inline-block; flex: none; vertical-align: middle; color: var(--color-icon-default); stroke-width: var(--icon-stroke-width); }
+/* The same rule the Icon component follows (Lucide's absoluteStrokeWidth): strokes keep the icon.stroke-width
+   token's width at every size, instead of scaling with the 24-unit viewBox. */
+.ds-ic-glyph * { vector-effect: non-scaling-stroke; }
 /* The same rule the Icon component follows: a glyph flagged mirror flips in a right-to-left context. */
 [dir='rtl'] .ds-ic-glyph[data-mirror='true'] { transform: scaleX(-1); }
 

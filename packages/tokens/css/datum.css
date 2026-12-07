@@ -136,6 +136,7 @@
     --radius-full: var(--dimension-radius-full);
     --focus-ring-width: var(--dimension-border-thick);
     --focus-ring-offset: var(--dimension-offset-2);
+    --icon-stroke-width: var(--dimension-border-thick);
   }
 
   /* brand: a (default) */

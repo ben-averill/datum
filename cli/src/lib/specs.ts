@@ -22,13 +22,13 @@ export const STATES = ['hover', 'pressed', 'focus-visible', 'loading', 'disabled
 export type State = (typeof STATES)[number];
 
 export type Property =
-  | 'background' | 'foreground' | 'border-color' | 'border-width' | 'radius' | 'height' | 'min-width' | 'size'
+  | 'background' | 'foreground' | 'border-color' | 'border-width' | 'radius' | 'height' | 'min-width' | 'size' | 'stroke-width'
   | 'padding-inline' | 'padding-block' | 'gap' | 'typography' | 'focus-ring-color' | 'focus-ring-width' | 'focus-ring-offset';
 
 /** The DTCG token type each binding property takes. */
 export const PROPERTY_TYPES: Record<Property, 'color' | 'dimension' | 'typography'> = {
   background: 'color', foreground: 'color', 'border-color': 'color', 'focus-ring-color': 'color',
-  'border-width': 'dimension', radius: 'dimension', height: 'dimension', 'min-width': 'dimension', size: 'dimension',
+  'border-width': 'dimension', radius: 'dimension', height: 'dimension', 'min-width': 'dimension', size: 'dimension', 'stroke-width': 'dimension',
   'padding-inline': 'dimension', 'padding-block': 'dimension', gap: 'dimension', 'focus-ring-width': 'dimension', 'focus-ring-offset': 'dimension',
   typography: 'typography',
 };

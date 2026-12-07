@@ -61,4 +61,5 @@ test('the Icon spec passes every check and follows the part around it unless a t
   assert.equal(t.rows.length, 9);
   const fg = (tone: string) => t.rows.find((r) => r.props.tone === tone && r.props.size === 'md')!.parts.glyph!.bindings.foreground?.token;
   assert.deepEqual([fg('inherit'), fg('default'), fg('muted')], [undefined, 'color.icon.default', 'color.icon.muted']);
+  for (const r of t.rows) assert.deepEqual(r.parts.glyph!.bindings['stroke-width'], { token: 'icon.stroke-width', from: 'base' });
 });

@@ -35,6 +35,7 @@ tokens:
   base:
     glyph:
       size: icon.size.{size}
+      stroke-width: icon.stroke-width
   variants:
     tone:
       default:

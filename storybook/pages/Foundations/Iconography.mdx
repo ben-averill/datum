@@ -21,6 +21,10 @@ Each icon size matches the line height of text at the same step, so a glyph besi
 
 <IconSizes />
 
+## Stroke
+
+Every glyph is drawn with the `icon.stroke-width` token, in px like a border, and the stroke keeps that width at every icon size (Lucide's `absoluteStrokeWidth`). A large icon is bigger, not bolder, so icons of different sizes read as one family beside text of the same weight. The glyphs on this page are drawn the same way.
+
 ## Decorative or labeled
 
 - **Decorative**: an icon beside text that already says what it means, such as the icon in a Save button. Leave the Icon's `label` unset; it is hidden from assistive technology, so the name is read once.
@@ -37,7 +41,9 @@ The flag belongs to each glyph in `icons/icons.yaml`, so every component that dr
 
 ## Color
 
-Glyphs draw with `currentColor`. Inside a component an icon takes the foreground of the part around it (a Button's icon follows its label in every state); a standalone icon binds a `color.icon.*` token.
+Glyphs draw with `currentColor`. Inside a component an icon takes the foreground of the part around it (a Button's icon follows its label in every state); a standalone icon binds a `color.icon.*` token through the Icon's `tone`.
+
+A selected or active state changes the color or the background behind the icon, never the glyph: there are no filled variants to swap in, so the shape stays the same in every state.
 
 ## Adding a glyph
 

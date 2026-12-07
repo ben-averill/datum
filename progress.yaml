@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m3-icon-stroke
+next: m3-adrs
 
 blockers: []
 
@@ -358,11 +358,13 @@ milestones:
         by: claude-code
       - id: m3-icon-stroke
         title: Icon stroke width token
-        notes: Decided in chat with the owner and now stated in the brief (Icon and Typography Tokens). Add an icon.stroke-width token (px, like other strokes per ADR 008), a stroke-width part property (dimension) in the spec schema, and bind it on the Icon's glyph. Lucide's absoluteStrokeWidth stays on, so strokes keep their width at every icon size (m4-icon applies it). Selected states change color or background, never swap to a filled glyph. Record the decision in an ADR.
-        status: todo
+        notes: icon.stroke-width (px, 2px placeholder via dimension.border.thick) in tokens/semantic/base.json; a stroke-width binding property (the sixteenth) in schema/spec.schema.json; the Icon binds glyph.stroke-width. Storybook's Iconography page draws non-scaling strokes. ADR 011 (Proposed). m4-icon sets Lucide's absoluteStrokeWidth; m6 binds the Figma stroke.
+        status: done
+        completed: 2026-12-07
+        by: claude-code
       - id: m3-adrs
         title: ADRs for layered overrides and props across boundaries
-        notes: Include the accepted spec format decisions in docs/proposals/m3-spec-schema.md (placeholders, fixed states and precedence, the closed property list), plus what m3-errors enforces (one variant prop per part property, placeholders only on enum props with a value, bindable tiers derived from the resolver layers), and the brief's layered-spec and resolved-table rationale with what m3-expand decided (single-state rows merged by precedence, foreground inherited from the root, disabled rows exempt from contrast). ADR 010 (icon prop type) already covers glyph names. Also record that a spec's behavior names a WAI-ARIA pattern and each platform's generator picks the headless primitive (the brief still says the spec names the primitive), and that a disabled Button stays focusable.
+        notes: Include the accepted spec format decisions in docs/proposals/m3-spec-schema.md (placeholders, fixed states and precedence, the closed property list), plus what m3-errors enforces (one variant prop per part property, placeholders only on enum props with a value, bindable tiers derived from the resolver layers), and the brief's layered-spec and resolved-table rationale with what m3-expand decided (single-state rows merged by precedence, foreground inherited from the root, disabled rows exempt from contrast). ADR 010 (icon prop type) and ADR 011 (icon stroke width, the stroke-width property) already cover their decisions; the summary lists 16 binding properties. Also record that a spec's behavior names a WAI-ARIA pattern and each platform's generator picks the headless primitive (the brief still says the spec names the primitive), and that a disabled Button stays focusable.
         status: todo
       - id: m3-review
         title: Owner review of milestone 3
@@ -1052,3 +1054,21 @@ sessions:
       surrounding foreground, selected states by color or background). Stacked on m3/button-spec. No code
       changed. m3-icon-stroke stays next: it builds the stroke width the brief now states.
     files: [docs/product-brief.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-icon-stroke]
+    summary: >-
+      Added the icon stroke width the owner decided in chat. tokens/semantic/base.json gains icon.stroke-width,
+      a px dimension referencing dimension.border.thick (2px, Lucide's default, a placeholder), so it builds
+      to every output (--icon-stroke-width in CSS stays px). Specs gain a sixteenth binding property,
+      stroke-width (a dimension), in the schema and PROPERTY_TYPES, and the Icon binds
+      glyph.stroke-width: icon.stroke-width, so every row of its table carries it. Storybook's Iconography
+      page now draws glyphs at the token's width with non-scaling strokes (checked in the browser: 2px at
+      16, 20, 24, and 28px) and gains a Stroke section and the rule that selected states change color or
+      background, never the glyph. ADR 011 (Proposed) records the decision; the brief cites it. Also made
+      keeping the brief current a standing rule, at the owner's request: AGENTS.md (working rules and the
+      handoff steps), the handoff command, and the write-adr skill now say to update docs/product-brief.md
+      in the same pull request as any decision that changes it. 162 tests (1 new, 1 extended), typecheck,
+      validate, build --check, and the Storybook typecheck pass. Next is m3-adrs.
+    files: [tokens/semantic/base.json, tokens/AGENTS.md, packages/tokens/, packages/specs/icon.json, schema/spec.schema.json, cli/src/lib/specs.ts, specs/icon/icon.spec.yaml, cli/test/type.test.ts, cli/test/glyphs.test.ts, storybook/blocks/icons.css, storybook/pages/Foundations/Iconography.mdx, docs/decisions/011-icon-strokes-keep-one-width.md, docs/product-brief.md, AGENTS.md, .claude/commands/handoff.md, .claude/skills/write-adr/SKILL.md, progress.yaml]

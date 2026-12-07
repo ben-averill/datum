@@ -389,7 +389,7 @@ These are part of v1.
 - Fixed type scale, not fluid: sizes are identical in Figma and code. The density axis (compact, comfortable) adjusts sizes and line heights. Record the decision against fluid type in an ADR.
 - Icons: Lucide (lucide-static, pinned; ISC licensed, with MIT for the glyphs from Feather, both permitting redistribution), chosen by the owner and recorded in ADR 009.
   - A curated list in icons/icons.yaml, about 20 glyphs to start, grown with ds icon add <name>. ds validate checks every name against the pinned release, and ds build writes the set with Lucide's license to packages/icons/.
-  - Size tokens (icon.size.*) tie to the line heights of the type scale. Stroke width is its own token, icon.stroke-width, in px, with Lucide's absoluteStrokeWidth on, so strokes keep the same width at every icon size.
+  - Size tokens (icon.size.*) tie to the line heights of the type scale. Stroke width is its own token, icon.stroke-width, in px, with Lucide's absoluteStrokeWidth on, so strokes keep the same width at every icon size; specs bind it through a stroke-width property (ADR 011).
   - Color binds through semantic tokens (color.icon.*), or follows the foreground of the part an icon sits in, as inside a button.
   - Selected and active states change color or background, never swap to a filled glyph.
   - The pipeline generates an Icon component and Figma components. Button consumes Icon through composition, passing a glyph name and a size.

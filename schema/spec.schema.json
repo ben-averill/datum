@@ -274,6 +274,7 @@
         "height": { "$ref": "#/$defs/ref", "description": "A dimension token." },
         "min-width": { "$ref": "#/$defs/ref", "description": "A dimension token." },
         "size": { "$ref": "#/$defs/ref", "description": "Width and height of a square part, such as an icon (a dimension token)." },
+        "stroke-width": { "$ref": "#/$defs/ref", "description": "Width of the strokes a part is drawn with, such as an icon glyph; it stays the same at every size of the part (a dimension token)." },
         "padding-inline": { "$ref": "#/$defs/ref", "description": "Padding at the start and end of the line (a dimension token)." },
         "padding-block": { "$ref": "#/$defs/ref", "description": "Padding above and below (a dimension token)." },
         "gap": { "$ref": "#/$defs/ref", "description": "Space between child parts (a dimension token)." },

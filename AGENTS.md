@@ -52,6 +52,7 @@ A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `p
 - Work on a branch (`m<N>/<topic>`) and open a pull request. Pushing to `main`, force pushing, and merging are the owner's; `.claude/settings.json` denies them.
 - Ask the owner before adding a dependency beyond the core stack (TypeScript, React, Storybook, Vite, Style Dictionary, yaml, ajv).
 - Record every significant decision as an ADR from `templates/adr.md` (the `write-adr` skill does this).
+- Keep the brief current. When a decision (an ADR, an owner's choice, or a change in what the repo does) contradicts or adds to `docs/product-brief.md`, update the brief in the same pull request, naming the ADR or file that holds the decision.
 - Use throwaway placeholder token values until real color and type decisions are made.
 - Write with commas, colons, or parentheses where an em dash might go. This holds for every doc, comment, and commit message.
 - Commit messages and pull request descriptions carry no tool attribution lines.
@@ -60,9 +61,10 @@ A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `p
 
 No session ends without a handoff. The Stop hook blocks stopping when files changed but `progress.yaml` did not, and CI fails a pull request the same way. Run `/handoff` in Claude Code, or by hand:
 
-1. In `progress.yaml`, update the status of every task you touched. A done task gets `completed` (date) and `by` (your agent name or the person).
-2. Set `next` to the single recommended next task.
-3. Append a `sessions` entry: `date`, `by`, `milestone`, `tasks`, a one-paragraph `summary` (what changed, why, what is next), and `files`.
-4. Run `npm run progress`, then `npm run validate`. Done when both pass.
+1. If this session's decisions change what the brief says, update `docs/product-brief.md` (see "Keep the brief current").
+2. In `progress.yaml`, update the status of every task you touched. A done task gets `completed` (date) and `by` (your agent name or the person).
+3. Set `next` to the single recommended next task.
+4. Append a `sessions` entry: `date`, `by`, `milestone`, `tasks`, a one-paragraph `summary` (what changed, why, what is next), and `files`.
+5. Run `npm run progress`, then `npm run validate`. Done when both pass.
 
 At the end of a milestone, also set the milestone `status: done` with a short `summary`, then stop for owner review.

@@ -63,6 +63,15 @@
       "lg": {
         "$value": "{type.lg.leading}"
       }
+    },
+    "stroke-width": {
+      "$type": "dimension",
+      "$extensions": {
+        "org.datum.css": {
+          "unit": "px"
+        }
+      },
+      "$value": "{dimension.border.thick}"
     }
   },
   "typography": {
