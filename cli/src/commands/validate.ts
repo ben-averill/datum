@@ -1,5 +1,6 @@
 import { validateProject } from '../stages/validate-project.ts';
 import { validateTokens } from '../stages/validate-tokens.ts';
+import { validateSpecs } from '../stages/validate-specs.ts';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 import { changedSinceBase, isGitRepo } from '../lib/git.ts';
@@ -29,6 +30,7 @@ export function progressUpdatedIssues(root: string, base: string): Issue[] {
 export async function runValidate(root: string, opts: { json: boolean; base?: string }): Promise<number> {
   const { issues } = validateProject(root);
   issues.push(...(await validateTokens(root)).issues);
+  issues.push(...validateSpecs(root).issues);
   if (opts.base) issues.push(...progressUpdatedIssues(root, opts.base));
   const ok = !hasErrors(issues);
   if (opts.json) console.log(JSON.stringify({ ok, summary: summarize(issues), issues }, null, 2));

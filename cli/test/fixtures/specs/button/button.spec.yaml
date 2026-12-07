@@ -1,0 +1,87 @@
+# Test fixture: a sample Button spec that uses every section of schema/spec.schema.json.
+# The real Button spec is specs/button/button.spec.yaml (m3-button-spec); this one only exercises the schema.
+schema: 1
+name: button
+title: Button
+description: Starts an action, such as saving a form or opening a dialog.
+status: draft
+
+anatomy:
+  container:
+    description: The pressable surface that holds the other parts.
+  icon-leading:
+    description: An optional icon before the label.
+  label:
+    description: The visible text naming the action.
+  icon-trailing:
+    description: An optional icon after the label.
+
+props:
+  emphasis:
+    type: enum
+    description: How much attention the button draws. Use one primary button per view.
+    values: [primary, secondary]
+    default: primary
+  size:
+    type: enum
+    description: Height, padding, and text size, from the shared control tier.
+    values: [sm, md, lg]
+    default: md
+  label:
+    type: string
+    description: The text naming the action.
+    required: true
+  disabled:
+    type: boolean
+    description: Prevents interaction and shows the disabled state.
+    default: false
+    state: disabled
+  loading:
+    type: boolean
+    description: Shows that the action is in progress; the button ignores presses meanwhile.
+    default: false
+    state: loading
+
+states: [hover, pressed, focus-visible, loading, disabled]
+
+tokens:
+  base:
+    container:
+      background: color.action.{emphasis}.background
+      height: control.{size}.height
+      padding-inline: control.{size}.padding-inline
+      gap: control.{size}.gap
+      radius: control.{size}.radius
+    label:
+      foreground: color.action.{emphasis}.foreground
+      typography: typography.label.{size}
+  variants:
+    emphasis:
+      secondary:
+        container:
+          border-color: color.action.secondary.border
+          border-width: border.width.default
+  states:
+    hover:
+      container:
+        background: color.action.{emphasis}.background-hover
+    pressed:
+      container:
+        background: color.action.{emphasis}.background-active
+    focus-visible:
+      container:
+        focus-ring-color: color.focus.ring
+        focus-ring-width: focus.ring.width
+        focus-ring-offset: focus.ring.offset
+    disabled:
+      container:
+        background: color.action.disabled.background
+        border-color: color.action.disabled.border
+      label:
+        foreground: color.action.disabled.foreground
+
+usage:
+  do:
+    - Name the action with a verb, such as Save or Delete.
+  dont:
+    - Use a button to navigate to another page; use a link.
