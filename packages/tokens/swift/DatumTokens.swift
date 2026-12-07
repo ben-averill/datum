@@ -310,6 +310,8 @@ public struct DatumTokens: Equatable, Sendable {
     public let iconSizeMd: Double
     /// icon.size.lg
     public let iconSizeLg: Double
+    /// icon.stroke-width
+    public let iconStrokeWidth: Double
     /// typography.body.sm
     public let typographyBodySm: DatumTypography
     /// typography.body.md
@@ -625,6 +627,7 @@ public struct DatumTokens: Equatable, Sendable {
         iconSizeSm: 20,
         iconSizeMd: 24,
         iconSizeLg: 28,
+        iconStrokeWidth: 2,
         typographyBodySm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyBodyMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyBodyLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
@@ -844,6 +847,7 @@ public struct DatumTokens: Equatable, Sendable {
         iconSizeSm: 16,
         iconSizeMd: 20,
         iconSizeLg: 24,
+        iconStrokeWidth: 2,
         typographyBodySm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
         typographyBodyMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyBodyLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
@@ -1063,6 +1067,7 @@ public struct DatumTokens: Equatable, Sendable {
         iconSizeSm: 20,
         iconSizeMd: 24,
         iconSizeLg: 28,
+        iconStrokeWidth: 2,
         typographyBodySm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyBodyMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyBodyLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
@@ -1282,6 +1287,7 @@ public struct DatumTokens: Equatable, Sendable {
         iconSizeSm: 16,
         iconSizeMd: 20,
         iconSizeLg: 24,
+        iconStrokeWidth: 2,
         typographyBodySm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
         typographyBodyMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyBodyLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
@@ -1501,6 +1507,7 @@ public struct DatumTokens: Equatable, Sendable {
         iconSizeSm: 20,
         iconSizeMd: 24,
         iconSizeLg: 28,
+        iconStrokeWidth: 2,
         typographyBodySm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyBodyMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyBodyLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
@@ -1720,6 +1727,7 @@ public struct DatumTokens: Equatable, Sendable {
         iconSizeSm: 16,
         iconSizeMd: 20,
         iconSizeLg: 24,
+        iconStrokeWidth: 2,
         typographyBodySm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
         typographyBodyMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyBodyLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
@@ -1939,6 +1947,7 @@ public struct DatumTokens: Equatable, Sendable {
         iconSizeSm: 20,
         iconSizeMd: 24,
         iconSizeLg: 28,
+        iconStrokeWidth: 2,
         typographyBodySm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyBodyMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyBodyLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
@@ -2158,6 +2167,7 @@ public struct DatumTokens: Equatable, Sendable {
         iconSizeSm: 16,
         iconSizeMd: 20,
         iconSizeLg: 24,
+        iconStrokeWidth: 2,
         typographyBodySm: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
         typographyBodyMd: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyBodyLg: DatumTypography(fontFamily: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),

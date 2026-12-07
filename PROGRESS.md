@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 10 of 13 tasks done (77%)
-- **Next task:** `m3-icon-stroke` Icon stroke width token
+- **Milestone:** M3 Spec schema, 11 of 13 tasks done (85%)
+- **Next task:** `m3-adrs` ADRs for layered overrides and props across boundaries
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 56% |
+| Build | in progress | 58% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,7 +71,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 10 of 13)
+### M3 Spec schema (in progress, 11 of 13)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
@@ -83,7 +83,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m3-expand` Expansion into a fully resolved combination table (2026-12-07, claude-code)
 - [x] `m3-icon-spec` Icon spec (2026-12-07, claude-code)
 - [x] `m3-button-spec` Button spec (2026-12-07, claude-code)
-- [ ] `m3-icon-stroke` Icon stroke width token
+- [x] `m3-icon-stroke` Icon stroke width token (2026-12-07, claude-code)
 - [ ] `m3-adrs` ADRs for layered overrides and props across boundaries
 - [ ] `m3-review` Owner review of milestone 3 (assigned to Ben Averill)
 
@@ -131,6 +131,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Added the icon stroke width the owner decided in chat. tokens/semantic/base.json gains icon.stroke-width, a px dimension referencing dimension.border.thick (2px, Lucide's default, a placeholder), so it builds to every output (--icon-stroke-width in CSS stays px). Specs gain a sixteenth binding property, stroke-width (a dimension), in the schema and PROPERTY_TYPES, and the Icon binds glyph.stroke-width: icon.stroke-width, so every row of its table carries it. Storybook's Iconography page now draws glyphs at the token's width with non-scaling strokes (checked in the browser: 2px at 16, 20, 24, and 28px) and gains a Stroke section and the rule that selected states change color or background, never the glyph. ADR 011 (Proposed) records the decision; the brief cites it. Also made keeping the brief current a standing rule, at the owner's request: AGENTS.md (working rules and the handoff steps), the handoff command, and the write-adr skill now say to update docs/product-brief.md in the same pull request as any decision that changes it. 162 tests (1 new, 1 extended), typecheck, validate, build --check, and the Storybook typecheck pass. Next is m3-adrs.
+
+- Tasks: `m3-icon-stroke`
+- Files: `tokens/semantic/base.json`, `tokens/AGENTS.md`, `packages/tokens/`, `packages/specs/icon.json`, `schema/spec.schema.json`, `cli/src/lib/specs.ts`, `specs/icon/icon.spec.yaml`, `cli/test/type.test.ts`, `cli/test/glyphs.test.ts`, `storybook/blocks/icons.css`, `storybook/pages/Foundations/Iconography.mdx`, `docs/decisions/011-icon-strokes-keep-one-width.md`, `docs/product-brief.md`, `AGENTS.md`, `.claude/commands/handoff.md`, `.claude/skills/write-adr/SKILL.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 

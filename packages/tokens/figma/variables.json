@@ -1313,6 +1313,15 @@
               "alias": "type/lg/leading"
             }
           }
+        },
+        {
+          "name": "icon/stroke-width",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/border/thick"
+            }
+          }
         }
       ]
     },

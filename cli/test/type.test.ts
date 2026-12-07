@@ -84,3 +84,10 @@ test('icon sizes match the leading of their text step, so an icon and its label 
   assert.equal(at('brand-a.theme-light.density-comfortable'), '24px');
   assert.equal(at('brand-a.theme-light.density-compact'), '20px');
 });
+
+test('icon strokes have one width in px, the same in every permutation, so it never scales with size', async () => {
+  const r = await validateTokens(REPO);
+  const widths = new Set(r.permutations.map((p) => p.tokens.find((t) => t.path === 'icon.stroke-width')?.value));
+  assert.deepEqual([...widths], ['2px']);
+  assert.match(readFileSync(join(REPO, 'packages/tokens/css/datum.css'), 'utf8'), /--icon-stroke-width: var\(--dimension-border-thick\);/);
+});

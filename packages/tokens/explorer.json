@@ -2202,6 +2202,22 @@
       ]
     },
     {
+      "path": "icon.stroke-width",
+      "cssVar": "--icon-stroke-width",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px",
+          "chain": [
+            "dimension.border.thick"
+          ]
+        }
+      ]
+    },
+    {
       "path": "typography.body.sm",
       "cssVar": "--typography-body-sm",
       "type": "typography",
