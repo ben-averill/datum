@@ -92,7 +92,8 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 
 - Composition: specs can reference other components (Button uses Icon) and pass props to them.
 - Props only across component boundaries: a parent passes props such as size or tone to a child and never overrides the child's tokens directly. Each component owns its own styling. The one value that carries into a child is foreground, which a part passes to the parts inside it unless they bind their own. Recorded in ADR 014.
-- Behavior contract: each spec names the WAI-ARIA Authoring Practices pattern it follows (for example button) and lists the specific keyboard, focus, and ARIA rules the tests verify. The spec never names a library: each platform's generator maps the pattern to its headless primitive (React Aria or Radix for React, chosen in an ADR in milestone 4), so the spec stays platform neutral (ADR 015).
+- Behavior contract: each spec names the WAI-ARIA Authoring Practices pattern it follows (for example button) and lists the specific keyboard, focus, and ARIA rules the tests verify. The spec never names a library: each platform's generator maps the pattern to its headless primitive (React Aria Components for React, ADR 017), so the spec stays platform neutral (ADR 015).
+- Generated React: each spec state maps to a React Aria data attribute (data-hovered, data-pressed, data-focus-visible, data-pending, data-disabled) and press to onPress. Styles are generated CSS in a datum.components cascade layer, with part names as class names, variant props as data attributes, and every value a token. A component accepts its spec's props and events, a ref, and aria or data attributes, but no className or style (ADR 017).
 - Storybook tests read those rules from the spec, so accessibility requirements are checked automatically for every generated state.
 
 ### Layer 3: Generators
@@ -405,7 +406,7 @@ These are part of v1, not future work. Each is assigned to a milestone above and
 
 - [ ] OKLCH color: author color primitives in OKLCH, generate tonal scales, and check contrast automatically during validation.
 - [ ] Modern CSS output: cascade layers for ordering, container queries for component-level responsiveness, and light-dark() for theme modes.
-- [ ] Headless accessibility primitives: build interactive components on React Aria or Radix, with the system's own styling layer on top. Record the choice in an ADR.
+- [ ] Headless accessibility primitives: build interactive components on React Aria Components, with the system's own styling layer on top (chosen in ADR 017).
 - [ ] Storybook testing: automated accessibility checks and visual regression on every generated variant and state.
 - [ ] Figma Code Connect: link each generated Figma component to its generated React component.
 - [ ] Stable DTCG: build tokens against the stable DTCG specification (verify current version before starting).
