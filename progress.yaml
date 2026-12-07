@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m4-icon
+next: m4-button
 
 blockers: []
 
@@ -401,7 +401,10 @@ milestones:
         notes: React Aria Components (components layer), generated CSS on its data attributes in a datum.components layer, spec props as the whole API, and React Aria's way of announcing loading. The owner approved docs/proposals/m4-headless.md as written, including the react-aria-components dependency; ADR 017 is Accepted.
       - id: m4-icon
         title: Generated Icon component from an open-source icon set
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: ds generate writes packages/react/ (TypeScript source, drift-checked in CI) from the specs, the icon set, and a template per component in generators/react/. Icon draws Lucide's elements with non-scaling strokes at the icon.stroke-width token, is aria-hidden unless labelled, and mirrors flagged glyphs under :dir(rtl). Checked in the browser. ADR 018 (Proposed).
       - id: m4-button
         title: Generated Button component
         status: todo
@@ -1159,3 +1162,23 @@ sessions:
       carry the loading change (aria-busy to aria-disabled). Nothing is installed yet; the dependency arrives
       with the first generated package. Next is m4-icon.
     files: [docs/decisions/017-generated-react-builds-on-react-aria-components.md, docs/proposals/m4-headless.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m4
+    tasks: [m4-icon]
+    summary: >-
+      Built the React generator and the Icon component. ds generate [component] validates, then writes
+      packages/react/, committed TypeScript source with its own package.json and tsconfig (typechecked by npm
+      run typecheck) and drift-checked in CI by ds generate --check. generators/react/ derives each
+      component's props interface (camelCase names, types, defaults, descriptions) and its CSS from the spec:
+      token layers become rules in resolution order in the datum.components cascade layer, every condition
+      inside :where() so later layers win by order, states on React Aria's data attributes. A template per
+      component supplies markup and behavior; Icon's draws the glyph's SVG elements from the icon set with
+      non-scaling strokes at icon.stroke-width, hides an unlabelled icon from assistive technology, names a
+      labelled one as an image, and mirrors flagged glyphs under :dir(rtl). Button has no template yet and is
+      reported as skipped. Checked in Storybook on a scratch page (removed): sizes 20, 24, and 28px, tones,
+      inherited color, a 2px stroke at every size, mirroring only inside right-to-left content. ADR 018
+      (Proposed) records the generator's shape; ADR 011, the brief, AGENTS.md, and the README describe it.
+      170 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-button, which
+      installs react-aria-components.
+    files: [generators/react/, cli/src/commands/generate.ts, cli/src/stages/generate-react.ts, cli/src/stages/registry.ts, cli/src/lib/outputs.ts, cli/src/main.ts, cli/test/react.test.ts, cli/test/validate.test.ts, cli/test/css.test.ts, packages/react/, pipeline.yaml, package.json, .github/workflows/ci.yml, docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md, docs/decisions/011-icon-strokes-keep-one-width.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]

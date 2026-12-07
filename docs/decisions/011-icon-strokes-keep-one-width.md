@@ -19,7 +19,7 @@ Some facts were already fixed:
 
 1. **`icon.stroke-width` is a semantic dimension token in px**, in `tokens/semantic/base.json`, referencing `dimension.border.thick` (2px, Lucide's own default and a placeholder value). No axis changes it.
 2. **Specs gain a sixteenth binding property, `stroke-width`** (a dimension token): the width of the strokes a part is drawn with, the same at every size of the part. The Icon spec binds `glyph.stroke-width: icon.stroke-width` in its base layer.
-3. **Every renderer keeps the stroke at that width at every size**: React through Lucide's `absoluteStrokeWidth` (m4-icon), Figma by binding the variable to the glyph's stroke (m6), and Storybook's Iconography page with `vector-effect: non-scaling-stroke`.
+3. **Every renderer keeps the stroke at that width at every size**: React the way Lucide's `absoluteStrokeWidth` does it (m4-icon; the generated Icon draws Lucide's elements itself, so it uses `vector-effect: non-scaling-stroke`, as the Iconography page does), Figma by binding the variable to the glyph's stroke (m6), and Storybook's Iconography page with `vector-effect: non-scaling-stroke`.
 4. **A selected or active state changes color or background, never the glyph.** Datum has no filled glyph variants, and no prop swaps one in.
 
 ## Alternatives considered
@@ -34,7 +34,7 @@ Some facts were already fixed:
 
 - **Easier:** one token changes the weight of every icon in every output, a brand can give its icons a different weight by overriding it, and icons keep a constant weight beside text in both densities.
 - **Harder:** the binding property list grows to 16, so every generator must handle `stroke-width` (only Icon binds it today). A glyph drawn at an unusually large size will look light, since its stroke does not grow; a component that needs a heavier stroke binds another token.
-- **Follow-up:** m4-icon sets `absoluteStrokeWidth` and reads the token; m6 binds the Figma stroke to the `icon.stroke-width` variable; m3-adrs adds the property to the spec format summary.
+- **Follow-up:** m4-icon applies the token with non-scaling strokes (done); m6 binds the Figma stroke to the `icon.stroke-width` variable; m3-adrs adds the property to the spec format summary.
 
 ## Links
 

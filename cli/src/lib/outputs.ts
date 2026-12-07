@@ -1,4 +1,4 @@
-// Committed, generated packages (packages/tokens/, packages/icons/). The build owns the whole folder: files
+// Committed, generated packages (packages/tokens/, packages/icons/, packages/specs/, packages/react/). The build owns the whole folder: files
 // it does not produce are removed when writing and reported when checking, so a pull request shows exactly
 // which outputs changed and CI fails on drift.
 
@@ -26,16 +26,16 @@ export function writePackage(root: string, pkg: string, files: Map<string, strin
 }
 
 /** Reports each file of a package that differs from what the build produces, and each stray file. */
-export function checkPackage(root: string, pkg: string, files: Map<string, string>, source: string): Issue[] {
+export function checkPackage(root: string, pkg: string, files: Map<string, string>, source: string, command = 'npm run build'): Issue[] {
   const issues: Issue[] = [];
-  const fix = `run npm run build and commit the result; never edit ${pkg}/ by hand`;
+  const fix = `run ${command} and commit the result; never edit ${pkg}/ by hand`;
   for (const [rel, content] of files) {
     const path = join(root, rel);
     const current = existsSync(path) ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n') : null;
     if (current !== content) issues.push({ severity: 'error', file: rel, field: '', expected: current === null ? `${rel} to exist` : `${rel} to match ${source}`, fix });
   }
   for (const stale of existing(root, pkg).filter((f) => !files.has(f))) {
-    issues.push({ severity: 'error', file: stale, field: '', expected: 'only files ds build generates', fix: `delete ${stale}, or ${fix}` });
+    issues.push({ severity: 'error', file: stale, field: '', expected: `only files ${command} generates`, fix: `delete ${stale}, or ${fix}` });
   }
   return issues;
 }

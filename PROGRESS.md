@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
-- **Next task:** `m4-icon` Generated Icon component from an open-source icon set
+- **Next task:** `m4-button` Generated Button component
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 62% |
+| Build | in progress | 63% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -89,10 +89,10 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
-### M4 Code generation (in progress, 1 of 7)
+### M4 Code generation (in progress, 2 of 7)
 
 - [x] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (2026-12-07, claude-code)
-- [ ] `m4-icon` Generated Icon component from an open-source icon set
+- [x] `m4-icon` Generated Icon component from an open-source icon set (2026-12-07, claude-code)
 - [ ] `m4-button` Generated Button component
 - [ ] `m4-rtl` Logical properties for right-to-left layouts
 - [ ] `m4-container` Container queries for component-level responsiveness
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M4
+
+Built the React generator and the Icon component. ds generate [component] validates, then writes packages/react/, committed TypeScript source with its own package.json and tsconfig (typechecked by npm run typecheck) and drift-checked in CI by ds generate --check. generators/react/ derives each component's props interface (camelCase names, types, defaults, descriptions) and its CSS from the spec: token layers become rules in resolution order in the datum.components cascade layer, every condition inside :where() so later layers win by order, states on React Aria's data attributes. A template per component supplies markup and behavior; Icon's draws the glyph's SVG elements from the icon set with non-scaling strokes at icon.stroke-width, hides an unlabelled icon from assistive technology, names a labelled one as an image, and mirrors flagged glyphs under :dir(rtl). Button has no template yet and is reported as skipped. Checked in Storybook on a scratch page (removed): sizes 20, 24, and 28px, tones, inherited color, a 2px stroke at every size, mirroring only inside right-to-left content. ADR 018 (Proposed) records the generator's shape; ADR 011, the brief, AGENTS.md, and the README describe it. 170 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-button, which installs react-aria-components.
+
+- Tasks: `m4-icon`
+- Files: `generators/react/`, `cli/src/commands/generate.ts`, `cli/src/stages/generate-react.ts`, `cli/src/stages/registry.ts`, `cli/src/lib/outputs.ts`, `cli/src/main.ts`, `cli/test/react.test.ts`, `cli/test/validate.test.ts`, `cli/test/css.test.ts`, `packages/react/`, `pipeline.yaml`, `package.json`, `.github/workflows/ci.yml`, `docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md`, `docs/decisions/011-icon-strokes-keep-one-width.md`, `docs/product-brief.md`, `AGENTS.md`, `README.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M4
 

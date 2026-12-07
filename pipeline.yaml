@@ -116,8 +116,9 @@ stages:
   - id: generate-react
     kind: generator
     title: Generate React components
+    description: Writes packages/react/ from the valid specs, the icon set, and a template per component in generators/react/ (ADR 017). Props, defaults, and descriptions come from each spec, and its token layers become CSS in the datum.components cascade layer, with every condition in :where() so later layers win by order. A spec without a template yet is skipped and reported. ds generate --check fails on drift.
     milestone: m4
-    status: planned
+    status: implemented
     command: ds generate
   - id: generate-stories
     kind: generator
@@ -187,8 +188,9 @@ stages:
   - id: out-react
     kind: output
     title: React package
+    description: Committed, with GENERATED.md. TypeScript source, src/<component>/ per component (its .tsx and .css), src/index.ts, and src/styles.css, which imports every component stylesheet.
     milestone: m4
-    status: planned
+    status: implemented
     paths: [packages/react/]
   - id: out-stories
     kind: output

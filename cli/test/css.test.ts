@@ -107,7 +107,7 @@ test('ds build writes the package, and check mode reports drift and stray files'
   writeFileSync(join(dir, CSS), readFileSync(join(dir, CSS), 'utf8').replace('1rem', '2rem'));
   writeFileSync(join(dir, 'packages/tokens/old.css'), '');
   const drift = checkOutputs(dir, files);
-  assert.deepEqual(drift.map((i) => [i.file, i.expected]), [[CSS, `${CSS} to match the token source`], ['packages/tokens/old.css', 'only files ds build generates']]);
+  assert.deepEqual(drift.map((i) => [i.file, i.expected]), [[CSS, `${CSS} to match the token source`], ['packages/tokens/old.css', 'only files npm run build generates']]);
   writeOutputs(dir, files);
   assert.equal(existsSync(join(dir, 'packages/tokens/old.css')), false);
   assert.equal(existsSync(join(dir, 'stray.txt')), true, 'only packages/tokens/ is owned by the build');

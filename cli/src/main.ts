@@ -8,6 +8,7 @@ import { runBuild } from './commands/build.ts';
 import { runProgress } from './commands/progress.ts';
 import { runStatus } from './commands/status.ts';
 import { runIconAdd } from './commands/icon.ts';
+import { runGenerate } from './commands/generate.ts';
 import { sessionStart, stop } from './commands/hook.ts';
 
 const HELP = `ds: the Datum pipeline CLI
@@ -18,13 +19,16 @@ Usage
                                             also require progress.yaml to change when work files changed
   ds build [--check] [--json]               Validate tokens and icons, write packages/tokens/ and packages/icons/;
                                             --check fails on drift instead
+  ds generate [component] [--check] [--json]
+                                            Validate, then write packages/react/ (one component's folder when named);
+                                            --check fails on drift instead
   ds icon add <name...> [--mirror|--no-mirror] [--json]
                                             Add Lucide glyphs to icons/icons.yaml and rebuild packages/icons/;
                                             mirror is judged from the name unless a flag says otherwise
   ds progress [--check] [--json]            Regenerate PROGRESS.md and Storybook data; --check reports drift
   ds hook session-start|stop                Claude Code hooks (reads hook JSON on stdin)
 
-Later milestones add: generate, figma sync, new, manifest, check.`;
+Later milestones add: figma sync, new, manifest, check.`;
 
 async function main(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
@@ -53,6 +57,8 @@ async function main(argv: string[]): Promise<number> {
       return runValidate(root, { json: values.json, base: values.base });
     case 'build':
       return runBuild(root, { json: values.json, check: values.check });
+    case 'generate':
+      return runGenerate(root, positionals[0], { json: values.json, check: values.check });
     case 'progress':
       return runProgress(root, { json: values.json, check: values.check });
     case 'icon':
