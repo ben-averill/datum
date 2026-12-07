@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 7 of 15 tasks done (47%)
-- **Next task:** `m2-icon-size` Icon size tokens tied to the type scale
+- **Milestone:** M2 Token pipeline, 8 of 15 tasks done (53%)
+- **Next task:** `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 31% |
+| Build | in progress | 32% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,7 +49,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 7 of 15)
+### M2 Token pipeline (in progress, 8 of 15)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -58,7 +58,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m2-control` Provisional shared control tier with the admission rule (2026-12-06, claude-code)
 - [x] `m2-axes` Brand, theme, and density axes with completeness and cross-axis checks (2026-12-06, claude-code)
 - [x] `m2-type` Fixed type scale and typography composites (2026-12-06, claude-code)
-- [ ] `m2-icon-size` Icon size tokens tied to the type scale
+- [x] `m2-icon-size` Icon size tokens tied to the type scale (2026-12-06, claude-code)
 - [ ] `m2-css` CSS output with cascade layers, light-dark(), and cross-axis re-declaration
 - [ ] `m2-ts` TypeScript token output
 - [ ] `m2-figma-vars` Figma variable payload
@@ -124,6 +124,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-06, claude-code, M2
+
+Added icon.size.sm, md, and lg to the semantic set, each aliasing the leading of the matching text step (type.sm, md, lg .leading), as proposal decision 8 asks. An icon and its label share a row height in both densities: icon.size.md is 24px in comfortable and 20px in compact. The tokens sit in semantic/base.json rather than the density files, since the authored value is the same in both densities. 1 test added (47 in total). Next is m2-css: the CSS output with cascade layers, light-dark(), and re-declaration of set tokens that reference an axis (typography composites and icon sizes among them), plus the rem policy.
+
+- Tasks: `m2-icon-size`
+- Files: `tokens/semantic/base.json`, `cli/test/type.test.ts`, `tokens/AGENTS.md`, `progress.yaml`
 
 ### 2026-12-06, claude-code, M2
 

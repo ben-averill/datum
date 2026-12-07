@@ -21,6 +21,20 @@
       }
     }
   },
+  "icon": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{type.sm.leading}"
+      },
+      "md": {
+        "$value": "{type.md.leading}"
+      },
+      "lg": {
+        "$value": "{type.lg.leading}"
+      }
+    }
+  },
   "typography": {
     "$type": "typography",
     "body": {

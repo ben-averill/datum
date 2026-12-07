@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m2
 
-next: m2-icon-size
+next: m2-css
 
 blockers: []
 
@@ -221,7 +221,10 @@ milestones:
         notes: Compact tightens line heights through the one-step shift (body md goes from 16/24 to 14/20), not a separate tight leading. The proposal's primitives/typography.json became type-scale.json (a definition) plus font.json. m2-icon-size should alias type.{sm,md,lg}.leading.
       - id: m2-icon-size
         title: Icon size tokens tied to the type scale
-        status: todo
+        status: done
+        completed: 2026-12-06
+        by: claude-code
+        notes: icon.size lives in the semantic set, not the density files the proposal named, because its authored value is the same in both densities; m2-css re-declares it with the other set tokens that reference an axis.
       - id: m2-css
         title: CSS output with cascade layers, light-dark(), and cross-axis re-declaration
         status: todo
@@ -582,3 +585,16 @@ sessions:
       (cli/src/lib/tokens/definitions.ts), and a new check requires all five typography properties. 4 tests
       added (46 in total). Next is m2-icon-size: icon sizes that alias type.*.leading.
     files: [tokens/primitives/type-scale.json, tokens/primitives/font.json, tokens/resolver.json, tokens/brand/a.json, tokens/brand/b.json, tokens/density/comfortable.json, tokens/density/compact.json, tokens/semantic/base.json, schema/type-scale.schema.json, cli/src/lib/tokens/definitions.ts, cli/src/lib/tokens/type-scale.ts, cli/src/lib/tokens/composites.ts, cli/src/lib/tokens/axes.ts, cli/src/lib/tokens/shared-tier.ts, cli/src/lib/tokens/style-dictionary.ts, cli/src/stages/validate-tokens.ts, cli/test/type.test.ts, cli/test/tokens.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    milestone: m2
+    tasks: [m2-icon-size]
+    summary: >-
+      Added icon.size.sm, md, and lg to the semantic set, each aliasing the leading of the matching text step
+      (type.sm, md, lg .leading), as proposal decision 8 asks. An icon and its label share a row height in
+      both densities: icon.size.md is 24px in comfortable and 20px in compact. The tokens sit in
+      semantic/base.json rather than the density files, since the authored value is the same in both
+      densities. 1 test added (47 in total). Next is m2-css: the CSS output with cascade layers,
+      light-dark(), and re-declaration of set tokens that reference an axis (typography composites and icon
+      sizes among them), plus the rem policy.
+    files: [tokens/semantic/base.json, cli/test/type.test.ts, tokens/AGENTS.md, progress.yaml]
