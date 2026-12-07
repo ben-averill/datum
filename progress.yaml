@@ -358,7 +358,7 @@ milestones:
         by: claude-code
       - id: m3-icon-stroke
         title: Icon stroke width token
-        notes: Decided in chat with the owner, not yet in the repo or the brief. Add an icon.stroke-width token (px, like other strokes per ADR 008), a stroke-width part property (dimension) in the spec schema, and bind it on the Icon's glyph. Lucide's absoluteStrokeWidth stays on, so strokes keep their width at every icon size (m4-icon applies it). Selected states change color or background, never swap to a filled glyph. Record the decision in an ADR.
+        notes: Decided in chat with the owner and now stated in the brief (Icon and Typography Tokens). Add an icon.stroke-width token (px, like other strokes per ADR 008), a stroke-width part property (dimension) in the spec schema, and bind it on the Icon's glyph. Lucide's absoluteStrokeWidth stays on, so strokes keep their width at every icon size (m4-icon applies it). Selected states change color or background, never swap to a filled glyph. Record the decision in an ADR.
         status: todo
       - id: m3-adrs
         title: ADRs for layered overrides and props across boundaries
@@ -1036,3 +1036,19 @@ sessions:
       provisional warning now names Button. Storybook's Components overview lists both specs. 161 tests,
       typecheck, validate, and build --check pass. Next is m3-icon-stroke, then m3-adrs.
     files: [specs/button/button.spec.yaml, packages/specs/button.json, cli/test/expand.test.ts, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-icon-stroke]
+    summary: >-
+      At the owner's request, updated docs/product-brief.md to match decisions made since it was written:
+      the rem and px unit policy (ADR 008); states named rest and pressed; behavior contracts naming a
+      WAI-ARIA pattern, with each platform's generator choosing the headless primitive; Iconography under
+      Foundations and the Media category (ADR 009); the current repo structure (ADR 003, with AGENTS.md as
+      the full map) and nested AGENTS.md files only once a folder has local rules; the review gate with no
+      bot account and zero required approvals (ADR 003 revised); ds status, ds progress, and ds icon add in
+      the CLI list; the right-to-left mirror flag living in icons/icons.yaml; and the icon decisions (Lucide,
+      the curated list, icon.stroke-width with absoluteStrokeWidth, color through color.icon.* or the
+      surrounding foreground, selected states by color or background). Stacked on m3/button-spec. No code
+      changed. m3-icon-stroke stays next: it builds the stroke width the brief now states.
+    files: [docs/product-brief.md, progress.yaml]

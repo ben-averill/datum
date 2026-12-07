@@ -134,6 +134,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-07, claude-code, M3
 
+At the owner's request, updated docs/product-brief.md to match decisions made since it was written: the rem and px unit policy (ADR 008); states named rest and pressed; behavior contracts naming a WAI-ARIA pattern, with each platform's generator choosing the headless primitive; Iconography under Foundations and the Media category (ADR 009); the current repo structure (ADR 003, with AGENTS.md as the full map) and nested AGENTS.md files only once a folder has local rules; the review gate with no bot account and zero required approvals (ADR 003 revised); ds status, ds progress, and ds icon add in the CLI list; the right-to-left mirror flag living in icons/icons.yaml; and the icon decisions (Lucide, the curated list, icon.stroke-width with absoluteStrokeWidth, color through color.icon.* or the surrounding foreground, selected states by color or background). Stacked on m3/button-spec. No code changed. m3-icon-stroke stays next: it builds the stroke width the brief now states.
+
+- Tasks: `m3-icon-stroke`
+- Files: `docs/product-brief.md`, `progress.yaml`
+
+### 2026-12-07, claude-code, M3
+
 Checked the owner's brief checklist against docs/product-brief.md and the repo. The brief covers every item, but it predates several decisions the repo has made: Lucide (it still says Lucide or Phosphor), the curated icons/icons.yaml and ds icon add, Foundations > Iconography and the Media category, the mirror flag living in the icon set rather than the spec, the rem and px policy (ADR 008), no bot account and zero required approvals (ADR 003 revised), and specs naming a WAI-ARIA pattern rather than a headless primitive. Its states list also says active where the repo says pressed. Three chat decisions are in neither the brief nor the repo (icon.stroke-width, absoluteStrokeWidth, selected states by color or background), so they became the new task m3-icon-stroke. Then added specs/button/button.spec.yaml (category actions), stacked on m3/icon-spec: emphasis and size bind the shared control tier and the action colors, icon-leading and icon-trailing are icon props passed to Icon, and a spinner part (Icon with loader-circle, when loading) shows progress. Disabled stays focusable and announced with aria-disabled; loading is announced with aria-busy; both block press. It expands to 36 rows, every one passing contrast in all 8 permutations. The control group's provisional warning now names Button. Storybook's Components overview lists both specs. 161 tests, typecheck, validate, and build --check pass. Next is m3-icon-stroke, then m3-adrs.
 
 - Tasks: `m3-button-spec`
