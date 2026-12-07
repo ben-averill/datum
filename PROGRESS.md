@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
-- **Next task:** `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR
+- **Next task:** `m4-icon` Generated Icon component from an open-source icon set
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 60% |
+| Build | in progress | 62% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -89,9 +89,9 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
-### M4 Code generation (in progress, 0 of 7)
+### M4 Code generation (in progress, 1 of 7)
 
-- [ ] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (in progress)
+- [x] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (2026-12-07, claude-code)
 - [ ] `m4-icon` Generated Icon component from an open-source icon set
 - [ ] `m4-button` Generated Button component
 - [ ] `m4-rtl` Logical properties for right-to-left layouts
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M4
+
+The owner approved the headless proposal as written, including the react-aria-components dependency. ADR 017 and the proposal are Accepted. The brief now names React Aria Components where it said React Aria or Radix, and its Composition and Behavior section adds how generated React maps states to data attributes, where its CSS lives, and that components take no className or style. m4-button's notes carry the loading change (aria-busy to aria-disabled). Nothing is installed yet; the dependency arrives with the first generated package. Next is m4-icon.
+
+- Tasks: `m4-headless`
+- Files: `docs/decisions/017-generated-react-builds-on-react-aria-components.md`, `docs/proposals/m4-headless.md`, `docs/product-brief.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M4
 

@@ -1,7 +1,7 @@
 # Proposal: milestone 4, the headless primitive
 
 - Date: 2026-12-07
-- Status: Proposed
+- Status: Accepted (2026-12-07, by Ben Averill, as written, with all five recommendations and the react-aria-components dependency). Recorded in ADR 017.
 - Covers: which library gives generated React components their behavior, how the generated layer sits on it, and the decisions m4-icon and m4-button need first
 
 Milestone 4 generates React components from the specs. The brief asks that interactive components be built on a headless primitive, React Aria or Radix, with Datum's own styling on top, and that the choice be recorded in an ADR. ADR 015 already keeps library names out of the specs: a spec names a WAI-ARIA pattern, and each platform's generator maps that pattern to a primitive. This proposal picks that primitive for React. It also settles the questions the generator meets right after: which layer of the library to use, how styles attach to it, what the components accept, and one conflict between the Button spec and the library.

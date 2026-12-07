@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m4-headless
+next: m4-icon
 
 blockers: []
 
@@ -395,15 +395,17 @@ milestones:
     tasks:
       - id: m4-headless
         title: Choose the headless primitive (React Aria or Radix) with an ADR
-        status: in_progress
-        notes: docs/proposals/m4-headless.md recommends React Aria Components (components layer), generated CSS on its data attributes, spec props as the whole API, and React Aria's way of announcing loading. ADR 017 is Proposed. Waiting on the owner, who must also approve the react-aria-components dependency.
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: React Aria Components (components layer), generated CSS on its data attributes in a datum.components layer, spec props as the whole API, and React Aria's way of announcing loading. The owner approved docs/proposals/m4-headless.md as written, including the react-aria-components dependency; ADR 017 is Accepted.
       - id: m4-icon
         title: Generated Icon component from an open-source icon set
         status: todo
       - id: m4-button
         title: Generated Button component
         status: todo
-        notes: Render disabled as a native disabled button. While loading, keep the button focusable with aria-busy, ignore presses in code, hide the icons and label without removing them from layout or the accessible name, and center the spinner over them (ADR 015).
+        notes: Render disabled as a native disabled button. While loading, keep the button focusable with aria-busy, ignore presses in code, hide the icons and label without removing them from layout or the accessible name (opacity 0), and center the spinner, a React Aria ProgressBar, over them (ADR 015). Change accessibility.states.loading from aria-busy to aria-disabled, as React Aria announces it, and add a note to ADR 015 (ADR 017, decision 5).
       - id: m4-rtl
         title: Logical properties for right-to-left layouts
         status: todo
@@ -1145,3 +1147,15 @@ sessions:
       017 records it as Proposed. Next is the owner's decision, including the react-aria-components dependency;
       on approval, accept ADR 017, update the brief, and start m4-icon.
     files: [docs/proposals/m4-headless.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m4
+    tasks: [m4-headless]
+    summary: >-
+      The owner approved the headless proposal as written, including the react-aria-components dependency.
+      ADR 017 and the proposal are Accepted. The brief now names React Aria Components where it said React
+      Aria or Radix, and its Composition and Behavior section adds how generated React maps states to data
+      attributes, where its CSS lives, and that components take no className or style. m4-button's notes
+      carry the loading change (aria-busy to aria-disabled). Nothing is installed yet; the dependency arrives
+      with the first generated package. Next is m4-icon.
+    files: [docs/decisions/017-generated-react-builds-on-react-aria-components.md, docs/proposals/m4-headless.md, docs/product-brief.md, progress.yaml]

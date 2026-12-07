@@ -2,7 +2,7 @@
 
 - Date: 2026-12-07
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Proposed
+- Status: Accepted (2026-12-07, by Ben Averill, approving the milestone 4 headless proposal as written, including the react-aria-components dependency)
 
 ## Context
 
@@ -49,7 +49,6 @@ The proposal `docs/proposals/m4-headless.md` compares the candidates and gives t
   - m4-icon generates Icon without React Aria (it is not interactive).
   - m4-button generates Button on React Aria's `Button` and `ProgressBar`, and makes the loading change in decision 5, with a note in ADR 015.
   - m4-rtl and m4-stories use React Aria's locale provider for direction.
-  - On acceptance, the brief names React Aria and cites this ADR.
 
 ## Links
 
