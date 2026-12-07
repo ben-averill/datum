@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 9 of 12 tasks done (75%)
-- **Next task:** `m3-button-spec` Button spec
+- **Milestone:** M3 Spec schema, 10 of 13 tasks done (77%)
+- **Next task:** `m3-icon-stroke` Icon stroke width token
 - **Blockers:** none
 
 ## Phases
@@ -71,7 +71,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 9 of 12)
+### M3 Spec schema (in progress, 10 of 13)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
@@ -82,7 +82,8 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m3-errors` Validation with agent-actionable errors (2026-12-07, claude-code)
 - [x] `m3-expand` Expansion into a fully resolved combination table (2026-12-07, claude-code)
 - [x] `m3-icon-spec` Icon spec (2026-12-07, claude-code)
-- [ ] `m3-button-spec` Button spec
+- [x] `m3-button-spec` Button spec (2026-12-07, claude-code)
+- [ ] `m3-icon-stroke` Icon stroke width token
 - [ ] `m3-adrs` ADRs for layered overrides and props across boundaries
 - [ ] `m3-review` Owner review of milestone 3 (assigned to Ben Averill)
 
@@ -130,6 +131,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Checked the owner's brief checklist against docs/product-brief.md and the repo. The brief covers every item, but it predates several decisions the repo has made: Lucide (it still says Lucide or Phosphor), the curated icons/icons.yaml and ds icon add, Foundations > Iconography and the Media category, the mirror flag living in the icon set rather than the spec, the rem and px policy (ADR 008), no bot account and zero required approvals (ADR 003 revised), and specs naming a WAI-ARIA pattern rather than a headless primitive. Its states list also says active where the repo says pressed. Three chat decisions are in neither the brief nor the repo (icon.stroke-width, absoluteStrokeWidth, selected states by color or background), so they became the new task m3-icon-stroke. Then added specs/button/button.spec.yaml (category actions), stacked on m3/icon-spec: emphasis and size bind the shared control tier and the action colors, icon-leading and icon-trailing are icon props passed to Icon, and a spinner part (Icon with loader-circle, when loading) shows progress. Disabled stays focusable and announced with aria-disabled; loading is announced with aria-busy; both block press. It expands to 36 rows, every one passing contrast in all 8 permutations. The control group's provisional warning now names Button. Storybook's Components overview lists both specs. 161 tests, typecheck, validate, and build --check pass. Next is m3-icon-stroke, then m3-adrs.
+
+- Tasks: `m3-button-spec`
+- Files: `specs/button/button.spec.yaml`, `packages/specs/button.json`, `cli/test/expand.test.ts`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 
