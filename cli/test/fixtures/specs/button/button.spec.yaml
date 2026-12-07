@@ -98,6 +98,29 @@ tokens:
         border-color: color.action.disabled.border
         foreground: color.action.disabled.foreground
 
+behavior:
+  pattern: button
+  events:
+    press:
+      description: The user activated the button, by pointer, Enter, or Space.
+      blocked-by: [disabled, loading]
+
+accessibility:
+  role: button
+  name: label
+  keyboard:
+    - keys: [Enter, Space]
+      fires: press
+  focus:
+    tab-stop: true
+    disabled: skipped
+  states:
+    disabled: aria-disabled
+    loading: aria-busy
+  contrast:
+    text: 4.5
+    non-text: 3
+
 usage:
   do:
     - Name the action with a verb, such as Save or Delete.

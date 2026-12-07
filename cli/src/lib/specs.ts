@@ -43,6 +43,9 @@ export function layersOf(spec: Spec): Array<{ path: Array<string>; layer: Layer 
   ];
 }
 
+/** A prop type with its article, for messages: an enum, a string. */
+export const aType = (type: string) => (/^[aeiou]/.test(type) ? `an ${type}` : `a ${type}`);
+
 export interface Prop {
   type: 'enum' | 'boolean' | 'string' | 'number';
   description: string;
@@ -51,6 +54,22 @@ export interface Prop {
   default?: string | boolean | number | null;
   required?: boolean;
   state?: State;
+}
+
+export interface Behavior {
+  /** A WAI-ARIA Authoring Practices pattern, or none. */
+  pattern: string;
+  events?: Record<string, { description: string; 'blocked-by'?: State[] }>;
+}
+
+export interface Accessibility {
+  role: string;
+  /** The string prop that gives the accessible name. */
+  name?: string;
+  keyboard?: Array<{ keys: string[]; fires: string }>;
+  focus?: { 'tab-stop': boolean; disabled?: 'focusable' | 'skipped' };
+  states?: Partial<Record<State, string>>;
+  contrast?: { text?: number; 'non-text'?: number };
 }
 
 export interface Spec {
@@ -68,5 +87,7 @@ export interface Spec {
     sizes?: Record<string, Layer>;
     states?: Partial<Record<State, Layer>>;
   };
+  behavior: Behavior;
+  accessibility: Accessibility;
   usage?: { do?: string[]; dont?: string[] };
 }

@@ -15,6 +15,10 @@ props:
     type: string
     description: Which symbol to draw.
     required: true
+  label:
+    type: string
+    description: What the icon means, for an icon that stands alone. Without it the icon is decorative and hidden from assistive technology.
+    default: null
   size:
     type: enum
     description: Matches the line height of text at the same size.
@@ -25,3 +29,10 @@ tokens:
   base:
     glyph:
       size: icon.size.{size}
+
+behavior:
+  pattern: none
+
+accessibility:
+  role: img
+  name: label

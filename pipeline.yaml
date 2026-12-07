@@ -59,7 +59,7 @@ stages:
   - id: validate-specs
     kind: validator
     title: Validate specs
-    description: Every specs/<name>/<name>.spec.yaml against schema/spec.schema.json (anatomy, props, states, and layered token bindings), with the name matching its folder, and composition across specs (component parts get props and no bindings). Token references and stable components having usage guidance follow in m3-errors.
+    description: Every specs/<name>/<name>.spec.yaml against schema/spec.schema.json (anatomy, props, states, and layered token bindings), with the name matching its folder, composition across specs (component parts get props and no bindings), and each accessibility and behavior contract (names, keys and events, focus treatment, announced states). Token references and stable components having usage guidance follow in m3-errors.
     milestone: m3
     status: implemented
     command: ds validate

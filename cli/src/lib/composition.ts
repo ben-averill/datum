@@ -6,9 +6,9 @@ import type { Issue } from './issues.ts';
 import type { LoadedYaml } from './yaml.ts';
 import { pathToField } from './yaml.ts';
 import type { Prop, Spec } from './specs.ts';
-import { layersOf, placeholderOf, specFile } from './specs.ts';
+import { aType, layersOf, placeholderOf, specFile } from './specs.ts';
 
-const describeProp = (p: Prop) => (p.type === 'enum' ? `an enum of ${p.values!.join(', ')}` : `a ${p.type}`);
+const describeProp = (p: Prop) => (p.type === 'enum' ? `an enum of ${p.values!.join(', ')}` : aType(p.type));
 const optional = (p: Prop) => p.default === null;
 
 /** Whether a literal fits a prop: a value of its type, and for an enum one of its values. */
@@ -83,7 +83,7 @@ export function checkComposition(specs: LoadedYaml<Spec>[], folders: string[]): 
           continue;
         }
         if (source.type !== target.type) {
-          err(vAt, `a ${target.type} for ${childName}.${cp}, but ${s.name}.${from} is a ${source.type}`, `pass a prop of type ${target.type}`);
+          err(vAt, `${aType(target.type)} for ${childName}.${cp}, but ${s.name}.${from} is ${aType(source.type)}`, `pass ${aType(target.type)} prop`);
           continue;
         }
         const missing = (source.values ?? []).filter((v) => !target.values!.includes(v));

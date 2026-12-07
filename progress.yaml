@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m3-a11y
+next: m3-category
 
 blockers: []
 
@@ -316,7 +316,10 @@ milestones:
         notes: A part can be a component (component, props, when), a component part takes no bindings, foreground carries into contained parts, and default null marks an optional prop. Decisions for m3-adrs are in the PR 22 description.
       - id: m3-a11y
         title: Accessibility and behavior contracts
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: Required behavior and accessibility sections. Specs name a WAI-ARIA APG pattern, not a library primitive; the M4 ADR maps patterns to React Aria or Radix. Contrast minimums are declared now and checked on the resolved table in m3-expand.
       - id: m3-category
         title: Category metadata driving Storybook navigation
         status: todo
@@ -867,3 +870,22 @@ sessions:
       now hold a sample Icon that the sample Button composes. 98 tests, typecheck, and validate pass. Next is
       m3-a11y.
     files: [schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/lib/composition.ts, cli/src/lib/schema.ts, cli/src/stages/validate-specs.ts, cli/test/composition.test.ts, cli/test/specs.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, cli/test/fixtures/specs/icon/icon.spec.yaml, specs/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-a11y]
+    summary: >-
+      Added the accessibility and behavior contract to the spec schema, required in every spec. behavior names
+      a WAI-ARIA Authoring Practices pattern (or none) and the events the component reports, each with the
+      states that block it; specs name the pattern rather than a library primitive so they stay platform
+      neutral, and the M4 headless-primitive ADR maps patterns to React Aria or Radix. accessibility holds the
+      rules the M5 tests will verify: the ARIA role, the string prop that gives the accessible name, keys and
+      the event each fires, focus (tab stop, and whether a disabled component keeps focus), the ARIA attribute
+      announcing each prop-driven state, and contrast minimums no lower than WCAG AA. New checks
+      (cli/src/lib/accessibility.ts) keep a contract consistent: interactive components have a required name
+      and a focus rule, keys fire declared events, a tab stop has a focus-visible ring bound, non-interactive
+      components have no keys, events, or tab stop, and every prop-driven state is announced. The sample
+      Button and Icon carry full contracts (the Icon's optional label makes it decorative when unset). 111
+      tests, typecheck, and validate pass. Contrast is checked against resolved bindings in m3-expand. Next is
+      m3-category.
+    files: [schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/lib/accessibility.ts, cli/src/lib/composition.ts, cli/src/lib/schema.ts, cli/src/stages/validate-specs.ts, cli/test/accessibility.test.ts, cli/test/composition.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, cli/test/fixtures/specs/icon/icon.spec.yaml, specs/AGENTS.md, pipeline.yaml, progress.yaml]

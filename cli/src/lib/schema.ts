@@ -31,6 +31,8 @@ function describe(e: ErrorObject): { field: Array<string | number>; expected: st
     }
     case 'type':
       return { field: path, expected: `a ${String(p.type).replaceAll(',', ' or ')}`, fix: `change the value to a ${String(p.type).replaceAll(',', ' or ')}` };
+    case 'minimum':
+      return { field: path, expected: `at least ${p.limit}`, fix: `raise it to ${p.limit} or more` };
     case 'minItems':
       return { field: path, expected: `at least ${p.limit} item(s)`, fix: 'add items' };
     case 'minLength':

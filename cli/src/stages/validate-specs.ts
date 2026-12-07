@@ -1,6 +1,7 @@
 // Stage validate-specs: checks every component spec in specs/ against schema/spec.schema.json.
 // Each component has one folder holding <name>.spec.yaml, and the spec's name matches both.
-// Then composition: a part that is another component gets props from its parent and no token bindings
+// Then each spec's accessibility and behavior contract hangs together (lib/accessibility.ts), and
+// composition: a part that is another component gets props from its parent and no token bindings
 // (lib/composition.ts). Cross-reference checks on bindings (parts, props, tokens) arrive with m3-errors.
 
 import { existsSync, readdirSync, statSync } from 'node:fs';
@@ -12,6 +13,7 @@ import { validateAgainstSchema } from '../lib/schema.ts';
 import type { Spec } from '../lib/specs.ts';
 import { SPECS_DIR, SPEC_SCHEMA, specFile } from '../lib/specs.ts';
 import { checkComposition } from '../lib/composition.ts';
+import { checkAccessibility } from '../lib/accessibility.ts';
 
 export interface SpecResult {
   specs: LoadedYaml<Spec>[];
@@ -48,6 +50,7 @@ export function validateSpecs(root: string): SpecResult {
       issue(file, 'name', `"${entry}", the name of the spec's folder`, `set name to ${entry}, or rename the folder and file to ${loaded.data.name}`, loaded.lineOf(['name']));
       continue;
     }
+    result.issues.push(...checkAccessibility(loaded));
     result.specs.push(loaded);
   }
   result.issues.push(...checkComposition(result.specs, folders));
