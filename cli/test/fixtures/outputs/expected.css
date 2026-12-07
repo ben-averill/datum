@@ -66,6 +66,7 @@
   /* density: comfortable (default) */
   :root, [data-density="comfortable"] {
     --text-md-size: var(--font-size-16);
+    --text-md-line-height: 1.5;
     --text-md-leading: var(--dimension-24);
     --control-height: 2.5rem;
   }
@@ -73,6 +74,7 @@
   /* density: compact */
   [data-density="compact"] {
     --text-md-size: var(--font-size-14);
+    --text-md-line-height: 1.4286;
     --text-md-leading: var(--dimension-20);
     --control-height: 2.1875rem;
   }
@@ -81,7 +83,7 @@
   :root, [data-brand], [data-theme], [data-density] {
     --icon-md: var(--text-md-leading);
     --accent-soft: var(--brand-accent);
-    --typography-body: var(--font-weight-regular) var(--text-md-size)/var(--font-line-height-normal) var(--brand-family);
+    --typography-body: var(--font-weight-regular) var(--text-md-size)/var(--text-md-line-height) var(--brand-family);
     --typography-body-letter-spacing: 0rem;
     --color-action: var(--brand-accent);
     --control-radius: var(--brand-radius);

@@ -33,7 +33,7 @@
           "value": 0,
           "unit": "px"
         },
-        "lineHeight": "{font.line-height.normal}"
+        "lineHeight": "{text.md.line-height}"
       }
     },
     "fixed": {

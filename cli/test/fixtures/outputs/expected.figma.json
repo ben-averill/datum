@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "name": "Primitives",
+      "layer": "set:primitives",
+      "modes": [
+        "default"
+      ],
+      "defaultMode": "default",
+      "hiddenFromPublishing": true,
+      "variables": [
+        {
+          "name": "palette/white",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/ink",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.07605,
+              "g": 0.08695,
+              "b": 0.10455,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/blue",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.10858,
+              "g": 0.38261,
+              "b": 0.71422,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "palette/violet",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.45665,
+              "g": 0.23203,
+              "b": 0.76569,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "dimension/1",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 1
+          }
+        },
+        {
+          "name": "dimension/4",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 4
+          }
+        },
+        {
+          "name": "dimension/8",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 8
+          }
+        },
+        {
+          "name": "dimension/20",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 20
+          }
+        },
+        {
+          "name": "dimension/24",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 24
+          }
+        },
+        {
+          "name": "dimension/stroke/1",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 1
+          }
+        },
+        {
+          "name": "font/family/sans",
+          "type": "STRING",
+          "valuesByMode": {
+            "default": "Segoe UI"
+          }
+        },
+        {
+          "name": "font/family/serif",
+          "type": "STRING",
+          "valuesByMode": {
+            "default": "Times New Roman"
+          }
+        },
+        {
+          "name": "font/weight/regular",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 400
+          }
+        },
+        {
+          "name": "font/size/14",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 14
+          }
+        },
+        {
+          "name": "font/size/16",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 16
+          }
+        },
+        {
+          "name": "font/line-height/normal",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 1.5
+          }
+        },
+        {
+          "name": "font/tracking/tight",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": -0.25
+          }
+        }
+      ]
+    },
+    {
+      "name": "Semantic",
+      "layer": "set:semantic",
+      "modes": [
+        "default"
+      ],
+      "defaultMode": "default",
+      "hiddenFromPublishing": false,
+      "variables": [
+        {
+          "name": "border/width",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/stroke/1"
+            }
+          }
+        },
+        {
+          "name": "icon/md",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "text/md/leading"
+            }
+          }
+        },
+        {
+          "name": "accent/soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "alias": "brand/accent"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brand",
+      "layer": "modifier:brand",
+      "modes": [
+        "a",
+        "b"
+      ],
+      "defaultMode": "a",
+      "hiddenFromPublishing": true,
+      "variables": [
+        {
+          "name": "brand/accent",
+          "type": "COLOR",
+          "valuesByMode": {
+            "a": {
+              "alias": "palette/blue"
+            },
+            "b": {
+              "alias": "palette/violet"
+            }
+          }
+        },
+        {
+          "name": "brand/family",
+          "type": "STRING",
+          "valuesByMode": {
+            "a": {
+              "alias": "font/family/sans"
+            },
+            "b": {
+              "alias": "font/family/serif"
+            }
+          }
+        },
+        {
+          "name": "brand/radius",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "a": {
+              "alias": "dimension/4"
+            },
+            "b": {
+              "alias": "dimension/8"
+            }
+          }
+        },
+        {
+          "name": "brand/same",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "a": {
+              "alias": "dimension/8"
+            },
+            "b": {
+              "alias": "dimension/8"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Theme",
+      "layer": "modifier:theme",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "defaultMode": "light",
+      "hiddenFromPublishing": false,
+      "variables": [
+        {
+          "name": "color/surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "alias": "palette/white"
+            },
+            "dark": {
+              "alias": "palette/ink"
+            }
+          }
+        },
+        {
+          "name": "color/text",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "alias": "palette/ink"
+            },
+            "dark": {
+              "alias": "palette/white"
+            }
+          }
+        },
+        {
+          "name": "color/action",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "alias": "brand/accent"
+            },
+            "dark": {
+              "alias": "brand/accent"
+            }
+          }
+        },
+        {
+          "name": "color/fixed",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "alias": "palette/blue"
+            },
+            "dark": {
+              "alias": "palette/blue"
+            }
+          }
+        },
+        {
+          "name": "shadow/offset",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "light": {
+              "alias": "dimension/4"
+            },
+            "dark": {
+              "alias": "dimension/8"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Density",
+      "layer": "modifier:density",
+      "modes": [
+        "comfortable",
+        "compact"
+      ],
+      "defaultMode": "comfortable",
+      "hiddenFromPublishing": false,
+      "variables": [
+        {
+          "name": "text/md/size",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "comfortable": {
+              "alias": "font/size/16"
+            },
+            "compact": {
+              "alias": "font/size/14"
+            }
+          }
+        },
+        {
+          "name": "text/md/line-height",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "comfortable": 1.5,
+            "compact": 1.4286
+          }
+        },
+        {
+          "name": "text/md/leading",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "comfortable": {
+              "alias": "dimension/24"
+            },
+            "compact": {
+              "alias": "dimension/20"
+            }
+          }
+        },
+        {
+          "name": "control/radius",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "comfortable": {
+              "alias": "brand/radius"
+            },
+            "compact": {
+              "alias": "brand/radius"
+            }
+          }
+        },
+        {
+          "name": "control/height",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "comfortable": 40,
+            "compact": 35
+          }
+        }
+      ]
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "typography/body",
+      "fontFamily": {
+        "alias": "brand/family"
+      },
+      "fontSize": {
+        "alias": "text/md/size"
+      },
+      "fontWeight": {
+        "alias": "font/weight/regular"
+      },
+      "letterSpacing": 0,
+      "lineHeight": {
+        "alias": "text/md/leading"
+      }
+    },
+    {
+      "name": "typography/fixed",
+      "fontFamily": "Georgia",
+      "fontSize": 24,
+      "fontWeight": 600,
+      "letterSpacing": {
+        "alias": "font/tracking/tight"
+      },
+      "lineHeight": 30
+    }
+  ]
+}

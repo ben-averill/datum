@@ -61,7 +61,7 @@ test('each token lands where nested axis switching still reaches it', async () =
 
 test('a typography token becomes a font shorthand and a letter-spacing property', async () => {
   const css = (await build(FIXTURE)).files.get(CSS)!;
-  assert.match(css, /--typography-body: var\(--font-weight-regular\) var\(--text-md-size\)\/var\(--font-line-height-normal\) var\(--brand-family\);/);
+  assert.match(css, /--typography-body: var\(--font-weight-regular\) var\(--text-md-size\)\/var\(--text-md-line-height\) var\(--brand-family\);/);
   assert.match(css, /--typography-body-letter-spacing: 0rem;/);
   assert.match(css, /--typography-fixed: 600 1\.5rem\/1\.25 Georgia, serif;/);
   assert.match(css, /--typography-fixed-letter-spacing: var\(--font-tracking-tight\);/);
