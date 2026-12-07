@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M2 Token pipeline, 13 of 15 tasks done (87%)
-- **Next task:** `m2-adrs` ADRs for the axis model, hypertokens, and the fixed type scale
+- **Milestone:** M2 Token pipeline, 14 of 16 tasks done (88%)
+- **Next task:** `m2-wrapup` Wrap-up: delete spike/, update the AGENTS files, check pipeline statuses
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 40% |
+| Build | in progress | 41% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -49,7 +49,7 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m1-github` Create the private GitHub repo with branch protection on main (2026-12-06, claude-code)
 - [x] `m1-review` Owner review of milestone 1 (2026-12-06, Ben Averill)
 
-### M2 Token pipeline (in progress, 13 of 15)
+### M2 Token pipeline (in progress, 14 of 16)
 
 - [x] `m2-plan` Propose the milestone 2 token architecture and plan, and get approval (2026-12-06, Ben Averill)
 - [x] `m2-resolver` DTCG resolver document and adapter, ported from the spike (2026-12-06, claude-code)
@@ -64,7 +64,8 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 - [x] `m2-figma-vars` Figma variable payload (2026-12-06, claude-code)
 - [x] `m2-native` One native output format (Swift) (2026-12-06, claude-code)
 - [x] `m2-explorer` Token explorer in Storybook (2026-12-07, claude-code)
-- [ ] `m2-adrs` ADRs for the axis model, hypertokens, and the fixed type scale
+- [x] `m2-adrs` ADRs for the axis model, hypertokens, and the fixed type scale (2026-12-07, claude-code)
+- [ ] `m2-wrapup` Wrap-up: delete spike/, update the AGENTS files, check pipeline statuses
 - [ ] `m2-review` Owner review of milestone 2 (assigned to Ben Averill)
 
 ### M3 Spec schema (to do, 0 of 10)
@@ -124,6 +125,13 @@ Built the machinery every later milestone runs on: progress.yaml and pipeline.ya
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M2
+
+PR 16 (token explorer) passed CI and is merged. Wrote ADRs 004 to 008. 004: brand, theme, and density as independent resolver modifiers, slots versus semantics, a difference living in the axis that varies, and transitive re-declaration in CSS. 005: the shared control tier as grouped plain tokens with the two-spec admission rule (provisional control, textual usage count until M3). 006: the fixed type scale as a size and leading definition, density moving one step, composites in the semantic set, and icon sizes aliasing leading. 007: generated OKLCH scales with chroma-only gamut fitting, the palette prefix, the WCAG 2.2 gate in every permutation, and APCA for information. 004 to 007 are Accepted through the proposal; 008 (committed package, rem by default with px for borders, focus rings, and radius, the Figma leading twin, and the Swift rules) is Proposed for the owner. Linked them from the README, the proposal, and tokens/AGENTS.md. Added m2-wrapup (proposal step 10) as the next task.
+
+- Tasks: `m2-explorer`, `m2-adrs`
+- Files: `docs/decisions/004-axis-model.md`, `docs/decisions/005-shared-control-tier.md`, `docs/decisions/006-fixed-type-scale.md`, `docs/decisions/007-oklch-scales-and-contrast.md`, `docs/decisions/008-token-outputs.md`, `docs/proposals/m2-token-pipeline.md`, `README.md`, `tokens/AGENTS.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M2
 

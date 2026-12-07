@@ -1,7 +1,7 @@
 # Proposal: milestone 2, the token pipeline
 
 - Date: 2026-12-06
-- Status: Accepted (2026-12-06, by Ben Averill, with all nine recommendations, including colorjs.io as a dependency). ADRs 004 to 007 record the decisions as milestone 2 builds them.
+- Status: Accepted (2026-12-06, by Ben Averill, with all nine recommendations, including colorjs.io as a dependency). Recorded as [ADR 004](../decisions/004-axis-model.md) (axis model), [ADR 005](../decisions/005-shared-control-tier.md) (shared control tier), [ADR 006](../decisions/006-fixed-type-scale.md) (fixed type scale and icon sizes), and [ADR 007](../decisions/007-oklch-scales-and-contrast.md) (OKLCH scales, palette prefix, contrast gate); decisions 5 and 6, with the unit rules found while building, are in [ADR 008](../decisions/008-token-outputs.md) (token outputs).
 - Covers: what milestone 2 builds, how the token source is organized, the decisions it needs from you, and the task order
 
 Milestone 2 turns the spike's proven token build into the real one. When it is done, `ds build` reads DTCG source from `tokens/`, validates it, and writes CSS, TypeScript, a Figma variable payload, and Swift into `packages/tokens/`. A token explorer in Storybook shows every token in every brand, theme, and density. All values stay throwaway placeholders (AGENTS.md); real color and type choices come later.
