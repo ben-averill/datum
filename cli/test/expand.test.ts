@@ -94,12 +94,17 @@ test('disabled rows are exempt from contrast', () => {
   assert.deepEqual(errors(dir), []);
 });
 
-test('without a contrast declaration nothing is checked', () => {
+test('a spec that declares no contrast, or only one minimum, is checked at WCAG AA for the rest', () => {
   const dir = withSampleSpecs();
   edit(dir, BUTTON, 'background: color.action.{emphasis}.background-hover', 'background: color.action.{emphasis}.foreground');
   edit(dir, BUTTON, '  contrast:\n    text: 4.5\n    non-text: 3\n', '');
-  assert.deepEqual(errors(dir), []);
+  const issues = errors(dir);
+  assert.deepEqual([...new Set(issues.map((i) => i.field))].sort(), ['accessibility.contrast.non-text', 'accessibility.contrast.text']);
+  assert.match(issues.find((i) => i.field === 'accessibility.contrast.text')!.expected, /at least 4\.5:1/);
   assert.ok(validateSpecs(dir, tokens).tables.has('button'));
+
+  edit(dir, BUTTON, '  role: button\n', '  role: button\n  contrast:\n    text: 7\n');
+  assert.match(errors(dir).find((i) => i.field === 'accessibility.contrast.non-text')!.expected, /at least 3:1/);
 });
 
 test('ds build writes a table per spec, and check mode reports a hand edit', () => {

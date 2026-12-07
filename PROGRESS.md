@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 11 of 13 tasks done (85%)
-- **Next task:** `m3-adrs` ADRs for layered overrides and props across boundaries
+- **Milestone:** M3 Spec schema, 12 of 13 tasks done (92%)
+- **Next task:** `m3-review` Owner review of milestone 3
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 58% |
+| Build | in progress | 59% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,7 +71,9 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 11 of 13)
+### M3 Spec schema (in progress, 12 of 13)
+
+A component is one YAML spec, schema/spec.schema.json version 1, checked by ds validate with errors that name the file, line, field, and fix. Token bindings are layered (base, variants, sizes, states) in a fixed order with {prop} placeholders, over 16 platform-neutral properties and five prop types, including icon for glyph names. Composition passes only props across a boundary, with foreground carrying into children; behavior names a WAI-ARIA pattern and accessibility is a set of testable rules; each spec names a purpose-based category that generates Storybook's Components navigation. ds build expands each spec into a committed resolved table (packages/specs/) and checks contrast on every row in all 8 permutations. The Lucide icon set is a foundation (icons/icons.yaml, ds icon add, packages/icons/, Foundations/Iconography) with one stroke width at every size. The Icon and Button specs exist. ADRs 009 to 016 are proposed. The milestone is marked done when m3-review closes.
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
@@ -84,7 +86,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m3-icon-spec` Icon spec (2026-12-07, claude-code)
 - [x] `m3-button-spec` Button spec (2026-12-07, claude-code)
 - [x] `m3-icon-stroke` Icon stroke width token (2026-12-07, claude-code)
-- [ ] `m3-adrs` ADRs for layered overrides and props across boundaries
+- [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [ ] `m3-review` Owner review of milestone 3 (assigned to Ben Averill)
 
 ### M4 Code generation (to do, 0 of 7)
@@ -131,6 +133,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Recorded milestone 3's decisions as ADRs 012 to 016, all Proposed: layered token bindings in a fixed order with placeholders, one variant prop per part property, the closed state set and its precedence, 16 binding properties, and bindable tiers derived from the resolver (012); the resolved table, its dimensions, single-state rows merged by precedence, inherited foreground, contrast per row with disabled exempt, and which generators read it (013); props only across component boundaries with foreground as the one carried value (014); behavior naming a WAI-ARIA pattern, closed ARIA lists, testable focus and announcement rules, and Button staying focusable while disabled (015); and one versioned spec per folder, five prop types, usage required from beta, and purpose-based categories (016). Writing 015 showed the contrast check skipped specs that declare no minimums, while the accepted m3-a11y decision says AA applies; spec-contrast.ts now fills in AA for any minimum left out, and the test asserts it. The brief cites the ADRs (and the beta usage rule), the spec proposal points to them, and the README describes milestone 3. The milestone summary is written; next is the owner review, m3-review. 162 tests, typecheck, validate, and build --check pass.
+
+- Tasks: `m3-adrs`
+- Files: `docs/decisions/012-layered-bindings-in-a-fixed-order.md`, `docs/decisions/013-specs-expand-into-a-resolved-table.md`, `docs/decisions/014-only-props-cross-a-component-boundary.md`, `docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md`, `docs/decisions/016-one-versioned-spec-per-folder-with-a-category.md`, `cli/src/lib/spec-contrast.ts`, `cli/test/expand.test.ts`, `specs/AGENTS.md`, `docs/product-brief.md`, `docs/proposals/m3-spec-schema.md`, `README.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 
