@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m3-plan
+next: m3-composition
 
 blockers: []
 
@@ -304,8 +304,10 @@ milestones:
         notes: schema/spec.schema.json (version 1) and the validate-specs stage, built to the recommendations in docs/proposals/m3-spec-schema.md, which adds {prop} placeholders in token paths to the brief's layered model.
       - id: m3-plan
         title: Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md)
-        status: todo
-        assignee: Ben Averill
+        status: done
+        completed: 2026-12-07
+        by: Ben Averill
+        notes: Approved as written, all eight recommendations, including {prop} placeholders in token paths and loading as a prop-activated state.
       - id: m3-composition
         title: Composition with props only across component boundaries
         status: todo
@@ -329,6 +331,7 @@ milestones:
         status: todo
       - id: m3-adrs
         title: ADRs for layered overrides and props across boundaries
+        notes: Include the accepted spec format decisions in docs/proposals/m3-spec-schema.md (placeholders, fixed states and precedence, the closed property list).
         status: todo
       - id: m3-review
         title: Owner review of milestone 3
@@ -834,3 +837,12 @@ sessions:
       count now sees control.{size}. Cross-reference checks wait for m3-errors. Next: the owner's decision on
       the proposal, then m3-composition.
     files: [schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/stages/validate-specs.ts, cli/src/stages/registry.ts, cli/src/commands/validate.ts, cli/src/lib/schema.ts, cli/src/lib/tokens/shared-tier.ts, cli/test/specs.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, specs/AGENTS.md, docs/proposals/m3-spec-schema.md, pipeline.yaml, AGENTS.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-plan]
+    summary: >-
+      The owner approved the spec format proposal as written, all eight recommendations, so the proposal's
+      status is Accepted and m3-plan is done. The schema merged in PR 20 already follows every decision, so
+      nothing else changes. m3-adrs now notes that its ADRs record these decisions. Next is m3-composition.
+    files: [docs/proposals/m3-spec-schema.md, progress.yaml]

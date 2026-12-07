@@ -1,7 +1,7 @@
 # Proposal: milestone 3, the spec format
 
 - Date: 2026-12-07
-- Status: Proposed. The schema in `schema/spec.schema.json` already follows every recommendation below, so approving this as written needs no change; a different answer to any decision changes the schema before m3-composition starts.
+- Status: Accepted (2026-12-07, by Ben Averill, as written, with all eight recommendations). `schema/spec.schema.json` already follows them. They are recorded as ADRs in m3-adrs.
 - Covers: the shape of a component spec, the decisions it needs from you, and what the rest of milestone 3 adds
 
 Milestone 3 defines what a component spec is. A spec is one YAML file per component, validated against a versioned JSON Schema, and every generator from M4 on reads it. m3-schema built that schema and the `validate-specs` stage that checks every spec in `specs/` against it. The other M3 tasks fill in the rest: composition, accessibility contracts, category, cross-reference checks, the resolved table, and the Icon and Button specs.
