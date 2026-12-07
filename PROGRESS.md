@@ -128,6 +128,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-07, claude-code, M2
 
+The owner accepted ADR 008 (token outputs and units) as written, so its status is now Accepted (2026-12-07, by Ben Averill). All five milestone 2 ADRs are accepted. Next is m2-wrapup.
+
+- Tasks: `m2-adrs`
+- Files: `docs/decisions/008-token-outputs.md`, `progress.yaml`
+
+### 2026-12-07, claude-code, M2
+
 PR 16 (token explorer) passed CI and is merged. Wrote ADRs 004 to 008. 004: brand, theme, and density as independent resolver modifiers, slots versus semantics, a difference living in the axis that varies, and transitive re-declaration in CSS. 005: the shared control tier as grouped plain tokens with the two-spec admission rule (provisional control, textual usage count until M3). 006: the fixed type scale as a size and leading definition, density moving one step, composites in the semantic set, and icon sizes aliasing leading. 007: generated OKLCH scales with chroma-only gamut fitting, the palette prefix, the WCAG 2.2 gate in every permutation, and APCA for information. 004 to 007 are Accepted through the proposal; 008 (committed package, rem by default with px for borders, focus rings, and radius, the Figma leading twin, and the Swift rules) is Proposed for the owner. Linked them from the README, the proposal, and tokens/AGENTS.md. Added m2-wrapup (proposal step 10) as the next task.
 
 - Tasks: `m2-explorer`, `m2-adrs`

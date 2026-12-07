@@ -260,7 +260,7 @@ milestones:
         status: done
         completed: 2026-12-07
         by: claude-code
-        notes: ADRs 004 to 007 record the proposal's approved decisions and say where milestone 2 differs from it. ADR 008 (token outputs and units) is Proposed, for the owner to accept; it collects the owner's rem policy, proposal decisions 5 and 6, and the Figma line-height and Swift rules found while building.
+        notes: ADRs 004 to 007 record the proposal's approved decisions and say where milestone 2 differs from it. ADR 008 (token outputs and units), accepted by the owner on 2026-12-07, collects the owner's rem policy, proposal decisions 5 and 6, and the Figma line-height and Swift rules found while building.
       - id: m2-wrapup
         title: "Wrap-up: delete spike/, update the AGENTS files, check pipeline statuses"
         status: todo
@@ -733,3 +733,11 @@ sessions:
       radius, the Figma leading twin, and the Swift rules) is Proposed for the owner. Linked them from the
       README, the proposal, and tokens/AGENTS.md. Added m2-wrapup (proposal step 10) as the next task.
     files: [docs/decisions/004-axis-model.md, docs/decisions/005-shared-control-tier.md, docs/decisions/006-fixed-type-scale.md, docs/decisions/007-oklch-scales-and-contrast.md, docs/decisions/008-token-outputs.md, docs/proposals/m2-token-pipeline.md, README.md, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m2
+    tasks: [m2-adrs]
+    summary: >-
+      The owner accepted ADR 008 (token outputs and units) as written, so its status is now Accepted
+      (2026-12-07, by Ben Averill). All five milestone 2 ADRs are accepted. Next is m2-wrapup.
+    files: [docs/decisions/008-token-outputs.md, progress.yaml]
