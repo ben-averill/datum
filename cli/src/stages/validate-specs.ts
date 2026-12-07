@@ -4,7 +4,8 @@
 // Then each spec's accessibility and behavior contract hangs together (lib/accessibility.ts), and
 // composition: a part that is another component gets props from its parent and no token bindings
 // (lib/composition.ts). Last, cross-references (lib/references.ts): what layers and bindings name exists,
-// in the spec and, given the resolved tokens, among the tokens a component may bind. Each spec that passes
+// in the spec and, given the resolved tokens, among the tokens a component may bind; and, given the icon set,
+// every glyph name a spec writes out (lib/glyphs.ts). Each spec that passes
 // is expanded into its resolved table (lib/expand.ts), and with tokens, contrast is checked on every row.
 
 import { existsSync, readdirSync, statSync } from 'node:fs';
@@ -16,6 +17,7 @@ import { validateAgainstSchema } from '../lib/schema.ts';
 import type { Categories, Category, Spec } from '../lib/specs.ts';
 import { CATEGORIES_FILE, CATEGORIES_SCHEMA, SPECS_DIR, SPEC_SCHEMA, specFile } from '../lib/specs.ts';
 import { checkComposition } from '../lib/composition.ts';
+import { checkGlyphs } from '../lib/glyphs.ts';
 import { checkAccessibility } from '../lib/accessibility.ts';
 import { checkReferences } from '../lib/references.ts';
 import { hasErrors } from '../lib/issues.ts';
@@ -62,8 +64,11 @@ export function tokensFor(root: string, result: TokenResult): SpecTokens | undef
   return result.resolver && first && !hasErrors(result.issues) ? { info: tokenInfo(root, result.resolver, first.tokens), permutations: result.permutations } : undefined;
 }
 
-/** With tokens, each binding's token is checked too: it exists, has the property's type, and may be bound. */
-export function validateSpecs(root: string, tokens?: SpecTokens): SpecResult {
+/**
+ * With tokens, each binding's token is checked too: it exists, has the property's type, and may be bound.
+ * With glyphs (the names in icons/icons.yaml), each glyph name a spec writes out must be one of them.
+ */
+export function validateSpecs(root: string, tokens?: SpecTokens, glyphs?: string[]): SpecResult {
   const dir = join(root, SPECS_DIR);
   const result: SpecResult = { specs: [], tables: new Map(), issues: [] };
   if (!existsSync(dir)) return result;
@@ -108,6 +113,7 @@ export function validateSpecs(root: string, tokens?: SpecTokens): SpecResult {
     issue(CATEGORIES_FILE, '', `${CATEGORIES_FILE} to exist, listing the categories specs belong to`, 'add it (schema: schema/categories.schema.json)');
   }
   result.issues.push(...checkComposition(result.specs, folders));
+  if (glyphs) result.issues.push(...checkGlyphs(result.specs, glyphs));
   for (const loaded of result.specs) {
     if (result.issues.some((i) => i.file === loaded.file && i.severity === 'error')) continue;
     const table = expandSpec(loaded.data);

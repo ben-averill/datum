@@ -25,6 +25,9 @@ export function glyphIssue(name: string, line?: number): Issue | undefined {
   return { severity: 'error', file: ICONS_FILE, line, field, expected: `a glyph in Lucide ${lucide().version}`, fix: `use a Lucide name, such as ${closestNames(name).join(', ')} (all names: https://lucide.dev/icons)` };
 }
 
+/** The glyph names specs may use: those in a set that loaded, or none to check against. */
+export const glyphsOf = (r: IconResult): string[] | undefined => (r.set ? Object.keys(r.set.icons) : undefined);
+
 export function validateIcons(root: string): IconResult {
   if (!existsSync(join(root, ICONS_FILE))) return { present: false, issues: [] };
   const loaded = loadYaml<IconSet>(join(root, ICONS_FILE), ICONS_FILE);

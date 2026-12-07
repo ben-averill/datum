@@ -14,6 +14,8 @@ const optional = (p: Prop) => p.default === null;
 /** Whether a literal fits a prop: a value of its type, and for an enum one of its values. */
 function fits(value: string | number | boolean, p: Prop): boolean {
   if (p.type === 'enum') return typeof value === 'string' && p.values!.includes(value);
+  // Whether a glyph name is in the icon set is checked in lib/glyphs.ts.
+  if (p.type === 'icon') return typeof value === 'string';
   return typeof value === p.type;
 }
 

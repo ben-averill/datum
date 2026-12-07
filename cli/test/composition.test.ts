@@ -70,7 +70,7 @@ test('a placeholder names a parent prop of the same type whose values the child 
   const issues = errors(dir);
   const by = (f: string) => issues.find((i) => i.field === f);
   assert.match(by('anatomy.icon-leading.props.name')?.expected ?? '', /\{icon\} to name a prop of button/);
-  assert.match(by('anatomy.icon-trailing.props.name')?.expected ?? '', /a string for icon.name, but button.disabled is a boolean/);
+  assert.match(by('anatomy.icon-trailing.props.name')?.expected ?? '', /an icon for icon.name, but button.disabled is a boolean/);
   assert.match(by('anatomy.icon-trailing.props.size')?.expected ?? '', /primary, secondary are not/);
 });
 

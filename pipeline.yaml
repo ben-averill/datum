@@ -66,7 +66,7 @@ stages:
   - id: validate-specs
     kind: validator
     title: Validate specs
-    description: Every specs/<name>/<name>.spec.yaml against schema/spec.schema.json (anatomy, props, states, and layered token bindings), with the name matching its folder, composition across specs (component parts get props and no bindings), each accessibility and behavior contract (names, keys and events, focus treatment, announced states), and cross-references (layer keys name props, values, and listed states; bindings name anatomy parts and enum placeholders with a value; each filled-in token path is an existing semantic or shared-tier token of the property's type; no two variant props set one part property; beta and stable specs carry usage guidance), then contrast on each spec's resolved table, in every combination and permutation except disabled rows, at the minimums the spec declares.
+    description: Every specs/<name>/<name>.spec.yaml against schema/spec.schema.json (anatomy, props, states, and layered token bindings), with the name matching its folder, composition across specs (component parts get props and no bindings), each accessibility and behavior contract (names, keys and events, focus treatment, announced states), and cross-references (layer keys name props, values, and listed states; bindings name anatomy parts and enum placeholders with a value; each filled-in token path is an existing semantic or shared-tier token of the property's type; no two variant props set one part property; beta and stable specs carry usage guidance), every glyph name a spec writes out (an icon prop default, or a literal passed to a child) in the icon set, then contrast on each spec's resolved table, in every combination and permutation except disabled rows, at the minimums the spec declares.
     milestone: m3
     status: implemented
     command: ds validate
@@ -238,6 +238,7 @@ edges:
   - { from: out-icons, to: figma-sync }
   - { from: src-specs, to: validate-specs }
   - { from: validate-tokens, to: validate-specs }
+  - { from: validate-icons, to: validate-specs }
   - { from: validate-specs, to: generate-react }
   - { from: out-tokens, to: generate-react }
   - { from: generate-react, to: out-react }

@@ -67,7 +67,8 @@ export function layersOf(spec: Spec): Array<{ path: Array<string>; layer: Layer 
 export const aType = (type: string) => (/^[aeiou]/.test(type) ? `an ${type}` : `a ${type}`);
 
 export interface Prop {
-  type: 'enum' | 'boolean' | 'string' | 'number';
+  /** icon: the name of a glyph in icons/icons.yaml, checked against the icon set. */
+  type: 'enum' | 'boolean' | 'string' | 'number' | 'icon';
   description: string;
   values?: string[];
   /** null means unset: an optional prop with no value. */

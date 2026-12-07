@@ -18,10 +18,11 @@ const PILL: Record<NavComponent['status'], { status: string; label: string }> = 
 
 export function ComponentIndex() {
   const total = nav.categories.reduce((n, c) => n + c.components.length, 0);
+  const used = nav.categories.filter((c) => c.components.length).length;
   return (
     <div className="sb-unstyled ds-status">
       <p className="ds-muted">
-        {total === 0 ? 'No component specs yet. Icon and Button are next.' : `${total} component${total === 1 ? '' : 's'} in ${nav.categories.filter((c) => c.components.length).length} categories.`}
+        {total === 0 ? 'No component specs yet. Icon and Button are next.' : `${total} component${total === 1 ? '' : 's'} in ${used} ${used === 1 ? 'category' : 'categories'}.`}
       </p>
       <div className="ds-grid">
         {nav.categories.map((c) => (

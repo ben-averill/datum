@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 8 of 12 tasks done (67%)
-- **Next task:** `m3-icon-spec` Icon spec
+- **Milestone:** M3 Spec schema, 9 of 12 tasks done (75%)
+- **Next task:** `m3-button-spec` Button spec
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 54% |
+| Build | in progress | 56% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -71,7 +71,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m2-storybook-tokens` Style the Storybook pages with Datum tokens (2026-12-07, claude-code)
 - [x] `m2-review` Owner review of milestone 2 (2026-12-07, Ben Averill)
 
-### M3 Spec schema (in progress, 8 of 12)
+### M3 Spec schema (in progress, 9 of 12)
 
 - [x] `m3-schema` Spec JSON Schema with layered overrides and fixed resolution order (2026-12-07, claude-code)
 - [x] `m3-plan` Owner approval of the spec format proposal (docs/proposals/m3-spec-schema.md) (2026-12-07, Ben Averill)
@@ -81,7 +81,7 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 - [x] `m3-icon-set` Icon set in Foundations, Icon in a Media category (2026-12-07, claude-code)
 - [x] `m3-errors` Validation with agent-actionable errors (2026-12-07, claude-code)
 - [x] `m3-expand` Expansion into a fully resolved combination table (2026-12-07, claude-code)
-- [ ] `m3-icon-spec` Icon spec
+- [x] `m3-icon-spec` Icon spec (2026-12-07, claude-code)
 - [ ] `m3-button-spec` Button spec
 - [ ] `m3-adrs` ADRs for layered overrides and props across boundaries
 - [ ] `m3-review` Owner review of milestone 3 (assigned to Ben Averill)
@@ -130,6 +130,13 @@ ds build turns the DTCG source in tokens/ into five committed outputs in package
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-07, claude-code, M3
+
+Added the first real component spec, specs/icon/icon.spec.yaml (category media): a glyph part sized by icon.size.{size}, a required name, an optional label that makes a standalone icon an img and leaves it decorative when unset, and a tone prop (inherit, default, muted) whose variants bind color.icon.default and color.icon.muted. inherit binds nothing, so inside Button the icon follows the container's foreground. It expands to 9 rows (3 sizes by 3 tones). To let ds validate check glyph names, props gain a fifth type, icon (ADR 010, Proposed): its value is a name in icons/icons.yaml. cli/src/lib/glyphs.ts checks every name a spec writes out (an icon prop's default, or a literal passed to a child's icon prop), suggesting ds icon add for a Lucide glyph missing from the set and the closest set glyphs otherwise; forwarding with {prop} needs an icon prop, so the existing same-type rule carries the check down. validateSpecs takes the glyph names as a third input from validate and build, and pipeline.yaml gains the validate-icons to validate-specs edge. The fixtures' name and icon-leading/icon-trailing props are now icon props. Storybook's Components overview lists Icon under Media (and says "1 category"). 160 tests (5 new), typecheck, validate, build --check, and the Storybook typecheck pass. Next is m3-button-spec.
+
+- Tasks: `m3-icon-spec`
+- Files: `specs/icon/icon.spec.yaml`, `packages/specs/icon.json`, `schema/spec.schema.json`, `cli/src/lib/glyphs.ts`, `cli/src/lib/specs.ts`, `cli/src/lib/composition.ts`, `cli/src/stages/validate-specs.ts`, `cli/src/stages/validate-icons.ts`, `cli/src/commands/validate.ts`, `cli/src/commands/build.ts`, `cli/test/glyphs.test.ts`, `cli/test/expand.test.ts`, `cli/test/composition.test.ts`, `cli/test/fixtures/specs/icon/icon.spec.yaml`, `cli/test/fixtures/specs/button/button.spec.yaml`, `storybook/blocks/components.tsx`, `docs/decisions/010-glyph-names-are-an-icon-prop-type.md`, `specs/AGENTS.md`, `pipeline.yaml`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M3
 

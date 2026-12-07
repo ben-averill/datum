@@ -53,7 +53,7 @@ test('a component part gets its props with this row\'s values, and a runtime pro
   assert.deepEqual(part.props, { name: '{icon-trailing}', size: 'lg' });
 });
 
-test('string props never become dimensions, and a spec with no states has only rest', () => {
+test('string and icon props never become dimensions, and a spec with no states has only rest', () => {
   const t = tables(withSampleSpecs()).get('icon')!;
   assert.deepEqual(t.dimensions.map((d) => d.prop), ['size']);
   assert.deepEqual(t.states, ['rest']);
