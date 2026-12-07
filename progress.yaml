@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m3-adrs
+next: m3-review
 
 blockers: []
 
@@ -295,6 +295,17 @@ milestones:
     title: Spec schema
     phase: build
     status: in_progress
+    summary: >-
+      A component is one YAML spec, schema/spec.schema.json version 1, checked by ds validate with errors that
+      name the file, line, field, and fix. Token bindings are layered (base, variants, sizes, states) in a
+      fixed order with {prop} placeholders, over 16 platform-neutral properties and five prop types, including
+      icon for glyph names. Composition passes only props across a boundary, with foreground carrying into
+      children; behavior names a WAI-ARIA pattern and accessibility is a set of testable rules; each spec
+      names a purpose-based category that generates Storybook's Components navigation. ds build expands each
+      spec into a committed resolved table (packages/specs/) and checks contrast on every row in all 8
+      permutations. The Lucide icon set is a foundation (icons/icons.yaml, ds icon add, packages/icons/,
+      Foundations/Iconography) with one stroke width at every size. The Icon and Button specs exist. ADRs 009
+      to 016 are proposed. The milestone is marked done when m3-review closes.
     tasks:
       - id: m3-schema
         title: Spec JSON Schema with layered overrides and fixed resolution order
@@ -364,8 +375,10 @@ milestones:
         by: claude-code
       - id: m3-adrs
         title: ADRs for layered overrides and props across boundaries
-        notes: Include the accepted spec format decisions in docs/proposals/m3-spec-schema.md (placeholders, fixed states and precedence, the closed property list), plus what m3-errors enforces (one variant prop per part property, placeholders only on enum props with a value, bindable tiers derived from the resolver layers), and the brief's layered-spec and resolved-table rationale with what m3-expand decided (single-state rows merged by precedence, foreground inherited from the root, disabled rows exempt from contrast). ADR 010 (icon prop type) and ADR 011 (icon stroke width, the stroke-width property) already cover their decisions; the summary lists 16 binding properties. Also record that a spec's behavior names a WAI-ARIA pattern and each platform's generator picks the headless primitive (the brief still says the spec names the primitive), and that a disabled Button stays focusable.
-        status: todo
+        notes: ADR 012 (layered bindings in a fixed order), 013 (the resolved table), 014 (only props cross a component boundary), 015 (behavior names a pattern, accessibility is testable), and 016 (one versioned spec per folder, typed props, a category). All Proposed. The brief and the spec proposal cite them. The contrast check now applies WCAG AA to any minimum a spec leaves out, as the m3-a11y decision said.
+        status: done
+        completed: 2026-12-07
+        by: claude-code
       - id: m3-review
         title: Owner review of milestone 3
         status: todo
@@ -1072,3 +1085,22 @@ sessions:
       in the same pull request as any decision that changes it. 162 tests (1 new, 1 extended), typecheck,
       validate, build --check, and the Storybook typecheck pass. Next is m3-adrs.
     files: [tokens/semantic/base.json, tokens/AGENTS.md, packages/tokens/, packages/specs/icon.json, schema/spec.schema.json, cli/src/lib/specs.ts, specs/icon/icon.spec.yaml, cli/test/type.test.ts, cli/test/glyphs.test.ts, storybook/blocks/icons.css, storybook/pages/Foundations/Iconography.mdx, docs/decisions/011-icon-strokes-keep-one-width.md, docs/product-brief.md, AGENTS.md, .claude/commands/handoff.md, .claude/skills/write-adr/SKILL.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m3
+    tasks: [m3-adrs]
+    summary: >-
+      Recorded milestone 3's decisions as ADRs 012 to 016, all Proposed: layered token bindings in a fixed
+      order with placeholders, one variant prop per part property, the closed state set and its precedence,
+      16 binding properties, and bindable tiers derived from the resolver (012); the resolved table, its
+      dimensions, single-state rows merged by precedence, inherited foreground, contrast per row with disabled
+      exempt, and which generators read it (013); props only across component boundaries with foreground as
+      the one carried value (014); behavior naming a WAI-ARIA pattern, closed ARIA lists, testable focus and
+      announcement rules, and Button staying focusable while disabled (015); and one versioned spec per
+      folder, five prop types, usage required from beta, and purpose-based categories (016). Writing 015
+      showed the contrast check skipped specs that declare no minimums, while the accepted m3-a11y decision
+      says AA applies; spec-contrast.ts now fills in AA for any minimum left out, and the test asserts it.
+      The brief cites the ADRs (and the beta usage rule), the spec proposal points to them, and the README
+      describes milestone 3. The milestone summary is written; next is the owner review, m3-review. 162 tests,
+      typecheck, validate, and build --check pass.
+    files: [docs/decisions/012-layered-bindings-in-a-fixed-order.md, docs/decisions/013-specs-expand-into-a-resolved-table.md, docs/decisions/014-only-props-cross-a-component-boundary.md, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/016-one-versioned-spec-per-folder-with-a-category.md, cli/src/lib/spec-contrast.ts, cli/test/expand.test.ts, specs/AGENTS.md, docs/product-brief.md, docs/proposals/m3-spec-schema.md, README.md, progress.yaml]

@@ -1,6 +1,6 @@
 // Contrast on the resolved table: each part's foreground against the background it sits on, in every
 // combination of props and state and every brand, theme, and density, at the minimums the spec's
-// accessibility.contrast declares. Text parts (those binding typography) use the text minimum; graphical
+// accessibility.contrast declares, or WCAG AA for any it leaves out. Text parts (those binding typography) use the text minimum; graphical
 // parts (child components such as icons, and parts binding a size) use the non-text minimum.
 //
 // - A part sits on its own background, or else the root part's. A part with no background in that chain
@@ -17,6 +17,8 @@ import { contrastRatio, describe } from './tokens/contrast.ts';
 
 type Kind = 'text' | 'non-text';
 
+const WCAG_AA: Record<Kind, number> = { text: 4.5, 'non-text': 3 };
+
 interface Pair {
   kind: Kind;
   min: number;
@@ -28,8 +30,9 @@ interface Pair {
 }
 
 export function checkTableContrast(y: LoadedYaml<Spec>, table: ResolvedTable, perms: PermutationTokens[]): Issue[] {
-  const mins = y.data.accessibility.contrast;
-  if (!mins || !perms.length) return [];
+  // WCAG AA is the floor: a minimum the spec leaves out (or the whole field) checks at AA.
+  const mins = { ...WCAG_AA, ...y.data.accessibility.contrast };
+  if (!perms.length) return [];
   const root = Object.keys(y.data.anatomy)[0]!;
   const checked = table.rows.filter((r) => r.state !== 'disabled');
   const label = (r: (typeof checked)[number]) => ({ ...r.props, state: r.state });

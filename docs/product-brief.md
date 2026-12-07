@@ -86,13 +86,13 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 - Token bindings use layered overrides: a base binding per part, then overrides only where something changes.
 - Fixed resolution order: base, then variant, then size, then state. Each override has exactly one predictable result.
 - The generator expands the layered spec into a fully resolved table of every combination. Humans and agents edit the short layered spec; validation, Figma generation, and docs use the resolved table.
-- Rationale: layered specs stay short, show intent, and prevent drift from editing many duplicate entries. The resolved table removes ambiguity about final values. Record this in an ADR.
+- Rationale: layered specs stay short, show intent, and prevent drift from editing many duplicate entries. The resolved table removes ambiguity about final values. Recorded in ADR 012 (layers, order, and placeholders) and ADR 013 (the resolved table).
 
 ### Composition and Behavior
 
 - Composition: specs can reference other components (Button uses Icon) and pass props to them.
-- Props only across component boundaries: a parent passes props such as size or tone to a child and never overrides the child's tokens directly. Each component owns its own styling. Record this in an ADR.
-- Behavior contract: each spec names the WAI-ARIA Authoring Practices pattern it follows (for example button) and lists the specific keyboard, focus, and ARIA rules the tests verify. The spec never names a library: each platform's generator maps the pattern to its headless primitive (React Aria or Radix for React, chosen in an ADR in milestone 4), so the spec stays platform neutral.
+- Props only across component boundaries: a parent passes props such as size or tone to a child and never overrides the child's tokens directly. Each component owns its own styling. The one value that carries into a child is foreground, which a part passes to the parts inside it unless they bind their own. Recorded in ADR 014.
+- Behavior contract: each spec names the WAI-ARIA Authoring Practices pattern it follows (for example button) and lists the specific keyboard, focus, and ARIA rules the tests verify. The spec never names a library: each platform's generator maps the pattern to its headless primitive (React Aria or Radix for React, chosen in an ADR in milestone 4), so the spec stays platform neutral (ADR 015).
 - Storybook tests read those rules from the spec, so accessibility requirements are checked automatically for every generated state.
 
 ### Layer 3: Generators
@@ -143,7 +143,7 @@ Everything factual is generated from source; only judgment is hand-written. This
 - Hand-written: usage guidance, do and don't examples, and rationale linked to the relevant ADRs. Short guidance lives in the YAML spec; long-form pages live in an MDX file beside it.
 - Three audiences: designers and engineers through the docs site, agents through manifest.json and an llms.txt file mapping the docs.
 - Live token view: each component page shows its resolved tokens for every brand and theme combination.
-- Completeness check: validation fails if a component marked stable has no usage guidance.
+- Completeness check: validation fails if a component marked beta or stable has no usage guidance (ADR 016), so guidance exists before anyone depends on the component.
 - Docs platform: Storybook is the home base for all documentation and project visibility. A separate public site may be generated later from the same sources, but Storybook remains the primary working view.
 - Migration guides: every deprecation automatically generates a migration entry with what changed, the replacement, and a before and after example. Entries are grouped per release.
 - Versioned docs: docs are published per release so consumers can view the version they use, not only the latest. Generated docs make this cheap.

@@ -1,0 +1,67 @@
+# ADR 015: Specs name a WAI-ARIA pattern for behavior and state accessibility as rules the tests verify
+
+- Date: 2026-12-07
+- Author: Claude Code, for the project owner (Ben Averill)
+- Status: Proposed
+
+## Context
+
+Generated components need behavior (what pressing does, which keys work, where focus goes) and accessibility (role, name, announced states, contrast) that tests can check for every generated state.
+
+Some facts were already fixed:
+
+- **The brief** (Composition and Behavior), as first written, said each spec names the headless primitive it wraps, "for example React Aria button", and lists the keyboard, focus, and ARIA rules the tests verify. Storybook tests read those rules from the spec.
+- **The brief also says specs are platform neutral**, with no React-specific terms, so native generators can read them.
+- **The headless library** (React Aria or Radix) is an M4 decision with its own ADR.
+- **The accepted proposal** (decision 7) keeps events out of props.
+- **WCAG 2.2 AA** sets the floor for contrast: 4.5 for text, 3 for non-text.
+
+## Decision
+
+1. **`behavior.pattern` names a WAI-ARIA Authoring Practices pattern** (button, link, dialog, and so on) or `none`, never a library. Each platform's generator maps the pattern to its headless primitive: React to React Aria or Radix (the M4 ADR), a native platform to its own controls. The brief now says the same.
+2. **ARIA is the vocabulary, from closed lists.** Patterns, roles, keys, and state attributes are enums in the schema. ARIA is the cross-platform standard, native accessibility APIs map to it, and a closed list means every generator and test handles every value a spec can use.
+3. **Events live in `behavior.events`, not props.** Each event lists the states that block it (`press` is blocked by disabled and loading), so "press does nothing while disabled" is a testable rule.
+4. **The accessible name comes from a string prop**, named in `accessibility.name`.
+   - It must be required on an interactive component.
+   - On a non-interactive one, an optional name means the component is decorative and hidden when that prop is unset. This is how Icon sits inside Button.
+5. **Focus treatment is checked against the bindings.**
+   - A tab stop needs the focus-visible state with `focus-ring-color` and `focus-ring-width` bound.
+   - A disabled interactive component must say whether it stays focusable or is skipped. The schema sets no default; each spec chooses.
+   - Button stays focusable while disabled, announced with `aria-disabled`, so a screen reader user can find it and learn it is unavailable. Later interactive components follow Button unless their spec says why not.
+6. **Every state a prop turns on is announced by one ARIA attribute** (disabled: `aria-disabled`, loading: `aria-busy`), and only those. Interaction states such as hover are never announced.
+7. **Contrast minimums are declared per spec in `accessibility.contrast`** and checked on the resolved table (ADR 013). The schema rejects values below WCAG AA, and the AA floor applies when the field is left out.
+8. **The rules are checked for consistency** by `ds validate` (`cli/src/lib/accessibility.ts`):
+   - names, roles, and their props
+   - keys against events
+   - focus rules against interactivity and states
+   - announced states against the props that turn them on
+   - nothing interactive on a non-interactive component
+
+## Alternatives considered
+
+- **Name the headless primitive in the spec**, as the brief first said. It is direct for React, but it puts a library name in a platform-neutral file, and it would have to change if M4 picks Radix over React Aria, or for every native generator.
+- **Free-form accessibility notes.** Easier to write, but a test cannot verify prose, and the brief asks for rules the tests read.
+- **A system-wide default for disabled focus.** It is simpler for authors, but the right answer differs between components: a button benefits from staying discoverable, while a disabled option in a long list is often better skipped.
+- **Skip disabled buttons from the tab order** (the native `disabled` attribute's behavior). Simpler to build, but keyboard and screen reader users then cannot find the button or learn why it is unavailable.
+
+## Consequences
+
+- **Easier:**
+  - Specs stay platform neutral.
+  - M5's accessibility tests read concrete rules (keys, events, focus, announced states, minimums) from each spec.
+  - A wrong or inconsistent contract fails `ds validate` with the fix.
+- **Harder:**
+  - Each generator owns a pattern-to-primitive mapping.
+  - A behavior outside the APG patterns needs a schema change.
+  - Focusable disabled buttons must ignore presses in code, rather than relying on the native `disabled` attribute.
+- **Follow-up:**
+  - M4's headless primitive ADR maps each pattern used to React Aria or Radix.
+  - M4 must keep disabled buttons focusable with `aria-disabled`.
+  - M5's tests verify every rule in every generated state.
+
+## Links
+
+- [Proposal: the spec format](../proposals/m3-spec-schema.md), decision 7
+- [ADR 013: the resolved table](013-specs-expand-into-a-resolved-table.md), [ADR 014: props across boundaries](014-only-props-cross-a-component-boundary.md)
+- [The brief](../product-brief.md), Composition and Behavior
+- `schema/spec.schema.json`, `cli/src/lib/accessibility.ts`, `specs/button/button.spec.yaml`, `specs/AGENTS.md`
