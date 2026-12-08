@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m3
 
-next: m4-rtl
+next: m4-container
 
 blockers: []
 
@@ -413,7 +413,10 @@ milestones:
         notes: generators/react/button.ts on React Aria's Button. Native disabled (skipped by Tab); loading keeps focus and width, sets aria-disabled, ignores presses, hides the icons and label, and centers a spinner that stands still for reduced motion. Loading is now announced with aria-disabled (spec, ADR 015). An optional loading-label prop, chosen with the owner after Curtis and Pitre, names the spinner and becomes the button's name while loading (Saving); without it the spinner is decorative and the name stays the label (ADR 017, refined). react-aria-components 1.23.0 installed; packages/react is a workspace. Checked in the browser.
       - id: m4-rtl
         title: Logical properties for right-to-left layouts
-        status: todo
+        status: done
+        completed: 2026-12-07
+        by: claude-code
+        notes: Generated CSS was already logical; ds generate now fails on a component stylesheet that names a left or right side (cli/src/lib/direction.ts), and a test holds Storybook stylesheets to the same rule. The token explorer now uses logical properties. Layout follows dir; keyboard direction follows React Aria locale, documented in packages/react/GENERATED.md and the spec schema. Checked in the browser. ADR 019 (Proposed).
       - id: m4-container
         title: Container queries for component-level responsiveness
         status: todo
@@ -1219,3 +1222,20 @@ sessions:
       the computed names are Saving and Save, both 98px wide. ADRs 015 and 017 record it. PR 36 merged before
       this commit, so it has its own pull request. 175 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-rtl.
     files: [specs/button/button.spec.yaml, generators/react/button.ts, packages/react/, packages/specs/button.json, cli/test/react.test.ts, cli/test/expand.test.ts, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    milestone: m4
+    tasks: [m4-rtl]
+    summary: >-
+      Made right-to-left a checked rule. The generated CSS already used logical properties, so the work was
+      keeping it that way: cli/src/lib/direction.ts finds any declaration that names a left or right side
+      (margin-left, left, text-align: left, a shorthand or radius whose two sides differ) with its logical
+      replacement, componentCss fails ds generate on one, and a test runs it over every generated and
+      Storybook stylesheet. The token explorer had seven such declarations and now uses logical properties, so
+      its segmented control rounds the right ends in a right-to-left page. React Aria reads direction from its
+      locale, not the dir attribute, so packages/react/GENERATED.md tells apps to set dir and lang and the same
+      locale in I18nProvider, and the schema says arrow keys swap in right-to-left. Checked on a scratch
+      Storybook page (removed): in rtl the leading icon sits at the inline start (right), the trailing at the
+      left, and arrows mirror. ADR 019 (Proposed); the brief cites it. 179 tests, typecheck, validate, build
+      --check, and generate --check pass. Next is m4-container.
+    files: [cli/src/lib/direction.ts, cli/test/direction.test.ts, generators/react/css.ts, generators/react/index.ts, packages/react/GENERATED.md, storybook/blocks/tokens.css, schema/spec.schema.json, docs/decisions/019-components-follow-the-reading-direction.md, docs/product-brief.md, progress.yaml]

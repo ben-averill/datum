@@ -8,6 +8,12 @@ match its sources.
 Interactive components are built on React Aria Components; every component is styled by generated CSS on data attributes, with
 every value a Datum token (ADR 017). Import `packages/tokens/css/datum.css`, then `src/styles.css`, once.
 
+Components follow the reading direction (ADR 019). Their CSS uses logical properties, and icons that imply
+direction mirror, so layout follows the page's `dir`. Keyboard behavior, such as which arrow key moves
+forward, follows React Aria's locale, which is the browser's language unless the app sets one. For a
+right-to-left page, set `dir` and `lang` on `<html>` and wrap the app in React Aria's `I18nProvider` with
+the same locale, so the two agree.
+
 | Component | Files |
 | --- | --- |
 | Button (`specs/button/button.spec.yaml`) | `src/button/` |

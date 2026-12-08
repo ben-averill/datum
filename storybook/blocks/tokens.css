@@ -10,13 +10,13 @@
 .ds-tk-toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-lg); padding: var(--space-md) 0; background: var(--color-surface-default); border-bottom: var(--ds-border); }
 .ds-tk-axis { display: flex; border: 0; margin: 0; padding: 0; }
 .ds-tk-axis legend { font: var(--typography-label-sm); letter-spacing: var(--typography-label-sm-letter-spacing); color: var(--ds-muted); padding: 0 0 var(--space-xs); }
-.ds-tk-axis label { padding: var(--space-xs) var(--space-md); border: var(--ds-border); margin-left: calc(-1 * var(--border-width-default)); cursor: pointer; background: var(--color-surface-default); }
-.ds-tk-axis label:first-of-type { border-radius: var(--radius-md) 0 0 var(--radius-md); margin-left: 0; }
-.ds-tk-axis label:last-of-type { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.ds-tk-axis label { padding: var(--space-xs) var(--space-md); border: var(--ds-border); margin-inline-start: calc(-1 * var(--border-width-default)); cursor: pointer; background: var(--color-surface-default); }
+.ds-tk-axis label:first-of-type { border-start-start-radius: var(--radius-md); border-end-start-radius: var(--radius-md); margin-inline-start: 0; }
+.ds-tk-axis label:last-of-type { border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md); }
 .ds-tk-axis label.ds-tk-on { background: var(--color-action-primary-background); border-color: var(--color-action-primary-background); color: var(--color-action-primary-foreground); }
 .ds-tk-axis label:has(input:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
 .ds-tk-axis input { position: absolute; opacity: 0; pointer-events: none; }
-.ds-tk-search { margin-left: auto; min-width: 220px; padding: var(--space-xs) var(--space-md); border: var(--ds-border); border-radius: var(--radius-md); font: inherit; color: inherit; background: var(--color-surface-default); }
+.ds-tk-search { margin-inline-start: auto; min-width: 220px; padding: var(--space-xs) var(--space-md); border: var(--ds-border); border-radius: var(--radius-md); font: inherit; color: inherit; background: var(--color-surface-default); }
 .ds-tk-search:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
 
 /* One row per hue: the steps share the width and scroll sideways on a narrow screen rather than wrap. */
@@ -30,12 +30,12 @@
 .ds-tk-tier > summary { cursor: pointer; display: flex; gap: var(--space-sm); align-items: baseline; margin-bottom: var(--space-sm); }
 .ds-tk-scroll { overflow-x: auto; }
 .ds-tk-table { border-collapse: collapse; width: 100%; font: var(--typography-body-sm); }
-.ds-tk-table th { text-align: left; font: var(--typography-label-sm); color: var(--ds-muted); padding: var(--space-xs) var(--space-sm); border-bottom: var(--ds-border); }
+.ds-tk-table th { text-align: start; font: var(--typography-label-sm); color: var(--ds-muted); padding: var(--space-xs) var(--space-sm); border-bottom: var(--ds-border); }
 .ds-tk-table td { padding: var(--space-sm); border-bottom: var(--ds-border); vertical-align: top; }
 .ds-tk-path { color: var(--ds-ink); font-weight: var(--font-weight-semibold); }
 .ds-tk-table td:nth-child(3) { min-width: 220px; }
 .ds-tk-chain div { overflow-wrap: anywhere; }
-.ds-tk-table .ds-pill { margin: 0 var(--space-xs) var(--space-xs) 0; }
+.ds-tk-table .ds-pill { margin-block: 0 var(--space-xs); margin-inline: 0 var(--space-xs); }
 
 /* The preview cell is a stage: it carries the chosen data attributes and the surface color, so tokens
    render exactly as they would in a component under that brand, theme, and density. */
