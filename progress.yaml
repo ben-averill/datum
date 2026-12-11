@@ -1296,3 +1296,13 @@ sessions:
       npm run typecheck now covers the Storybook workspace, running ds progress first for its generated data. 194 tests and every check pass. Next is the
       owner's milestone 4 review; this branch stacks on PR 39.
     files: [docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md, docs/product-brief.md, AGENTS.md, specs/AGENTS.md, schema/spec.schema.json, specs/button/button.spec.yaml, specs/icon/icon.spec.yaml, cli/src/lib/specs.ts, cli/src/lib/glyphs.ts, cli/src/stages/generate-stories.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, generators/stories/index.ts, stories/, storybook/blocks/stories.tsx, storybook/blocks/stories.css, storybook/blocks/pseudo.ts, storybook/.storybook/preview.ts, storybook/.storybook/main.ts, storybook/package.json, storybook/tsconfig.json, package.json, package-lock.json, pipeline.yaml, cli/test/stories.test.ts, cli/test/validate.test.ts, cli/test/fixtures/specs/card/card.spec.yaml, progress.yaml]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m4
+    tasks: [m4-stories]
+    summary: >-
+      PR 40 (the generated stories) was stacked on m4/container and merged into that branch after PR 39 had
+      already reached main, so the stories never reached main. Cherry-picked its two commits unchanged onto
+      m4/stories-to-main and opened PR 41 to main; validate, generate --check, progress --check, and CI pass.
+      Next is the owner's milestone 4 review once PR 41 merges; m4/container can be deleted.
+    files: [progress.yaml]

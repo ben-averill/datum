@@ -136,6 +136,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-11, claude-code, M4
 
+PR 40 (the generated stories) was stacked on m4/container and merged into that branch after PR 39 had already reached main, so the stories never reached main. Cherry-picked its two commits unchanged onto m4/stories-to-main and opened PR 41 to main; validate, generate --check, progress --check, and CI pass. Next is the owner's milestone 4 review once PR 41 merges; m4/container can be deleted.
+
+- Tasks: `m4-stories`
+- Files: `progress.yaml`
+
+### 2026-12-11, claude-code, M4
+
 Generated the Storybook stories, the last build task of milestone 4. ADR 021 (Proposed) records it. ds generate now writes stories/ beside packages/react/: per component, a Default story, a Combinations table with a row per variant and size and a column per state, and a Containers story for a fill component. Disabled and loading come from their props; hover, pressed, and focus-visible are forced by keeping React Aria's data attribute on the element, from the same map the CSS uses, so no addon is needed. Storybook cannot read props under TypeScript 7, so the generator writes argTypes from the spec (descriptions, radios, glyph pickers, defaults), which keeps the spec the source. Specs gain an optional example on string and icon props (Button label Save) for stories and later docs. The toolbar lists brand, theme, and density from the token build and adds direction (dir with React Aria's locale) and a pseudo-locale that accents text and grows it by IBM's expansion rates. Checked in the browser: each state resolves differently, and brand b, dark, compact, rtl, and pseudo-locale all apply. npm run typecheck now covers the Storybook workspace, running ds progress first for its generated data. 194 tests and every check pass. Next is the owner's milestone 4 review; this branch stacks on PR 39.
 
 - Tasks: `m4-stories`
