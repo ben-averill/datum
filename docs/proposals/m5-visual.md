@@ -1,7 +1,7 @@
 # Proposal: milestone 5, visual regression tests
 
 - Date: 2026-12-11
-- Status: Proposed
+- Status: Accepted (2026-12-11, by Ben Averill, as written). Recorded in ADR 023.
 - Covers: how screenshots are taken and compared, where the reference images live and who makes them, how a change is reviewed, and what m5-visual builds
 
 The brief asks for "automated accessibility checks and visual regression on every generated variant and state", and says that editing a token value should end with "visual regression flags diffs". Pull requests for UI changes should carry "screenshots or visual regression diffs". ADR 022 already runs every story as a test in Chromium, in five modes. That run renders every variant and state; nothing yet compares what it renders with what it rendered before.

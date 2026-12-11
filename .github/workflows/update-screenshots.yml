@@ -1,0 +1,85 @@
+# Update screenshots (ADR 023): remakes every reference image in storybook/__screenshots__/ in the pinned
+# Playwright container, the same one CI compares in, and commits the result to the branch. The pull request
+# then shows each changed image in GitHub's image diff for review. Start it by hand on a branch, or add the
+# "update screenshots" label to a pull request. It never runs on main.
+#
+# A commit pushed with the workflow's token does not start CI again (GitHub's rule): re-run the pull
+# request's checks after it.
+name: Update screenshots
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: update-screenshots-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'update screenshots'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --ipc=host
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - name: Refuse main
+        if: env.BRANCH == 'main'
+        run: |
+          echo "Reference images change on a branch and reach main through a pull request."
+          exit 1
+
+      # The checkout needs git to make a repository the job can commit in.
+      - name: Install git if the image lacks it
+        run: command -v git || (apt-get update && apt-get install -y --no-install-recommends git)
+
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Remake every image, so a removed or renamed story leaves no stale one behind. The accessibility
+      # checks still run, and a failure stops the update.
+      - name: Remake the reference images
+        run: |
+          rm -rf storybook/__screenshots__
+          npm run test -w storybook -- --update
+
+      - name: Commit the changed images
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A storybook/__screenshots__
+          {
+            echo "### Reference images"
+            if git diff --cached --quiet; then
+              echo "No image changed."
+            else
+              git diff --cached --name-status storybook/__screenshots__ | sed 's|storybook/__screenshots__/||; s|^|- |'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if ! git diff --cached --quiet; then
+            git commit -m "Update screenshots"
+            git push origin "HEAD:$BRANCH"
+          fi
+
+      - name: Remove the label, so adding it again runs another update
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsS -X DELETE -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update%20screenshots" > /dev/null || true
