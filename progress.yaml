@@ -452,11 +452,11 @@ milestones:
   - id: m5
     title: Quality
     phase: build
-    status: todo
+    status: in_progress
     tasks:
       - id: m5-a11y-tests
         title: Accessibility tests for every generated state
-        status: todo
+        status: in_progress
       - id: m5-visual
         title: Visual regression tests
         status: todo
@@ -1350,3 +1350,20 @@ sessions:
       for every generated state, which the Combinations stories were built to feed. Moved current.milestone
       to m5; it had stayed at m3 through milestone 4, so the status page showed milestone 3.
     files: [progress.yaml, docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md, docs/decisions/019-components-follow-the-reading-direction.md, docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-a11y-tests]
+    summary: >-
+      Started milestone 5. m5-a11y-tests needs a real browser and an accessibility engine (axe-core), and
+      neither is in the approved stack, so it starts with a proposal for the owner. Candidate tooling, at
+      current versions: Storybook's addon-vitest and addon-a11y 11.0.5 (Storybook itself would move from
+      11.0.2), Vitest 5.1.2 in browser mode with Playwright 1.66.0, and axe-core 4.14.1. Research on how
+      established systems test accessibility, and what Curtis, Frost, and Pitre say, went into
+      docs/proposals/m5-a11y-tests.md: everyone runs axe in a real browser, only React Aria and Primer test
+      keyboard behavior in code, axe finds about half of real issues, and none of the three writers generates
+      tests from a spec. It recommends the Storybook Vitest and accessibility addons, a generated
+      Accessibility story per component whose play function checks the spec's role, name, keys, blocked
+      events, focus, and announced states, axe on every story in every brand and theme and once right to
+      left, and a CI step. Next: the owner approves the proposal and its dependencies, then build it.
+    files: [progress.yaml, docs/proposals/m5-a11y-tests.md]

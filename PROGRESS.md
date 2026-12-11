@@ -101,9 +101,9 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
-### M5 Quality (to do, 0 of 7)
+### M5 Quality (in progress, 0 of 7)
 
-- [ ] `m5-a11y-tests` Accessibility tests for every generated state
+- [ ] `m5-a11y-tests` Accessibility tests for every generated state (in progress)
 - [ ] `m5-visual` Visual regression tests
 - [ ] `m5-snapshots` Generator snapshot tests
 - [ ] `m5-lint` Lint rule blocking raw values in component code
@@ -135,6 +135,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M5
+
+Started milestone 5. m5-a11y-tests needs a real browser and an accessibility engine (axe-core), and neither is in the approved stack, so it starts with a proposal for the owner. Candidate tooling, at current versions: Storybook's addon-vitest and addon-a11y 11.0.5 (Storybook itself would move from 11.0.2), Vitest 5.1.2 in browser mode with Playwright 1.66.0, and axe-core 4.14.1. Research on how established systems test accessibility, and what Curtis, Frost, and Pitre say, went into docs/proposals/m5-a11y-tests.md: everyone runs axe in a real browser, only React Aria and Primer test keyboard behavior in code, axe finds about half of real issues, and none of the three writers generates tests from a spec. It recommends the Storybook Vitest and accessibility addons, a generated Accessibility story per component whose play function checks the spec's role, name, keys, blocked events, focus, and announced states, axe on every story in every brand and theme and once right to left, and a CI step. Next: the owner approves the proposal and its dependencies, then build it.
+
+- Tasks: `m5-a11y-tests`
+- Files: `progress.yaml`, `docs/proposals/m5-a11y-tests.md`
 
 ### 2026-12-11, claude-code, M4
 
