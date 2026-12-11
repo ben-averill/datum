@@ -57,13 +57,48 @@ jobs:
       - name: Test
         run: npm test
 
-      # Every story in Chromium, in each brand and theme and once right to left: axe-core on each, and each
-      # spec's accessibility contract on its Accessibility story (ADR 022).
-      - name: Install Chromium for the Storybook tests
-        run: npx playwright install --with-deps chromium
-
-      - name: Accessibility tests
-        run: npm run test-storybook
-
       - name: Build Storybook
         run: npm run build-storybook
+
+  # Every story in Chromium, in each brand and theme, right to left, and compact: axe-core on each, each
+  # spec's accessibility contract on its Accessibility story (ADR 022), and each story's screenshot against
+  # its reference image (ADR 023). The pinned Playwright container renders the same pixels on every run;
+  # its version matches the playwright package. Update reference images with the Update screenshots workflow.
+  storybook-tests:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Accessibility and visual tests
+        run: npm run test-storybook
+
+      - name: List screenshot differences
+        if: failure()
+        run: |
+          {
+            echo "### Screenshot differences"
+            echo "Each failing story's actual and diff images are in the storybook-screenshots artifact."
+            echo "To accept the changes, run the Update screenshots workflow on this branch,"
+            echo "or add the update screenshots label to the pull request."
+            echo
+            find storybook/.vitest -name '*-diff-*.png' 2>/dev/null | sed 's|^storybook/.vitest/||; s|^|- |' | sort
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the actual and diff images
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: storybook-screenshots
+          path: storybook/.vitest/
+          include-hidden-files: true # .vitest is a hidden folder
+          if-no-files-found: ignore

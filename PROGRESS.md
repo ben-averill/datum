@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M5 Quality, 1 of 7 tasks done (14%)
-- **Next task:** `m5-visual` Visual regression tests
+- **Milestone:** M5 Quality, 2 of 7 tasks done (29%)
+- **Next task:** `m5-snapshots` Generator snapshot tests
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 71% |
+| Build | in progress | 73% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -101,10 +101,10 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
-### M5 Quality (in progress, 1 of 7)
+### M5 Quality (in progress, 2 of 7)
 
 - [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
-- [ ] `m5-visual` Visual regression tests
+- [x] `m5-visual` Visual regression tests (2026-12-11, claude-code)
 - [ ] `m5-snapshots` Generator snapshot tests
 - [ ] `m5-lint` Lint rule blocking raw values in component code
 - [ ] `m5-ci` Full CI gating every pull request
@@ -135,6 +135,20 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M5
+
+The owner approved the m5-visual proposal as written, and it is built (ADR 023). After each story's test, storybook/visual.setup.ts compares a screenshot of the story's frame with its reference image in storybook/__screenshots__/<mode>/, counting anti-aliased pixels and allowing no mismatched pixel. Reference images are made only in the pinned Playwright container (v1.66.0-noble): CI's new storybook-tests job runs the accessibility and visual tests there, and on Windows the comparison is skipped. Compact density is a sixth mode. The Update screenshots workflow remakes every image and commits it to the branch; because GitHub dispatches only workflows already on main, it also runs when a pull request gets the "update screenshots" label, which made the first 36 images on this branch. A temporary change to brand A's control radius failed exactly the 12 brand A Button tests in CI and uploaded the actual and diff images (after fixing the upload to include the hidden .vitest folder); it was reverted. The brief, AGENTS.md, and pipeline.yaml (test-visual) cite ADR 023. Next: m5-snapshots.
+
+- Tasks: `m5-visual`
+- Files: `progress.yaml`, `docs/decisions/023-every-story-is-compared-with-a-linux-reference-image.md`, `docs/proposals/m5-visual.md`, `docs/product-brief.md`, `AGENTS.md`, `pipeline.yaml`, `.gitignore`, `.github/workflows/ci.yml`, `.github/workflows/update-screenshots.yml`, `storybook/vitest.config.ts`, `storybook/visual.setup.ts`, `storybook/__screenshots__/`
+
+### 2026-12-11, claude-code, M5
+
+Started m5-visual with a proposal, docs/proposals/m5-visual.md, because where reference images come from and how they are reviewed are the owner's call. Research found most large systems pay for a hosted service (Chromatic, Percy, Argos), while Primer commits images made only in a pinned Playwright container. A local prototype of Vitest's built-in toMatchScreenshot on every story in all five modes was stable across runs and caught a 2px change to brand A's control radius in exactly the brand A Button stories, once anti-aliased pixels were counted (the default ignores them). Storybook's Vitest plugin disables file writes unless the config allows them. The proposal recommends Vitest screenshots with no new dependency, Linux-only reference images made in the pinned Playwright container in CI, an update workflow that commits images to the branch for review in GitHub's image diff, a compact density mode, and no hosted service yet. Next: the owner decides, then build it.
+
+- Tasks: `m5-visual`
+- Files: `progress.yaml`, `docs/proposals/m5-visual.md`
 
 ### 2026-12-11, claude-code, M5
 

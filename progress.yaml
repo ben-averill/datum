@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m5-visual
+next: m5-snapshots
 
 blockers: []
 
@@ -461,7 +461,9 @@ milestones:
         by: claude-code
       - id: m5-visual
         title: Visual regression tests
-        status: todo
+        status: done
+        completed: 2026-12-11
+        by: claude-code
       - id: m5-snapshots
         title: Generator snapshot tests
         status: todo
@@ -1387,3 +1389,37 @@ sessions:
       and AGENTS.md cite ADR 022. Next: m5-visual, whose screenshot baselines (Linux in CI, Windows
       locally) need a decision first.
     files: [progress.yaml, docs/decisions/022-every-story-is-an-accessibility-test-checked-against-its-spec.md, docs/proposals/m5-a11y-tests.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, package.json, package-lock.json, storybook/package.json, storybook/tsconfig.json, storybook/vitest.config.ts, storybook/.storybook/main.ts, storybook/.storybook/preview.ts, storybook/blocks/contract.tsx, storybook/blocks/stories.css, storybook/blocks/env.d.ts, generators/stories/index.ts, cli/test/stories.test.ts, specs/icon/icon.spec.yaml, stories/]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-visual]
+    summary: >-
+      Started m5-visual with a proposal, docs/proposals/m5-visual.md, because where reference images come
+      from and how they are reviewed are the owner's call. Research found most large systems pay for a
+      hosted service (Chromatic, Percy, Argos), while Primer commits images made only in a pinned
+      Playwright container. A local prototype of Vitest's built-in toMatchScreenshot on every story in all
+      five modes was stable across runs and caught a 2px change to brand A's control radius in exactly the
+      brand A Button stories, once anti-aliased pixels were counted (the default ignores them). Storybook's
+      Vitest plugin disables file writes unless the config allows them. The proposal recommends Vitest
+      screenshots with no new dependency, Linux-only reference images made in the pinned Playwright
+      container in CI, an update workflow that commits images to the branch for review in GitHub's image
+      diff, a compact density mode, and no hosted service yet. Next: the owner decides, then build it.
+    files: [progress.yaml, docs/proposals/m5-visual.md]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-visual]
+    summary: >-
+      The owner approved the m5-visual proposal as written, and it is built (ADR 023). After each story's
+      test, storybook/visual.setup.ts compares a screenshot of the story's frame with its reference image in
+      storybook/__screenshots__/<mode>/, counting anti-aliased pixels and allowing no mismatched pixel.
+      Reference images are made only in the pinned Playwright container (v1.66.0-noble): CI's new
+      storybook-tests job runs the accessibility and visual tests there, and on Windows the comparison is
+      skipped. Compact density is a sixth mode. The Update screenshots workflow remakes every image and
+      commits it to the branch; because GitHub dispatches only workflows already on main, it also runs when
+      a pull request gets the "update screenshots" label, which made the first 36 images on this branch.
+      A temporary change to brand A's control radius failed exactly the 12 brand A Button tests in CI and
+      uploaded the actual and diff images (after fixing the upload to include the hidden .vitest folder);
+      it was reverted. The brief, AGENTS.md, and pipeline.yaml (test-visual) cite ADR 023. Next:
+      m5-snapshots.
+    files: [progress.yaml, docs/decisions/023-every-story-is-compared-with-a-linux-reference-image.md, docs/proposals/m5-visual.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .gitignore, .github/workflows/ci.yml, .github/workflows/update-screenshots.yml, storybook/vitest.config.ts, storybook/visual.setup.ts, storybook/__screenshots__/]
