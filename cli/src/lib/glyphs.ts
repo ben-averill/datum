@@ -1,5 +1,5 @@
 // Glyph names in specs: a prop of type icon holds the name of a glyph in icons/icons.yaml. Wherever a spec
-// writes a name out (an icon prop's default, or a literal passed to a child's icon prop), it must be in
+// writes a name out (an icon prop's default or example, or a literal passed to a child's icon prop), it must be in
 // the set. A name passed on as {prop} needs no check here: composition requires the parent prop to be an
 // icon prop too, so the name is checked where it is finally written, in a spec or by the generated code.
 
@@ -32,6 +32,7 @@ export function checkGlyphs(specs: LoadedYaml<Spec>[], glyphs: string[]): Issue[
 
     for (const [prop, p] of Object.entries(y.data.props ?? {})) {
       if (p.type === 'icon' && p.default != null) check(['props', prop, 'default'], p.default);
+      if (p.type === 'icon' && p.example !== undefined) check(['props', prop, 'example'], p.example);
     }
     for (const [part, a] of Object.entries(y.data.anatomy)) {
       const child = a.component ? byName.get(a.component) : undefined;
