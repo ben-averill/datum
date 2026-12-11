@@ -5,6 +5,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { Button, iconNames } from '../packages/react/src/index.ts';
 import { CombinationGrid } from '../storybook/blocks/stories.tsx';
+import { ContractCases, checkContract } from '../storybook/blocks/contract.tsx';
+import type { Contract } from '../storybook/blocks/contract.tsx';
 
 const meta = {
   title: 'Components/Actions/Button',
@@ -31,6 +33,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** The accessibility rules in specs/button/button.spec.yaml, checked by the Accessibility story. */
+const contract: Contract = {
+  role: 'button',
+  name: 'label',
+  namedIn: { loading: 'loadingLabel' },
+  cases: [{ name: 'rest' }, { name: 'loading', props: { loading: true } }, { name: 'disabled', props: { disabled: true } }],
+  keyboard: [{ keys: ['Enter', 'Space'], handler: 'onPress' }],
+  blocked: [{ handler: 'onPress', keys: ['Enter', 'Space'], by: ['disabled', 'loading'] }],
+  focus: { tabStop: true, disabled: 'skipped' },
+  announced: { 'disabled': 'aria-disabled', 'loading': 'aria-disabled' },
+};
+
 /** The spec's defaults and examples. Change any prop in Controls. */
 export const Default: Story = {};
 
@@ -43,4 +57,11 @@ export const Combinations: Story = {
       render={(props) => <Button {...args} {...props} />}
     />
   ),
+};
+
+/** The spec's accessibility contract, checked on the rendered component: each step shows in the Interactions panel. */
+export const Accessibility: Story = {
+  tags: ['!autodocs'],
+  render: (args) => <ContractCases cases={contract.cases} render={(props) => <Button {...args} {...props} />} />,
+  play: (context) => checkContract(context, contract),
 };

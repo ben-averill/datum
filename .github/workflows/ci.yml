@@ -41,7 +41,7 @@ jobs:
       - name: packages/tokens/ matches the token source
         run: npm run ds -- build --check
 
-      - name: packages/react/ matches the specs
+      - name: packages/react/ and stories/ match the specs
         run: npm run ds -- generate --check
 
       # The runner image ships Swift. The output has no imports, so it typechecks on Linux.
@@ -56,6 +56,14 @@ jobs:
 
       - name: Test
         run: npm test
+
+      # Every story in Chromium, in each brand and theme and once right to left: axe-core on each, and each
+      # spec's accessibility contract on its Accessibility story (ADR 022).
+      - name: Install Chromium for the Storybook tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility tests
+        run: npm run test-storybook
 
       - name: Build Storybook
         run: npm run build-storybook

@@ -1,7 +1,7 @@
 # Proposal: milestone 5, accessibility tests for every generated state
 
 - Date: 2026-12-11
-- Status: Proposed
+- Status: Accepted (2026-12-11, by Ben Averill, as written, including the dependencies in decision 1). Recorded in ADR 022.
 - Covers: what runs the tests, what they check, which dependencies that needs, and what m5-a11y-tests builds
 
 The brief asks that "Storybook tests read those rules from the spec, so accessibility requirements are checked automatically for every generated state", and that Storybook show accessibility test results for each component. Each spec already states its rules (ADR 015): a role, the prop that names it, the keys that fire each event, the states that block an event, whether it is a tab stop and what happens to focus while disabled, the ARIA attribute that announces each state, and contrast minimums. `ds validate` checks those rules agree with each other, and `ds build` checks contrast on every token combination. Nothing yet checks that the rendered component does what its spec says.

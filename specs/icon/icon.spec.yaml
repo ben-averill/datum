@@ -21,6 +21,7 @@ props:
     type: string
     description: What the icon means, for an icon that stands alone. Without it the icon is decorative and hidden from assistive technology.
     default: null
+    example: Settings
   size:
     type: enum
     description: Matches the line height of text at the same size, so an icon beside a label lines up with it.

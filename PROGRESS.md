@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M5 Quality, 0 of 7 tasks done (0%)
-- **Next task:** `m5-a11y-tests` Accessibility tests for every generated state
+- **Milestone:** M5 Quality, 1 of 7 tasks done (14%)
+- **Next task:** `m5-visual` Visual regression tests
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 70% |
+| Build | in progress | 71% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -101,9 +101,9 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
-### M5 Quality (in progress, 0 of 7)
+### M5 Quality (in progress, 1 of 7)
 
-- [ ] `m5-a11y-tests` Accessibility tests for every generated state (in progress)
+- [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
 - [ ] `m5-visual` Visual regression tests
 - [ ] `m5-snapshots` Generator snapshot tests
 - [ ] `m5-lint` Lint rule blocking raw values in component code
@@ -135,6 +135,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M5
+
+The owner approved the m5-a11y-tests proposal as written, with its dependencies, and it is built (ADR 022). Storybook moved to 11.0.5 with its accessibility and Vitest addons; npm run test-storybook runs every story in Chromium in five modes (each brand in each theme, then right to left), built from the token axes, with axe-core on each (WCAG 2.0 to 2.2 A and AA rules only). ds generate now writes each spec's accessibility contract into its story file as data, and an Accessibility story that renders rest and each state and checks the contract with storybook/blocks/contract.tsx: role and name, the loading-label name while loading, the announcing attribute (native disabled counts), events blocked by press and by key, Enter and Space each firing press, and the tab order. Icon's label gained an example. Deliberately wrong contracts and a low-contrast color each failed with a message naming the rule. CI installs Chromium and runs the tests; pipeline.yaml gains the test-a11y stage; the brief and AGENTS.md cite ADR 022. Next: m5-visual, whose screenshot baselines (Linux in CI, Windows locally) need a decision first.
+
+- Tasks: `m5-a11y-tests`
+- Files: `progress.yaml`, `docs/decisions/022-every-story-is-an-accessibility-test-checked-against-its-spec.md`, `docs/proposals/m5-a11y-tests.md`, `docs/product-brief.md`, `AGENTS.md`, `pipeline.yaml`, `.github/workflows/ci.yml`, `package.json`, `package-lock.json`, `storybook/package.json`, `storybook/tsconfig.json`, `storybook/vitest.config.ts`, `storybook/.storybook/main.ts`, `storybook/.storybook/preview.ts`, `storybook/blocks/contract.tsx`, `storybook/blocks/stories.css`, `storybook/blocks/env.d.ts`, `generators/stories/index.ts`, `cli/test/stories.test.ts`, `specs/icon/icon.spec.yaml`, `stories/`
 
 ### 2026-12-11, claude-code, M5
 
