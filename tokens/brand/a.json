@@ -27,7 +27,7 @@
     "radius": {
       "$type": "dimension",
       "control": {
-        "$value": "{dimension.radius.md}"
+        "$value": "{dimension.radius.sm}"
       }
     },
     "font": {

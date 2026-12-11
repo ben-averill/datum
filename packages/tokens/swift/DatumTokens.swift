@@ -665,7 +665,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandAccent600: DatumColor(red: 0.05451, green: 0.39986, blue: 0.78257, alpha: 1),
         brandAccent700: DatumColor(red: 0.00016, green: 0.3118, blue: 0.63765, alpha: 1),
         brandAccent800: DatumColor(red: 0, green: 0.21073, blue: 0.44689, alpha: 1),
-        brandRadiusControl: 6,
+        brandRadiusControl: 4,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
@@ -718,17 +718,17 @@ public struct DatumTokens: Equatable, Sendable {
         controlSmPaddingInline: 12,
         controlSmGap: 6,
         controlSmFontSize: 14,
-        controlSmRadius: 6,
+        controlSmRadius: 4,
         controlMdHeight: 40,
         controlMdPaddingInline: 16,
         controlMdGap: 8,
         controlMdFontSize: 16,
-        controlMdRadius: 6,
+        controlMdRadius: 4,
         controlLgHeight: 48,
         controlLgPaddingInline: 20,
         controlLgGap: 8,
         controlLgFontSize: 18,
-        controlLgRadius: 6
+        controlLgRadius: 4
     )
 
     static let brandAThemeLightDensityCompact = DatumTokens(
@@ -891,7 +891,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandAccent600: DatumColor(red: 0.05451, green: 0.39986, blue: 0.78257, alpha: 1),
         brandAccent700: DatumColor(red: 0.00016, green: 0.3118, blue: 0.63765, alpha: 1),
         brandAccent800: DatumColor(red: 0, green: 0.21073, blue: 0.44689, alpha: 1),
-        brandRadiusControl: 6,
+        brandRadiusControl: 4,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
@@ -944,17 +944,17 @@ public struct DatumTokens: Equatable, Sendable {
         controlSmPaddingInline: 8,
         controlSmGap: 4,
         controlSmFontSize: 12,
-        controlSmRadius: 6,
+        controlSmRadius: 4,
         controlMdHeight: 32,
         controlMdPaddingInline: 12,
         controlMdGap: 6,
         controlMdFontSize: 14,
-        controlMdRadius: 6,
+        controlMdRadius: 4,
         controlLgHeight: 40,
         controlLgPaddingInline: 16,
         controlLgGap: 8,
         controlLgFontSize: 16,
-        controlLgRadius: 6
+        controlLgRadius: 4
     )
 
     static let brandAThemeDarkDensityComfortable = DatumTokens(
@@ -1117,7 +1117,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandAccent600: DatumColor(red: 0.05451, green: 0.39986, blue: 0.78257, alpha: 1),
         brandAccent700: DatumColor(red: 0.00016, green: 0.3118, blue: 0.63765, alpha: 1),
         brandAccent800: DatumColor(red: 0, green: 0.21073, blue: 0.44689, alpha: 1),
-        brandRadiusControl: 6,
+        brandRadiusControl: 4,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
@@ -1170,17 +1170,17 @@ public struct DatumTokens: Equatable, Sendable {
         controlSmPaddingInline: 12,
         controlSmGap: 6,
         controlSmFontSize: 14,
-        controlSmRadius: 6,
+        controlSmRadius: 4,
         controlMdHeight: 40,
         controlMdPaddingInline: 16,
         controlMdGap: 8,
         controlMdFontSize: 16,
-        controlMdRadius: 6,
+        controlMdRadius: 4,
         controlLgHeight: 48,
         controlLgPaddingInline: 20,
         controlLgGap: 8,
         controlLgFontSize: 18,
-        controlLgRadius: 6
+        controlLgRadius: 4
     )
 
     static let brandAThemeDarkDensityCompact = DatumTokens(
@@ -1343,7 +1343,7 @@ public struct DatumTokens: Equatable, Sendable {
         brandAccent600: DatumColor(red: 0.05451, green: 0.39986, blue: 0.78257, alpha: 1),
         brandAccent700: DatumColor(red: 0.00016, green: 0.3118, blue: 0.63765, alpha: 1),
         brandAccent800: DatumColor(red: 0, green: 0.21073, blue: 0.44689, alpha: 1),
-        brandRadiusControl: 6,
+        brandRadiusControl: 4,
         brandFontFamilyBody: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyHeading: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         brandFontFamilyCode: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"],
@@ -1396,17 +1396,17 @@ public struct DatumTokens: Equatable, Sendable {
         controlSmPaddingInline: 8,
         controlSmGap: 4,
         controlSmFontSize: 12,
-        controlSmRadius: 6,
+        controlSmRadius: 4,
         controlMdHeight: 32,
         controlMdPaddingInline: 12,
         controlMdGap: 6,
         controlMdFontSize: 14,
-        controlMdRadius: 6,
+        controlMdRadius: 4,
         controlLgHeight: 40,
         controlLgPaddingInline: 16,
         controlLgGap: 8,
         controlLgFontSize: 16,
-        controlLgRadius: 6
+        controlLgRadius: 4
     )
 
     static let brandBThemeLightDensityComfortable = DatumTokens(

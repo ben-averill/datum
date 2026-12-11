@@ -154,7 +154,7 @@
     --brand-accent-600: var(--palette-blue-600);
     --brand-accent-700: var(--palette-blue-700);
     --brand-accent-800: var(--palette-blue-800);
-    --brand-radius-control: var(--dimension-radius-md);
+    --brand-radius-control: var(--dimension-radius-sm);
     --brand-font-family-body: var(--font-family-sans);
     --brand-font-family-heading: var(--font-family-sans);
     --brand-font-family-code: var(--font-family-mono);
