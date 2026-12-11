@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m5-visual
+next: m5-snapshots
 
 blockers: []
 
@@ -461,7 +461,9 @@ milestones:
         by: claude-code
       - id: m5-visual
         title: Visual regression tests
-        status: in_progress
+        status: done
+        completed: 2026-12-11
+        by: claude-code
       - id: m5-snapshots
         title: Generator snapshot tests
         status: todo
@@ -1403,3 +1405,21 @@ sessions:
       container in CI, an update workflow that commits images to the branch for review in GitHub's image
       diff, a compact density mode, and no hosted service yet. Next: the owner decides, then build it.
     files: [progress.yaml, docs/proposals/m5-visual.md]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-visual]
+    summary: >-
+      The owner approved the m5-visual proposal as written, and it is built (ADR 023). After each story's
+      test, storybook/visual.setup.ts compares a screenshot of the story's frame with its reference image in
+      storybook/__screenshots__/<mode>/, counting anti-aliased pixels and allowing no mismatched pixel.
+      Reference images are made only in the pinned Playwright container (v1.66.0-noble): CI's new
+      storybook-tests job runs the accessibility and visual tests there, and on Windows the comparison is
+      skipped. Compact density is a sixth mode. The Update screenshots workflow remakes every image and
+      commits it to the branch; because GitHub dispatches only workflows already on main, it also runs when
+      a pull request gets the "update screenshots" label, which made the first 36 images on this branch.
+      A temporary change to brand A's control radius failed exactly the 12 brand A Button tests in CI and
+      uploaded the actual and diff images (after fixing the upload to include the hidden .vitest folder);
+      it was reverted. The brief, AGENTS.md, and pipeline.yaml (test-visual) cite ADR 023. Next:
+      m5-snapshots.
+    files: [progress.yaml, docs/decisions/023-every-story-is-compared-with-a-linux-reference-image.md, docs/proposals/m5-visual.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .gitignore, .github/workflows/ci.yml, .github/workflows/update-screenshots.yml, storybook/vitest.config.ts, storybook/visual.setup.ts, storybook/__screenshots__/]
