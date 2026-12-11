@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "actions",
+      "title": "Actions",
+      "description": "Start something, such as submitting a form or opening a dialog.",
+      "components": [
+        {
+          "name": "button",
+          "title": "Button",
+          "description": "Starts an action, such as saving a form or opening a dialog.",
+          "status": "draft",
+          "storyTitle": "Components/Actions/Button"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "Forms",
+      "description": "Collect and edit input.",
+      "components": []
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation",
+      "description": "Move between places and views.",
+      "components": []
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback",
+      "description": "Report status, progress, and the results of actions.",
+      "components": []
+    },
+    {
+      "id": "data-display",
+      "title": "Data Display",
+      "description": "Present structured content and information, such as lists, tables, and badges.",
+      "components": [
+        {
+          "name": "card",
+          "title": "Card",
+          "description": "A surface that groups related content and fills the width its parent gives it.",
+          "status": "draft",
+          "storyTitle": "Components/Data Display/Card"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Media",
+      "description": "Show icons, images, and avatars.",
+      "components": [
+        {
+          "name": "icon",
+          "title": "Icon",
+          "description": "A symbol from the icon set, sized to sit beside text at the same size. It follows the text color around it unless a tone is set.",
+          "status": "draft",
+          "storyTitle": "Components/Media/Icon"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Layout",
+      "description": "Arrange and contain other components.",
+      "components": []
+    }
+  ]
+}

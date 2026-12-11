@@ -1,0 +1,8 @@
+# Frozen icon set for the generator snapshots (cli/test/snapshots.test.ts): one glyph that mirrors in
+# right-to-left layouts and three that do not.
+version: 1
+icons:
+  arrow-left: { mirror: true }
+  check: { mirror: false }
+  loader-circle: { mirror: false }
+  settings: { mirror: false }

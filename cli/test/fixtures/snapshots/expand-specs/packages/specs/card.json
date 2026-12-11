@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "component": "card",
+  "precedence": [
+    "hover",
+    "pressed",
+    "focus-visible",
+    "loading",
+    "disabled"
+  ],
+  "dimensions": [],
+  "containers": [
+    "none",
+    "md",
+    "lg"
+  ],
+  "states": [
+    "rest"
+  ],
+  "rows": [
+    {
+      "props": {},
+      "container": "none",
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "radius": {
+              "token": "radius.lg",
+              "from": "base"
+            }
+          }
+        },
+        "body": {
+          "bindings": {
+            "padding-inline": {
+              "token": "space.md",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "space.md",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "title": {
+          "bindings": {
+            "typography": {
+              "token": "typography.heading.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {},
+      "container": "md",
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "radius": {
+              "token": "radius.lg",
+              "from": "base"
+            }
+          }
+        },
+        "body": {
+          "bindings": {
+            "padding-inline": {
+              "token": "space.xl",
+              "from": "containers.md"
+            },
+            "padding-block": {
+              "token": "space.lg",
+              "from": "containers.md"
+            },
+            "gap": {
+              "token": "space.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "title": {
+          "bindings": {
+            "typography": {
+              "token": "typography.heading.md",
+              "from": "containers.md"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {},
+      "container": "lg",
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "radius": {
+              "token": "radius.lg",
+              "from": "base"
+            }
+          }
+        },
+        "body": {
+          "bindings": {
+            "padding-inline": {
+              "token": "space.xl",
+              "from": "containers.md"
+            },
+            "padding-block": {
+              "token": "space.lg",
+              "from": "containers.md"
+            },
+            "gap": {
+              "token": "space.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "title": {
+          "bindings": {
+            "typography": {
+              "token": "typography.heading.lg",
+              "from": "containers.lg"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

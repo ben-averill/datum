@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "source": {
+    "package": "lucide-static",
+    "version": "1.88.0",
+    "license": "ISC"
+  },
+  "svg": {
+    "viewBox": "0 0 24 24",
+    "fill": "none",
+    "stroke": "currentColor",
+    "stroke-width": "2",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round"
+  },
+  "icons": [
+    {
+      "name": "arrow-left",
+      "mirror": true,
+      "tags": [
+        "direction",
+        "movement",
+        "horizontal",
+        "leftward",
+        "leftwards",
+        "west",
+        "navigation",
+        "preceding",
+        "back",
+        "backward",
+        "backwards",
+        "prior",
+        "previous page",
+        "previous",
+        "<-"
+      ],
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "m12 19-7-7 7-7"
+          }
+        ],
+        [
+          "path",
+          {
+            "d": "M19 12H5"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "check",
+      "mirror": false,
+      "tags": [
+        "checkmark",
+        "done",
+        "completed",
+        "finished",
+        "successful",
+        "confirmed",
+        "verified",
+        "validated",
+        "approved",
+        "accepted",
+        "correct",
+        "valid",
+        "ticked",
+        "task",
+        "todo",
+        "selected",
+        "okay",
+        "ok",
+        "enabled"
+      ],
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M20 6 9 17l-5-5"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "loader-circle",
+      "mirror": false,
+      "tags": [
+        "loading",
+        "wait",
+        "busy",
+        "progress",
+        "spinner",
+        "spinning",
+        "throbber",
+        "circle"
+      ],
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M21 12a9 9 0 1 1-6.219-8.56"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "settings",
+      "mirror": false,
+      "tags": [
+        "cog",
+        "cogwheel",
+        "gear",
+        "pinion",
+        "sprocket",
+        "settings",
+        "configuration",
+        "preferences",
+        "options",
+        "customization",
+        "controls",
+        "control panel",
+        "edit",
+        "tools"
+      ],
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+          }
+        ],
+        [
+          "circle",
+          {
+            "cx": "12",
+            "cy": "12",
+            "r": "3"
+          }
+        ]
+      ]
+    }
+  ]
+}

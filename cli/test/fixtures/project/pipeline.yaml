@@ -1,0 +1,42 @@
+# Frozen pipeline for the generator snapshots (cli/test/snapshots.test.ts): one stage of each kind, one
+# of them planned.
+version: 1
+
+stages:
+  - id: src-progress
+    kind: source
+    title: progress.yaml
+    milestone: m1
+    status: implemented
+    paths: [progress.yaml]
+  - id: validate-project
+    kind: validator
+    title: Validate project files
+    description: Schema and cross-reference checks.
+    milestone: m1
+    status: implemented
+    command: ds validate
+  - id: generate-progress
+    kind: generator
+    title: Generate progress views
+    milestone: m1
+    status: implemented
+    command: ds progress
+  - id: figma-sync
+    kind: generator
+    title: Sync to Figma
+    milestone: m2
+    status: planned
+    command: ds figma sync
+  - id: out-progress-md
+    kind: output
+    title: PROGRESS.md
+    milestone: m1
+    status: implemented
+    paths: [PROGRESS.md]
+
+edges:
+  - { from: src-progress, to: validate-project }
+  - { from: validate-project, to: generate-progress }
+  - { from: generate-progress, to: out-progress-md }
+  - { from: validate-project, to: figma-sync }

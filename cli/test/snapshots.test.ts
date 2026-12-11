@@ -1,0 +1,82 @@
+// Generator snapshot tests (ADR 024): every implemented generator stage runs against one frozen sample
+// project, cli/test/fixtures/project/ (tokens, icon set, specs, categories, progress, and pipeline), and
+// its whole output is compared with
+// cli/test/fixtures/snapshots/<stage>/. A change to a generator, a template, a schema, or a pinned
+// dependency shows as exactly the outputs it changes. The token outputs have their own snapshots from a
+// smaller token set (expected.* in cli/test/fixtures/outputs/).
+
+import assert from 'node:assert/strict';
+import { before, test } from 'node:test';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { REPO } from './helpers.ts';
+import { matchSnapshot, snapshotStages } from './snapshot.ts';
+import { validateTokens } from '../src/stages/validate-tokens.ts';
+import { glyphsOf, validateIcons } from '../src/stages/validate-icons.ts';
+import { tokensFor, validateSpecs } from '../src/stages/validate-specs.ts';
+import { validateProject } from '../src/stages/validate-project.ts';
+import { buildIcons } from '../src/stages/build-icons.ts';
+import { buildSpecTables } from '../src/stages/expand-specs.ts';
+import { buildReact } from '../src/stages/generate-react.ts';
+import { buildStories } from '../src/stages/generate-stories.ts';
+import { navigationFiles } from '../src/stages/generate-navigation.ts';
+import { progressFiles } from '../src/stages/generate-progress.ts';
+
+/** Stages whose output is snapshotted elsewhere, and where. */
+const ELSEWHERE: Record<string, string> = { 'build-tokens': 'cli/test/fixtures/outputs/expected.*' };
+
+/** A fixed time for the Storybook status data, which otherwise stamps the time it was generated. */
+const GENERATED_AT = '2026-01-05T12:00:00.000Z';
+
+/** The sample project, assembled in a throwaway folder with the repo's own schemas. */
+function sampleProject(): string {
+  const dir = mkdtempSync(join(tmpdir(), 'datum-snapshots-'));
+  cpSync(join(REPO, 'cli/test/fixtures/project'), dir, { recursive: true });
+  cpSync(join(REPO, 'schema'), join(dir, 'schema'), { recursive: true });
+  mkdirSync(join(dir, 'docs/decisions'), { recursive: true });
+  return dir;
+}
+
+const outputs = new Map<string, Map<string, string>>();
+
+before(async () => {
+  const root = sampleProject();
+  const tokens = await validateTokens(root);
+  assert.deepEqual(tokens.issues.filter((i) => i.severity === 'error'), [], 'the sample tokens must be valid');
+  const icons = validateIcons(root);
+  assert.deepEqual(icons.issues, [], 'the sample icon set must be valid');
+  const specTokens = tokensFor(root, tokens);
+  const specs = validateSpecs(root, specTokens, glyphsOf(icons));
+  assert.deepEqual(specs.issues.filter((i) => i.severity === 'error'), [], 'the sample specs must be valid');
+  const project = validateProject(root);
+  assert.ok(project.progress && project.pipeline, 'the sample progress.yaml and pipeline.yaml must match their schemas');
+
+  const steps = specTokens?.steps ?? new Map<string, string>();
+  const data = specs.specs.map((s) => s.data);
+  const iconFiles = buildIcons(icons.set!);
+  const react = buildReact(data, iconFiles, steps);
+
+  outputs.set('build-icons', iconFiles);
+  outputs.set('expand-specs', buildSpecTables(specs.tables));
+  outputs.set('generate-react', react.files);
+  outputs.set('generate-stories', buildStories(data.filter((s) => react.generated.includes(s.name)), specs.categories ?? [], steps));
+  outputs.set('generate-navigation', navigationFiles(specs));
+  // The sample pipeline declares only a few stages, so the stage registry check's issues are left out.
+  outputs.set('generate-progress', progressFiles({ progress: project.progress, pipeline: project.pipeline, issues: [] }, GENERATED_AT));
+});
+
+for (const stage of ['build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-navigation', 'generate-progress']) {
+  test(`${stage} output matches its snapshot`, () => matchSnapshot(stage, outputs.get(stage)!));
+}
+
+test('every implemented generator stage has a snapshot', () => {
+  const pipeline = parse(readFileSync(join(REPO, 'pipeline.yaml'), 'utf8')) as { stages: Array<{ id: string; kind: string; status: string; command?: string }> };
+  const generators = pipeline.stages
+    .filter((s) => s.kind === 'generator' && s.status === 'implemented' && s.command?.startsWith('ds '))
+    .map((s) => s.id)
+    .sort();
+  const covered = [...new Set([...snapshotStages(), ...Object.keys(ELSEWHERE)])].sort();
+  assert.deepEqual(covered, generators, 'each ds generator stage in pipeline.yaml needs a snapshot test in cli/test/snapshots.test.ts, and each snapshot folder a stage');
+});

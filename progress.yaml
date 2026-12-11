@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m5-snapshots
+next: m5-lint
 
 blockers: []
 
@@ -466,7 +466,9 @@ milestones:
         by: claude-code
       - id: m5-snapshots
         title: Generator snapshot tests
-        status: todo
+        status: done
+        completed: 2026-12-11
+        by: claude-code
       - id: m5-lint
         title: Lint rule blocking raw values in component code
         status: todo
@@ -1423,3 +1425,20 @@ sessions:
       it was reverted. The brief, AGENTS.md, and pipeline.yaml (test-visual) cite ADR 023. Next:
       m5-snapshots.
     files: [progress.yaml, docs/decisions/023-every-story-is-compared-with-a-linux-reference-image.md, docs/proposals/m5-visual.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .gitignore, .github/workflows/ci.yml, .github/workflows/update-screenshots.yml, storybook/vitest.config.ts, storybook/visual.setup.ts, storybook/__screenshots__/]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-snapshots]
+    summary: >-
+      Built generator snapshot tests (ADR 024, proposed for the milestone 5 review). Every implemented
+      generator stage beyond the tokens (build-icons, expand-specs, generate-react, generate-stories,
+      generate-navigation, generate-progress) now runs against one frozen sample project in
+      cli/test/fixtures/project/ (a copy of today's tokens, the current Button and Icon specs, the sample
+      Card, a four-glyph icon set, and small progress and pipeline files), and each stage's whole output is
+      a snapshot folder in cli/test/fixtures/snapshots/<stage>/. A failure lists each file as changed, new,
+      or gone; UPDATE_SNAPSHOTS=1 npm test rewrites the folders. A coverage test fails when a ds generator
+      stage in pipeline.yaml has no snapshot. The progress and navigation stages now return their files as
+      maps like the others. Renaming the React CSS layer, renaming a PROGRESS.md heading, and declaring a
+      new generator stage each failed as expected and were reverted. The brief and AGENTS.md cite ADR 024.
+      Next: m5-lint.
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md, docs/product-brief.md, AGENTS.md, tsconfig.json, cli/src/stages/generate-progress.ts, cli/src/stages/generate-navigation.ts, cli/test/snapshot.ts, cli/test/snapshots.test.ts, cli/test/fixtures/project/, cli/test/fixtures/snapshots/]

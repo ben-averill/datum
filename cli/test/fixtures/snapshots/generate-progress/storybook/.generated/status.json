@@ -1,0 +1,257 @@
+{
+  "project": "Sample",
+  "generatedAt": "2026-01-05T12:00:00.000Z",
+  "current": {
+    "phase": {
+      "id": "build",
+      "title": "Build",
+      "status": "in_progress",
+      "description": "Build the system.",
+      "milestones": [
+        "m2"
+      ],
+      "percent": 25
+    },
+    "milestone": {
+      "id": "m2",
+      "title": "Tokens",
+      "phase": "build",
+      "status": "in_progress",
+      "tasks": [
+        {
+          "id": "m2-schema",
+          "title": "Write the token schema",
+          "status": "done",
+          "completed": "2026-01-04",
+          "by": "agent"
+        },
+        {
+          "id": "m2-tokens",
+          "title": "Build the tokens",
+          "status": "in_progress"
+        },
+        {
+          "id": "m2-figma",
+          "title": "Sync to Figma",
+          "status": "blocked"
+        },
+        {
+          "id": "m2-review",
+          "title": "Owner review",
+          "status": "todo"
+        }
+      ],
+      "done": 1,
+      "total": 4,
+      "percent": 25
+    }
+  },
+  "next": {
+    "id": "m2-tokens",
+    "title": "Build the tokens",
+    "milestone": "m2"
+  },
+  "phases": [
+    {
+      "id": "spike",
+      "title": "Spike",
+      "status": "done",
+      "description": "Prove the risky parts.",
+      "milestones": [
+        "m1"
+      ],
+      "percent": 100
+    },
+    {
+      "id": "build",
+      "title": "Build",
+      "status": "in_progress",
+      "description": "Build the system.",
+      "milestones": [
+        "m2"
+      ],
+      "percent": 25
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m1",
+      "title": "Foundation",
+      "phase": "spike",
+      "status": "done",
+      "summary": "Set up the repo and the CLI.",
+      "tasks": [
+        {
+          "id": "m1-cli",
+          "title": "Build the CLI",
+          "status": "done",
+          "completed": "2026-01-02",
+          "by": "agent"
+        }
+      ],
+      "done": 1,
+      "total": 1,
+      "percent": 100
+    },
+    {
+      "id": "m2",
+      "title": "Tokens",
+      "phase": "build",
+      "status": "in_progress",
+      "tasks": [
+        {
+          "id": "m2-schema",
+          "title": "Write the token schema",
+          "status": "done",
+          "completed": "2026-01-04",
+          "by": "agent"
+        },
+        {
+          "id": "m2-tokens",
+          "title": "Build the tokens",
+          "status": "in_progress"
+        },
+        {
+          "id": "m2-figma",
+          "title": "Sync to Figma",
+          "status": "blocked"
+        },
+        {
+          "id": "m2-review",
+          "title": "Owner review",
+          "status": "todo"
+        }
+      ],
+      "done": 1,
+      "total": 4,
+      "percent": 25
+    }
+  ],
+  "blockers": [
+    {
+      "id": "figma-plan",
+      "title": "Waiting on a Figma plan with more modes",
+      "since": "2026-01-05",
+      "task": "m2-figma",
+      "owner": "owner"
+    }
+  ],
+  "sessions": [
+    {
+      "date": "2026-01-04",
+      "by": "agent",
+      "milestone": "m2",
+      "tasks": [
+        "m2-schema"
+      ],
+      "summary": "Wrote the token schema. Next, build the tokens.",
+      "files": [
+        "schema/"
+      ]
+    },
+    {
+      "date": "2026-01-02",
+      "by": "agent",
+      "milestone": "m1",
+      "tasks": [
+        "m1-cli"
+      ],
+      "summary": "Built the CLI.",
+      "files": [
+        "cli/"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "m2-schema",
+      "title": "Write the token schema",
+      "status": "done",
+      "completed": "2026-01-04",
+      "by": "agent",
+      "milestone": "m2"
+    },
+    {
+      "id": "m1-cli",
+      "title": "Build the CLI",
+      "status": "done",
+      "completed": "2026-01-02",
+      "by": "agent",
+      "milestone": "m1"
+    }
+  ],
+  "checks": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "issues": [],
+    "source": "ds validate (local, at Storybook build time)"
+  },
+  "pipeline": {
+    "stages": [
+      {
+        "id": "src-progress",
+        "kind": "source",
+        "title": "progress.yaml",
+        "milestone": "m1",
+        "status": "implemented",
+        "paths": [
+          "progress.yaml"
+        ]
+      },
+      {
+        "id": "validate-project",
+        "kind": "validator",
+        "title": "Validate project files",
+        "description": "Schema and cross-reference checks.",
+        "milestone": "m1",
+        "status": "implemented",
+        "command": "ds validate"
+      },
+      {
+        "id": "generate-progress",
+        "kind": "generator",
+        "title": "Generate progress views",
+        "milestone": "m1",
+        "status": "implemented",
+        "command": "ds progress"
+      },
+      {
+        "id": "figma-sync",
+        "kind": "generator",
+        "title": "Sync to Figma",
+        "milestone": "m2",
+        "status": "planned",
+        "command": "ds figma sync"
+      },
+      {
+        "id": "out-progress-md",
+        "kind": "output",
+        "title": "PROGRESS.md",
+        "milestone": "m1",
+        "status": "implemented",
+        "paths": [
+          "PROGRESS.md"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "src-progress",
+        "to": "validate-project"
+      },
+      {
+        "from": "validate-project",
+        "to": "generate-progress"
+      },
+      {
+        "from": "generate-progress",
+        "to": "out-progress-md"
+      },
+      {
+        "from": "validate-project",
+        "to": "figma-sync"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+# Icon: one glyph from the icon set (icons/icons.yaml, Lucide), sized to the type scale. Its category is
+# media (ADR 009). Button and later components compose it, passing a glyph name and a size.
+schema: 1
+name: icon
+title: Icon
+description: A symbol from the icon set, sized to sit beside text at the same size. It follows the text color around it unless a tone is set.
+status: draft
+category: media
+
+anatomy:
+  glyph:
+    description: The symbol, drawn as strokes in the foreground color. A glyph that points along the reading direction mirrors in right-to-left layouts; its entry in icons/icons.yaml says whether it does, so no prop sets it.
+
+props:
+  name:
+    type: icon
+    description: Which glyph to draw, by its name in icons/icons.yaml.
+    required: true
+    example: settings
+  label:
+    type: string
+    description: What the icon means, for an icon that stands alone. Without it the icon is decorative and hidden from assistive technology.
+    default: null
+    example: Settings
+  size:
+    type: enum
+    description: Matches the line height of text at the same size, so an icon beside a label lines up with it.
+    values: [sm, md, lg]
+    default: md
+  tone:
+    type: enum
+    description: The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own.
+    values: [inherit, default, muted]
+    default: inherit
+
+tokens:
+  base:
+    glyph:
+      size: icon.size.{size}
+      stroke-width: icon.stroke-width
+  variants:
+    tone:
+      default:
+        glyph:
+          foreground: color.icon.default
+      muted:
+        glyph:
+          foreground: color.icon.muted
+
+behavior:
+  pattern: none
+
+accessibility:
+  role: img
+  name: label
+  contrast:
+    non-text: 3
+
+usage:
+  do:
+    - Give an icon that stands alone, with no text beside it, a label saying what it means.
+    - Set the size to the size of the text it sits beside.
+  dont:
+    - Label an icon that repeats the text next to it; leave it decorative.
+    - Rely on an icon's color alone to carry meaning.
