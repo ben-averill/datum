@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://datum.local/schema/spec.schema.json",
   "title": "Datum component spec",
-  "description": "Schema for specs/<name>/<name>.spec.yaml, the source of truth for one component. Token bindings are layered: base, then variants, then sizes, then states, each layer overriding only what changes. Version 1.",
+  "description": "Schema for specs/<name>/<name>.spec.yaml, the source of truth for one component. Token bindings are layered: base, then variants, then sizes, then containers, then states, each layer overriding only what changes. Version 1.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "name", "title", "description", "status", "category", "anatomy", "tokens", "behavior", "accessibility"],
@@ -25,6 +25,11 @@
       "description": "The component API, in platform-neutral terms. Interaction states (hover, pressed, focus-visible) are not props.",
       "propertyNames": { "$ref": "#/$defs/name" },
       "additionalProperties": { "$ref": "#/$defs/prop" }
+    },
+    "width": {
+      "enum": ["hug", "fill"],
+      "default": "hug",
+      "description": "How wide the component is: hug, sized by its content (the default), or fill, taking its parent's width. Only a fill component may have tokens.containers, and only it becomes a container (ADR 020)."
     },
     "states": {
       "type": "array",
@@ -228,7 +233,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["base"],
-      "description": "Token bindings in four layers, resolved in this fixed order: base, variants, sizes, states. Each layer names only the part properties it changes.",
+      "description": "Token bindings in five layers, resolved in this fixed order: base, variants, sizes, containers, states. Each layer names only the part properties it changes.",
       "properties": {
         "base": { "$ref": "#/$defs/layer", "description": "Bindings for every part when no variant, size, or state changes them." },
         "variants": {
@@ -244,6 +249,13 @@
         "sizes": {
           "type": "object",
           "description": "Overrides per value of the size prop: sizes.<value>.<part>.<property>.",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "$ref": "#/$defs/layer" }
+        },
+        "containers": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "Overrides when a fill component is at least as wide as a step: containers.<step>.<part>.<property>, where container.<step> is a token, such as md for container.md. List steps from the narrowest up; each applies at its width and wider. Bind only parts inside the root, which is the container (ADR 020).",
           "propertyNames": { "$ref": "#/$defs/name" },
           "additionalProperties": { "$ref": "#/$defs/layer" }
         },

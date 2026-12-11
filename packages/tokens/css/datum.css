@@ -92,6 +92,9 @@
     --dimension-border-thin: 1px;
     --dimension-border-thick: 2px;
     --dimension-offset-2: 2px;
+    --dimension-container-sm: 20rem;
+    --dimension-container-md: 32rem;
+    --dimension-container-lg: 48rem;
     --font-size-100: 0.75rem;
     --font-size-200: 0.875rem;
     --font-size-300: 1rem;
@@ -137,6 +140,9 @@
     --focus-ring-width: var(--dimension-border-thick);
     --focus-ring-offset: var(--dimension-offset-2);
     --icon-stroke-width: var(--dimension-border-thick);
+    --container-sm: var(--dimension-container-sm);
+    --container-md: var(--dimension-container-md);
+    --container-lg: var(--dimension-container-lg);
   }
 
   /* brand: a (default) */

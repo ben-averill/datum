@@ -224,6 +224,12 @@ public struct DatumTokens: Equatable, Sendable {
     public let dimensionBorderThick: Double
     /// dimension.offset.2
     public let dimensionOffset2: Double
+    /// dimension.container.sm
+    public let dimensionContainerSm: Double
+    /// dimension.container.md
+    public let dimensionContainerMd: Double
+    /// dimension.container.lg
+    public let dimensionContainerLg: Double
     /// font.size.100
     public let fontSize100: Double
     /// font.size.200
@@ -336,6 +342,12 @@ public struct DatumTokens: Equatable, Sendable {
     public let typographyCodeMd: DatumTypography
     /// typography.code.lg
     public let typographyCodeLg: DatumTypography
+    /// container.sm
+    public let containerSm: Double
+    /// container.md
+    public let containerMd: Double
+    /// container.lg
+    public let containerLg: Double
     /// brand.accent.200
     public let brandAccent200: DatumColor
     /// brand.accent.300
@@ -584,6 +596,9 @@ public struct DatumTokens: Equatable, Sendable {
         dimensionBorderThin: 1,
         dimensionBorderThick: 2,
         dimensionOffset2: 2,
+        dimensionContainerSm: 320,
+        dimensionContainerMd: 512,
+        dimensionContainerLg: 768,
         fontSize100: 12,
         fontSize200: 14,
         fontSize300: 16,
@@ -640,6 +655,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
+        containerSm: 320,
+        containerMd: 512,
+        containerLg: 768,
         brandAccent200: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         brandAccent400: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
@@ -804,6 +822,9 @@ public struct DatumTokens: Equatable, Sendable {
         dimensionBorderThin: 1,
         dimensionBorderThick: 2,
         dimensionOffset2: 2,
+        dimensionContainerSm: 320,
+        dimensionContainerMd: 512,
+        dimensionContainerLg: 768,
         fontSize100: 12,
         fontSize200: 14,
         fontSize300: 16,
@@ -860,6 +881,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
         typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
+        containerSm: 320,
+        containerMd: 512,
+        containerLg: 768,
         brandAccent200: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         brandAccent400: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
@@ -1024,6 +1048,9 @@ public struct DatumTokens: Equatable, Sendable {
         dimensionBorderThin: 1,
         dimensionBorderThick: 2,
         dimensionOffset2: 2,
+        dimensionContainerSm: 320,
+        dimensionContainerMd: 512,
+        dimensionContainerLg: 768,
         fontSize100: 12,
         fontSize200: 14,
         fontSize300: 16,
@@ -1080,6 +1107,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
+        containerSm: 320,
+        containerMd: 512,
+        containerLg: 768,
         brandAccent200: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         brandAccent400: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
@@ -1244,6 +1274,9 @@ public struct DatumTokens: Equatable, Sendable {
         dimensionBorderThin: 1,
         dimensionBorderThick: 2,
         dimensionOffset2: 2,
+        dimensionContainerSm: 320,
+        dimensionContainerMd: 512,
+        dimensionContainerLg: 768,
         fontSize100: 12,
         fontSize200: 14,
         fontSize300: 16,
@@ -1300,6 +1333,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
         typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
+        containerSm: 320,
+        containerMd: 512,
+        containerLg: 768,
         brandAccent200: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         brandAccent400: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
@@ -1464,6 +1500,9 @@ public struct DatumTokens: Equatable, Sendable {
         dimensionBorderThin: 1,
         dimensionBorderThick: 2,
         dimensionOffset2: 2,
+        dimensionContainerSm: 320,
+        dimensionContainerMd: 512,
+        dimensionContainerLg: 768,
         fontSize100: 12,
         fontSize200: 14,
         fontSize300: 16,
@@ -1520,6 +1559,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
+        containerSm: 320,
+        containerMd: 512,
+        containerLg: 768,
         brandAccent200: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         brandAccent400: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
@@ -1684,6 +1726,9 @@ public struct DatumTokens: Equatable, Sendable {
         dimensionBorderThin: 1,
         dimensionBorderThick: 2,
         dimensionOffset2: 2,
+        dimensionContainerSm: 320,
+        dimensionContainerMd: 512,
+        dimensionContainerLg: 768,
         fontSize100: 12,
         fontSize200: 14,
         fontSize300: 16,
@@ -1740,6 +1785,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
         typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
+        containerSm: 320,
+        containerMd: 512,
+        containerLg: 768,
         brandAccent200: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         brandAccent400: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
@@ -1904,6 +1952,9 @@ public struct DatumTokens: Equatable, Sendable {
         dimensionBorderThin: 1,
         dimensionBorderThick: 2,
         dimensionOffset2: 2,
+        dimensionContainerSm: 320,
+        dimensionContainerMd: 512,
+        dimensionContainerLg: 768,
         fontSize100: 12,
         fontSize200: 14,
         fontSize300: 16,
@@ -1960,6 +2011,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 18, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5556),
+        containerSm: 320,
+        containerMd: 512,
+        containerLg: 768,
         brandAccent200: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         brandAccent400: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
@@ -2124,6 +2178,9 @@ public struct DatumTokens: Equatable, Sendable {
         dimensionBorderThin: 1,
         dimensionBorderThick: 2,
         dimensionOffset2: 2,
+        dimensionContainerSm: 320,
+        dimensionContainerMd: 512,
+        dimensionContainerLg: 768,
         fontSize100: 12,
         fontSize200: 14,
         fontSize300: 16,
@@ -2180,6 +2237,9 @@ public struct DatumTokens: Equatable, Sendable {
         typographyCodeSm: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 12, fontWeight: 400, letterSpacing: 0, lineHeight: 1.3334),
         typographyCodeMd: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyCodeLg: DatumTypography(fontFamily: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Cascadia Code", "monospace"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
+        containerSm: 320,
+        containerMd: 512,
+        containerLg: 768,
         brandAccent200: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
         brandAccent300: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         brandAccent400: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),

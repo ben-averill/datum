@@ -73,7 +73,7 @@ test('a boolean styling prop that keys a variant is a dimension', () => {
 test('a spec that fails its checks is not expanded', () => {
   const dir = withSampleSpecs();
   edit(dir, BUTTON, 'height: control.{size}.height', 'height: control.{scale}.height');
-  assert.deepEqual([...tables(dir).keys()], ['icon']);
+  assert.deepEqual([...tables(dir).keys()], ['card', 'icon']);
 });
 
 test('contrast is checked on every row, per kind, with the rows and axes where it fails', () => {
@@ -110,7 +110,7 @@ test('a spec that declares no contrast, or only one minimum, is checked at WCAG 
 test('ds build writes a table per spec, and check mode reports a hand edit', () => {
   const dir = withSampleSpecs();
   const files = buildSpecTables(tables(dir));
-  assert.deepEqual([...files.keys()], [`${SPECS_PACKAGE}/GENERATED.md`, `${SPECS_PACKAGE}/button.json`, `${SPECS_PACKAGE}/icon.json`]);
+  assert.deepEqual([...files.keys()], [`${SPECS_PACKAGE}/GENERATED.md`, `${SPECS_PACKAGE}/button.json`, `${SPECS_PACKAGE}/card.json`, `${SPECS_PACKAGE}/icon.json`]);
   writeSpecTables(dir, files);
   assert.deepEqual(checkSpecTables(dir, files), []);
   const path = join(dir, SPECS_PACKAGE, 'icon.json');

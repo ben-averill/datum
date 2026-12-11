@@ -26,6 +26,7 @@ import type { TokenInfo } from '../lib/tokens/tiers.ts';
 import { expandSpec } from '../lib/expand.ts';
 import type { ResolvedTable } from '../lib/expand.ts';
 import { checkTableContrast } from '../lib/spec-contrast.ts';
+import { containerSteps } from '../lib/tokens/containers.ts';
 import type { Permutation, TokenResult } from './validate-tokens.ts';
 
 export interface SpecResult {
@@ -41,6 +42,8 @@ export interface SpecResult {
 export interface SpecTokens {
   info: Map<string, TokenInfo>;
   permutations: Permutation[];
+  /** Each container step's CSS width, such as sm: 20rem (ADR 020). */
+  steps: Map<string, string>;
 }
 
 function loadCategories(root: string, issues: Issue[]): Category[] | undefined {
@@ -61,7 +64,7 @@ function loadCategories(root: string, issues: Issue[]): Category[] | undefined {
 /** The tokens specs may name, from a token validation that passed; undefined when there are none to check against. */
 export function tokensFor(root: string, result: TokenResult): SpecTokens | undefined {
   const first = result.permutations[0];
-  return result.resolver && first && !hasErrors(result.issues) ? { info: tokenInfo(root, result.resolver, first.tokens), permutations: result.permutations } : undefined;
+  return result.resolver && first && !hasErrors(result.issues) ? { info: tokenInfo(root, result.resolver, first.tokens), permutations: result.permutations, steps: containerSteps(first.tokens) } : undefined;
 }
 
 /**
@@ -106,7 +109,7 @@ export function validateSpecs(root: string, tokens?: SpecTokens, glyphs?: string
       issue(file, 'category', `a category id from ${CATEGORIES_FILE} (${categoryIds.join(', ')})`, `use one of those, or add ${loaded.data.category} to ${CATEGORIES_FILE}`, loaded.lineOf(['category']));
     }
     result.issues.push(...checkAccessibility(loaded));
-    result.issues.push(...checkReferences(loaded, tokens?.info));
+    result.issues.push(...checkReferences(loaded, tokens?.info, tokens?.steps));
     result.specs.push(loaded);
   }
   if (folders.length && !existsSync(join(root, CATEGORIES_FILE))) {

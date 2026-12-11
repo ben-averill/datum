@@ -1,0 +1,47 @@
+# Sample spec for tests: a fill component that responds to its container (ADR 020).
+schema: 1
+name: card
+title: Card
+description: A surface that groups related content and fills the width its parent gives it.
+status: draft
+category: data-display
+width: fill
+anatomy:
+  container:
+    description: The surface, and the container its parts respond to.
+  body:
+    description: The content area, which gets more room in a wider card.
+  title:
+    description: The heading text.
+props:
+  title:
+    type: string
+    description: The card's heading.
+    required: true
+tokens:
+  base:
+    container:
+      background: color.surface.default
+      foreground: color.text.default
+      radius: radius.lg
+    body:
+      padding-inline: space.md
+      padding-block: space.md
+      gap: space.sm
+    title:
+      typography: typography.heading.sm
+  containers:
+    md:
+      body:
+        padding-inline: space.xl
+        padding-block: space.lg
+      title:
+        typography: typography.heading.md
+    lg:
+      title:
+        typography: typography.heading.lg
+behavior:
+  pattern: none
+accessibility:
+  role: group
+  name: title

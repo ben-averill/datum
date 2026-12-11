@@ -18,14 +18,15 @@ import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 export async function runGenerate(root: string, component: string | undefined, opts: { json: boolean; check?: boolean }): Promise<number> {
   const tokens = await validateTokens(root);
   const icons = validateIcons(root);
-  const specs = validateSpecs(root, tokensFor(root, tokens), glyphsOf(icons));
+  const specTokens = tokensFor(root, tokens);
+  const specs = validateSpecs(root, specTokens, glyphsOf(icons));
   const issues: Issue[] = [...tokens.issues, ...icons.issues, ...specs.issues];
   let generated: string[] = [];
   let skipped: string[] = [];
   let files: string[] = [];
 
   if (!hasErrors(issues) && icons.set) {
-    const out = buildReact(specs.specs.map((s) => s.data), buildIcons(icons.set));
+    const out = buildReact(specs.specs.map((s) => s.data), buildIcons(icons.set), specTokens?.steps ?? new Map());
     generated = out.generated;
     skipped = out.skipped;
     let selected = out.files;

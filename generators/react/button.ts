@@ -115,7 +115,7 @@ const STRUCTURE = `
 }`;
 
 /** The Button component's files, keyed by their path in packages/react. */
-export function buttonFiles(spec: Spec): Map<string, string> {
+export function buttonFiles(spec: Spec, steps?: Map<string, string>): Map<string, string> {
   const missing = [
     ...NEEDS.props.filter((p) => !spec.props?.[p]).map((p) => `prop ${p}`),
     ...NEEDS.parts.filter((p) => !spec.anatomy[p]).map((p) => `part ${p}`),
@@ -124,6 +124,6 @@ export function buttonFiles(spec: Spec): Map<string, string> {
   if (missing.length) throw new Error(`the Button template (generators/react/button.ts) reads the ${missing.join(', ')}, which specs/button/button.spec.yaml no longer declares; update the template with the spec`);
   return new Map([
     ['src/button/Button.tsx', buttonTsx(spec)],
-    ['src/button/button.css', componentCss(spec, banner('specs/button/button.spec.yaml', 'generators/react/button.ts', 'css'), STRUCTURE)],
+    ['src/button/button.css', componentCss(spec, banner('specs/button/button.spec.yaml', 'generators/react/button.ts', 'css'), STRUCTURE, steps)],
   ]);
 }

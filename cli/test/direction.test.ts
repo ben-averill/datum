@@ -60,7 +60,7 @@ const cssFiles = (dir: string): string[] =>
 test('every generated component stylesheet and every Storybook stylesheet follows the reading direction', async () => {
   const icons = validateIcons(REPO);
   const specs = validateSpecs(REPO, tokensFor(REPO, await validateTokens(REPO)), glyphsOf(icons)).specs.map((s) => s.data);
-  const generated = [...buildReact(specs, buildIcons(icons.set!)).files].filter(([path]) => path.endsWith('.css'));
+  const generated = [...buildReact(specs, buildIcons(icons.set!), new Map()).files].filter(([path]) => path.endsWith('.css'));
   assert.ok(generated.length >= 3);
   const storybook = cssFiles(join(REPO, 'storybook')).map((f) => [relative(REPO, f), readFileSync(f, 'utf8')] as const);
   assert.ok(storybook.length >= 3);

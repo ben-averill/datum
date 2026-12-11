@@ -59,6 +59,7 @@ export function layersOf(spec: Spec): Array<{ path: Array<string>; layer: Layer 
     { path: ['tokens', 'base'], layer: t.base },
     ...Object.entries(t.variants ?? {}).flatMap(([prop, values]) => Object.entries(values).map(([v, layer]) => ({ path: ['tokens', 'variants', prop, v], layer }))),
     ...Object.entries(t.sizes ?? {}).map(([v, layer]) => ({ path: ['tokens', 'sizes', v], layer })),
+    ...Object.entries(t.containers ?? {}).map(([step, layer]) => ({ path: ['tokens', 'containers', step], layer })),
     ...Object.entries(t.states ?? {}).map(([s, layer]) => ({ path: ['tokens', 'states', s], layer: layer as Layer })),
   ];
 }
@@ -103,11 +104,15 @@ export interface Spec {
   category: string;
   anatomy: Record<string, Part>;
   props?: Record<string, Prop>;
+  /** hug: sized by its content (the default); fill: takes its parent's width, and may respond to it (ADR 020). */
+  width?: 'hug' | 'fill';
   states?: State[];
   tokens: {
     base: Layer;
     variants?: Record<string, Record<string, Layer>>;
     sizes?: Record<string, Layer>;
+    /** Per container step (a container.<step> token), narrowest first; each applies at its width and wider. */
+    containers?: Record<string, Layer>;
     states?: Partial<Record<State, Layer>>;
   };
   behavior: Behavior;

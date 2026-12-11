@@ -104,12 +104,12 @@ const STRUCTURE = `
 }`;
 
 /** The Icon component's files, keyed by their path in packages/react. */
-export function iconFiles(spec: Spec, pkg: IconPackage, lucideLicense: string): Map<string, string> {
+export function iconFiles(spec: Spec, pkg: IconPackage, lucideLicense: string, steps?: Map<string, string>): Map<string, string> {
   const missing = NEEDS.filter((p) => !spec.props?.[p]);
   if (missing.length) throw new Error(`the Icon template (generators/react/icon.ts) reads the props ${missing.join(', ')}, which specs/icon/icon.spec.yaml no longer declares; update the template with the spec`);
   return new Map([
     ['src/icon/Icon.tsx', iconTsx(spec)],
-    ['src/icon/icon.css', componentCss(spec, banner('specs/icon/icon.spec.yaml', 'generators/react/icon.ts', 'css'), STRUCTURE)],
+    ['src/icon/icon.css', componentCss(spec, banner('specs/icon/icon.spec.yaml', 'generators/react/icon.ts', 'css'), STRUCTURE, steps)],
     ['src/icon/glyphs.ts', glyphsTs(pkg)],
     ['src/icon/LICENSE', lucideLicense],
   ]);

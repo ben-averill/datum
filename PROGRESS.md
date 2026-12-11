@@ -4,15 +4,15 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
-- **Next task:** `m4-container` Container queries for component-level responsiveness
-- **Blockers:** Owner decision on the container query proposal (docs/proposals/m4-container.md) (since 2026-12-11)
+- **Next task:** `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles
+- **Blockers:** none
 
 ## Phases
 
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 66% |
+| Build | in progress | 67% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -89,13 +89,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
-### M4 Code generation (in progress, 4 of 7)
+### M4 Code generation (in progress, 5 of 7)
 
 - [x] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (2026-12-07, claude-code)
 - [x] `m4-icon` Generated Icon component from an open-source icon set (2026-12-07, claude-code)
 - [x] `m4-button` Generated Button component (2026-12-07, claude-code)
 - [x] `m4-rtl` Logical properties for right-to-left layouts (2026-12-07, claude-code)
-- [ ] `m4-container` Container queries for component-level responsiveness (in progress)
+- [x] `m4-container` Container queries for component-level responsiveness (2026-12-11, claude-code)
 - [ ] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles
 - [ ] `m4-review` Owner review of milestone 4 (assigned to Ben Averill)
 
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M4
+
+Built container queries after the owner approved the proposal as written, because the specs are the source of truth. ADR 020 records it and amends ADR 012. New tokens container.{sm,md,lg} (placeholders 320, 512, 768px) live in semantic/base.json, and ds validate fails when one differs between brand, theme, or density, since the generator writes the value into the CSS. Specs gain width (hug, the default, or fill) and tokens.containers between sizes and states; the checks require fill, a real step, narrowest first, and no root binding. The resolved table gains a container axis only for specs that use one, so the Button and Icon tables are unchanged, and the React generator makes the root a named container with one @container block per step. A sample fill Card in cli/test/fixtures/specs exercises it. In the browser its body padding and title size switch at md and lg. Storybook docs pages override layered font sizes on divs, so m4-stories should wrap components in sb-unstyled. 188 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-stories.
+
+- Tasks: `m4-container`
+- Files: `docs/proposals/m4-container.md`, `docs/decisions/020-fill-components-respond-to-their-container.md`, `docs/decisions/012-layered-bindings-in-a-fixed-order.md`, `docs/product-brief.md`, `tokens/primitives/dimension.json`, `tokens/semantic/base.json`, `tokens/AGENTS.md`, `packages/tokens/`, `schema/spec.schema.json`, `specs/AGENTS.md`, `cli/src/lib/specs.ts`, `cli/src/lib/references.ts`, `cli/src/lib/expand.ts`, `cli/src/lib/tokens/containers.ts`, `cli/src/stages/validate-tokens.ts`, `cli/src/stages/validate-specs.ts`, `cli/src/stages/generate-react.ts`, `cli/src/commands/generate.ts`, `generators/react/`, `cli/test/container.test.ts`, `cli/test/fixtures/specs/card/card.spec.yaml`, `cli/test/category.test.ts`, `cli/test/expand.test.ts`, `cli/test/specs.test.ts`, `cli/test/react.test.ts`, `cli/test/direction.test.ts`, `progress.yaml`
 
 ### 2026-12-11, claude-code, M4
 

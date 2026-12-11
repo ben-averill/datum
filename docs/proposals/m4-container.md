@@ -1,7 +1,7 @@
 # Proposal: milestone 4, container queries
 
 - Date: 2026-12-11
-- Status: Proposed
+- Status: Accepted (2026-12-11, by Ben Averill, as written, with all four recommendations). Recorded in ADR 020.
 - Covers: how a spec says a component adapts to the space its parent gives it, how that reaches CSS and other platforms, and what m4-container builds
 
 The brief asks for "container queries for component-level responsiveness" in milestone 4, and lists them with cascade layers and `light-dark()` as modern CSS output. It does not say which components respond, what they respond to, or how a spec declares it. The spec schema has no place for it yet: ADR 012 fixes four layers (base, variants, sizes, states), and nothing in them depends on available space.
