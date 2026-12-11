@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
-- **Next task:** `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles
+- **Next task:** `m4-review` Owner review of milestone 4
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 67% |
+| Build | in progress | 68% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -89,14 +89,14 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
-### M4 Code generation (in progress, 5 of 7)
+### M4 Code generation (in progress, 6 of 7)
 
 - [x] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (2026-12-07, claude-code)
 - [x] `m4-icon` Generated Icon component from an open-source icon set (2026-12-07, claude-code)
 - [x] `m4-button` Generated Button component (2026-12-07, claude-code)
 - [x] `m4-rtl` Logical properties for right-to-left layouts (2026-12-07, claude-code)
 - [x] `m4-container` Container queries for component-level responsiveness (2026-12-11, claude-code)
-- [ ] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles
+- [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [ ] `m4-review` Owner review of milestone 4 (assigned to Ben Averill)
 
 ### M5 Quality (to do, 0 of 7)
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M4
+
+Generated the Storybook stories, the last build task of milestone 4. ADR 021 (Proposed) records it. ds generate now writes stories/ beside packages/react/: per component, a Default story, a Combinations table with a row per variant and size and a column per state, and a Containers story for a fill component. Disabled and loading come from their props; hover, pressed, and focus-visible are forced by keeping React Aria's data attribute on the element, from the same map the CSS uses, so no addon is needed. Storybook cannot read props under TypeScript 7, so the generator writes argTypes from the spec (descriptions, radios, glyph pickers, defaults), which keeps the spec the source. Specs gain an optional example on string and icon props (Button label Save) for stories and later docs. The toolbar lists brand, theme, and density from the token build and adds direction (dir with React Aria's locale) and a pseudo-locale that accents text and grows it by IBM's expansion rates. Checked in the browser: each state resolves differently, and brand b, dark, compact, rtl, and pseudo-locale all apply. npm run typecheck now covers the Storybook workspace. 194 tests and every check pass. Next is the owner's milestone 4 review; this branch stacks on PR 39.
+
+- Tasks: `m4-stories`
+- Files: `docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md`, `docs/product-brief.md`, `AGENTS.md`, `specs/AGENTS.md`, `schema/spec.schema.json`, `specs/button/button.spec.yaml`, `specs/icon/icon.spec.yaml`, `cli/src/lib/specs.ts`, `cli/src/lib/glyphs.ts`, `cli/src/stages/generate-stories.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/generate.ts`, `generators/stories/index.ts`, `stories/`, `storybook/blocks/stories.tsx`, `storybook/blocks/stories.css`, `storybook/blocks/pseudo.ts`, `storybook/.storybook/preview.ts`, `storybook/.storybook/main.ts`, `storybook/package.json`, `storybook/tsconfig.json`, `package.json`, `package-lock.json`, `pipeline.yaml`, `cli/test/stories.test.ts`, `cli/test/validate.test.ts`, `cli/test/fixtures/specs/card/card.spec.yaml`, `progress.yaml`
 
 ### 2026-12-11, claude-code, M4
 
