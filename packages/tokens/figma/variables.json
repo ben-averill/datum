@@ -1472,7 +1472,7 @@
           "type": "FLOAT",
           "valuesByMode": {
             "a": {
-              "alias": "dimension/radius/sm"
+              "alias": "dimension/radius/md"
             },
             "b": {
               "alias": "dimension/radius/full"

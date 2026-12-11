@@ -3322,27 +3322,27 @@
       ],
       "values": [
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
@@ -7397,31 +7397,31 @@
       ],
       "values": [
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
@@ -7718,31 +7718,31 @@
       ],
       "values": [
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
@@ -7995,31 +7995,31 @@
       ],
       "values": [
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
-          "value": "4px",
+          "value": "6px",
           "chain": [
             "brand.radius.control",
-            "dimension.radius.sm"
+            "dimension.radius.md"
           ]
         },
         {
