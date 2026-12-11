@@ -1,0 +1,55 @@
+/* The frame around generated stories, styled with Datum tokens so it follows the toolbar's brand, theme, and density. */
+
+.ds-story {
+  padding: var(--space-lg);
+  background-color: var(--color-surface-default);
+  color: var(--color-text-default);
+  font: var(--typography-body-md);
+}
+
+.ds-story[data-width='hug'] {
+  display: inline-block;
+}
+
+.ds-story-cell {
+  display: contents;
+}
+
+.ds-story-grid {
+  border-collapse: collapse;
+}
+
+.ds-story-grid th {
+  padding: var(--space-xs) var(--space-md);
+  color: var(--color-text-muted);
+  font: var(--typography-label-sm);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.ds-story-grid td {
+  padding: var(--space-sm) var(--space-md);
+  vertical-align: middle;
+}
+
+.ds-story-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.ds-story-step {
+  margin: 0;
+}
+
+.ds-story-step figcaption {
+  margin-block-end: var(--space-xs);
+  color: var(--color-text-muted);
+  font: var(--typography-label-sm);
+}
+
+.ds-story-frame {
+  max-inline-size: 100%;
+  outline: 1px dashed var(--color-border-default);
+  outline-offset: var(--space-xs);
+}

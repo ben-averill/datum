@@ -196,6 +196,7 @@
           "description": "The allowed values of an enum prop."
         },
         "default": { "description": "The value when the prop is not set. null means unset, for an optional enum, string, number, or icon prop. Required unless the prop is required." },
+        "example": { "type": "string", "minLength": 1, "description": "For a string or icon prop: a sample value that reads like real use (Save, or a glyph name), for generated stories and docs. The component never sees it." },
         "required": { "type": "boolean", "description": "True when every use must set this prop (and it then has no default)." },
         "state": { "$ref": "#/$defs/state", "description": "For a boolean prop: the state it turns on, such as disabled." }
       },
@@ -220,7 +221,11 @@
         },
         {
           "if": { "properties": { "type": { "const": "icon" } } },
-          "then": { "properties": { "default": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "a glyph name, or null" } } }
+          "then": { "properties": { "default": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "a glyph name, or null" }, "example": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "a glyph name" } } }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["string", "icon"] } } },
+          "else": { "description": "no example, since only a string or icon prop needs a sample value (stories show an enum, boolean, or number prop by its values or default)", "not": { "required": ["example"] } }
         },
         {
           "if": { "properties": { "required": { "const": true } }, "required": ["required"] },

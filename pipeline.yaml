@@ -123,8 +123,9 @@ stages:
   - id: generate-stories
     kind: generator
     title: Generate Storybook stories
+    description: Writes stories/ from each spec that has a React component (ADR 021). Default (the spec's defaults and examples), Combinations (every combination the token layers depend on, at rest and in each state, with hover, pressed, and focus-visible forced by React Aria's data attributes), and Containers for a fill component. Controls and the Docs props table come from the spec. The Storybook toolbar sets brand, theme, density, direction, and a pseudo-locale on every story. ds generate --check fails on drift.
     milestone: m4
-    status: planned
+    status: implemented
     command: ds generate
   - id: figma-sync
     kind: generator
@@ -195,8 +196,9 @@ stages:
   - id: out-stories
     kind: output
     title: Generated stories
+    description: Committed, with GENERATED.md. One <component>.stories.tsx per component, rendered with the helpers in storybook/blocks/stories.tsx.
     milestone: m4
-    status: planned
+    status: implemented
     paths: [stories/]
   - id: out-figma
     kind: output
@@ -245,6 +247,7 @@ edges:
   - { from: out-tokens, to: generate-react }
   - { from: generate-react, to: out-react }
   - { from: validate-specs, to: generate-stories }
+  - { from: validate-tokens, to: generate-stories }
   - { from: generate-stories, to: out-stories }
   - { from: out-react, to: build-storybook }
   - { from: out-stories, to: build-storybook }

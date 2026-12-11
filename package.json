@@ -19,7 +19,7 @@
     "build": "ds build",
     "generate": "ds generate",
     "progress": "ds progress",
-    "typecheck": "tsc -p tsconfig.json && tsc -p packages/react",
+    "typecheck": "tsc -p tsconfig.json && tsc -p packages/react && tsc -p storybook",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"cli/test/**/*.test.ts\"",
     "storybook": "npm run storybook -w storybook -- --open",
     "build-storybook": "npm run build-storybook -w storybook"

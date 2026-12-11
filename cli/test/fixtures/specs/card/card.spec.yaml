@@ -18,6 +18,7 @@ props:
     type: string
     description: The card's heading.
     required: true
+    example: Account
 tokens:
   base:
     container:

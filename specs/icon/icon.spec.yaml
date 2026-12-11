@@ -16,6 +16,7 @@ props:
     type: icon
     description: Which glyph to draw, by its name in icons/icons.yaml.
     required: true
+    example: settings
   label:
     type: string
     description: What the icon means, for an icon that stands alone. Without it the icon is decorative and hidden from assistive technology.
