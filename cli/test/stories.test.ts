@@ -73,3 +73,20 @@ test('an example is only for a string or icon prop, and an icon example must be 
   assert.ok(errors.some((e) => /icon\.spec\.yaml props\.name\.example: a glyph in icons\/icons\.yaml, but gear is not one/.test(e)), errors.join('\n'));
   assert.ok(errors.some((e) => /button\.spec\.yaml props\.size/.test(e) && /no example/.test(e)), errors.join('\n'));
 });
+
+test('each spec\'s accessibility contract is written as data for its Accessibility story', () => {
+  const icon = spec('specs/icon/icon.spec.yaml');
+  const files = generateStories([button(), icon], { titles: new Map([...TITLES, ['icon', 'Components/Media/Icon']]), containers: STEPS });
+  const out = files.get('stories/button.stories.tsx')!;
+  assert.match(out, /role: 'button',\n  name: 'label',/);
+  assert.match(out, /namedIn: \{ loading: 'loadingLabel' \}/, 'the spinner shown while loading is named by loading-label, so it names the button then');
+  assert.match(out, /cases: \[\{ name: 'rest' \}, \{ name: 'loading', props: \{ loading: true \} \}, \{ name: 'disabled', props: \{ disabled: true \} \}\]/);
+  assert.match(out, /keyboard: \[\{ keys: \['Enter', 'Space'\], handler: 'onPress' \}\]/);
+  assert.match(out, /blocked: \[\{ handler: 'onPress', keys: \['Enter', 'Space'\], by: \['disabled', 'loading'\] \}\]/);
+  assert.match(out, /focus: \{ tabStop: true, disabled: 'skipped' \}/);
+  assert.match(out, /announced: \{ 'disabled': 'aria-disabled', 'loading': 'aria-disabled' \}/);
+  assert.match(out, /export const Accessibility: Story = \{\n  tags: \['!autodocs'\],\n  render: \(args\) => <ContractCases cases=\{contract\.cases\}[^\n]*\n  play: \(context\) => checkContract\(context, contract\),/);
+
+  const iconOut = files.get('stories/icon.stories.tsx')!;
+  assert.match(iconOut, /role: 'img',\n  name: 'label',\n  nameOptional: true,\n  cases: \[\{ name: 'rest' \}, \{ name: 'unnamed', props: \{ label: undefined \} \}\],\n\}/, 'a decorative icon has no keys, focus, or states to check');
+});

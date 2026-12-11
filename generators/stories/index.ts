@@ -1,8 +1,9 @@
 // Stories generator. Pure function: the specs that have a React component, their Storybook titles, and the
 // container steps' widths in, the files of stories/ out (ADR 021). The ds CLI owns reading and writing.
-// Each story file shows its component three ways, all from the spec: Default (the spec's defaults and
-// examples, with a control per prop), Combinations (every combination of the props its token layers depend
-// on, at rest and in each state), and, for a component that responds to its container, Containers (one frame
+// Each story file shows its component in up to four stories, all from the spec: Default (the spec's defaults
+// and examples, with a control per prop), Combinations (every combination of the props its token layers
+// depend on, at rest and in each state), Accessibility (the spec's accessibility contract, checked on the
+// rendered component; ADR 022), and, for a component that responds to its container, Containers (one frame
 // per container step). The toolbar in storybook/.storybook/preview.ts applies brand, theme, density, direction,
 // and the pseudo-locale to every story.
 
@@ -70,7 +71,46 @@ function statesOf(spec: Spec): string[] {
   ];
 }
 
-function storyFile(spec: Spec, inputs: StoryInputs): string {
+/**
+ * The spec's accessibility contract as data for storybook/blocks/contract.tsx (ADR 022): the role and naming
+ * prop, a case per state a prop turns on (and unnamed when the name is optional), the keys that fire each event,
+ * the events each state blocks, focus, and the attribute that announces each state. A part shown in a state and
+ * named by one of this component's props (Button's spinner, named by loading-label) names the component then.
+ */
+function contractOf(spec: Spec, specs: Map<string, Spec>): string {
+  const a = spec.accessibility;
+  const props = Object.entries(spec.props ?? {});
+  const stateProp = (state: string) => props.find(([, p]) => p.state === state)?.[0];
+  const nameOptional = a.name !== undefined && !spec.props?.[a.name]?.required;
+  const cases = [
+    `{ name: 'rest' }`,
+    ...STATES.filter((s) => stateProp(s)).map((s) => `{ name: '${s}', props: { ${camel(stateProp(s)!)}: true } }`),
+    ...(nameOptional ? [`{ name: 'unnamed', props: { ${camel(a.name!)}: undefined } }`] : []),
+  ];
+  const namedIn: Array<[string, string]> = [];
+  for (const part of Object.values(spec.anatomy)) {
+    const state = props.find(([n, p]) => n === part.when && p.state)?.[1].state;
+    const childName = part.component ? specs.get(part.component)?.accessibility.name : undefined;
+    const value = childName ? part.props?.[childName] : undefined;
+    const prop = typeof value === 'string' ? /^\{([a-z0-9-]+)\}$/.exec(value)?.[1] : undefined;
+    if (state && prop) namedIn.push([state, literal(camel(prop))]);
+  }
+  const events = spec.behavior.events ?? {};
+  const keysFor = (event: string) => (a.keyboard ?? []).filter((k) => k.fires === event).flatMap((k) => k.keys);
+  const fields: Array<[string, string]> = [['role', literal(a.role)]];
+  if (a.name) fields.push(['name', literal(camel(a.name))]);
+  if (nameOptional) fields.push(['nameOptional', 'true']);
+  if (namedIn.length) fields.push(['namedIn', object(namedIn)]);
+  fields.push(['cases', `[${cases.join(', ')}]`]);
+  if (a.keyboard?.length) fields.push(['keyboard', `[${a.keyboard.map((k) => object([['keys', `[${k.keys.map((x) => literal(x)).join(', ')}]`], ['handler', literal(`on${pascal(k.fires)}`)]])).join(', ')}]`]);
+  const blocked = Object.entries(events).filter(([, e]) => e['blocked-by']?.length);
+  if (blocked.length) fields.push(['blocked', `[${blocked.map(([event, e]) => object([['handler', literal(`on${pascal(event)}`)], ['keys', `[${keysFor(event).map((x) => literal(x)).join(', ')}]`], ['by', `[${e['blocked-by']!.map((x) => literal(x)).join(', ')}]`]])).join(', ')}]`]);
+  if (a.focus) fields.push(['focus', object([['tabStop', String(a.focus['tab-stop'])], ...(a.focus.disabled ? [['disabled', literal(a.focus.disabled)] as [string, string]] : [])])]);
+  if (a.states && Object.keys(a.states).length) fields.push(['announced', object(Object.entries(a.states).map(([state, attr]) => [literal(state), literal(attr!)]))]);
+  return `{\n${fields.map(([k, v]) => `  ${k}: ${v},`).join('\n')}\n}`;
+}
+
+function storyFile(spec: Spec, inputs: StoryInputs, specs: Map<string, Spec>): string {
   const component = pascal(spec.name);
   const title = inputs.titles.get(spec.name);
   if (!title) throw new Error(`stories: no Storybook title for ${spec.name}; ds progress builds them from its category`);
@@ -97,6 +137,8 @@ function storyFile(spec: Spec, inputs: StoryInputs): string {
 import type { Meta, StoryObj } from '@storybook/react-vite';
 ${spec.behavior.events && Object.keys(spec.behavior.events).length ? "import { fn } from 'storybook/test';\n" : ''}import { ${imports.join(', ')} } from '../packages/react/src/index.ts';
 import { ${blocks.join(', ')} } from '../storybook/blocks/stories.tsx';
+import { ContractCases, checkContract } from '../storybook/blocks/contract.tsx';
+import type { Contract } from '../storybook/blocks/contract.tsx';
 
 const meta = {
   title: '${title}',
@@ -115,6 +157,9 @@ ${argTypes.map(([k, v]) => `    ${k}: ${v},`).join('\n')}
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** The accessibility rules in specs/${spec.name}/${spec.name}.spec.yaml, checked by the Accessibility story. */
+const contract: Contract = ${contractOf(spec, specs)};
+
 /** The spec's defaults and examples. Change any prop in Controls. */
 export const Default: Story = {};
 
@@ -127,6 +172,13 @@ export const Combinations: Story = {
       render={(props) => <${component} {...args} {...props} />}
     />
   ),
+};
+
+/** The spec's accessibility contract, checked on the rendered component: each step shows in the Interactions panel. */
+export const Accessibility: Story = {
+  tags: ['!autodocs'],
+  render: (args) => <ContractCases cases={contract.cases} render={(props) => <${component} {...args} {...props} />} />,
+  play: (context) => checkContract(context, contract),
 };
 ${steps.length ? `
 /** At each container step's width, from the narrowest up, and just below the first. */
@@ -144,8 +196,10 @@ Everything in \`stories/\` is generated by \`ds generate\` from the specs in \`s
 match its sources.
 
 Each file shows one component from \`packages/react/\`: Default (the spec's defaults and examples, with
-controls), Combinations (every combination at rest and in each state), and Containers for a component that responds
-to its container. The Storybook toolbar sets brand, theme, density, direction, and the pseudo-locale for every
+controls), Combinations (every combination at rest and in each state), Accessibility (the spec's accessibility
+contract, checked on the rendered component by \`storybook/blocks/contract.tsx\`), and Containers for a component
+that responds to its container. \`npm run test-storybook\` runs every story as a test, with axe-core on each
+(ADR 022). The Storybook toolbar sets brand, theme, density, direction, and the pseudo-locale for every
 story; the helpers the stories render with live in \`storybook/blocks/stories.tsx\`.
 
 | Component | Story |
@@ -157,7 +211,8 @@ ${specs.map((s) => `| ${s.title} (\`specs/${s.name}/${s.name}.spec.yaml\`) | \`$
 export function generateStories(specs: Spec[], inputs: StoryInputs): Map<string, string> {
   const sorted = [...specs].sort((a, b) => a.name.localeCompare(b.name));
   const files = new Map<string, string>();
-  for (const spec of sorted) files.set(`${STORIES_DIR}/${spec.name}.stories.tsx`, storyFile(spec, inputs));
+  const byName = new Map(sorted.map((s) => [s.name, s]));
+  for (const spec of sorted) files.set(`${STORIES_DIR}/${spec.name}.stories.tsx`, storyFile(spec, inputs, byName));
   files.set(`${STORIES_DIR}/GENERATED.md`, GENERATED_MD(sorted));
   return files;
 }

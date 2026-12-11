@@ -7,7 +7,8 @@ const config: StorybookConfig = {
   // Listed in sidebar order. storySort does not order MDX-only pages, so the order lives here.
   // Generated stories (stories/, from the specs by ds generate) sort into Components by their titles.
   stories: ['../pages/StartHere.mdx', '../pages/ProjectStatus.mdx', '../pages/**/*.mdx', '../../stories/*.stories.tsx'],
-  addons: ['@storybook/addon-docs'],
+  // a11y runs axe-core on every story; vitest turns every story into a test in Chromium (ADR 022).
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
 };
 

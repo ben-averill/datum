@@ -20,8 +20,18 @@ const axisGlobals = Object.fromEntries(
   axes.map((a) => [a.name, { description: title(a.name), toolbar: { title: title(a.name), icon: a.name === 'theme' ? 'contrast' : a.name === 'density' ? 'grow' : 'paintbrush', items: a.contexts.map((c) => ({ value: c, title: c })), dynamicTitle: true } }]),
 );
 
+// The mode a test run renders in: npm run test-storybook runs every story once per mode (vitest.config.ts sets
+// DATUM_MODE). In Storybook itself it is unset, and the toolbar starts at the defaults.
+const mode = JSON.parse(import.meta.env.DATUM_MODE ?? '{}') as Record<string, string>;
+
 const preview: Preview = {
   parameters: {
+    // axe-core on every story, failing the test on any violation (ADR 022). Only WCAG 2.0 to 2.2 A and AA rules:
+    // page-level best practices (landmarks, a main region, a page heading) do not apply to one component.
+    a11y: {
+      test: 'error',
+      options: { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } },
+    },
     // The docs page around the blocks (MDX headings and text) uses the same token theme as the sidebar.
     docs: { theme: datumTheme },
     options: {
@@ -35,7 +45,7 @@ const preview: Preview = {
     direction: { description: 'Reading direction', toolbar: { title: 'Direction', icon: 'transfer', items: [{ value: 'ltr', title: 'Left to right' }, { value: 'rtl', title: 'Right to left' }], dynamicTitle: true } },
     pseudo: { description: 'Pseudo-locale: accented, expanded text', toolbar: { title: 'Pseudo-locale', icon: 'globe', items: [{ value: 'off', title: 'Pseudo-locale off' }, { value: 'on', title: 'Pseudo-locale on' }], dynamicTitle: true } },
   },
-  initialGlobals: { ...Object.fromEntries(axes.map((a) => [a.name, a.default])), direction: 'ltr', pseudo: 'off' },
+  initialGlobals: { ...Object.fromEntries(axes.map((a) => [a.name, a.default])), direction: 'ltr', pseudo: 'off', ...mode },
   decorators: [withDatum],
 };
 

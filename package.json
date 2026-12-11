@@ -22,7 +22,8 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p packages/react && npm run typecheck -w storybook",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"cli/test/**/*.test.ts\"",
     "storybook": "npm run storybook -w storybook -- --open",
-    "build-storybook": "npm run build-storybook -w storybook"
+    "build-storybook": "npm run build-storybook -w storybook",
+    "test-storybook": "npm run test -w storybook"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

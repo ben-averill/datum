@@ -53,3 +53,10 @@
   outline: 1px dashed var(--color-border-default);
   outline-offset: var(--space-xs);
 }
+
+.ds-story-cases {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
