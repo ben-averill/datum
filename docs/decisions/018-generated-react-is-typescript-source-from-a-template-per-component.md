@@ -45,6 +45,15 @@ Some facts were already fixed:
   - m4-stories generates stories from the same specs.
   - M7 compiles the package for publishing.
 
+## Industry practice
+
+Checked for the milestone 4 review (2026-12-11).
+
+- **Generating components from a spec into a hand-written template is unusual.** Generating tokens is standard (Style Dictionary), and Mitosis compiles one component source to several frameworks, but no well-known system generates props, defaults, and styles from a spec into a template. This is Datum's premise (ADR 002), so it stands, and the portfolio case study should say it is a departure.
+- **Committing generated output has precedent.** Material Web commits its generated token Sass, each file headed as generated and not to be edited.
+- **`:where()` and cascade layers are common and growing.** React Spectrum 2 uses cascade layers so the last matching condition wins without specificity fights, and warns that unlayered global CSS beats it (as Storybook's docs pages did, ADR 020). Tailwind 4 declares its layers up front; Pico and Open Props use `:where()` for flat specificity. Spectrum CSS uses neither.
+- **TypeScript source inside a monorepo** is what Turborepo calls a just-in-time package. Its listed costs (consumers transpile, no build cache) are why compiling waits for publishing in M7, which fits its advice.
+
 ## Links
 
 - [ADR 017: React Aria Components](017-generated-react-builds-on-react-aria-components.md), [ADR 012: layered bindings](012-layered-bindings-in-a-fixed-order.md), [ADR 013: the resolved table](013-specs-expand-into-a-resolved-table.md), [ADR 008: token outputs](008-token-outputs.md)

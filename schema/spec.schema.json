@@ -149,7 +149,7 @@
           "items": {
             "enum": ["Enter", "Space", "Escape", "Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"]
           },
-          "description": "The keys, named as in a left-to-right layout. In a right-to-left layout ArrowLeft and ArrowRight swap, as the WAI-ARIA Authoring Practices describe; React Aria swaps them from its locale (ADR 019)."
+          "description": "The keys, named as in a left-to-right layout. In a right-to-left layout ArrowLeft and ArrowRight swap, as React Aria does from its locale; the WAI-ARIA Authoring Practices name keys this way but do not yet cover right-to-left (ADR 019)."
         },
         "fires": { "$ref": "#/$defs/name", "description": "The event the keys fire, declared in behavior.events." }
       }

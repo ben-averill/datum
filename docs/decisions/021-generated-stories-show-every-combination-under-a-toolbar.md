@@ -50,6 +50,17 @@ Facts found while building:
 - Storybook shows the brand, theme, and density toolbar on every page, including the token explorer, which keeps its own axis switcher.
 - Follow-up: m5 adds accessibility checks and visual regression on each Combinations table; the first `fill` component with a template gets a Containers story (the generator is tested with the sample Card); m6 can show a prop's `example` in Figma.
 
+## Industry practice
+
+Checked for the milestone 4 review (2026-12-11).
+
+- **One table of every combination** is how React Spectrum 2 builds its visual-test stories (a generated power set of props), and Netlify uses one snapshot story per component because Chromatic bills per snapshot. Polaris and Primer mix an all-variants story with one story per variant. The cost: a change in any cell flags the whole table in visual regression.
+- **Forcing states is a known choice with three common routes** (Chromatic: the pseudo-states addon, play functions, or a class or arg). The addon only rewrites pseudo-class selectors, so it cannot reach React Aria's `[data-hovered]`; keeping the attribute is the class route applied to React Aria.
+- **Hand-written argTypes are common**: Storybook lets them override inference, and Primer's and Carbon's Button stories write their own. Datum writes them from the spec instead of by hand.
+- **A toolbar of globals with a decorator** is Storybook's documented pattern (its examples are theme and locale). Chromatic's modes can snapshot each story per set of globals, which m5 can use for brand, theme, and direction.
+- **Pseudo-localization with accents, padding, and brackets** is standard (Android `en-XA`, Microsoft `qps-ploc`, Shopify). Datum's expansion is more aggressive than their usual 30 to 40%, on purpose: Microsoft notes short strings grow proportionally more, and a design system's strings are mostly short labels. Peers pair it with a mirrored pseudo-locale (Android `ar-XB`, Microsoft `qps-plocm`); here the direction toggle with the pseudo-locale on covers that.
+- **A sample value beside the default** is JSON Schema's `examples` keyword under another name, and plays the part Storybook's component-level `args` play.
+
 ## Links
 
 - Brief: Code generation, Storybook as Home Base, Internationalization, milestone 4.

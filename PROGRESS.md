@@ -91,6 +91,8 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 
 ### M4 Code generation (in progress, 6 of 7)
 
+ds generate writes two committed, drift-checked outputs from the specs. packages/react/ is TypeScript source: Icon and Button on React Aria Components, with props, defaults, and descriptions from each spec and every styled value a token, in a datum.components cascade layer where each condition sits in :where() so later layers win by order. A template per component holds only markup and behavior. Components follow the reading direction: generation fails on any left or right side, and keyboard direction follows React Aria's locale. A fill component can respond to its container through a containers layer keyed by container.{sm,md,lg} tokens. stories/ gives each component a Default story, a table of every variant and size in every state, and controls written from the spec, under a toolbar for brand, theme, density, direction, and an IBM-rate pseudo-locale. Specs gain width and an optional example. ADRs 017 and 020 are Accepted; 018, 019, and 021 await the owner's review.
+
 - [x] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (2026-12-07, claude-code)
 - [x] `m4-icon` Generated Icon component from an open-source icon set (2026-12-07, claude-code)
 - [x] `m4-button` Generated Button component (2026-12-07, claude-code)
@@ -133,6 +135,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M4
+
+Prepared the milestone 4 review. Wrote the milestone summary. As the owner asked in the milestone 3 review, checked the three Proposed ADRs against industry practice and added an Industry practice section to each. ADR 018: generating components from a spec into a template is unusual (it is Datum's premise), while committing generated output (Material Web), cascade layers and :where() (React Spectrum 2, Tailwind 4, Pico), and TypeScript source in a monorepo (Turborepo) have precedent. ADR 019: enforced logical properties are common (Carbon, Spectrum CSS, Android lint), and keyboard direction from the locale is React Aria's own model; the claim that the APG describes the right-to-left key swap was wrong, so ADR 019 and the schema's keys description now credit React Aria. ADR 021: the combinations table, forced states, written argTypes, and the toolbar each have precedent; the pseudo-locale expands more than peers' 30 to 40%, on purpose for short labels. Next: the owner reviews milestone 4 and decides on ADRs 018, 019, and 021.
+
+- Tasks: `m4-review`
+- Files: `progress.yaml`, `docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md`, `docs/decisions/019-components-follow-the-reading-direction.md`, `docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md`, `schema/spec.schema.json`
 
 ### 2026-12-11, claude-code, M4
 
