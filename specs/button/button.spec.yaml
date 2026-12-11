@@ -52,6 +52,7 @@ props:
     type: string
     description: The text naming the action, a verb such as Save. It is also the accessible name.
     required: true
+    example: Save
   icon-leading:
     type: icon
     description: A glyph to show before the label, reinforcing what the action does.
@@ -74,6 +75,7 @@ props:
     type: string
     description: What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends.
     default: null
+    example: Saving
 
 states: [hover, pressed, focus-visible, loading, disabled]
 

@@ -9,7 +9,9 @@
     "prestorybook": "ds progress",
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "ds progress",
-    "build-storybook": "storybook build -o ../storybook-static --quiet"
+    "build-storybook": "storybook build -o ../storybook-static --quiet",
+    "pretypecheck": "ds progress",
+    "typecheck": "tsc -p ."
   },
   "devDependencies": {
     "@storybook/addon-docs": "11.0.2",
@@ -21,6 +23,7 @@
   },
   "dependencies": {
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-aria-components": "1.23.0"
   }
 }

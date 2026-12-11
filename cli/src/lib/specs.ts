@@ -74,6 +74,8 @@ export interface Prop {
   values?: string[];
   /** null means unset: an optional prop with no value. */
   default?: string | boolean | number | null;
+  /** For a string or icon prop: a sample value for generated stories and docs, never seen by the component. */
+  example?: string;
   required?: boolean;
   state?: State;
 }

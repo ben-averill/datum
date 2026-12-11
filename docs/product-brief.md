@@ -99,7 +99,7 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 
 ### Layer 3: Generators
 
-- Code generator: reads spec plus tokens, outputs a typed React component (TypeScript), and a Storybook story covering every variant, size, and state.
+- Code generator: reads spec plus tokens, outputs a typed React component (TypeScript), and a Storybook story covering every variant, size, and state: a Default story with controls written from the spec, a Combinations table of every variant and size at rest and in each state, and a Containers story for a component that responds to its container. A string or icon prop may give an `example` value for stories and docs (ADR 021).
 - Figma generator: reads spec plus tokens, builds or updates the Figma component set with variants and variable bindings. Note: the Figma REST API cannot create components, so this runs through the Figma Console MCP. Decided.
 - Docs generator: produces a documentation page per component from the spec (props table, states, accessibility notes, usage).
 
@@ -383,7 +383,7 @@ These are part of v1.
 
 - Components use CSS logical properties (inline-start and inline-end instead of left and right), so right-to-left layouts work without extra code. ds generate fails on a component stylesheet that names a left or right side, and a test holds Storybook's own stylesheets to the same rule (ADR 019).
 - Layout follows the page's dir attribute; keyboard direction (which arrow key moves forward) follows React Aria's locale. Apps set dir and lang on the page and the same locale in React Aria's I18nProvider (ADR 019). Specs name arrow keys as in a left-to-right layout, and they swap in a right-to-left one.
-- Storybook includes a direction toggle (LTR and RTL) and a pseudo-locale toggle with expanded text to test truncation and wrapping.
+- Storybook includes a direction toggle (LTR and RTL, setting `dir` and React Aria's locale together) and a pseudo-locale toggle with accented text, expanded by IBM's rates for its length, to test truncation and wrapping (ADR 021).
 - Icons that imply direction (arrows, chevrons) declare whether they mirror in RTL in the icon set (icons/icons.yaml), one flag per glyph. The Icon component reads the flag; no prop sets it.
 
 ### Icon and Typography Tokens
