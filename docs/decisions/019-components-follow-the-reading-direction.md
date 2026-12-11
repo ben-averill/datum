@@ -15,7 +15,7 @@ What was already true when the task started:
 - **Template structure is hand-written CSS** inside each template in `generators/react/`, and nothing stopped a template from writing `margin-left`.
 - **The Storybook docs blocks** (`storybook/blocks/*.css`) used `margin-left`, `text-align: left`, and corner radii set by physical corner, so the token explorer's segmented control drew its rounded ends on the wrong sides in a right-to-left page.
 - **React Aria takes direction from its locale, not from the page.** Its `useLocale` reads the `I18nProvider` locale, or the browser's language when there is none, and derives `rtl` or `ltr` from it. It never reads the `dir` attribute. Keyboard behavior that depends on direction (which arrow key moves forward in tabs, a slider, or a radio group) follows that locale.
-- **The spec schema names keys physically** (`ArrowLeft`, `ArrowRight`), as the WAI-ARIA Authoring Practices do; the APG says horizontal arrow keys swap in right-to-left layouts.
+- **The spec schema names keys physically** (`ArrowLeft`, `ArrowRight`), as the WAI-ARIA Authoring Practices do. The APG says nothing about right-to-left layouts (its issues 1437 and 3464 ask for that guidance and are open); React Aria swaps horizontal arrow keys when its locale is right-to-left.
 
 ## Decision
 
@@ -23,7 +23,7 @@ What was already true when the task started:
 2. **The generator enforces it.** `componentCss` fails `ds generate` when a component's stylesheet names a left or right side, naming the line, the declaration, and its logical replacement (`cli/src/lib/direction.ts`). The check covers properties with left or right in the name (`margin-left`, `border-top-right-radius`, `left`), the keywords `left` and `right` in `text-align`, `float`, and `clear`, and shorthands whose right and left values differ (`padding: 0 8px 0 4px`, `border-radius: 4px 0`). Transforms and background positions are not checked; the Icon's mirror is a transform on purpose.
 3. **The same check runs over Storybook's own stylesheets** in a test, and those stylesheets now use logical properties.
 4. **Layout direction comes from the page; keyboard direction comes from React Aria's locale.** The package documents (in `packages/react/GENERATED.md`) that an app sets `dir` and `lang` on `<html>` and wraps itself in React Aria's `I18nProvider` with the same locale, so the two agree. Datum adds no provider of its own.
-5. **Specs keep the physical key names.** The schema's `keys` description says they are named as in a left-to-right layout and swap in a right-to-left one, as the APG describes and React Aria does.
+5. **Specs keep the physical key names.** The schema's `keys` description says they are named as in a left-to-right layout and swap in a right-to-left one, as React Aria does (the APG names them physically and leaves right-to-left open).
 
 ## Alternatives considered
 
@@ -43,6 +43,14 @@ What was already true when the task started:
 - **Follow-up:**
   - m4-stories adds the Storybook direction toggle; it should set `dir` on the story root and React Aria's locale together.
   - The first component with direction-dependent keys (tabs, radio group, slider) gets a generated test that its arrow keys swap in a right-to-left locale.
+
+## Industry practice
+
+Checked for the milestone 4 review (2026-12-11).
+
+- **Logical properties, enforced by a check, are common practice.** Carbon turns on `csstools/use-logical` in its Stylelint config and recommends logical properties in its style guide; Spectrum CSS uses them throughout; Android lint warns on hard-coded left and right (`RtlHardcoded`). Stylelint now has a built-in rule for this as well, which matters if Datum ever adopts Stylelint.
+- **Keyboard direction from React Aria's locale matches React Aria's own model**: its `I18nProvider` derives direction from the locale, and its docs ask the app to set `lang` and `dir` on the root from the same locale, as `packages/react/GENERATED.md` says. Other libraries need the same pairing by other means: Radix asks for a `DirectionProvider` (it stopped reading the DOM's `dir`), and MUI needs `dir`, a theme direction, and a style plugin.
+- **Physical key names are what the APG uses,** but the APG has no right-to-left guidance yet; the swap Datum describes is React Aria's (corrected above in Context and Decision 5).
 
 ## Links
 
