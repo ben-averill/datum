@@ -461,7 +461,7 @@ milestones:
         by: claude-code
       - id: m5-visual
         title: Visual regression tests
-        status: todo
+        status: in_progress
       - id: m5-snapshots
         title: Generator snapshot tests
         status: todo
@@ -1387,3 +1387,19 @@ sessions:
       and AGENTS.md cite ADR 022. Next: m5-visual, whose screenshot baselines (Linux in CI, Windows
       locally) need a decision first.
     files: [progress.yaml, docs/decisions/022-every-story-is-an-accessibility-test-checked-against-its-spec.md, docs/proposals/m5-a11y-tests.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, package.json, package-lock.json, storybook/package.json, storybook/tsconfig.json, storybook/vitest.config.ts, storybook/.storybook/main.ts, storybook/.storybook/preview.ts, storybook/blocks/contract.tsx, storybook/blocks/stories.css, storybook/blocks/env.d.ts, generators/stories/index.ts, cli/test/stories.test.ts, specs/icon/icon.spec.yaml, stories/]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-visual]
+    summary: >-
+      Started m5-visual with a proposal, docs/proposals/m5-visual.md, because where reference images come
+      from and how they are reviewed are the owner's call. Research found most large systems pay for a
+      hosted service (Chromatic, Percy, Argos), while Primer commits images made only in a pinned
+      Playwright container. A local prototype of Vitest's built-in toMatchScreenshot on every story in all
+      five modes was stable across runs and caught a 2px change to brand A's control radius in exactly the
+      brand A Button stories, once anti-aliased pixels were counted (the default ignores them). Storybook's
+      Vitest plugin disables file writes unless the config allows them. The proposal recommends Vitest
+      screenshots with no new dependency, Linux-only reference images made in the pinned Playwright
+      container in CI, an update workflow that commits images to the branch for review in GitHub's image
+      diff, a compact density mode, and no hosted service yet. Next: the owner decides, then build it.
+    files: [progress.yaml, docs/proposals/m5-visual.md]

@@ -104,7 +104,7 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ### M5 Quality (in progress, 1 of 7)
 
 - [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
-- [ ] `m5-visual` Visual regression tests
+- [ ] `m5-visual` Visual regression tests (in progress)
 - [ ] `m5-snapshots` Generator snapshot tests
 - [ ] `m5-lint` Lint rule blocking raw values in component code
 - [ ] `m5-ci` Full CI gating every pull request
@@ -135,6 +135,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M5
+
+Started m5-visual with a proposal, docs/proposals/m5-visual.md, because where reference images come from and how they are reviewed are the owner's call. Research found most large systems pay for a hosted service (Chromatic, Percy, Argos), while Primer commits images made only in a pinned Playwright container. A local prototype of Vitest's built-in toMatchScreenshot on every story in all five modes was stable across runs and caught a 2px change to brand A's control radius in exactly the brand A Button stories, once anti-aliased pixels were counted (the default ignores them). Storybook's Vitest plugin disables file writes unless the config allows them. The proposal recommends Vitest screenshots with no new dependency, Linux-only reference images made in the pinned Playwright container in CI, an update workflow that commits images to the branch for review in GitHub's image diff, a compact density mode, and no hosted service yet. Next: the owner decides, then build it.
+
+- Tasks: `m5-visual`
+- Files: `progress.yaml`, `docs/proposals/m5-visual.md`
 
 ### 2026-12-11, claude-code, M5
 
