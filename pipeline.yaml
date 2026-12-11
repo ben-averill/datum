@@ -148,7 +148,14 @@ stages:
   - id: test-a11y
     kind: validator
     title: Accessibility tests
-    description: Every story runs in Chromium through Storybook's Vitest addon, in each brand and theme and once right to left (ADR 022). axe-core checks each against WCAG 2.2 A and AA, and each generated Accessibility story checks its spec's contract on the rendered component (role, name, keys, blocked events, focus, announced states). Fails CI on any violation.
+    description: Every story runs in Chromium through Storybook's Vitest addon, in each brand and theme, once right to left, and once compact (ADR 022). axe-core checks each against WCAG 2.2 A and AA, and each generated Accessibility story checks its spec's contract on the rendered component (role, name, keys, blocked events, focus, announced states). Fails CI on any violation.
+    milestone: m5
+    status: implemented
+    command: npm run test-storybook
+  - id: test-visual
+    kind: validator
+    title: Visual regression tests
+    description: In the same run, each story's screenshot is compared with its reference image in storybook/__screenshots__/, made only in the pinned Playwright container (ADR 023). Anti-aliased pixels count and no pixel may differ. On failure CI uploads the actual and diff images; the Update screenshots workflow remakes the references and commits them for review in the pull request.
     milestone: m5
     status: implemented
     command: npm run test-storybook
@@ -261,6 +268,9 @@ edges:
   - { from: out-stories, to: test-a11y }
   - { from: out-react, to: test-a11y }
   - { from: out-tokens, to: test-a11y }
+  - { from: out-stories, to: test-visual }
+  - { from: out-react, to: test-visual }
+  - { from: out-tokens, to: test-visual }
   - { from: build-tokens, to: figma-sync }
   - { from: validate-specs, to: expand-specs }
   - { from: validate-tokens, to: expand-specs }

@@ -95,7 +95,7 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 - Props only across component boundaries: a parent passes props such as size or tone to a child and never overrides the child's tokens directly. Each component owns its own styling. The one value that carries into a child is foreground, which a part passes to the parts inside it unless they bind their own. Recorded in ADR 014.
 - Behavior contract: each spec names the WAI-ARIA Authoring Practices pattern it follows (for example button) and lists the specific keyboard, focus, and ARIA rules the tests verify. The spec never names a library: each platform's generator maps the pattern to its headless primitive (React Aria Components for React, ADR 017), so the spec stays platform neutral (ADR 015).
 - Generated React: ds generate writes packages/react/ as TypeScript source, from a template per component in generators/react/ that supplies markup and behavior, with props, defaults, and every styled value from the spec (ADR 018). Each spec state maps to a React Aria data attribute (data-hovered, data-pressed, data-focus-visible, data-pending, data-disabled) and press to onPress. Styles are generated CSS in a datum.components cascade layer, with part names as class names, variant props as data attributes, and every value a token. A component accepts its spec's props and events, a ref, and aria or data attributes, but no className or style (ADR 017).
-- Storybook tests read those rules from the spec, so accessibility requirements are checked automatically for every generated state: each story runs in Chromium through Storybook's Vitest addon with axe-core, in every brand and theme and once right to left, and a generated Accessibility story checks the spec's role, name, keys, blocked events, focus, and announced states on the rendered component (ADR 022).
+- Storybook tests read those rules from the spec, so accessibility requirements are checked automatically for every generated state: each story runs in Chromium through Storybook's Vitest addon with axe-core, in every brand and theme, once right to left, and once at compact density, and a generated Accessibility story checks the spec's role, name, keys, blocked events, focus, and announced states on the rendered component (ADR 022).
 
 ### Layer 3: Generators
 
@@ -409,7 +409,7 @@ These are part of v1, not future work. Each is assigned to a milestone above and
 - [ ] OKLCH color: author color primitives in OKLCH, generate tonal scales, and check contrast automatically during validation.
 - [ ] Modern CSS output: cascade layers for ordering, container queries for component-level responsiveness (ADR 020), and light-dark() for theme modes.
 - [ ] Headless accessibility primitives: build interactive components on React Aria Components, with the system's own styling layer on top (chosen in ADR 017).
-- [ ] Storybook testing: automated accessibility checks and visual regression on every generated variant and state.
+- [ ] Storybook testing: automated accessibility checks and visual regression on every generated variant and state: axe-core and each spec's accessibility contract on every story (ADR 022), and each story's screenshot compared with a reference image made only in a pinned Linux container, updated by a workflow and reviewed as image diffs in the pull request (ADR 023).
 - [ ] Figma Code Connect: link each generated Figma component to its generated React component.
 - [ ] Stable DTCG: build tokens against the stable DTCG specification (verify current version before starting).
 

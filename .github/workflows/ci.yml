@@ -99,7 +99,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: storybook-screenshots
-          path: |
-            storybook/.vitest/
-            storybook/__screenshots__/
+          path: storybook/.vitest/
+          include-hidden-files: true # .vitest is a hidden folder
           if-no-files-found: ignore

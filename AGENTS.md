@@ -32,6 +32,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `packages/specs/` | generated | From `specs/` by `ds build`: each spec's resolved table, every combination with each part property resolved to a token (committed; see its `GENERATED.md`) |
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
 | `stories/` | generated | From `specs/` and `generators/stories/` by `ds generate`: one `<component>.stories.tsx` per component, rendered with `storybook/blocks/stories.tsx` (committed; see its `GENERATED.md`) |
+| `storybook/__screenshots__/` | generated | Reference images, one per story and mode, made by the Update screenshots workflow in the pinned Playwright container (committed; ADR 023) |
 | `storybook/.generated/` | generated | From `progress.yaml`, `pipeline.yaml`, and `specs/` by `ds progress`: status data and the Components navigation (gitignored) |
 
 Later milestones add more of `packages/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
@@ -46,7 +47,8 @@ Run from the repo root. Each command is non-interactive, accepts `--json`, and e
 - `npm run generate`: validates, then writes `packages/react/` and `stories/` (`npm run ds -- generate <component>` writes one component's folder and story). A spec without a template in `generators/react/` is skipped and named. Commit the result; `npm run ds -- generate --check` (run in CI) fails when they differ. `npm run typecheck` also typechecks the package and the Storybook workspace, stories included.
 - `npm run ds -- icon add <name...>`: adds Lucide glyphs to `icons/icons.yaml` and rebuilds `packages/icons/`. It judges the right-to-left mirror flag from the name and prints why; pass `--mirror` or `--no-mirror` to override.
 - `npm run progress`: regenerates PROGRESS.md and the Storybook data (status and Components navigation). Run it after every edit to `progress.yaml` or a spec.
-- `npm run test-storybook`: every story as a test in Chromium, in each brand and theme and once right to left, with axe-core on each and each spec's accessibility contract on its Accessibility story (ADR 022). Run `npx playwright install chromium` once first.
+- `npm run test-storybook`: every story as a test in Chromium, in each brand and theme, once right to left, and once compact, with axe-core on each and each spec's accessibility contract on its Accessibility story (ADR 022). On Linux it also compares each story's screenshot with its reference image (ADR 023); on Windows that comparison is skipped, so CI is where visual changes show. Run `npx playwright install chromium` once first.
+- Reference images in `storybook/__screenshots__/` are made only in CI's pinned Playwright container: to accept a visual change, add the `update screenshots` label to the pull request (or run the Update screenshots workflow on the branch), review the image diffs it commits, then re-run the checks.
 - `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`. Each token output has a snapshot built from a small fixture token set; after an intended output change, run `UPDATE_SNAPSHOTS=1 npm test` and review the diff. CI also typechecks the Swift output with `swiftc`, which is not installed locally.
 
 A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `pipeline.yaml`; `ds validate` fails when they disagree.
