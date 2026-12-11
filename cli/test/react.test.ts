@@ -16,7 +16,7 @@ const icons = validateIcons(REPO);
 const specs = validateSpecs(REPO, tokensFor(REPO, await validateTokens(REPO)), glyphsOf(icons)).specs.map((s) => s.data);
 const iconFiles = buildIcons(icons.set!);
 const spec = (name: string) => structuredClone(specs.find((s) => s.name === name)!);
-const generate = (list: Spec[] = specs) => buildReact(list, iconFiles);
+const generate = (list: Spec[] = specs) => buildReact(list, iconFiles, new Map());
 const file = (path: string) => generate().files.get(`${REACT_PACKAGE}/${path}`)!;
 
 test('every spec with a template gets a component, and one without a template is reported, not generated', () => {

@@ -19,7 +19,7 @@ test('the sample specs, using every section, are valid', () => {
   const dir = withSample();
   const result = validateSpecs(dir);
   assert.deepEqual(result.issues, []);
-  assert.deepEqual(result.specs.map((s) => s.data.name), ['button', 'icon']);
+  assert.deepEqual(result.specs.map((s) => s.data.name), ['button', 'card', 'icon']);
 });
 
 test('a part name that is not lowercase-hyphenated is named, with the rule and a fix', () => {

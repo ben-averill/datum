@@ -1422,6 +1422,48 @@
       ]
     },
     {
+      "path": "dimension.container.sm",
+      "cssVar": "--dimension-container-sm",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "320px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.container.md",
+      "cssVar": "--dimension-container-md",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "512px",
+          "chain": []
+        }
+      ]
+    },
+    {
+      "path": "dimension.container.lg",
+      "cssVar": "--dimension-container-lg",
+      "type": "dimension",
+      "tier": "primitive",
+      "layer": "set:primitives",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "768px",
+          "chain": []
+        }
+      ]
+    },
+    {
       "path": "font.size.100",
       "cssVar": "--font-size-100",
       "type": "dimension",
@@ -2742,6 +2784,54 @@
         {
           "value": "400 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
           "chain": []
+        }
+      ]
+    },
+    {
+      "path": "container.sm",
+      "cssVar": "--container-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "320px",
+          "chain": [
+            "dimension.container.sm"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "container.md",
+      "cssVar": "--container-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "512px",
+          "chain": [
+            "dimension.container.md"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "container.lg",
+      "cssVar": "--container-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "768px",
+          "chain": [
+            "dimension.container.lg"
+          ]
         }
       ]
     },

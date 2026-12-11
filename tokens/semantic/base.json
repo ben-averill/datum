@@ -192,5 +192,17 @@
         }
       }
     }
+  },
+  "container": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "{dimension.container.sm}"
+    },
+    "md": {
+      "$value": "{dimension.container.md}"
+    },
+    "lg": {
+      "$value": "{dimension.container.lg}"
+    }
   }
 }

@@ -3,6 +3,8 @@
 //
 // - Layer keys: a variant names an enum or boolean prop and one of its values, sizes are values of the
 //   size prop, and a state layer is a state the spec lists. A state a prop turns on is listed too.
+// - Container layers: on a fill spec only, each step a container.<step> token, narrowest first, never
+//   binding the root part (ADR 020).
 // - Bindings: each part is in the anatomy, each {placeholder} an enum prop that always has a value, and
 //   each token path, with every placeholder filled in, a token of the property's type in a tier
 //   components may bind (semantic or shared, never primitives or brand slots).
@@ -21,8 +23,14 @@ import { closest } from './closest.ts';
 const PLACEHOLDER = /\{([^{}]+)\}/g;
 const list = (xs: string[]) => xs.join(', ') || 'none';
 
-/** Checks one spec. Without tokens (no resolver, or the tokens fail), the token checks are skipped. */
-export function checkReferences(y: LoadedYaml<Spec>, tokens?: Map<string, TokenInfo>): Issue[] {
+/** A CSS length in px, for ordering container steps (rem at 16px). */
+const px = (css: string) => parseFloat(css) * (css.endsWith('rem') ? 16 : 1);
+
+/**
+ * Checks one spec. Without tokens (no resolver, or the tokens fail), the token checks are skipped.
+ * `steps` are the container steps (container.<step> as CSS lengths), for checking container layers.
+ */
+export function checkReferences(y: LoadedYaml<Spec>, tokens?: Map<string, TokenInfo>, steps?: Map<string, string>): Issue[] {
   const s = y.data;
   const issues: Issue[] = [];
   const err = (path: Array<string | number>, expected: string, fix: string) =>
@@ -56,6 +64,29 @@ export function checkReferences(y: LoadedYaml<Spec>, tokens?: Map<string, TokenI
     const size = props.size;
     if (!size || size.type !== 'enum') err(['tokens', 'sizes'], 'a size prop, an enum whose values key tokens.sizes', 'add props.size with type enum and values such as [sm, md, lg]');
     else for (const v of sizeKeys) if (!size.values?.includes(v)) err(['tokens', 'sizes', v], `a value of size (${list(size.values ?? [])})`, `use one of those, or add ${v} to props.size.values`);
+  }
+  // Container layers (ADR 020): only a fill component is a container, each step is a container.<step>
+  // token, steps run narrowest first, and the root, being the container, cannot respond to itself.
+  const containerSteps = Object.keys(s.tokens.containers ?? {});
+  if (containerSteps.length) {
+    const at = ['tokens', 'containers'];
+    if (s.width !== 'fill') err(at, `width: fill, since only a component that takes its parent's width can respond to it, but ${s.name} is ${s.width ?? 'hug'}`, 'set width: fill, or remove tokens.containers (a component sized by its content collapses as a container)');
+    if (steps) {
+      const known = [...steps.keys()];
+      for (const step of containerSteps) {
+        if (!steps.has(step)) err([...at, step], `a container step, a token container.<step> (${list(known)})`, `use one of those, or add container.${step} to tokens/semantic/base.json`);
+      }
+      const widths = containerSteps.filter((st) => steps.has(st)).map((st) => ({ st, px: px(steps.get(st)!) }));
+      const outOfOrder = widths.findIndex((w, i) => i > 0 && w.px <= widths[i - 1]!.px);
+      if (outOfOrder > 0) {
+        const sorted = [...widths].sort((a, b) => a.px - b.px).map((w) => w.st);
+        err([...at, widths[outOfOrder]!.st], `container steps from the narrowest up, since each applies at its width and wider, but ${widths[outOfOrder]!.st} (${steps.get(widths[outOfOrder]!.st)}) follows ${widths[outOfOrder - 1]!.st} (${steps.get(widths[outOfOrder - 1]!.st)})`, `list them as ${sorted.join(', ')}`);
+      }
+    }
+    const root = parts[0]!;
+    for (const step of containerSteps) {
+      if (s.tokens.containers![step]![root]) err([...at, step, root], `bindings for parts inside ${root}, since ${root} is the container and a container cannot respond to its own width`, `bind the parts inside ${root} instead, or move this to a size or variant layer`);
+    }
   }
   for (const st of Object.keys(s.tokens.states ?? {})) {
     if (!states.includes(st as (typeof states)[number])) err(['tokens', 'states', st], `a state listed in states (${list(states)})`, `add ${st} to states, or remove this layer`);

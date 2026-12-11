@@ -75,7 +75,7 @@ test('ds progress writes the navigation data from the valid specs', () => {
   assert.deepEqual(written, [NAVIGATION_DATA]);
   const nav = JSON.parse(readFileSync(join(dir, NAVIGATION_DATA), 'utf8')) as Navigation;
   const placed = nav.categories.flatMap((c) => c.components.map((s) => `${c.id}/${s.name}`));
-  assert.deepEqual(placed, ['actions/button', 'media/icon']);
+  assert.deepEqual(placed, ['actions/button', 'data-display/card', 'media/icon']);
 });
 
 test('Icon sits under Components/Media, and Button still composes it by name', () => {

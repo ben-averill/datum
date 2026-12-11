@@ -2,7 +2,7 @@
 
 - Date: 2026-12-07
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Accepted (2026-12-07, by Ben Averill, in the milestone 3 review)
+- Status: Accepted (2026-12-07, by Ben Averill, in the milestone 3 review). Amended by ADR 020 (2026-12-11), which adds a containers layer between sizes and states.
 
 ## Context
 

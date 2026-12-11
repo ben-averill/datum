@@ -84,7 +84,8 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 - States: hover, pressed, focus-visible, and loading are states, not props. Disabled is both a prop and a visual state; the schema defines it as a prop that activates a disabled state.
 - Platform neutrality: no React-specific terms in specs, so native generators can consume them.
 - Token bindings use layered overrides: a base binding per part, then overrides only where something changes.
-- Fixed resolution order: base, then variant, then size, then state. Each override has exactly one predictable result.
+- Fixed resolution order: base, then variant, then size, then container, then state. Each override has exactly one predictable result.
+- Container queries: a spec says whether it is width hug (sized by its content, the default) or fill (takes its parent's width). Only a fill component responds to its width, with container layers keyed by a shared scale of container.{sm,md,lg} tokens, the same in every brand, theme, and density. The generated CSS makes its root a named container and writes each step's width into an @container rule; a container layer binds only the parts inside the root (ADR 020, which amends ADR 012). Icon and Button are hug.
 - The generator expands the layered spec into a fully resolved table of every combination. Humans and agents edit the short layered spec; validation, Figma generation, and docs use the resolved table.
 - Rationale: layered specs stay short, show intent, and prevent drift from editing many duplicate entries. The resolved table removes ambiguity about final values. Recorded in ADR 012 (layers, order, and placeholders) and ADR 013 (the resolved table).
 
@@ -406,7 +407,7 @@ These are part of v1.
 These are part of v1, not future work. Each is assigned to a milestone above and must be complete before v1 is done.
 
 - [ ] OKLCH color: author color primitives in OKLCH, generate tonal scales, and check contrast automatically during validation.
-- [ ] Modern CSS output: cascade layers for ordering, container queries for component-level responsiveness, and light-dark() for theme modes.
+- [ ] Modern CSS output: cascade layers for ordering, container queries for component-level responsiveness (ADR 020), and light-dark() for theme modes.
 - [ ] Headless accessibility primitives: build interactive components on React Aria Components, with the system's own styling layer on top (chosen in ADR 017).
 - [ ] Storybook testing: automated accessibility checks and visual regression on every generated variant and state.
 - [ ] Figma Code Connect: link each generated Figma component to its generated React component.

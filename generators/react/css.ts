@@ -3,6 +3,9 @@
 // (base, variants, sizes, then states in precedence order; ADR 012). Every condition (a variant, a size, a
 // placeholder's value, a state) sits inside :where(), so every rule for a part has the same specificity and
 // the later layer wins by source order, exactly as the layers resolve in the spec and its table.
+// A component with container layers (ADR 020) is a named container, and each step's rules sit in an
+// @container block at that step's width, after sizes and before states. A container query cannot read a
+// custom property, so the width is written in, with its token named beside it.
 
 import { STATES } from '../../cli/src/lib/specs.ts';
 import type { Layer, Property, Spec, State } from '../../cli/src/lib/specs.ts';
@@ -65,6 +68,8 @@ interface Rule {
   part: string;
   conditions: string;
   declarations: string[];
+  /** The container step whose width the rule applies at and above (ADR 020). */
+  container?: string;
 }
 
 function rulesOf(spec: Spec, layer: Layer, conditions: string): Rule[] {
@@ -96,6 +101,7 @@ export function tokenRules(spec: Spec): Rule[] {
     ...rulesOf(spec, t.base, ''),
     ...Object.entries(t.variants ?? {}).flatMap(([prop, values]) => Object.entries(values).flatMap(([value, layer]) => rulesOf(spec, layer, valueCondition(spec, prop, value)))),
     ...Object.entries(t.sizes ?? {}).flatMap(([value, layer]) => rulesOf(spec, layer, valueCondition(spec, 'size', value))),
+    ...Object.entries(t.containers ?? {}).flatMap(([step, layer]) => rulesOf(spec, layer, '').map((r) => ({ ...r, container: step }))),
     ...STATES.flatMap((state) => (t.states?.[state] ? rulesOf(spec, t.states[state], `[${STATE_ATTRIBUTES[state]}]`) : [])),
   ];
 }
@@ -104,11 +110,29 @@ export function tokenRules(spec: Spec): Rule[] {
  * The component's stylesheet. `structure` is the template's layout mechanics (display, alignment), which are
  * not design values and so are not tokens; it comes first so the token rules can never be overridden by it.
  * It fails on a declaration that names a left or right side, which a right-to-left layout would not follow
- * (ADR 019).
+ * (ADR 019). `steps` gives each container step's CSS width (container.<step>), for a spec with containers.
  */
-export function componentCss(spec: Spec, header: string, structure: string): string {
-  const rules = tokenRules(spec).map((r) => `  ${selector(spec, r)} {\n${r.declarations.map((d) => `    ${d};`).join('\n')}\n  }`);
-  const body = [structure.trim().split('\n').map((l) => `  ${l}`).join('\n'), ...rules].filter(Boolean).join('\n');
+export function componentCss(spec: Spec, header: string, structure: string, steps: Map<string, string> = new Map()): string {
+  const root = partClass(spec, rootPart(spec));
+  const block = (r: Rule, indent: string) => `${indent}${selector(spec, r)} {\n${r.declarations.map((d) => `${indent}  ${d};`).join('\n')}\n${indent}}`;
+  const rules: string[] = [];
+  let open: string | undefined;
+  for (const r of tokenRules(spec)) {
+    if (r.container !== open) {
+      if (open) rules.push('  }');
+      open = r.container;
+      if (open) {
+        const width = steps.get(open);
+        if (!width) throw new Error(`the ${spec.name} stylesheet needs the width of container.${open}, which the generator was not given; run it through ds generate, which reads it from the tokens`);
+        rules.push(`  /* container.${open} */\n  @container ${root} (min-width: ${width}) {`);
+      }
+    }
+    rules.push(block(r, open ? '    ' : '  '));
+  }
+  if (open) rules.push('  }');
+  // A component that responds to its width is a named container, so its parts answer to it, not to an outer one.
+  const container = spec.tokens.containers ? `  .${root} {\n    container: ${root} / inline-size;\n  }` : '';
+  const body = [structure.trim().split('\n').map((l) => `  ${l}`).join('\n'), container, ...rules].filter((l) => l.trim()).join('\n');
   const css = `${header}\n\n@layer datum.components {\n${body}\n}\n`;
   const physical = physicalDeclarations(css).map((p) => `line ${p.line}, ${p.declaration} (use ${p.use})`);
   if (physical.length) {

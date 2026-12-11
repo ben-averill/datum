@@ -981,6 +981,27 @@
           }
         },
         {
+          "name": "dimension/container/sm",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 320
+          }
+        },
+        {
+          "name": "dimension/container/md",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 512
+          }
+        },
+        {
+          "name": "dimension/container/lg",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 768
+          }
+        },
+        {
           "name": "font/size/100",
           "type": "FLOAT",
           "valuesByMode": {
@@ -1320,6 +1341,33 @@
           "valuesByMode": {
             "default": {
               "alias": "dimension/border/thick"
+            }
+          }
+        },
+        {
+          "name": "container/sm",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/container/sm"
+            }
+          }
+        },
+        {
+          "name": "container/md",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/container/md"
+            }
+          }
+        },
+        {
+          "name": "container/lg",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": {
+              "alias": "dimension/container/lg"
             }
           }
         }

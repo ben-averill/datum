@@ -156,6 +156,26 @@
           "unit": "px"
         }
       }
+    },
+    "container": {
+      "sm": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 512,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 768,
+          "unit": "px"
+        }
+      }
     }
   }
 }

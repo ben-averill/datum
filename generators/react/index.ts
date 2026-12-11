@@ -23,13 +23,15 @@ export interface ReactInputs {
   icons: IconPackage;
   /** Lucide's license text, which travels with the glyph data. */
   lucideLicense: string;
+  /** Each container step's CSS width (container.<step>), for components with container layers (ADR 020). */
+  containers: Map<string, string>;
 }
 
 type Template = (spec: Spec, inputs: ReactInputs) => Map<string, string>;
 
 const TEMPLATES: Record<string, Template> = {
-  icon: (spec, inputs) => iconFiles(spec, inputs.icons, inputs.lucideLicense),
-  button: (spec) => buttonFiles(spec),
+  icon: (spec, inputs) => iconFiles(spec, inputs.icons, inputs.lucideLicense, inputs.containers),
+  button: (spec, inputs) => buttonFiles(spec, inputs.containers),
 };
 
 /** Extra named exports a component's folder offers beside the component and its props type. */

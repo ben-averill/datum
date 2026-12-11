@@ -2,7 +2,7 @@
 // and density through Style Dictionary, so a broken reference in any combination is caught.
 // It also checks definition files (palette scales, the type scale) against their schemas, naming,
 // completeness and the cross-axis rule across the axes, typography composites, CSS unit markers,
-// the shared-tier admission rule, and the contrast gate.
+// the shared-tier admission rule, the contrast gate, and that each container step is the same everywhere.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,6 +20,7 @@ import { checkAxes, checkCollisions, checkNames } from '../lib/tokens/axes.ts';
 import { checkSharedTier } from '../lib/tokens/shared-tier.ts';
 import { checkComposites } from '../lib/tokens/composites.ts';
 import { cssUnits } from '../lib/tokens/units.ts';
+import { checkContainers } from '../lib/tokens/containers.ts';
 
 export interface Permutation {
   key: string;
@@ -94,6 +95,6 @@ export async function validateTokens(root: string): Promise<TokenResult> {
       }
     }
   }
-  if (!hasErrors(issues)) issues.push(...checkContrast(results));
+  if (!hasErrors(issues)) issues.push(...checkContrast(results), ...checkContainers(results));
   return { present: true, resolver, permutations: results, issues };
 }

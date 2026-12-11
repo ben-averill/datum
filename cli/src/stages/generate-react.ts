@@ -13,10 +13,13 @@ import { ICONS_PACKAGE } from '../lib/icons.ts';
 export const REACT_PACKAGE = 'packages/react';
 const COMMAND = 'npm run generate';
 
-/** The package's files keyed by their path from the repo root, from the icon package build-icons produces. */
-export function buildReact(specs: Spec[], iconFiles: Map<string, string>): ReactOutput {
+/**
+ * The package's files keyed by their path from the repo root, from the icon package build-icons produces
+ * and the container steps' widths (container.<step> in CSS, from the tokens).
+ */
+export function buildReact(specs: Spec[], iconFiles: Map<string, string>, containers: Map<string, string>): ReactOutput {
   const icons = JSON.parse(iconFiles.get(`${ICONS_PACKAGE}/icons.json`)!) as IconPackage;
-  const out = generateReact(specs, { icons, lucideLicense: iconFiles.get(`${ICONS_PACKAGE}/LICENSE`)! });
+  const out = generateReact(specs, { icons, lucideLicense: iconFiles.get(`${ICONS_PACKAGE}/LICENSE`)!, containers });
   return { ...out, files: new Map([...out.files].map(([path, content]) => [`${REACT_PACKAGE}/${path}`, content])) };
 }
 
