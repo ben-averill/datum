@@ -5,7 +5,7 @@
 - **Phase:** Build (in progress)
 - **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
 - **Next task:** `m4-container` Container queries for component-level responsiveness
-- **Blockers:** none
+- **Blockers:** Owner decision on the container query proposal (docs/proposals/m4-container.md) (since 2026-12-11)
 
 ## Phases
 
@@ -95,7 +95,7 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m4-icon` Generated Icon component from an open-source icon set (2026-12-07, claude-code)
 - [x] `m4-button` Generated Button component (2026-12-07, claude-code)
 - [x] `m4-rtl` Logical properties for right-to-left layouts (2026-12-07, claude-code)
-- [ ] `m4-container` Container queries for component-level responsiveness
+- [ ] `m4-container` Container queries for component-level responsiveness (in progress)
 - [ ] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles
 - [ ] `m4-review` Owner review of milestone 4 (assigned to Ben Averill)
 
@@ -133,6 +133,13 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M4
+
+Researched container queries before building, as the owner asked for undecided questions. Frost wants fluid components that manage their own breakpoints, Curtis puts responsiveness in the spec, and Pitre asks for explicit contracts; the field splits media queries (page) from container queries (component) and disagrees on shared versus per-component breakpoints. Three browser checks on a scratch page (removed) set the limits: a container cannot size to its content (a button shrank from 120px to 36px), a query cannot read a custom property, and a container cannot restyle itself. The proposal docs/proposals/m4-container.md recommends hug or fill in the spec, a shared container token scale, a containers layer between sizes and states, and building it on a fixture now. Next is m4-container once the owner decides.
+
+- Tasks: `m4-container`
+- Files: `docs/proposals/m4-container.md`, `progress.yaml`
 
 ### 2026-12-07, claude-code, M4
 

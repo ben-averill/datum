@@ -13,7 +13,12 @@ current:
 
 next: m4-container
 
-blockers: []
+blockers:
+  - id: m4-container-decision
+    title: Owner decision on the container query proposal (docs/proposals/m4-container.md)
+    since: 2026-12-11
+    task: m4-container
+    owner: Ben Averill
 
 phases:
   - id: spike
@@ -419,7 +424,8 @@ milestones:
         notes: Generated CSS was already logical; ds generate now fails on a component stylesheet that names a left or right side (cli/src/lib/direction.ts), and a test holds Storybook stylesheets to the same rule. The token explorer now uses logical properties. Layout follows dir; keyboard direction follows React Aria locale, documented in packages/react/GENERATED.md and the spec schema. Checked in the browser. ADR 019 (Proposed).
       - id: m4-container
         title: Container queries for component-level responsiveness
-        status: todo
+        status: in_progress
+        notes: Proposal docs/proposals/m4-container.md awaits the owner. Recommends hug or fill in the spec (only fill components become containers), a shared container.sm/md/lg token scale written into the CSS, a containers layer between sizes and states (amending ADR 012), and building it now on a fixture spec while Button and Icon stay unchanged.
       - id: m4-stories
         title: Generated stories with brand, theme, density, direction, and pseudo-locale toggles
         status: todo
@@ -1239,3 +1245,18 @@ sessions:
       left, and arrows mirror. ADR 019 (Proposed); the brief cites it. 179 tests, typecheck, validate, build
       --check, and generate --check pass. Next is m4-container.
     files: [cli/src/lib/direction.ts, cli/test/direction.test.ts, generators/react/css.ts, generators/react/index.ts, packages/react/GENERATED.md, storybook/blocks/tokens.css, schema/spec.schema.json, docs/decisions/019-components-follow-the-reading-direction.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m4
+    tasks: [m4-container]
+    summary: >-
+      Researched container queries before building, as the owner asked for undecided questions. Frost wants
+      fluid components that manage their own breakpoints, Curtis puts responsiveness in the spec, and Pitre
+      asks for explicit contracts; the field splits media queries (page) from container queries (component)
+      and disagrees on shared versus per-component breakpoints. Three browser checks on a scratch page
+      (removed) set the limits: a container cannot size to its content (a button shrank from 120px to 36px),
+      a query cannot read a custom property, and a container cannot restyle itself. The proposal
+      docs/proposals/m4-container.md recommends hug or fill in the spec, a shared container token scale, a
+      containers layer between sizes and states, and building it on a fixture now. Next is m4-container once
+      the owner decides.
+    files: [docs/proposals/m4-container.md, progress.yaml]
