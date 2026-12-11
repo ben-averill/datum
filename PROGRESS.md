@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M3 Spec schema, 13 of 13 tasks done (100%)
-- **Next task:** `m4-review` Owner review of milestone 4
+- **Milestone:** M5 Quality, 0 of 7 tasks done (0%)
+- **Next task:** `m5-a11y-tests` Accessibility tests for every generated state
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 68% |
+| Build | in progress | 70% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -89,9 +89,9 @@ A component is one YAML spec, schema/spec.schema.json version 1, checked by ds v
 - [x] `m3-adrs` ADRs for layered overrides and props across boundaries (2026-12-07, claude-code)
 - [x] `m3-review` Owner review of milestone 3 (2026-12-07, Ben Averill)
 
-### M4 Code generation (in progress, 6 of 7)
+### M4 Code generation (done, 7 of 7)
 
-ds generate writes two committed, drift-checked outputs from the specs. packages/react/ is TypeScript source: Icon and Button on React Aria Components, with props, defaults, and descriptions from each spec and every styled value a token, in a datum.components cascade layer where each condition sits in :where() so later layers win by order. A template per component holds only markup and behavior. Components follow the reading direction: generation fails on any left or right side, and keyboard direction follows React Aria's locale. A fill component can respond to its container through a containers layer keyed by container.{sm,md,lg} tokens. stories/ gives each component a Default story, a table of every variant and size in every state, and controls written from the spec, under a toolbar for brand, theme, density, direction, and an IBM-rate pseudo-locale. Specs gain width and an optional example. ADRs 017 and 020 are Accepted; 018, 019, and 021 await the owner's review.
+ds generate writes two committed, drift-checked outputs from the specs. packages/react/ is TypeScript source: Icon and Button on React Aria Components, with props, defaults, and descriptions from each spec and every styled value a token, in a datum.components cascade layer where each condition sits in :where() so later layers win by order. A template per component holds only markup and behavior. Components follow the reading direction: generation fails on any left or right side, and keyboard direction follows React Aria's locale. A fill component can respond to its container through a containers layer keyed by container.{sm,md,lg} tokens. stories/ gives each component a Default story, a table of every variant and size in every state, and controls written from the spec, under a toolbar for brand, theme, density, direction, and an IBM-rate pseudo-locale. Specs gain width and an optional example. The owner approved the milestone, accepting ADRs 017 to 021, with each decision's industry precedent recorded in its ADR.
 
 - [x] `m4-headless` Choose the headless primitive (React Aria or Radix) with an ADR (2026-12-07, claude-code)
 - [x] `m4-icon` Generated Icon component from an open-source icon set (2026-12-07, claude-code)
@@ -99,7 +99,7 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-rtl` Logical properties for right-to-left layouts (2026-12-07, claude-code)
 - [x] `m4-container` Container queries for component-level responsiveness (2026-12-11, claude-code)
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
-- [ ] `m4-review` Owner review of milestone 4 (assigned to Ben Averill)
+- [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
 ### M5 Quality (to do, 0 of 7)
 
@@ -135,6 +135,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M4
+
+The owner approved milestone 4 and accepted ADRs 018 (generated React from a spec and a template per component), 019 (components follow the reading direction), and 021 (generated stories under a toolbar) as written, after the industry practice check. Marked the three ADRs Accepted, closed m4-review, and set milestone 4 done. Next is milestone 5, Quality, starting with m5-a11y-tests: accessibility tests for every generated state, which the Combinations stories were built to feed. Moved current.milestone to m5; it had stayed at m3 through milestone 4, so the status page showed milestone 3.
+
+- Tasks: `m4-review`
+- Files: `progress.yaml`, `docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md`, `docs/decisions/019-components-follow-the-reading-direction.md`, `docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md`
 
 ### 2026-12-11, claude-code, M4
 

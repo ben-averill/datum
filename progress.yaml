@@ -9,9 +9,9 @@ project: Datum
 
 current:
   phase: build
-  milestone: m3
+  milestone: m5
 
-next: m4-review
+next: m5-a11y-tests
 
 blockers: []
 
@@ -391,7 +391,7 @@ milestones:
   - id: m4
     title: Code generation
     phase: build
-    status: in_progress
+    status: done
     summary: >-
       ds generate writes two committed, drift-checked outputs from the specs. packages/react/ is TypeScript
       source: Icon and Button on React Aria Components, with props, defaults, and descriptions from each spec
@@ -402,7 +402,8 @@ milestones:
       containers layer keyed by container.{sm,md,lg} tokens. stories/ gives each component a Default story,
       a table of every variant and size in every state, and controls written from the spec, under a toolbar
       for brand, theme, density, direction, and an IBM-rate pseudo-locale. Specs gain width and an optional
-      example. ADRs 017 and 020 are Accepted; 018, 019, and 021 await the owner's review.
+      example. The owner approved the milestone, accepting ADRs 017 to 021, with each decision's industry
+      precedent recorded in its ADR.
     tasks:
       - id: m4-headless
         title: Choose the headless primitive (React Aria or Radix) with an ADR
@@ -442,8 +443,11 @@ milestones:
         notes: ds generate writes stories/<name>.stories.tsx per component from generators/stories/ (ADR 021, Proposed). Default, a Combinations table of every variant and size in each state (hover, pressed, and focus-visible forced by React Aria's data attributes), and Containers for a fill component. Controls and the Docs props table come from the spec, since Storybook cannot read props with TypeScript 7. Specs gain an optional example on string and icon props. The toolbar sets brand, theme, density, direction (dir plus React Aria locale), and an IBM-rate pseudo-locale. Checked in the browser.
       - id: m4-review
         title: Owner review of milestone 4
-        status: todo
+        status: done
+        completed: 2026-12-11
+        by: Ben Averill
         assignee: Ben Averill
+        notes: Approved milestone 4 and accepted ADRs 018, 019, and 021 as written, after their industry precedent was added (PR 42). ADRs 017 and 020 were accepted earlier.
 
   - id: m5
     title: Quality
@@ -1334,3 +1338,15 @@ sessions:
       more than peers' 30 to 40%, on purpose for short labels. Next: the owner reviews milestone 4 and
       decides on ADRs 018, 019, and 021.
     files: [progress.yaml, docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md, docs/decisions/019-components-follow-the-reading-direction.md, docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md, schema/spec.schema.json]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m4
+    tasks: [m4-review]
+    summary: >-
+      The owner approved milestone 4 and accepted ADRs 018 (generated React from a spec and a template per
+      component), 019 (components follow the reading direction), and 021 (generated stories under a toolbar)
+      as written, after the industry practice check. Marked the three ADRs Accepted, closed m4-review, and
+      set milestone 4 done. Next is milestone 5, Quality, starting with m5-a11y-tests: accessibility tests
+      for every generated state, which the Combinations stories were built to feed. Moved current.milestone
+      to m5; it had stayed at m3 through milestone 4, so the status page showed milestone 3.
+    files: [progress.yaml, docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md, docs/decisions/019-components-follow-the-reading-direction.md, docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md]

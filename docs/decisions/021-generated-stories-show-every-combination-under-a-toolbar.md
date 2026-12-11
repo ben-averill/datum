@@ -2,7 +2,7 @@
 
 - Date: 2026-12-11
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Proposed
+- Status: Accepted (2026-12-11, by Ben Averill, in the milestone 4 review, with the industry practice noted below)
 
 ## Context
 
