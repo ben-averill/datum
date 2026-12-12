@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M5 Quality, 4 of 7 tasks done (57%)
-- **Next task:** `m5-ci` Full CI gating every pull request
+- **Milestone:** M5 Quality, 5 of 7 tasks done (71%)
+- **Next task:** `m5-agents` Spec reviewer and accessibility checker subagents
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 75% |
+| Build | in progress | 77% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -101,13 +101,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
-### M5 Quality (in progress, 4 of 7)
+### M5 Quality (in progress, 5 of 7)
 
 - [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
 - [x] `m5-visual` Visual regression tests (2026-12-11, claude-code)
 - [x] `m5-snapshots` Generator snapshot tests (2026-12-11, claude-code)
 - [x] `m5-lint` Lint rule blocking raw values in component code (2026-12-11, claude-code)
-- [ ] `m5-ci` Full CI gating every pull request
+- [x] `m5-ci` Full CI gating every pull request (2026-12-11, claude-code)
 - [ ] `m5-agents` Spec reviewer and accessibility checker subagents
 - [ ] `m5-review` Owner review of milestone 5 (assigned to Ben Averill)
 
@@ -138,7 +138,14 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-11, claude-code, M5
 
-Built the raw-value rule (ADR 025, proposed for the milestone 5 review). Component CSS is generated, so the rule runs inside ds generate, as ADR 019's left-or-right check does, with no new dependency: cli/src/lib/raw-values.ts finds each color, non-zero length, or font written by hand where Datum has tokens for it, and generateReact fails on any in a template's stylesheet. The error names each line and the token with that value in the default modes (8px is space.sm (var(--space-sm))), preferring bindable tokens that suit the property, or the nearest one by pixels or CIEDE2000. Durations, z-index, opacity, and shadows are not checked until tokens exist for them. Storybook's stylesheets are checked for raw colors in a test. Adding padding-block: 4px and color: #fff to the Button template failed generation with both tokens named, and was reverted. Research found Primer, Carbon, Atlassian, and SLDS name the matching token the same way; a Stylelint plugin for apps is a later option. The brief, AGENTS.md, and pipeline.yaml (generate-react) cite ADR 025. Next: m5-ci.
+Built full CI gating (ADR 026, proposed for the milestone 5 review). Branch protection required only the checks job, so a failing accessibility or visual test in storybook-tests could still be merged. The old checks job is now verify, where every check after npm ci runs even when an earlier one failed, so one run reports every failure; a new checks job needs every other job, runs with if: always() (GitHub counts a skipped required check as passing), and fails unless every job succeeded. Branch protection still requires checks by name, so no repository setting changed. ds validate (cli/src/lib/ci.ts) now fails when a job is outside the gate, the gate lacks always() or its result step, an implemented ds stage has no CI step (a generator with --check), or another workflow has a job named checks; five tests cover it. Every job has a timeout. A temporary commit that hand-edited PROGRESS.md and failed storybook-tests showed verify running every later check, the gate failing, and the pull request blocked; it was removed. Also carried the ADR 025 auto-fix note, which missed the PR 47 merge. The brief, AGENTS.md, and pipeline.yaml (validate-project) cite ADR 026. Next: m5-agents.
+
+- Tasks: `m5-ci`
+- Files: `progress.yaml`, `docs/decisions/026-one-required-check-gates-every-pull-request.md`, `docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md`, `docs/product-brief.md`, `AGENTS.md`, `pipeline.yaml`, `.github/workflows/ci.yml`, `cli/src/lib/ci.ts`, `cli/src/stages/validate-project.ts`, `cli/test/validate.test.ts`, `cli/test/helpers.ts`
+
+### 2026-12-11, claude-code, M5
+
+Built the raw-value rule (ADR 025, proposed for the milestone 5 review). Component CSS is generated, so the rule runs inside ds generate, as ADR 019's left-or-right check does, with no new dependency: cli/src/lib/raw-values.ts finds each color, non-zero length, or font written by hand where Datum has tokens for it, and generateReact fails on any in a template's stylesheet. The error names each line and the token with that value in the default modes (8px is space.sm (var(--space-sm))), preferring bindable tokens that suit the property, or the nearest one by pixels or CIEDE2000. Durations, z-index, opacity, and shadows are not checked until tokens exist for them. Storybook's stylesheets are checked for raw colors in a test. Adding padding-block: 4px and color: #fff to the Button template failed generation with both tokens named, and was reverted. Research found Primer, Carbon, Atlassian, and SLDS name the matching token the same way; a Stylelint plugin for apps is a later option. The owner chose no auto-fix for now: the error offers a spec or a template fix and only a person can tell which, and a value can match a token by number but not by meaning. ADR 025 records an auto-fix as follow-up for that consumer plugin, where CSS is hand-written. The brief, AGENTS.md, and pipeline.yaml (generate-react) cite ADR 025. Next: m5-ci.
 
 - Tasks: `m5-lint`
 - Files: `progress.yaml`, `docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md`, `docs/product-brief.md`, `AGENTS.md`, `pipeline.yaml`, `cli/src/lib/raw-values.ts`, `cli/src/lib/tokens/explorer.ts`, `cli/src/stages/generate-react.ts`, `cli/src/commands/generate.ts`, `generators/react/index.ts`, `cli/test/raw-values.test.ts`, `cli/test/snapshots.test.ts`

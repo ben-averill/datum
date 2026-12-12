@@ -1,4 +1,6 @@
-# CI skeleton (milestone 1). Each milestone adds its checks here; M5 makes every job a required check.
+# CI gates every pull request (ADR 026). Branch protection on main requires one check, the checks job at the
+# end, which passes only when every other job succeeded. ds validate fails when a job is missing from its
+# needs, or an implemented pipeline stage has no step here, so nothing new lands outside the gate.
 name: CI
 
 on:
@@ -14,8 +16,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  checks:
+  # Source, drift, types, unit and snapshot tests, and the Storybook build. After install, each check runs
+  # even when an earlier one failed, so one run reports every failure.
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -26,38 +31,47 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - run: npm ci
+      - id: install
+        run: npm ci
 
-      - name: Validate progress.yaml and pipeline.yaml
+      - name: Validate progress.yaml, pipeline.yaml, this workflow, the tokens, the icons, and the specs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run validate
 
       - name: Session handoff (work files changed means progress.yaml changed)
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && github.event_name == 'pull_request' }}
         run: npm run ds -- validate --base "origin/${{ github.base_ref }}"
 
       - name: PROGRESS.md matches progress.yaml
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run ds -- progress --check
 
-      - name: packages/tokens/ matches the token source
+      - name: packages/tokens/, packages/icons/, and packages/specs/ match their source
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run ds -- build --check
 
       - name: packages/react/ and stories/ match the specs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run ds -- generate --check
 
       # The runner image ships Swift. The output has no imports, so it typechecks on Linux.
       - name: Swift tokens typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           swiftc --version
           swiftc -typecheck packages/tokens/swift/DatumTokens.swift
           swiftc -typecheck cli/test/fixtures/outputs/expected.swift
 
       - name: Typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run typecheck
 
       - name: Test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
 
       - name: Build Storybook
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build-storybook
 
   # Every story in Chromium, in each brand and theme, right to left, and compact: axe-core on each, each
@@ -66,6 +80,7 @@ jobs:
   # its version matches the playwright package. Update reference images with the Update screenshots workflow.
   storybook-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     container:
       image: mcr.microsoft.com/playwright:v1.66.0-noble
       options: --ipc=host
@@ -102,3 +117,19 @@ jobs:
           path: storybook/.vitest/
           include-hidden-files: true # .vitest is a hidden folder
           if-no-files-found: ignore
+
+  # The one required check. It needs every job above and runs with always(): GitHub counts a skipped
+  # required check as passing, so a gate skipped after a failure or a cancel would let the pull request
+  # merge. It fails unless every job it needs succeeded, and lists each job's result.
+  checks:
+    if: always()
+    needs: [verify, storybook-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$RESULTS" | jq -e 'all(.[]; .result == "success")' > /dev/null

@@ -42,7 +42,7 @@ Later milestones add more of `packages/` (generated, each with a `GENERATED.md`)
 Run from the repo root. Each command is non-interactive, accepts `--json`, and exits non-zero on failure.
 
 - `npm run status`: phase, milestone, next task, blockers, checks, recent work. `npm run ds -- status --since YYYY-MM-DD` summarizes what changed since a date.
-- `npm run validate`: checks `progress.yaml`, `pipeline.yaml`, the tokens, and the specs. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
+- `npm run validate`: checks `progress.yaml`, `pipeline.yaml`, the CI workflow's gate, the tokens, and the specs. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
 - `npm run build`: validates the tokens, the icon set, and the specs, resolves every brand, theme, and density, and writes `packages/tokens/`, `packages/icons/`, and `packages/specs/`. Commit the result with the source change; `npm run ds -- build --check` (run in CI) fails when they differ.
 - `npm run generate`: validates, then writes `packages/react/` and `stories/` (`npm run ds -- generate <component>` writes one component's folder and story). A spec without a template in `generators/react/` is skipped and named. It fails when a template writes a color, a length, or a font by hand, naming the token with that value (ADR 025). Commit the result; `npm run ds -- generate --check` (run in CI) fails when they differ. `npm run typecheck` also typechecks the package and the Storybook workspace, stories included.
 - `npm run ds -- icon add <name...>`: adds Lucide glyphs to `icons/icons.yaml` and rebuilds `packages/icons/`. It judges the right-to-left mirror flag from the name and prints why; pass `--mirror` or `--no-mirror` to override.
@@ -51,7 +51,7 @@ Run from the repo root. Each command is non-interactive, accepts `--json`, and e
 - Reference images in `storybook/__screenshots__/` are made only in CI's pinned Playwright container: to accept a visual change, add the `update screenshots` label to the pull request (or run the Update screenshots workflow on the branch), review the image diffs it commits, then re-run the checks.
 - `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`. Each token output has a snapshot built from a small fixture token set, and every other generator stage's whole output has one built from the sample project (ADR 024). After an intended output change, run `UPDATE_SNAPSHOTS=1 npm test` and review the diff; a failure lists each file as changed, new, or gone. CI also typechecks the Swift output with `swiftc`, which is not installed locally.
 
-A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `pipeline.yaml`; `ds validate` fails when they disagree.
+A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `pipeline.yaml`; `ds validate` fails when they disagree. It also needs a step in `.github/workflows/ci.yml` (a generator with `--check`). A new CI job goes in the `checks` job's `needs`: `checks` is the one check branch protection requires, and `ds validate` fails when a job is outside it (ADR 026).
 
 ## Working rules
 
