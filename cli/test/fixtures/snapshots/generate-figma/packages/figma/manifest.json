@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "file": "Datum",
+  "chunks": [
+    {
+      "file": "01-preflight.js",
+      "chunk": "preflight",
+      "bytes": 14025,
+      "writes": false
+    },
+    {
+      "file": "02-variables.js",
+      "chunk": "variables",
+      "bytes": 28527,
+      "writes": true
+    },
+    {
+      "file": "03-text-styles.js",
+      "chunk": "text-styles",
+      "bytes": 11011,
+      "writes": true
+    },
+    {
+      "file": "04-glyphs.js",
+      "chunk": "glyphs",
+      "bytes": 9762,
+      "writes": true
+    },
+    {
+      "file": "05-icon.js",
+      "chunk": "icon",
+      "bytes": 18185,
+      "writes": true
+    },
+    {
+      "file": "06-button.js",
+      "chunk": "button",
+      "bytes": 51594,
+      "writes": true
+    }
+  ]
+}

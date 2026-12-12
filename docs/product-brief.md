@@ -101,7 +101,7 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 ### Layer 3: Generators
 
 - Code generator: reads spec plus tokens, outputs a typed React component (TypeScript), and a Storybook story covering every variant, size, and state: a Default story with controls written from the spec, a Combinations table of every variant and size at rest and in each state, and a Containers story for a component that responds to its container. A string or icon prop may give an `example` value for stories and docs (ADR 021).
-- Figma generator: reads spec plus tokens, builds or updates the Figma component set with variants and variable bindings. Note: the Figma REST API cannot create components, so this runs through the Figma Console MCP. Decided.
+- Figma generator: reads spec plus tokens, builds or updates the Figma component set with variants and variable bindings. Note: the Figma REST API cannot create components, so this runs through the Figma Console MCP. Decided. ds generate writes packages/figma/: Plugin API chunks for figma_execute, run in order (a preflight that writes nothing, variables, text styles, glyphs, then a component set per component), each fully resolved, under 64 KB, an upsert by name that keeps ids and refuses another file, and removing nothing unless asked. A variant is a row of the resolved table; a part turned on by a prop is a boolean property; the focus ring is a part of its own at the ring offset. A binding Figma cannot draw fails generation (ADR 030).
 - Docs generator: produces a documentation page per component from the spec (props table, states, accessibility notes, usage).
 
 ### Layer 4: Documentation Site

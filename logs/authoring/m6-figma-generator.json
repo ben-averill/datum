@@ -1,0 +1,12 @@
+{
+  "branch": "m6/figma-generator",
+  "task": null,
+  "milestone": "m6",
+  "events": [
+    {"at":"2026-12-12T15:24:57.434Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T15:24:57.434Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T15:24:57.434Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T15:25:16.113Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-12T15:25:16.113Z","kind":"read","category":"outside"}
+  ]
+}

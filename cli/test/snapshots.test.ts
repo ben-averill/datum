@@ -22,6 +22,7 @@ import { buildIcons } from '../src/stages/build-icons.ts';
 import { buildSpecTables } from '../src/stages/expand-specs.ts';
 import { buildReact, tokenValues } from '../src/stages/generate-react.ts';
 import { buildStories } from '../src/stages/generate-stories.ts';
+import { buildFigmaChunks } from '../src/stages/generate-figma.ts';
 import { navigationFiles } from '../src/stages/generate-navigation.ts';
 import { progressFiles } from '../src/stages/generate-progress.ts';
 import { authoringFiles, readLogs } from '../src/stages/generate-authoring.ts';
@@ -64,13 +65,16 @@ before(async () => {
   outputs.set('expand-specs', buildSpecTables(specs.tables));
   outputs.set('generate-react', react.files);
   outputs.set('generate-stories', buildStories(data.filter((s) => react.generated.includes(s.name)), specs.categories ?? [], steps));
+  const figma = buildFigmaChunks(root, tokens, specs.tables, data, specs.categories ?? [], iconFiles);
+  assert.deepEqual(figma.issues, [], 'the sample project must generate Figma chunks');
+  outputs.set('generate-figma', figma.files);
   outputs.set('generate-navigation', navigationFiles(specs));
   // The sample pipeline declares only a few stages, so the stage registry check's issues are left out.
   outputs.set('generate-authoring', authoringFiles(readLogs(root), project));
   outputs.set('generate-progress', progressFiles({ progress: project.progress, pipeline: project.pipeline, issues: [] }, GENERATED_AT));
 });
 
-for (const stage of ['build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
+for (const stage of ['build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
   test(`${stage} output matches its snapshot`, () => matchSnapshot(stage, outputs.get(stage)!));
 }
 

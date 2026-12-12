@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m6-generator
+next: m6-sync
 
 blockers: []
 
@@ -522,7 +522,10 @@ milestones:
         notes: From ADR 027's follow-up, accepted at the milestone 5 review. Require loading-label with loading (or record why not); let the label wrap or use min-block-size so text does not clip at 200% or with text spacing; correct the size description (text size comes from typography.label); add a form submit type; add ds validate rules that a button pattern lists Enter and Space and that border-color and focus-ring-color meet contrast against the surface. Done first so the Figma generator builds the fixed Button.
       - id: m6-generator
         title: Figma generator through the Figma Console MCP (upsert, preflight, chunking)
-        status: todo
+        status: done
+        completed: 2026-12-12
+        by: claude-code
+        notes: ADR 030 (proposed). ds generate writes packages/figma/, run in the Datum file through figma_execute. At the owner's request the 16 stale spike primitives and the Spike page were removed afterwards.
       - id: m6-sync
         title: ds figma sync command
         status: todo
@@ -1618,3 +1621,23 @@ sessions:
       needs default null and another prop, and the spinner, size, and loading wording. 228 tests pass.
       Next: m6-generator.
     files: [progress.yaml, specs/button/button.spec.yaml, specs/AGENTS.md, schema/spec.schema.json, docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md, docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md, docs/product-brief.md, generators/react/button.ts, generators/react/props.ts, generators/react/css.ts, cli/src/lib/accessibility.ts, cli/src/lib/references.ts, cli/src/lib/spec-contrast.ts, cli/src/lib/specs.ts, cli/test/accessibility.test.ts, cli/test/expand.test.ts, cli/test/react.test.ts, cli/test/specs.test.ts, cli/test/stories.test.ts, cli/test/fixtures/project/specs/button/button.spec.yaml, cli/test/shared-tier.test.ts, tokens/density/comfortable.json, tokens/density/compact.json, packages/tokens/, packages/react/, stories/, cli/test/fixtures/snapshots/]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: [m6-generator]
+    summary: >-
+      PR 55 merged into its stacked base after PR 54 had merged, so PR 56 carries the Button fixes to main;
+      from now on every PR targets main. Built the Figma generator (ADR 030, proposed): ds generate writes
+      packages/figma/, Plugin API chunks for the Figma Console MCP's figma_execute (preflight that writes
+      nothing, variables, text styles, glyphs, Icon, Button), each fully resolved from the variable payload,
+      the resolved spec tables, and the icon set, under 64 KB, refusing any file but Datum, and an upsert by
+      name that keeps ids and removes nothing unless PRUNE is set. A binding Figma cannot draw, or a token with
+      no variable, fails generation. The focus ring is a frame at the ring offset; a bound font weight follows
+      CSS matching. Run in the Datum file: 192 variables, the Semantic collection, 9 text styles (the three
+      code styles skipped, SFMono is not installed), 28 glyphs, Icon with 9 variants, Button with 36; a second
+      run of every chunk created nothing and changed no variable, and brand B, dark, compact resolved to a 32px
+      violet pill. The plugin fetched each chunk from a local file server, which m6-sync can build on. 236
+      tests (a generate-figma snapshot and seven generator tests), typecheck, validate, and the build and
+      generate checks pass. At the owner's request the spike's 16 stale variables and the Spike page were then
+      removed; the file holds exactly the 214 generated variables. Next: m6-sync, ds figma sync.
+    files: [progress.yaml, docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, generators/figma/, cli/src/stages/generate-figma.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, cli/test/figma-generator.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/snapshots/generate-figma/, packages/figma/]

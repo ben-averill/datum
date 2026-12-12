@@ -141,9 +141,17 @@ stages:
     milestone: m4
     status: implemented
     command: ds generate
+  - id: generate-figma
+    kind: generator
+    title: Generate Figma chunks
+    description: Writes packages/figma/ (ADR 030), Plugin API chunks for the Figma Console MCP's figma_execute, from the Figma variable payload, the resolved spec tables, the icon set, and a template per component in generators/figma/. A preflight that writes nothing, then variables, text styles, glyphs, and a component set per component after the ones it uses, each an upsert by name that refuses to run in another file. A binding a part cannot carry in Figma, or a token with no variable, fails generation. ds generate --check fails on drift.
+    milestone: m6
+    status: implemented
+    command: ds generate
   - id: figma-sync
     kind: generator
     title: Sync Figma variables and components
+    description: Runs the chunks of packages/figma/ in the Figma file, in the manifest's order, and reports what each changed (m6-sync).
     milestone: m6
     status: planned
     command: ds figma sync
@@ -228,6 +236,13 @@ stages:
     milestone: m4
     status: implemented
     paths: [stories/]
+  - id: out-figma-chunks
+    kind: output
+    title: Figma chunks
+    description: Committed, with GENERATED.md. One .js chunk per step (preflight, variables, text-styles, glyphs, then one per component) and manifest.json, which lists their order and size.
+    milestone: m6
+    status: implemented
+    paths: [packages/figma/]
   - id: out-figma
     kind: output
     title: Figma variables and components
@@ -270,7 +285,7 @@ edges:
   - { from: build-icons, to: out-icons }
   - { from: out-icons, to: build-storybook }
   - { from: out-icons, to: generate-react }
-  - { from: out-icons, to: figma-sync }
+  - { from: out-icons, to: generate-figma }
   - { from: src-specs, to: validate-specs }
   - { from: validate-tokens, to: validate-specs }
   - { from: validate-icons, to: validate-specs }
@@ -288,11 +303,13 @@ edges:
   - { from: out-stories, to: test-visual }
   - { from: out-react, to: test-visual }
   - { from: out-tokens, to: test-visual }
-  - { from: build-tokens, to: figma-sync }
+  - { from: build-tokens, to: generate-figma }
   - { from: validate-specs, to: expand-specs }
   - { from: validate-tokens, to: expand-specs }
   - { from: expand-specs, to: out-specs }
-  - { from: out-specs, to: figma-sync }
+  - { from: out-specs, to: generate-figma }
+  - { from: generate-figma, to: out-figma-chunks }
+  - { from: out-figma-chunks, to: figma-sync }
   - { from: figma-sync, to: out-figma }
   - { from: out-specs, to: generate-docs }
   - { from: src-adrs, to: generate-docs }
