@@ -50,6 +50,7 @@ What was already true when the task started:
   - The `size` description says text size comes from the control tier, but the label binds `typography.label.{size}`.
   - Nothing lets a Button submit its form, though the description names saving a form.
   - Rule candidates for `ds validate`: a `button` pattern needs Enter and Space; the spec contrast check could cover `border-color` and `focus-ring-color` against the surface.
+  - Resolved in m6-button-fixes (2026-12-12): `loading-label` has `required-with: loading`, which the React props type enforces (ADR 029); `height` now emits `min-block-size` and the label may wrap; the `size` description names `typography.label`; a `type` prop (button, submit, reset) submits a form; `ds validate` requires every activation key of a pattern and checks borders and focus rings against every surface.
 
 ## Industry practice
 

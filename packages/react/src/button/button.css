@@ -4,14 +4,24 @@
 @layer datum.components {
   .datum-button {
     position: relative;
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin: 0;
     border-style: none;
     outline: none;
-    white-space: nowrap;
     user-select: none;
+  }
+  .datum-button-label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  @media (forced-colors: active) {
+    .datum-button {
+      border: var(--border-width-default) solid ButtonText;
+    }
   }
   .datum-button[data-pending] > :not(.datum-button-spinner) {
     opacity: 0;
@@ -45,20 +55,23 @@
     color: var(--color-action-secondary-foreground);
   }
   .datum-button:where([data-size='sm']) {
-    block-size: var(--control-sm-height);
+    min-block-size: var(--control-sm-height);
     padding-inline: var(--control-sm-padding-inline);
+    padding-block: var(--control-sm-padding-block);
     gap: var(--control-sm-gap);
     border-radius: var(--control-sm-radius);
   }
   .datum-button:where([data-size='md']) {
-    block-size: var(--control-md-height);
+    min-block-size: var(--control-md-height);
     padding-inline: var(--control-md-padding-inline);
+    padding-block: var(--control-md-padding-block);
     gap: var(--control-md-gap);
     border-radius: var(--control-md-radius);
   }
   .datum-button:where([data-size='lg']) {
-    block-size: var(--control-lg-height);
+    min-block-size: var(--control-lg-height);
     padding-inline: var(--control-lg-padding-inline);
+    padding-block: var(--control-lg-padding-block);
     gap: var(--control-lg-gap);
     border-radius: var(--control-lg-radius);
   }

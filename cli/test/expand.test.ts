@@ -125,3 +125,12 @@ test('the Button spec expands with its spinner on while loading, following the c
   assert.deepEqual({ when: spinner.when, props: spinner.props }, { when: 'loading', props: { name: 'loader-circle', size: 'sm', label: '{loading-label}' } });
   assert.deepEqual(spinner.bindings.foreground, { token: 'color.action.disabled.foreground', from: 'states.disabled', inherited: 'container' });
 });
+
+test('a border, or the background, tells a part apart from every surface, and a focus ring contrasts with each', () => {
+  const dir = withSampleSpecs();
+  edit(dir, BUTTON, 'border-color: color.action.secondary.border', 'border-color: color.surface.default');
+  edit(dir, BUTTON, 'focus-ring-color: color.focus.ring', 'focus-ring-color: color.surface.raised');
+  const issues = errors(dir).map((i) => i.expected);
+  assert.ok(issues.some((e) => /container's border, or its background, against color\.surface\.(default|raised|sunken)/.test(e)), issues.join('\n'));
+  assert.ok(issues.some((e) => /container's focus ring against color\.surface\.(default|sunken)/.test(e)), issues.join('\n'));
+});

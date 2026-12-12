@@ -51,12 +51,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -147,12 +151,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -243,12 +251,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -339,12 +351,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -447,12 +463,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -543,12 +563,16 @@
               "token": "color.action.disabled.foreground",
               "from": "states.disabled"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -643,12 +667,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -739,12 +767,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -835,12 +867,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -931,12 +967,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1039,12 +1079,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1135,12 +1179,16 @@
               "token": "color.action.disabled.foreground",
               "from": "states.disabled"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1235,12 +1283,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1331,12 +1383,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1427,12 +1483,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1523,12 +1583,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1631,12 +1695,16 @@
               "token": "color.action.primary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1727,12 +1795,16 @@
               "token": "color.action.disabled.foreground",
               "from": "states.disabled"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1827,12 +1899,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -1931,12 +2007,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2035,12 +2115,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2139,12 +2223,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2255,12 +2343,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2359,12 +2451,16 @@
               "token": "color.action.disabled.foreground",
               "from": "states.disabled"
             },
-            "height": {
+            "min-height": {
               "token": "control.sm.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2463,12 +2559,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2567,12 +2667,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2671,12 +2775,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2775,12 +2883,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2891,12 +3003,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -2995,12 +3111,16 @@
               "token": "color.action.disabled.foreground",
               "from": "states.disabled"
             },
-            "height": {
+            "min-height": {
               "token": "control.md.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
               "from": "base"
             },
             "gap": {
@@ -3099,12 +3219,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -3203,12 +3327,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -3307,12 +3435,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -3411,12 +3543,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -3527,12 +3663,16 @@
               "token": "color.action.secondary.foreground",
               "from": "base"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {
@@ -3631,12 +3771,16 @@
               "token": "color.action.disabled.foreground",
               "from": "states.disabled"
             },
-            "height": {
+            "min-height": {
               "token": "control.lg.height",
               "from": "base"
             },
             "padding-inline": {
               "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
               "from": "base"
             },
             "gap": {

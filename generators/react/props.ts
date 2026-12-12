@@ -28,6 +28,23 @@ export function propMembers(spec: Spec): string[] {
   });
 }
 
+/**
+ * The props a boolean prop brings with it (required-with), as an intersection to add to the props type:
+ * with loading, loadingLabel must be set. A use passing a boolean variable must pass the label too.
+ */
+export function requiredWith(spec: Spec): string {
+  const groups = new Map<string, string[]>();
+  for (const [name, prop] of Object.entries(spec.props ?? {})) {
+    const w = prop['required-with'];
+    if (w) groups.set(w, [...(groups.get(w) ?? []), name]);
+  }
+  return [...groups].map(([flag, names]) => {
+    const off = [`${camel(flag)}?: false`, ...names.map((n) => `${camel(n)}?: ${propType(spec.props![n]!)}`)].join('; ');
+    const on = [`${camel(flag)}: boolean`, ...names.map((n) => `${camel(n)}: ${propType(spec.props![n]!)}`)].join('; ');
+    return ` & ({ ${off} } | { ${on} })`;
+  }).join('');
+}
+
 /** Destructuring for the component's parameters, with each spec default filled in. */
 export function propBindings(spec: Spec): string[] {
   return Object.entries(spec.props ?? {}).map(([name, prop]) =>

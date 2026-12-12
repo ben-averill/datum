@@ -7,6 +7,11 @@ import { pathToField } from './yaml.ts';
 import type { Spec } from './specs.ts';
 import { aType } from './specs.ts';
 
+/** Keys each WAI-ARIA Authoring Practices pattern requires, from its keyboard interaction section. */
+export const PATTERN_KEYS: Record<string, readonly string[]> = {
+  button: ['Enter', 'Space'],
+};
+
 export function checkAccessibility(y: LoadedYaml<Spec>): Issue[] {
   const s = y.data;
   const issues: Issue[] = [];
@@ -44,6 +49,13 @@ export function checkAccessibility(y: LoadedYaml<Spec>): Issue[] {
   (a.keyboard ?? []).forEach((k, i) => {
     if (!events.includes(k.fires)) err(['accessibility', 'keyboard', i, 'fires'], `an event in behavior.events (${events.join(', ') || 'none declared'})`, `declare ${k.fires} under behavior.events, or fire an existing event`);
   });
+  // The keys an APG pattern activates on must each be listed.
+  const needed = PATTERN_KEYS[b.pattern] ?? [];
+  const listed = new Set((a.keyboard ?? []).flatMap((k) => k.keys));
+  const missing = needed.filter((key) => !listed.has(key));
+  if (missing.length) {
+    err(['accessibility', 'keyboard'], `${needed.join(' and ')} among the keys, since the ${b.pattern} pattern activates on each, but ${missing.join(' and ')} ${missing.length > 1 ? 'are' : 'is'} missing`, `add ${missing.join(' and ')} to the keys of the entry that fires the activation event`);
+  }
   for (const [name, e] of Object.entries(b.events ?? {})) {
     (e['blocked-by'] ?? []).forEach((st, i) => {
       if (!states.includes(st)) err(['behavior', 'events', name, 'blocked-by', i], `a state of ${s.name} (${states.join(', ') || 'none listed'})`, `add ${st} to states, or remove it here`);

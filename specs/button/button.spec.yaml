@@ -20,7 +20,7 @@ anatomy:
       name: "{icon-leading}"
       size: "{size}"
   label:
-    description: The visible text naming the action, on one line.
+    description: The visible text naming the action. It stays on one line while there is room, and wraps when the text is enlarged or space runs out, so the button grows taller rather than clipping it.
   icon-trailing:
     description: An optional icon after the label.
     component: icon
@@ -29,7 +29,7 @@ anatomy:
       name: "{icon-trailing}"
       size: "{size}"
   spinner:
-    description: Shows that the action is in progress, centered over the icons and label, which stay in place but hidden so the button keeps its width. With a loading label, the spinner is named by it and the hidden content leaves the accessible name, so the button is announced by what is happening (Saving); without one, the spinner is decorative and the name stays the label. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.
+    description: Shows that the action is in progress, centered over the icons and label, which stay in place but hidden so the button keeps its width. With a loading label, the spinner is named by it and the hidden content leaves the accessible name, so the button is announced by what is happening (Saving). If a platform cannot require the loading label and it is missing, the spinner is decorative and the name stays the label. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.
     component: icon
     when: loading
     props:
@@ -45,7 +45,7 @@ props:
     default: primary
   size:
     type: enum
-    description: Height, padding, gap, corner radius, and text size, from the shared control tier. Match the size of the controls around it.
+    description: How large the button is, from its minimum height and padding to its text and icons. Match the size of the controls around it.
     values: [sm, md, lg]
     default: md
   label:
@@ -68,14 +68,20 @@ props:
     state: disabled
   loading:
     type: boolean
-    description: Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile.
+    description: Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile; a loading submit button does not submit its form again, by press or by Enter in a field.
     default: false
     state: loading
   loading-label:
     type: string
-    description: What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends.
+    description: What is happening while loading, such as Saving, in the same language as the label. Required whenever loading may be true. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends, while the button has focus. When loading starts elsewhere, such as Enter in a form field, the app announces progress or the result in a live region.
     default: null
     example: Saving
+    required-with: loading
+  type:
+    type: enum
+    description: What pressing it does inside a form. button runs only its own action; submit submits the form it is in, as Enter in a field also does.
+    values: [button, submit]
+    default: button
 
 states: [hover, pressed, focus-visible, loading, disabled]
 
@@ -84,8 +90,9 @@ tokens:
     container:
       background: color.action.{emphasis}.background
       foreground: color.action.{emphasis}.foreground
-      height: control.{size}.height
+      min-height: control.{size}.height
       padding-inline: control.{size}.padding-inline
+      padding-block: control.{size}.padding-block
       gap: control.{size}.gap
       radius: control.{size}.radius
     label:
@@ -142,7 +149,9 @@ usage:
     - Name the action with a verb, such as Save or Delete, in a word or two.
     - Use one primary button per view, for the action most people take next; make the others secondary.
     - Show loading while the action runs, rather than disabling the button.
-    - Give a button that can load a loading label saying what is happening, such as Saving.
+    - Write the loading label as the action in progress, such as Saving or Sending.
+    - When a form submits from a field, announce its progress or result in a live region; the button is announced only while it has focus.
+    - Use submit for the button that sends a form, so Enter in a field sends it too.
   dont:
     - Use a button to go to another page; use a link.
     - Disable a button without saying nearby what would enable it.

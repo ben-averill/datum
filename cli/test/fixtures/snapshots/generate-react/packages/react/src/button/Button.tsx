@@ -7,8 +7,8 @@ import type { PressEvent } from 'react-aria-components';
 import { Icon } from '../icon/Icon.tsx';
 import type { IconName } from '../icon/glyphs.ts';
 
-/** The props of Button, from its spec. */
-export interface ButtonProps extends AriaAttributes {
+/** The props of Button, from its spec, before the props one prop brings with it. */
+interface ButtonBaseProps extends Omit<AriaAttributes, 'aria-label' | 'aria-labelledby'> {
   /**
    * How much attention the button draws. Use one primary button per view; secondary for the actions beside it.
    * @default 'primary'
@@ -46,6 +46,11 @@ export interface ButtonProps extends AriaAttributes {
    */
   loadingLabel?: string;
   /**
+   * What pressing it does inside a form.
+   * @default 'button'
+   */
+  type?: 'button' | 'submit';
+  /**
    * The user activated the button, by pointer, touch, Enter, or Space. Not called while disabled or loading.
    */
   onPress?: (event: PressEvent) => void;
@@ -55,19 +60,23 @@ export interface ButtonProps extends AriaAttributes {
   [attribute: `data-${string}`]: string | number | boolean | undefined;
 }
 
+/** The props of Button, from its spec. */
+export type ButtonProps = ButtonBaseProps & ({ loading?: false; loadingLabel?: string } | { loading: boolean; loadingLabel: string });
+
 /**
  * Starts an action, such as saving a form or opening a dialog.
  *
  * Disabled, it leaves the tab order as a native disabled button does. Loading, it keeps its focus and width,
- * ignores presses, and shows the spinner over its hidden icons and label; with a loading label, that label is
- * its accessible name until loading ends.
+ * ignores presses, and shows the spinner over its hidden icons and label; its loading label, required with
+ * loading, is its accessible name until loading ends. Its type is button unless set to submit or reset a form.
  */
-export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, onPress, ref, ...attributes }: ButtonProps) {
+export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, type = 'button', onPress, ref, ...attributes }: ButtonProps) {
   return (
     <AriaButton
       {...attributes}
       ref={ref}
       className="datum-button"
+      type={type}
       data-emphasis={emphasis}
       data-size={size}
       data-loading-label={loadingLabel ? '' : undefined}

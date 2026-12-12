@@ -76,6 +76,12 @@ props:
     description: What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends.
     default: null
     example: Saving
+    required-with: loading
+  type:
+    type: enum
+    description: What pressing it does inside a form.
+    values: [button, submit]
+    default: button
 
 states: [hover, pressed, focus-visible, loading, disabled]
 
