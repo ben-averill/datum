@@ -13,6 +13,8 @@ import { sessionStart, stop } from './commands/hook.ts';
 import { runLogImport } from './commands/log.ts';
 import { runFigmaSync } from './commands/figma.ts';
 import { runSync } from './commands/sync.ts';
+import { installHooks, postEdit, preCommit } from './commands/auto.ts';
+import { runDev } from './commands/dev.ts';
 
 const HELP = `ds: the Datum pipeline CLI
 
@@ -30,18 +32,22 @@ Usage
                                             all chunks or the preflight and one component's; --check stops before
                                             Figma; --prune removes what the data no longer lists; --force rewrites
                                             what is already current, to repair an edit made in Figma
-  ds sync [--check] [--prune] [--force] [--json]
-                                            ds build, ds generate, then ds figma sync: every output from the sources,
-                                            the Figma file included; --check runs each step's check instead
+  ds sync [path...] [--check] [--skip-figma] [--prune] [--force] [--json]
+                                            Every output from the sources, the Figma file included: ds build, ds
+                                            generate, ds figma sync, and ds progress, in pipeline.yaml's order; given
+                                            changed paths, only the steps they affect; --check runs each step's check
+  ds dev [--watch-only]                     Storybook, and ds sync for each saved source; Figma too while the plugin
+                                            is open in the file
   ds icon add <name...> [--mirror|--no-mirror] [--json]
                                             Add Lucide glyphs to icons/icons.yaml and rebuild packages/icons/;
                                             mirror is judged from the name unless a flag says otherwise
   ds progress [--check] [--json]            Regenerate PROGRESS.md and Storybook data; --check reports drift
   ds log import [transcript...] [--json]    Read Claude Code transcripts into logs/authoring/, one file per task;
                                             with none named, every transcript kept for this repository
-  ds hook session-start|stop                Claude Code hooks (reads hook JSON on stdin)
+  ds hook session-start|stop|post-edit      Claude Code hooks (reads hook JSON on stdin)
+  ds hook pre-commit|install                The git pre-commit check, and pointing git at .githooks/ (npm install)
 
-Later milestones add: new, manifest, check.`;
+Later milestones add: new, manifest.`;
 
 async function main(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
@@ -63,6 +69,8 @@ async function main(argv: string[]): Promise<number> {
       force: { type: 'boolean', default: false },
       wait: { type: 'string' },
       timeout: { type: 'string' },
+      'skip-figma': { type: 'boolean', default: false },
+      'watch-only': { type: 'boolean', default: false },
     },
     allowNegative: true,
   });
@@ -84,7 +92,9 @@ async function main(argv: string[]): Promise<number> {
       console.error('ds icon: expected add <name...>');
       return 2;
     case 'sync':
-      return runSync(root, syncOptions);
+      return runSync(root, { ...syncOptions, paths: positionals, skipFigma: values['skip-figma'] });
+    case 'dev':
+      return runDev(root, { watchOnly: values['watch-only'] });
     case 'figma':
       if (positionals[0] === 'sync') {
         return runFigmaSync(root, positionals[1], syncOptions);
@@ -98,7 +108,10 @@ async function main(argv: string[]): Promise<number> {
     case 'hook':
       if (positionals[0] === 'session-start') return sessionStart(root);
       if (positionals[0] === 'stop') return stop(root);
-      console.error('ds hook: expected session-start or stop');
+      if (positionals[0] === 'post-edit') return postEdit(root);
+      if (positionals[0] === 'pre-commit') return preCommit(root);
+      if (positionals[0] === 'install') return installHooks(root);
+      console.error('ds hook: expected session-start, stop, post-edit, pre-commit, or install');
       return 2;
     default:
       console.error(`ds: unknown command "${command}". Run ds help.`);

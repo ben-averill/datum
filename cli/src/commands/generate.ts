@@ -9,7 +9,7 @@ import { glyphsOf, validateIcons } from '../stages/validate-icons.ts';
 import { buildIcons } from '../stages/build-icons.ts';
 import { tokensFor, validateSpecs } from '../stages/validate-specs.ts';
 import { buildReact, checkReact, filesOf, tokenValues, writeReact } from '../stages/generate-react.ts';
-import { checkPackage, writeOutput } from '../lib/outputs.ts';
+import { checkPackage, takeChanged, writeOutput } from '../lib/outputs.ts';
 import { REACT_PACKAGE } from '../stages/generate-react.ts';
 import { buildStories, checkStories, storyOf, writeStories } from '../stages/generate-stories.ts';
 import { STORIES_DIR } from '../../../generators/stories/index.ts';
@@ -69,9 +69,11 @@ export async function runGenerate(root: string, component: string | undefined, o
     console.log(JSON.stringify({ ok, summary: summarize(issues), generated, skipped, files, issues }, null, 2));
   } else {
     for (const i of issues) console.log(formatIssue(i));
-    if (ok) for (const f of files) console.log(`  ${f}`);
+    const touched = takeChanged(root);
+    if (ok) for (const f of touched) console.log(`  ${f}`);
+    const count = opts.check ? '' : `; ${touched.length || 'no'} file${touched.length === 1 ? '' : 's'} changed`;
     const skip = skipped.length ? `; no React template yet for ${skipped.join(', ')}` : '';
-    console.log(ok ? `ds generate: ${verb} ${(component ? [REACT_PACKAGE, STORIES_DIR] : [REACT_PACKAGE, STORIES_DIR, FIGMA_PACKAGE]).map((p) => `${p}/`).join(', ')} (${(component ? [component] : generated).join(', ') || 'no components'})${component ? '' : skip} (${summarize(issues)})` : `ds generate: failed (${summarize(issues)})`);
+    console.log(ok ? `ds generate: ${verb} ${(component ? [REACT_PACKAGE, STORIES_DIR] : [REACT_PACKAGE, STORIES_DIR, FIGMA_PACKAGE]).map((p) => `${p}/`).join(', ')} (${(component ? [component] : generated).join(', ') || 'no components'})${component ? '' : skip}${count} (${summarize(issues)})` : `ds generate: failed (${summarize(issues)})`);
   }
   return ok ? 0 : 1;
 }
