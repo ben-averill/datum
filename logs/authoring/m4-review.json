@@ -1,0 +1,33 @@
+{
+  "branch": "m4/review",
+  "task": "m4-review",
+  "milestone": "m4",
+  "events": [
+    {"at":"2026-12-11T21:14:54.536Z","kind":"owner"},
+    {"at":"2026-12-11T21:15:00.080Z","kind":"read","category":"code","path":"stories"},
+    {"at":"2026-12-11T21:15:00.080Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:15:00.080Z","kind":"read","category":"references","path":"docs/reviews"},
+    {"at":"2026-12-11T21:15:00.080Z","kind":"read","category":"references","path":"docs"},
+    {"at":"2026-12-11T21:15:09.187Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:15:09.187Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-11T21:15:11.937Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:15:28.283Z","kind":"read","category":"outside"},
+    {"at":"2026-12-11T21:15:45.506Z","kind":"agent"},
+    {"at":"2026-12-11T21:15:48.355Z","kind":"read","category":"outside"},
+    {"at":"2026-12-11T21:15:48.355Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:15:56.894Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:21:33.921Z","kind":"write","category":"references","path":"docs/decisions/019-components-follow-the-reading-direction.md"},
+    {"at":"2026-12-11T21:21:33.921Z","kind":"write","category":"schema","path":"schema/spec.schema.json"},
+    {"at":"2026-12-11T21:21:50.629Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-11T21:21:54.279Z","kind":"check","check":"build","ok":true},
+    {"at":"2026-12-11T21:21:54.279Z","kind":"check","check":"generate","ok":true},
+    {"at":"2026-12-11T21:21:54.279Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-11T21:21:54.279Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-11T21:22:14.545Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-11T21:22:14.545Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-11T21:22:14.545Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:22:29.242Z","kind":"check","check":"ci","ok":true},
+    {"at":"2026-12-11T21:22:29.242Z","kind":"read","category":"outside"},
+    {"at":"2026-12-11T21:30:23.401Z","kind":"owner"}
+  ]
+}

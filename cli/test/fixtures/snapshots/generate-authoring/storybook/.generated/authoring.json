@@ -1,0 +1,42 @@
+{
+"idleMs": 600000,
+"categories": [{"id":"rules","label":"Rules and skills"},{"id":"references","label":"References"},{"id":"project","label":"Progress and pipeline"},{"id":"schema","label":"Schemas"},{"id":"tokens","label":"Tokens and icons"},{"id":"specs","label":"Specs"},{"id":"code","label":"Code"},{"id":"web","label":"Web"},{"id":"outside","label":"Outside the repo"}],
+"tasks": [
+  {
+    "branch": "m1/cli",
+    "task": "m1-cli",
+    "title": "Build the CLI",
+    "milestone": "m1",
+    "start": "2026-01-05T10:00:00.000Z",
+    "activeMs": 210000,
+    "firstWriteMs": 60000,
+    "readsBeforeFirstWrite": 5,
+    "reads": 6,
+    "repeatedReads": 0,
+    "writes": 4,
+    "corrections": 1,
+    "checks": 3,
+    "failedChecks": 1,
+    "reviews": 1,
+    "ownerMessages": 2,
+    "events": [
+      {"t":0,"kind":"owner"},
+      {"t":5000,"kind":"read","category":"rules","path":"AGENTS.md"},
+      {"t":10000,"kind":"read","category":"references","path":"docs/product-brief.md"},
+      {"t":10000,"kind":"read","category":"specs","path":"specs/button/button.spec.yaml"},
+      {"t":10000,"kind":"read","category":"tokens","path":"tokens"},
+      {"t":10000,"kind":"read","category":"outside"},
+      {"t":60000,"kind":"write","category":"code","path":"cli/src/demo.ts"},
+      {"t":90000,"kind":"check","check":"validate","ok":false},
+      {"t":120000,"kind":"write","category":"code","path":"cli/src/demo.ts","correction":true},
+      {"t":130000,"kind":"write","category":"project","path":"pipeline.yaml"},
+      {"t":130000,"kind":"check","check":"progress","ok":true},
+      {"t":130000,"kind":"check","check":"validate","ok":true},
+      {"t":150000,"kind":"review","check":"spec-reviewer"},
+      {"t":150000,"kind":"read","category":"web"},
+      {"t":150000,"kind":"owner"},
+      {"t":210000,"kind":"write","category":"project","path":"progress.yaml"}
+    ]
+  }
+]
+}

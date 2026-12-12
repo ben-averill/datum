@@ -1,0 +1,36 @@
+/* Display styles for the authoring log, built on Datum tokens like status.css. Lanes carry each mark's
+   meaning, so color only repeats it: reads are muted, writes use the link color, a check's result also
+   shows as a tick or a cross. The only literals are the chart's own geometry: mark sizes and line widths. */
+.ds-authoring { --ds-a-read: var(--color-icon-muted); --ds-a-write: var(--color-text-link); }
+.ds-a-filter { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0 0 var(--space-md); }
+.ds-a-filter button {
+  font: var(--typography-label-sm); letter-spacing: var(--typography-label-sm-letter-spacing);
+  color: var(--ds-ink); background: var(--ds-card); border: var(--ds-border); border-radius: var(--radius-full);
+  padding: var(--space-2xs) var(--space-md); cursor: pointer;
+}
+.ds-a-filter button[aria-pressed='true'] { color: var(--color-action-primary-foreground); background: var(--color-action-primary-background); border-color: var(--color-action-primary-background); }
+.ds-a-filter button:focus-visible, .ds-a-table a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.ds-a-scroll { overflow-x: auto; }
+.ds-a-table { border-collapse: collapse; inline-size: 100%; font: var(--typography-body-sm); }
+.ds-a-table th, .ds-a-table td { text-align: start; padding: var(--space-xs) var(--space-sm); border-block-end: var(--ds-border); white-space: nowrap; }
+.ds-a-table thead th { font: var(--typography-label-sm); color: var(--ds-muted); }
+.ds-a-table td { font-variant-numeric: tabular-nums; }
+.ds-a-table a { color: var(--ds-accent); }
+.ds-a-legend { display: flex; flex-wrap: wrap; gap: var(--space-md); list-style: none; padding: 0; margin: 0 0 var(--space-md); font: var(--typography-label-sm); color: var(--ds-muted); }
+.ds-a-legend li { display: inline-flex; align-items: center; gap: var(--space-xs); margin: 0; }
+.ds-a-task { border-block-start: var(--ds-border); padding-block: var(--space-md); }
+.ds-a-task h3 { margin-block-end: var(--space-xs); }
+.ds-a-timeline { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.ds-a-lane { stroke: var(--ds-line); stroke-width: 1; }
+.ds-a-label, .ds-a-tick { fill: var(--ds-muted); font: var(--typography-label-sm); }
+.ds-a-first { stroke: var(--ds-ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.ds-a-mark[data-kind='read'] { fill: var(--ds-a-read); stroke: var(--ds-card); stroke-width: 1; }
+.ds-a-mark[data-kind='write'] { fill: var(--ds-a-write); stroke: var(--ds-card); stroke-width: 1; }
+.ds-a-mark[data-kind='write'][data-correction='true'] { fill: var(--ds-card); stroke: var(--ds-bad); stroke-width: 2; }
+.ds-a-mark[data-kind='check'] circle { fill: var(--ds-card); stroke: currentColor; stroke-width: 1.5; }
+.ds-a-mark[data-kind='check'] path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ds-a-mark[data-state='pass'] { color: var(--ds-ok); }
+.ds-a-mark[data-state='fail'] { color: var(--ds-bad); }
+.ds-a-mark[data-state='unknown'] { color: var(--ds-muted); }
+.ds-a-mark[data-kind='owner'] { fill: var(--ds-ink); }
+.ds-a-mark[data-kind='review'], .ds-a-mark[data-kind='agent'], .ds-a-mark[data-kind='figma'] { fill: var(--ds-accent); }

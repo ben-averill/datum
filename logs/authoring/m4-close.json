@@ -1,0 +1,21 @@
+{
+  "branch": "m4/close",
+  "task": null,
+  "milestone": "m4",
+  "events": [
+    {"at":"2026-12-11T21:33:14.686Z","kind":"owner"},
+    {"at":"2026-12-11T21:33:20.218Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:33:20.218Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-11T21:33:33.121Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:33:36.817Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:33:42.520Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-11T21:33:42.520Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-11T21:33:42.520Z","kind":"write","category":"code","path":"stories"},
+    {"at":"2026-12-11T21:33:42.520Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-11T21:33:53.030Z","kind":"check","check":"ci","ok":true},
+    {"at":"2026-12-11T21:33:53.030Z","kind":"read","category":"outside"},
+    {"at":"2026-12-11T21:36:36.326Z","kind":"owner"},
+    {"at":"2026-12-11T21:36:42.782Z","kind":"read","category":"outside"},
+    {"at":"2026-12-11T21:36:42.782Z","kind":"read","category":"project","path":"progress.yaml"}
+  ]
+}

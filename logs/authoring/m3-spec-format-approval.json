@@ -1,0 +1,9 @@
+{
+  "branch": "m3/spec-format-approval",
+  "task": null,
+  "milestone": "m3",
+  "events": [
+    {"at":"2026-12-07T17:54:57.996Z","kind":"owner"},
+    {"at":"2026-12-07T17:55:57.635Z","kind":"read","category":"outside"}
+  ]
+}
