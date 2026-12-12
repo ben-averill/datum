@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M5 Quality, 7 of 7 tasks done (100%)
-- **Next task:** `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it
+- **Next task:** `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 78% |
+| Build | in progress | 76% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -113,18 +113,20 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 - [x] `m5-agents` Spec reviewer and accessibility checker subagents (2026-12-11, claude-code)
 - [x] `m5-review` Owner review of milestone 5 (2026-12-12, Ben Averill)
 
-### M6 Figma (to do, 0 of 5)
+### M6 Figma (to do, 0 of 6)
 
+- [ ] `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page
 - [ ] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it
 - [ ] `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking)
 - [ ] `m6-sync` ds figma sync command
 - [ ] `m6-code-connect` Code Connect links from Figma components to React components
 - [ ] `m6-review` Owner review of milestone 6 (assigned to Ben Averill)
 
-### M7 Docs, agents, and release (to do, 0 of 11)
+### M7 Docs, agents, and release (to do, 0 of 12)
 
 - [ ] `m7-docs` Generated component docs
 - [ ] `m7-diagram` Living pipeline diagram with state overlay and change scenarios
+- [ ] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram
 - [ ] `m7-playbooks` Change lifecycle playbooks
 - [ ] `m7-manifest` manifest.json and llms.txt
 - [ ] `m7-design-md` Generated DESIGN.md
@@ -138,6 +140,12 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M6
+
+Wrote a proposal for the owner, who asked at the milestone 5 review when Storybook would chart the architecture and for pages like Nathan Curtis's Spectacular analysis and his authoring timelines. The pipeline diagram is already m7-diagram. The proposal adds an authoring log first in milestone 6: ds log import reads Claude Code transcripts (each line carries its time and git branch, so its task) into condensed per-task files of paths, times, and check results, shown on an Agents / Authoring log page; the local transcript covers milestones 2 to 5 and is deleted after 30 days by default. It adds Dependencies (tokens, glyphs, components, outputs, and blast radius) and Styling pages in milestone 7 beside the pipeline diagram, with Props deferred. A prototype over milestone 5 found most reads and writes run through the shell. The owner approved it as written, with the logs committed: m6-authoring-log is first in milestone 6, m7-analysis sits beside m7-diagram, and the brief names both. Next: m6-authoring-log.
+
+- Files: `progress.yaml`, `docs/proposals/m6-analysis-and-authoring-log.md`, `docs/product-brief.md`
 
 ### 2026-12-12, claude-code, M5
 
