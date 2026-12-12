@@ -9,6 +9,10 @@ const PRUNE = false;
 const NS = 'datum';
 const report = { chunk: DATA.chunk, created: 0, updated: 0, unchanged: 0, stale: [], warnings: [], errors: [] };
 
+/** A problem and its fix, as ds prints every issue. */
+const warn = (problem, fix) => report.warnings.push({ problem, fix });
+const fail = (problem, fix) => report.errors.push({ problem, fix });
+
 function guard() {
   if (figma.editorType !== 'figma') throw new Error(`Datum chunks run in a Figma Design file, not ${figma.editorType}`);
   if (figma.root.name !== DATA.file) throw new Error(`this chunk writes to the file "${DATA.file}", but the open file is "${figma.root.name}": open ${DATA.file} and run it again`);
@@ -141,7 +145,7 @@ async function main() {
       let m = c.modes.find((x) => x.name.toLowerCase() === name.toLowerCase());
       if (m && m.name !== name) c.renameMode(m.modeId, name);
       if (!m) {
-        try { m = { modeId: c.addMode(name), name }; report.created++; } catch (e) { report.errors.push(`could not add mode ${name} to ${col.name} (${e}): run the preflight chunk`); return done(); }
+        try { m = { modeId: c.addMode(name), name }; report.created++; } catch (e) { fail(`mode ${name} in ${col.name}, but Figma said: ${e}`, 'run the preflight chunk to see why'); return done(); }
       }
       modeIds.push(m.modeId);
     }
@@ -155,7 +159,7 @@ async function main() {
     }
     for (const [name, type, values, css] of col.variables) {
       let v = inCollection.get(name);
-      if (v && v.resolvedType !== type) { report.errors.push(`variable ${name} is ${v.resolvedType} in Figma but ${type} in the tokens: a type change breaks every binding, so delete it in Figma by hand, then run again`); continue; }
+      if (v && v.resolvedType !== type) { fail(`variable ${name} to be ${type}, as in the tokens, but it is ${v.resolvedType} in Figma`, 'a type change breaks every binding, so delete the variable in Figma by hand, then run again'); continue; }
       if (!v) { v = figma.variables.createVariable(name, c, type); report.created++; }
       if (v.codeSyntax.WEB !== css) v.setVariableCodeSyntax('WEB', css);
       placed.push({ v, modeIds, values });

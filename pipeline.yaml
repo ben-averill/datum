@@ -151,9 +151,9 @@ stages:
   - id: figma-sync
     kind: generator
     title: Sync Figma variables and components
-    description: Runs the chunks of packages/figma/ in the Figma file, in the manifest's order, and reports what each changed (m6-sync).
+    description: Runs the chunks of packages/figma/ in the Figma file through the Desktop Bridge plugin, in the manifest's order, and reports what each changed (ADR 031). In CI, --check confirms the chunks match their sources and parse, since CI has no Figma.
     milestone: m6
-    status: planned
+    status: implemented
     command: ds figma sync
   - id: generate-docs
     kind: generator
@@ -246,8 +246,9 @@ stages:
   - id: out-figma
     kind: output
     title: Figma variables and components
+    description: The Datum Figma file, written by ds figma sync. Not in the repo, so nothing in CI compares it.
     milestone: m6
-    status: planned
+    status: implemented
     paths: [figma://Datum]
   - id: out-manifest
     kind: output

@@ -9,6 +9,10 @@ const PRUNE = false;
 const NS = 'datum';
 const report = { chunk: DATA.chunk, created: 0, updated: 0, unchanged: 0, stale: [], warnings: [], errors: [] };
 
+/** A problem and its fix, as ds prints every issue. */
+const warn = (problem, fix) => report.warnings.push({ problem, fix });
+const fail = (problem, fix) => report.errors.push({ problem, fix });
+
 function guard() {
   if (figma.editorType !== 'figma') throw new Error(`Datum chunks run in a Figma Design file, not ${figma.editorType}`);
   if (figma.root.name !== DATA.file) throw new Error(`this chunk writes to the file "${DATA.file}", but the open file is "${figma.root.name}": open ${DATA.file} and run it again`);
@@ -123,19 +127,19 @@ async function main() {
   if (!collections.some((c) => c.modes.length > 1)) {
     const probe = figma.variables.createVariableCollection('datum preflight probe');
     try { probe.addMode('second'); } catch (e) {
-      report.errors.push(`this file's plan allows one mode per collection, but brand, theme, and density need ${DATA.modes} (${e}): move the file to a Professional plan or higher`);
+      fail(`a plan that allows several modes per collection, since brand, theme, and density need ${DATA.modes}, but Figma said: ${e}`, 'move the file to a Professional plan or higher');
     } finally { probe.remove(); }
   }
   const fonts = await fontStyles();
   for (const f of DATA.fonts) {
-    if (!fonts.has(f.family)) report.warnings.push(`font ${f.family} is not installed, so ${f.styles.join(', ')} are skipped: install it, or change the font token`);
+    if (!fonts.has(f.family)) warn(`the font ${f.family} installed, but it is not, so ${f.styles.join(', ')} will be skipped`, `install ${f.family}, or change the font token`);
   }
   const vars = await variablesByName();
   const want = new Map(DATA.variables.map(([name, type]) => [name, type]));
   for (const [name, type] of want) {
     const v = vars.get(name);
     if (!v) report.created++;
-    else if (v.resolvedType !== type) report.errors.push(`variable ${name} is ${v.resolvedType} in Figma but ${type} in the tokens: a type change breaks every binding, so delete it in Figma by hand, then run again`);
+    else if (v.resolvedType !== type) fail(`variable ${name} to be ${type}, as in the tokens, but it is ${v.resolvedType} in Figma`, 'a type change breaks every binding, so delete the variable in Figma by hand, then run again');
     else report.updated++;
   }
   const names = new Set(DATA.collections);

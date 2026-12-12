@@ -54,6 +54,11 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run ds -- generate --check
 
+      # CI has no Figma, so this stops before the file: the chunks match their sources and each parses.
+      - name: packages/figma/ is ready to sync
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run ds -- figma sync --check
+
       # The runner image ships Swift. The output has no imports, so it typechecks on Linux.
       - name: Swift tokens typecheck
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

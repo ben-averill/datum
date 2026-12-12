@@ -9,6 +9,10 @@ const PRUNE = false;
 const NS = 'datum';
 const report = { chunk: DATA.chunk, created: 0, updated: 0, unchanged: 0, stale: [], warnings: [], errors: [] };
 
+/** A problem and its fix, as ds prints every issue. */
+const warn = (problem, fix) => report.warnings.push({ problem, fix });
+const fail = (problem, fix) => report.errors.push({ problem, fix });
+
 function guard() {
   if (figma.editorType !== 'figma') throw new Error(`Datum chunks run in a Figma Design file, not ${figma.editorType}`);
   if (figma.root.name !== DATA.file) throw new Error(`this chunk writes to the file "${DATA.file}", but the open file is "${figma.root.name}": open ${DATA.file} and run it again`);
@@ -121,9 +125,10 @@ async function main() {
   const vars = await variablesByName();
   const fonts = await fontStyles();
   const styles = await figma.getLocalTextStylesAsync();
+  const skipped = new Map();
   for (const s of DATA.styles) {
     const available = fonts.get(s.family);
-    if (!available) { report.warnings.push(`${s.name} skipped: font ${s.family} is not installed`); continue; }
+    if (!available) { skipped.set(s.family, [...(skipped.get(s.family) || []), s.name]); continue; }
     const fontName = { family: s.family, style: pickStyle(available, s.weight) };
     await figma.loadFontAsync(fontName);
     let style = styles.find((x) => x.name === s.name);
@@ -137,6 +142,7 @@ async function main() {
       else if (field === 'lineHeight') style.lineHeight = { unit: 'PIXELS', value };
     }
   }
+  for (const [family, names] of skipped) warn(`the font ${family} installed, but it is not, so ${names.join(', ')} were skipped`, `install ${family}, or change the font token`);
   return done();
 }
 

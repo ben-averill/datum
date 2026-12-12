@@ -12,6 +12,10 @@
 const NS = 'datum';
 const report = { chunk: DATA.chunk, created: 0, updated: 0, unchanged: 0, stale: [], warnings: [], errors: [] };
 
+/** A problem and its fix, as ds prints every issue. */
+const warn = (problem, fix) => report.warnings.push({ problem, fix });
+const fail = (problem, fix) => report.errors.push({ problem, fix });
+
 function guard() {
   if (figma.editorType !== 'figma') throw new Error(`Datum chunks run in a Figma Design file, not ${figma.editorType}`);
   if (figma.root.name !== DATA.file) throw new Error(`this chunk writes to the file "${DATA.file}", but the open file is "${figma.root.name}": open ${DATA.file} and run it again`);
@@ -126,19 +130,19 @@ async function main() {
   if (!collections.some((c) => c.modes.length > 1)) {
     const probe = figma.variables.createVariableCollection('datum preflight probe');
     try { probe.addMode('second'); } catch (e) {
-      report.errors.push(`this file's plan allows one mode per collection, but brand, theme, and density need ${DATA.modes} (${e}): move the file to a Professional plan or higher`);
+      fail(`a plan that allows several modes per collection, since brand, theme, and density need ${DATA.modes}, but Figma said: ${e}`, 'move the file to a Professional plan or higher');
     } finally { probe.remove(); }
   }
   const fonts = await fontStyles();
   for (const f of DATA.fonts) {
-    if (!fonts.has(f.family)) report.warnings.push(`font ${f.family} is not installed, so ${f.styles.join(', ')} are skipped: install it, or change the font token`);
+    if (!fonts.has(f.family)) warn(`the font ${f.family} installed, but it is not, so ${f.styles.join(', ')} will be skipped`, `install ${f.family}, or change the font token`);
   }
   const vars = await variablesByName();
   const want = new Map(DATA.variables.map(([name, type]) => [name, type]));
   for (const [name, type] of want) {
     const v = vars.get(name);
     if (!v) report.created++;
-    else if (v.resolvedType !== type) report.errors.push(`variable ${name} is ${v.resolvedType} in Figma but ${type} in the tokens: a type change breaks every binding, so delete it in Figma by hand, then run again`);
+    else if (v.resolvedType !== type) fail(`variable ${name} to be ${type}, as in the tokens, but it is ${v.resolvedType} in Figma`, 'a type change breaks every binding, so delete the variable in Figma by hand, then run again');
     else report.updated++;
   }
   const names = new Set(DATA.collections);
@@ -178,7 +182,7 @@ async function main() {
       let m = c.modes.find((x) => x.name.toLowerCase() === name.toLowerCase());
       if (m && m.name !== name) c.renameMode(m.modeId, name);
       if (!m) {
-        try { m = { modeId: c.addMode(name), name }; report.created++; } catch (e) { report.errors.push(`could not add mode ${name} to ${col.name} (${e}): run the preflight chunk`); return done(); }
+        try { m = { modeId: c.addMode(name), name }; report.created++; } catch (e) { fail(`mode ${name} in ${col.name}, but Figma said: ${e}`, 'run the preflight chunk to see why'); return done(); }
       }
       modeIds.push(m.modeId);
     }
@@ -192,7 +196,7 @@ async function main() {
     }
     for (const [name, type, values, css] of col.variables) {
       let v = inCollection.get(name);
-      if (v && v.resolvedType !== type) { report.errors.push(`variable ${name} is ${v.resolvedType} in Figma but ${type} in the tokens: a type change breaks every binding, so delete it in Figma by hand, then run again`); continue; }
+      if (v && v.resolvedType !== type) { fail(`variable ${name} to be ${type}, as in the tokens, but it is ${v.resolvedType} in Figma`, 'a type change breaks every binding, so delete the variable in Figma by hand, then run again'); continue; }
       if (!v) { v = figma.variables.createVariable(name, c, type); report.created++; }
       if (v.codeSyntax.WEB !== css) v.setVariableCodeSyntax('WEB', css);
       placed.push({ v, modeIds, values });
@@ -219,9 +223,10 @@ async function main() {
   const vars = await variablesByName();
   const fonts = await fontStyles();
   const styles = await figma.getLocalTextStylesAsync();
+  const skipped = new Map();
   for (const s of DATA.styles) {
     const available = fonts.get(s.family);
-    if (!available) { report.warnings.push(`${s.name} skipped: font ${s.family} is not installed`); continue; }
+    if (!available) { skipped.set(s.family, [...(skipped.get(s.family) || []), s.name]); continue; }
     const fontName = { family: s.family, style: pickStyle(available, s.weight) };
     await figma.loadFontAsync(fontName);
     let style = styles.find((x) => x.name === s.name);
@@ -235,6 +240,7 @@ async function main() {
       else if (field === 'lineHeight') style.lineHeight = { unit: 'PIXELS', value };
     }
   }
+  for (const [family, names] of skipped) warn(`the font ${family} installed, but it is not, so ${names.join(', ')} were skipped`, `install ${family}, or change the font token`);
   return done();
 }
 
@@ -375,7 +381,7 @@ async function applyPart(node, spec, ctx) {
   } else bindAll(node, spec.bind, ctx.vars);
   node.opacity = spec.hidden ? 0 : 1;
   if (spec.kind === 'instance' && node.isExposedInstance !== !!spec.exposed && node.parent && node.parent.type !== 'INSTANCE') {
-    try { node.isExposedInstance = !!spec.exposed; } catch (e) { report.warnings.push(`${spec.part}: ${e}`); }
+    try { node.isExposedInstance = !!spec.exposed; } catch (e) { warn(`${spec.part} exposed on the component's instances, but Figma said: ${e}`, 'check the part is a direct instance inside the component'); }
   }
   if (spec.children) {
     const wanted = new Set(spec.children.map((c) => c.part));

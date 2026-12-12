@@ -260,11 +260,12 @@ templates in \`generators/figma/\` (ADR 030). To change a chunk, change its sour
 \`npm run generate\` and commit the result. CI runs \`ds generate --check\` and fails when this folder does not
 match.
 
-Each \`.js\` file is a chunk: Plugin API code for the Figma Console MCP's \`figma_execute\`, run in the Figma file
-named in \`manifest.json\`, in the manifest's order. Each one refuses to run in another file, writes only by
+Each \`.js\` file is a chunk: Plugin API code run in the Figma file named in \`manifest.json\`, in the manifest's
+order. \`npm run ds -- figma sync\` runs them all through the Figma Desktop Bridge plugin (ADR 031); an agent can
+also run one through the Figma Console MCP's \`figma_execute\`. Each one refuses to run in another file, writes only by
 upserting by name (so it can run again after a failure, and ids survive), and returns a report: what it
 created, updated, or left unchanged, what is stale, and any warnings or errors. Nothing is deleted unless
-\`PRUNE\` is set to true for that run.
+\`PRUNE\` is set to true for that run (\`ds figma sync --prune\`).
 
 | Chunk | What it does |
 | --- | --- |

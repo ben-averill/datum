@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M5 Quality, 7 of 7 tasks done (100%)
-- **Next task:** `m6-sync` ds figma sync command
+- **Next task:** `m6-code-connect` Code Connect links from Figma components to React components
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 80% |
+| Build | in progress | 82% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -113,12 +113,12 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 - [x] `m5-agents` Spec reviewer and accessibility checker subagents (2026-12-11, claude-code)
 - [x] `m5-review` Owner review of milestone 5 (2026-12-12, Ben Averill)
 
-### M6 Figma (in progress, 3 of 6)
+### M6 Figma (in progress, 4 of 6)
 
 - [x] `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page (2026-12-12, claude-code)
 - [x] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it (2026-12-12, claude-code)
 - [x] `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking) (2026-12-12, claude-code)
-- [ ] `m6-sync` ds figma sync command
+- [x] `m6-sync` ds figma sync command (2026-12-12, claude-code)
 - [ ] `m6-code-connect` Code Connect links from Figma components to React components
 - [ ] `m6-review` Owner review of milestone 6 (assigned to Ben Averill)
 
@@ -140,6 +140,13 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M6
+
+PRs 56 and 57 merged. Built ds figma sync (ADR 031, proposed): it rebuilds the Figma chunks, refuses to run when packages/figma/ is not current, listens on the first free port of 9223 to 9232 as the Desktop Bridge plugin expects (the /health reply, a WebSocket written in the repo rather than a dependency, FILE_INFO, EXECUTE_CODE), waits for the plugin in the Datum file, and runs each chunk in manifest order, stopping at the first failure. A component name runs the preflight and that chunk; --prune removes stale items; --check stops before Figma and runs in CI. The runtime's warnings and errors now carry a problem and a fix. It warns when the plugin's major version differs from 2.5.2, the one checked. Run against Datum with no agent: all six chunks in about five seconds, 214 variables unchanged. 243 tests (seven for the sync, with a fake plugin), typecheck, validate, and the build and generate checks pass. Next: m6-code-connect.
+
+- Tasks: `m6-sync`
+- Files: `progress.yaml`, `docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md`, `docs/product-brief.md`, `AGENTS.md`, `pipeline.yaml`, `.github/workflows/ci.yml`, `cli/src/main.ts`, `cli/src/commands/figma.ts`, `cli/src/stages/figma-sync.ts`, `cli/src/stages/registry.ts`, `cli/src/lib/figma-bridge.ts`, `cli/test/figma-sync.test.ts`, `cli/test/snapshots.test.ts`, `cli/test/validate.test.ts`, `generators/figma/`, `packages/figma/`, `cli/test/fixtures/snapshots/generate-figma/`
 
 ### 2026-12-12, claude-code, M6
 
