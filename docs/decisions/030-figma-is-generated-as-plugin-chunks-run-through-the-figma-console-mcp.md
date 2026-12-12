@@ -93,7 +93,7 @@ Probes in the file on 2026-12-12 settled the API questions:
   - a rerun of every chunk created nothing, changed no variable, and kept every id;
   - a Button instance in brand B, dark, compact resolved to a 32px violet pill, with the label and leading icon properties set.
 - The three code text styles are skipped until their font (SFMono-Regular, a placeholder) is installed or the token changes.
-- The spike's 16 old primitives (`color/blue/600` and others) are reported as stale on every run. The Spike page's prototype Button still uses them. Removing both is an owner's call: run the variables chunk with `PRUNE` true, and delete the page.
+- The spike's 16 old primitives (`color/blue/600` and others) and the Spike page were removed on 2026-12-12 at the owner's request. The file now holds exactly the 214 generated variables, with no broken bindings.
 - A new component needs a Figma template, as it needs a React one. A binding property new to the schema needs a mapping in `parts.ts`, or generation fails.
 - Positions cannot bind, so the ring offset is fixed at its default value. The same goes for anything that sets x and y.
 - Right-to-left mirroring is not drawn in Figma. Designers flip a mirrored glyph themselves; its description says which glyphs mirror.

@@ -525,7 +525,7 @@ milestones:
         status: done
         completed: 2026-12-12
         by: claude-code
-        notes: ADR 030 (proposed). ds generate writes packages/figma/, run in the Datum file through figma_execute. The 16 stale spike primitives and the Spike page are left for the owner to remove (PRUNE).
+        notes: ADR 030 (proposed). ds generate writes packages/figma/, run in the Datum file through figma_execute. At the owner's request the 16 stale spike primitives and the Spike page were removed afterwards.
       - id: m6-sync
         title: ds figma sync command
         status: todo
@@ -1638,5 +1638,6 @@ sessions:
       run of every chunk created nothing and changed no variable, and brand B, dark, compact resolved to a 32px
       violet pill. The plugin fetched each chunk from a local file server, which m6-sync can build on. 236
       tests (a generate-figma snapshot and seven generator tests), typecheck, validate, and the build and
-      generate checks pass. Next: m6-sync, ds figma sync.
+      generate checks pass. At the owner's request the spike's 16 stale variables and the Spike page were then
+      removed; the file holds exactly the 214 generated variables. Next: m6-sync, ds figma sync.
     files: [progress.yaml, docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, generators/figma/, cli/src/stages/generate-figma.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, cli/test/figma-generator.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/snapshots/generate-figma/, packages/figma/]

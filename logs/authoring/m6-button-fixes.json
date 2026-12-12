@@ -109,6 +109,9 @@
     {"at":"2026-12-12T14:12:15.212Z","kind":"check","check":"validate","ok":true},
     {"at":"2026-12-12T14:12:15.212Z","kind":"write","category":"project","path":"progress.yaml"},
     {"at":"2026-12-12T14:12:33.213Z","kind":"check","check":"test","ok":true},
-    {"at":"2026-12-12T14:12:33.213Z","kind":"read","category":"outside"}
+    {"at":"2026-12-12T14:12:33.213Z","kind":"read","category":"outside"},
+    {"at":"2026-12-12T15:10:16.937Z","kind":"owner"},
+    {"at":"2026-12-12T15:10:22.289Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T15:10:26.762Z","kind":"check","check":"ci","ok":false}
   ]
 }
