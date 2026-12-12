@@ -25,6 +25,7 @@
       "mono": {
         "$value": [
           "ui-monospace",
+          "Roboto Mono",
           "SFMono-Regular",
           "Menlo",
           "Consolas",

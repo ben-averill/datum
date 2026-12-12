@@ -2,7 +2,7 @@
 
 - Date: 2026-12-12
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Proposed (for the owner at the milestone 6 review; it carries out a finding the owner accepted at the milestone 5 review, and adds no dependency)
+- Status: Accepted (2026-12-12, by Ben Averill, at the milestone 6 review)
 
 ## Context
 

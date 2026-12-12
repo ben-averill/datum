@@ -73,7 +73,7 @@ test('a port another server holds is skipped', async () => {
 });
 
 const files = (): Map<string, string> => {
-  const chunk = (name: string) => `const DATA = {"chunk":"${name}"};\nconst PRUNE = false;\nreturn await main();\nasync function main() { return { ok: true, chunk: DATA.chunk, prune: PRUNE }; }`;
+  const chunk = (name: string) => `const DATA = {"chunk":"${name}"};\nconst PRUNE = false;\nconst FORCE = false;\nreturn await main();\nasync function main() { return { ok: true, chunk: DATA.chunk, prune: PRUNE, force: FORCE }; }`;
   const names = ['preflight', 'variables', 'text-styles', 'glyphs', 'icon', 'button'];
   const m = new Map<string, string>();
   const manifest = names.map((n, i) => ({ file: `0${i + 1}-${n}.js`, chunk: n, bytes: 1, writes: n !== 'preflight' }));
@@ -82,12 +82,14 @@ const files = (): Map<string, string> => {
   return m;
 };
 
-test('one component runs after the preflight alone, and --prune turns removal on', () => {
+test('one component runs after the preflight alone, --prune turns removal on, and --force rewriting', () => {
   const all = chunksToRun(files(), undefined, false).chunks;
   assert.deepEqual(all.map((c) => c.chunk), ['preflight', 'variables', 'text-styles', 'glyphs', 'icon', 'button']);
   const one = chunksToRun(files(), 'button', true).chunks;
   assert.deepEqual(one.map((c) => c.chunk), ['preflight', 'button']);
   assert.ok(one.every((c) => c.code.includes('const PRUNE = true;')));
+  assert.ok(one.every((c) => c.code.includes('const FORCE = false;')));
+  assert.ok(chunksToRun(files(), undefined, false, true).chunks.every((c) => c.code.includes('const FORCE = true;')));
   assert.deepEqual(parseChunks(one), []);
   const missing = chunksToRun(files(), 'card', false);
   assert.match(missing.issues[0]!.fix, /use one of: icon, button/);

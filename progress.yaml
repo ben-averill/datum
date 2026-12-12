@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m6-review
+next: m7-docs
 
 blockers: []
 
@@ -506,7 +506,7 @@ milestones:
   - id: m6
     title: Figma
     phase: build
-    status: in_progress
+    status: done
     summary: >-
       Figma is generated from the specs and tokens and kept in step with one sync. ds generate writes
       packages/figma/: Plugin API chunks that upsert 214 variables, 9 text styles, 28 glyphs, and a component set
@@ -517,7 +517,7 @@ milestones:
       each component links to its spec (ADR 032). Before Figma, the reviewers' Button findings were fixed (ADR
       029), and the authoring log records what each session read, wrote, and checked (ADR 028). A semantic
       token change reached CSS, the TypeScript and Swift outputs, and the one Figma variable it names, through
-      ds build, ds generate, and ds figma sync. ADR 028 is Accepted; 029 to 032 await the owner's review.
+      ds build, ds generate, and ds figma sync, now one command, ds sync. ADRs 028 to 032 are Accepted.
     tasks:
       - id: m6-authoring-log
         title: Authoring log read from agent transcripts, with an Agents / Authoring log page
@@ -551,8 +551,14 @@ milestones:
         notes: ADR 032 (proposed). Templates generated, linked, and published on 2026-12-12 (Professional accepted all 30); Dev Mode shows Button's nested icon.
       - id: m6-review
         title: Owner review of milestone 6
-        status: todo
+        status: done
+        completed: 2026-12-12
+        by: Ben Averill
         assignee: Ben Averill
+        notes: >-
+          Accepted ADRs 029, 030, 031, and 032. Chose one command (ds sync), an installed code font, change counts
+          that show only real changes, and publishing Code Connect from CI on each merge to main with the owner's
+          token as the repository secret FIGMA_ACCESS_TOKEN (PR 62). The secret is the owner's to add.
 
   - id: m7
     title: Docs, agents, and release
@@ -1719,3 +1725,30 @@ sessions:
       to report unchanged styles and components as unchanged; and whether CI should publish Code Connect.
       Next: m6-review, the owner's.
     files: [progress.yaml]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: [m6-review]
+    summary: >-
+      Acted on four of the owner's milestone 6 review decisions. ds sync (npm run sync) runs ds build, ds
+      generate, and ds figma sync as one command, stopping at the first failure. The mono font stack now lists
+      Roboto Mono before SFMono-Regular, so Figma's three code text styles are created instead of skipped. Each
+      text style, glyph, and variant carries a hash of its data and runtime, so a sync rewrites only what
+      changed and the counts show it (a second run: 214 variables, 12 styles, 28 glyphs, 45 variants
+      unchanged); --force rewrites all, to undo an edit made in Figma. A Publish Code Connect workflow publishes
+      the templates on each merge to main that changes them, with the owner's token as the repository secret
+      FIGMA_ACCESS_TOKEN, which the owner adds. Generated files are now written only when their content
+      changes, with a short retry for a file Windows briefly holds, which running build and generate in one
+      process exposed. ADRs 031 and 032 (still proposed), the brief, and AGENTS.md record it. Next: m6-review,
+      the owner's: accept ADRs 029 to 032, add the secret, then close the milestone.
+    files: [cli/src/commands/sync.ts, cli/src/main.ts, cli/src/commands/figma.ts, cli/src/commands/generate.ts, cli/src/lib/outputs.ts, cli/src/stages/figma-sync.ts, generators/figma/runtime.js, generators/figma/index.ts, tokens/primitives/font.json, .github/workflows/publish-code-connect.yml, package.json, docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md, cli/test/figma-generator.test.ts, cli/test/figma-sync.test.ts, progress.yaml]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: [m6-review]
+    summary: >-
+      PR 61 merged and the owner accepted ADRs 029 to 032, which closes milestone 6. Merged main into PR 62,
+      keeping both session entries, marked the four ADRs Accepted, set m6-review and the milestone done, and
+      pointed next at m7-docs, the first task of milestone 7. Still the owner's: adding the FIGMA_ACCESS_TOKEN
+      repository secret, so the Publish Code Connect workflow can publish after PR 62 merges.
+    files: [progress.yaml, docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md, docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md, docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md]

@@ -3,14 +3,13 @@
 // the rest alone. With --check it writes nothing and fails when the committed package does not
 // match its sources.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { validateTokens } from '../stages/validate-tokens.ts';
 import { glyphsOf, validateIcons } from '../stages/validate-icons.ts';
 import { buildIcons } from '../stages/build-icons.ts';
 import { tokensFor, validateSpecs } from '../stages/validate-specs.ts';
 import { buildReact, checkReact, filesOf, tokenValues, writeReact } from '../stages/generate-react.ts';
-import { checkPackage } from '../lib/outputs.ts';
+import { checkPackage, writeOutput } from '../lib/outputs.ts';
 import { REACT_PACKAGE } from '../stages/generate-react.ts';
 import { buildStories, checkStories, storyOf, writeStories } from '../stages/generate-stories.ts';
 import { STORIES_DIR } from '../../../generators/stories/index.ts';
@@ -56,10 +55,7 @@ export async function runGenerate(root: string, component: string | undefined, o
           issues.push(...checkPackage(root, STORIES_DIR, story, 'the specs', 'npm run generate').filter((i) => selected.has(i.file)));
         } else issues.push(...checkReact(root, react), ...checkStories(root, story), ...checkFigma(root, figma.files));
       } else if (component) {
-        for (const [rel, content] of [...react, ...story]) {
-          mkdirSync(dirname(join(root, rel)), { recursive: true });
-          writeFileSync(join(root, rel), content);
-        }
+        for (const [rel, content] of [...react, ...story]) writeOutput(join(root, rel), content);
         files = [...react.keys(), ...story.keys()];
       } else files = [...writeReact(root, react), ...writeStories(root, story), ...writeFigma(root, figma.files)];
     }

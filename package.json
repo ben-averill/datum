@@ -22,6 +22,7 @@
     "validate": "ds validate",
     "build": "ds build",
     "generate": "ds generate",
+    "sync": "ds sync",
     "progress": "ds progress",
     "typecheck": "tsc -p tsconfig.json && tsc -p packages/react && npm run typecheck -w storybook",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"cli/test/**/*.test.ts\"",
