@@ -1,7 +1,7 @@
 # Proposal: generated component docs
 
 - Date: 2026-12-12
-- Status: Proposed, for the owner. It starts milestone 7 with m7-docs.
+- Status: Accepted (2026-12-12, by Ben Averill, all four decisions as written). Built in m7-docs; ADR 033.
 - Covers: what each component's docs page shows, where it lives in Storybook, the data it reads and what is committed, how decisions are linked to components, and what waits until later
 
 The brief asks for "a documentation page per component from the spec (props table, states, accessibility notes, usage)". The Components section should show "generated docs, stories, resolved token tables, and accessibility test results". Everything factual is generated, and only judgment is hand-written. Each page shows "its resolved tokens for every brand and theme combination". Agents read the same docs through `manifest.json` and `llms.txt` (m7-manifest).

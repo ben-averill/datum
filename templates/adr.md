@@ -3,6 +3,7 @@
 - Date: YYYY-MM-DD
 - Author: who wrote it (a person, or the agent name and who it worked for)
 - Status: Proposed | Accepted (YYYY-MM-DD, by whom) | Superseded by ADR NNN
+- Components: the specs this decision shaped, such as button, icon (optional; delete the line when it shaped none)
 
 ## Context
 

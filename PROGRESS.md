@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 84% |
+| Build | in progress | 86% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,10 +124,10 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 1 of 13)
+### M7 Docs, agents, and release (in progress, 2 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
-- [ ] `m7-docs` Generated component docs (in progress)
+- [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
 - [ ] `m7-diagram` Living pipeline diagram with state overlay and change scenarios
 - [ ] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram
 - [ ] `m7-playbooks` Change lifecycle playbooks
@@ -146,10 +146,24 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-12, claude-code, M7
 
+PR 64 (m7-docs) merged, so main is merged into this branch (PR 65). The conflicts were the generate summary line, which now names packages/docs/ and counts changed files, the npm run generate and npm run sync lines in AGENTS.md, and the two session entries here, both kept. With generate-docs implemented, an edit to an ADR now runs ds generate. Tests (264), typecheck, validate, and every step's check pass. ADR 034 still awaits the owner. Next: m7-diagram.
+
+- Tasks: `m7-auto-sync`
+- Files: `cli/src/commands/generate.ts`, `AGENTS.md`, `progress.yaml`, `logs/authoring/m7-auto-sync.json`
+
+### 2026-12-12, claude-code, M7
+
 The owner asked for the manual regenerate steps to run on their own, in the right order. ds sync now reads its steps (ds build, ds generate, ds figma sync, and now ds progress) and their order from pipeline.yaml, and given changed paths runs only the steps they affect (cli/src/lib/affected.ts): a token or spec runs all four, progress.yaml only progress, and a change to cli/src/, generators/, or schema/ reruns everything. It runs at three points. npm run dev (ds dev) starts Storybook, watches the sources, and syncs Figma too while the plugin is open. A Claude Code PostToolUse hook runs it after each agent edit, without Figma, and reports to the agent. A git pre-commit hook (.githooks/, turned on by npm install) blocks a commit whose staged sources have stale or unstaged outputs, naming the fix. Build and generate now list only the files they changed. Tried for real: the agent hook regenerated after a spec edit, the pre-commit check blocked both an unstaged and a stale output, and ds dev reran on a spec save and synced Figma once the plugin connected (all unchanged). ADR 034 is Proposed. Next: m7-diagram, after PR 64 (m7-docs) merges; this branch then needs main merged in.
 
 - Tasks: `m7-auto-sync`
 - Files: `docs/decisions/034-ds-sync-runs-the-steps-a-change-affects-automatically.md`, `cli/src/lib/affected.ts`, `cli/src/commands/sync.ts`, `cli/src/commands/auto.ts`, `cli/src/commands/dev.ts`, `cli/src/commands/figma.ts`, `cli/src/commands/build.ts`, `cli/src/commands/generate.ts`, `cli/src/lib/outputs.ts`, `cli/src/lib/changes.ts`, `cli/src/main.ts`, `cli/test/sync.test.ts`, `.githooks/pre-commit`, `.claude/settings.json`, `package.json`, `AGENTS.md`, `docs/product-brief.md`, `progress.yaml`
+
+### 2026-12-12, claude-code, M7
+
+The owner approved the component docs proposal as written, and m7-docs is built (ADR 033, accepted with the proposal). A new generate-docs stage writes packages/docs/<name>.json and <name>.md for each component. The generated stories set each component's Docs page to the ComponentDocs block, which shows usage, anatomy, props and events, states, each token layer, and a picker for every row's resolved values in each brand, theme, and density. It also shows the accessibility contract and what the tests check, the Figma link (read from figma.config.json), the ADRs that name the component, and its source. ADRs gain an optional Components line, checked by ds validate; 005, 009, 010, 011, 014, 019, 027, and 029 are tagged. Checked in Storybook: both pages render, the picker resolves secondary hover in dark to #1d1f23, and axe finds nothing in the page's own content (Storybook's Controls panel has two contrast failures of its own). Next: m7-diagram, the living pipeline diagram, built with m7-analysis.
+
+- Tasks: `m7-docs`
+- Files: `docs/decisions/033-component-docs-are-generated-data-shown-as-each-components-docs-page.md`, `docs/proposals/m7-component-docs.md`, `generators/docs/index.ts`, `generators/docs/types.ts`, `cli/src/stages/generate-docs.ts`, `cli/src/lib/adrs.ts`, `cli/src/stages/validate-specs.ts`, `cli/src/commands/generate.ts`, `cli/src/stages/registry.ts`, `generators/stories/index.ts`, `storybook/blocks/docs.tsx`, `storybook/blocks/docs.css`, `pipeline.yaml`, `packages/docs/`, `stories/`, `templates/adr.md`, `.claude/skills/write-adr/SKILL.md`, `AGENTS.md`, `docs/product-brief.md`, `cli/test/docs.test.ts`, `cli/test/snapshots.test.ts`, `cli/test/validate.test.ts`, `cli/test/fixtures/project/docs/decisions/`, `progress.yaml`
 
 ### 2026-12-12, claude-code, M7
 

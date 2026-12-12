@@ -7,12 +7,17 @@ import { Button, iconNames } from '../packages/react/src/index.ts';
 import { CombinationGrid } from '../storybook/blocks/stories.tsx';
 import { ContractCases, checkContract } from '../storybook/blocks/contract.tsx';
 import type { Contract } from '../storybook/blocks/contract.tsx';
+import { ComponentDocs } from '../storybook/blocks/docs.tsx';
+import type { DocsData } from '../generators/docs/types.ts';
+import docs from '../packages/docs/button.json';
 
 const meta = {
   title: 'Components/Actions/Button',
   component: Button,
   tags: ['autodocs'],
   parameters: {
+    // The Docs page, generated from the spec (ADR 033): storybook/blocks/docs.tsx shows packages/docs/button.json.
+    docs: { page: () => <ComponentDocs data={docs as unknown as DocsData} /> },
     // The string props the pseudo-locale toolbar expands. A fill component gets the full width of the story.
     datum: { text: ['label', 'loadingLabel'], width: 'hug' },
   },

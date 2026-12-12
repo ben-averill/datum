@@ -1,0 +1,22 @@
+/* Display styles for a component's docs page (storybook/blocks/docs.tsx), on Datum tokens like the other
+   blocks; it reuses status.css (cards, pills) and tokens.css (the axis picker and tables). The only literal
+   is the usage columns' minimum width. */
+.ds-docs h1 { font: var(--typography-heading-lg); letter-spacing: var(--typography-heading-lg-letter-spacing); margin: 0 0 var(--space-sm); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.ds-docs h1 .ds-pill { font: var(--typography-label-sm); }
+.ds-docs h3 { display: block; margin: var(--space-lg) 0 var(--space-sm); }
+.ds-docs header > p:not(.ds-kicker) { font: var(--typography-body-md); letter-spacing: var(--typography-body-md-letter-spacing); }
+.ds-docs a { color: var(--color-text-link); }
+.ds-docs a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.ds-doc-code { margin: var(--space-md) 0; padding: var(--space-md); border: var(--ds-border); border-radius: var(--radius-md); background: var(--color-surface-sunken); overflow-x: auto; font: var(--typography-code-sm); letter-spacing: var(--typography-code-sm-letter-spacing); }
+.ds-doc-code code { font: inherit; }
+.ds-doc-live { margin: var(--space-lg) 0; }
+.ds-doc-usage { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ds-doc-usage h3 { margin: 0 0 var(--space-sm); }
+.ds-doc-usage .ds-card[data-kind='do'] { border-block-start: var(--border-width-strong) solid var(--color-text-success); }
+.ds-doc-usage .ds-card[data-kind='dont'] { border-block-start: var(--border-width-strong) solid var(--color-text-danger); }
+.ds-docs ul:not(.ds-list) { margin: 0; padding-inline-start: var(--space-lg); }
+.ds-docs ul:not(.ds-list) li { margin: 0 0 var(--space-xs); }
+.ds-doc-value { display: inline-flex; align-items: center; gap: var(--space-sm); overflow-wrap: anywhere; }
+.ds-docs .ds-doc-chip { width: var(--space-lg); min-width: var(--space-lg); height: var(--space-lg); flex: none; }
+.ds-docs .ds-tk-table code { overflow-wrap: break-word; }
+.ds-docs .ds-tk-scroll:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }

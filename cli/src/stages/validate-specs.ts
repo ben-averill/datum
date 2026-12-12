@@ -26,6 +26,7 @@ import type { TokenInfo } from '../lib/tokens/tiers.ts';
 import { expandSpec } from '../lib/expand.ts';
 import type { ResolvedTable } from '../lib/expand.ts';
 import { checkTableContrast } from '../lib/spec-contrast.ts';
+import { checkAdrs, readAdrs } from '../lib/adrs.ts';
 import { containerSteps } from '../lib/tokens/containers.ts';
 import type { Permutation, TokenResult } from './validate-tokens.ts';
 
@@ -123,5 +124,7 @@ export function validateSpecs(root: string, tokens?: SpecTokens, glyphs?: string
     result.tables.set(loaded.data.name, table);
     if (tokens) result.issues.push(...checkTableContrast(loaded, table, tokens.permutations));
   }
+  // The components each ADR names are specs (ADR 033).
+  result.issues.push(...checkAdrs(readAdrs(root), result.specs.map((s) => s.data.name)));
   return result;
 }
