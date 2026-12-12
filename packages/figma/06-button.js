@@ -9,6 +9,10 @@ const PRUNE = false;
 const NS = 'datum';
 const report = { chunk: DATA.chunk, created: 0, updated: 0, unchanged: 0, stale: [], warnings: [], errors: [] };
 
+/** A problem and its fix, as ds prints every issue. */
+const warn = (problem, fix) => report.warnings.push({ problem, fix });
+const fail = (problem, fix) => report.errors.push({ problem, fix });
+
 function guard() {
   if (figma.editorType !== 'figma') throw new Error(`Datum chunks run in a Figma Design file, not ${figma.editorType}`);
   if (figma.root.name !== DATA.file) throw new Error(`this chunk writes to the file "${DATA.file}", but the open file is "${figma.root.name}": open ${DATA.file} and run it again`);
@@ -200,7 +204,7 @@ async function applyPart(node, spec, ctx) {
   } else bindAll(node, spec.bind, ctx.vars);
   node.opacity = spec.hidden ? 0 : 1;
   if (spec.kind === 'instance' && node.isExposedInstance !== !!spec.exposed && node.parent && node.parent.type !== 'INSTANCE') {
-    try { node.isExposedInstance = !!spec.exposed; } catch (e) { report.warnings.push(`${spec.part}: ${e}`); }
+    try { node.isExposedInstance = !!spec.exposed; } catch (e) { warn(`${spec.part} exposed on the component's instances, but Figma said: ${e}`, 'check the part is a direct instance inside the component'); }
   }
   if (spec.children) {
     const wanted = new Set(spec.children.map((c) => c.part));

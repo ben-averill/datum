@@ -101,7 +101,7 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 ### Layer 3: Generators
 
 - Code generator: reads spec plus tokens, outputs a typed React component (TypeScript), and a Storybook story covering every variant, size, and state: a Default story with controls written from the spec, a Combinations table of every variant and size at rest and in each state, and a Containers story for a component that responds to its container. A string or icon prop may give an `example` value for stories and docs (ADR 021).
-- Figma generator: reads spec plus tokens, builds or updates the Figma component set with variants and variable bindings. Note: the Figma REST API cannot create components, so this runs through the Figma Console MCP. Decided. ds generate writes packages/figma/: Plugin API chunks for figma_execute, run in order (a preflight that writes nothing, variables, text styles, glyphs, then a component set per component), each fully resolved, under 64 KB, an upsert by name that keeps ids and refuses another file, and removing nothing unless asked. A variant is a row of the resolved table; a part turned on by a prop is a boolean property; the focus ring is a part of its own at the ring offset. A binding Figma cannot draw fails generation (ADR 030).
+- Figma generator: reads spec plus tokens, builds or updates the Figma component set with variants and variable bindings. Note: the Figma REST API cannot create components, so this runs through the Figma Console MCP. Decided. ds generate writes packages/figma/: Plugin API chunks for figma_execute, run in order (a preflight that writes nothing, variables, text styles, glyphs, then a component set per component), each fully resolved, under 64 KB, an upsert by name that keeps ids and refuses another file, and removing nothing unless asked. A variant is a row of the resolved table; a part turned on by a prop is a boolean property; the focus ring is a part of its own at the ring offset. A binding Figma cannot draw fails generation (ADR 030). ds figma sync runs the chunks in the open file with no agent in between: it serves the Desktop Bridge plugin's local protocol itself, refuses to run chunks older than their sources, stops at the first failure, and removes stale items only with --prune (ADR 031).
 - Docs generator: produces a documentation page per component from the spec (props table, states, accessibility notes, usage).
 
 ### Layer 4: Documentation Site
@@ -339,7 +339,7 @@ A lightweight CLI wraps the pipeline so humans and agents use the same commands.
 1. ds validate: validate all tokens and specs against the schema.
 2. ds build: build tokens to CSS, TypeScript, and Figma variable payloads.
 3. ds generate [component]: generate React, Storybook, and docs output for one or all components.
-4. ds figma sync [component]: push generated components and variables to Figma via the Figma Console MCP.
+4. ds figma sync [component]: push generated components and variables to Figma through the Figma Desktop Bridge plugin, the one the Figma Console MCP uses (ADR 031).
 5. ds new component <name>: scaffold a new YAML spec from a template.
 6. ds manifest: regenerate manifest.json for agents.
 7. ds check: run validate, build, and generate in dry-run mode and report what would change.

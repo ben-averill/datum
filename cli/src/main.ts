@@ -11,6 +11,7 @@ import { runIconAdd } from './commands/icon.ts';
 import { runGenerate } from './commands/generate.ts';
 import { sessionStart, stop } from './commands/hook.ts';
 import { runLogImport } from './commands/log.ts';
+import { runFigmaSync } from './commands/figma.ts';
 
 const HELP = `ds: the Datum pipeline CLI
 
@@ -21,8 +22,12 @@ Usage
   ds build [--check] [--json]               Validate tokens and icons, write packages/tokens/ and packages/icons/;
                                             --check fails on drift instead
   ds generate [component] [--check] [--json]
-                                            Validate, then write packages/react/ (one component's folder when named);
-                                            --check fails on drift instead
+                                            Validate, then write packages/react/ (one component's folder when named),
+                                            stories/, and packages/figma/; --check fails on drift instead
+  ds figma sync [component] [--check] [--prune] [--wait <s>] [--timeout <s>] [--json]
+                                            Run packages/figma/ in the Figma file through the Desktop Bridge plugin,
+                                            all chunks or the preflight and one component's; --check stops before
+                                            Figma; --prune removes what the data no longer lists
   ds icon add <name...> [--mirror|--no-mirror] [--json]
                                             Add Lucide glyphs to icons/icons.yaml and rebuild packages/icons/;
                                             mirror is judged from the name unless a flag says otherwise
@@ -31,7 +36,7 @@ Usage
                                             with none named, every transcript kept for this repository
   ds hook session-start|stop                Claude Code hooks (reads hook JSON on stdin)
 
-Later milestones add: figma sync, new, manifest, check.`;
+Later milestones add: new, manifest, check.`;
 
 async function main(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
@@ -49,6 +54,9 @@ async function main(argv: string[]): Promise<number> {
       base: { type: 'string' },
       since: { type: 'string' },
       mirror: { type: 'boolean' },
+      prune: { type: 'boolean', default: false },
+      wait: { type: 'string' },
+      timeout: { type: 'string' },
     },
     allowNegative: true,
   });
@@ -68,6 +76,12 @@ async function main(argv: string[]): Promise<number> {
       if (positionals[0] === 'add') return runIconAdd(root, positionals.slice(1), { json: values.json, mirror: values.mirror });
       console.error('ds icon: expected add <name...>');
       return 2;
+    case 'figma':
+      if (positionals[0] === 'sync') {
+        return runFigmaSync(root, positionals[1], { json: values.json, check: values.check, prune: values.prune, wait: values.wait ? Number(values.wait) : undefined, timeout: values.timeout ? Number(values.timeout) : undefined });
+      }
+      console.error('ds figma: expected sync [component]');
+      return 1;
     case 'log':
       if (positionals[0] === 'import') return runLogImport(root, positionals.slice(1), { json: values.json });
       console.error('ds log: expected import [transcript...]');

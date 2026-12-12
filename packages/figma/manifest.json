@@ -5,37 +5,37 @@
     {
       "file": "01-preflight.js",
       "chunk": "preflight",
-      "bytes": 14136,
+      "bytes": 14361,
       "writes": false
     },
     {
       "file": "02-variables.js",
       "chunk": "variables",
-      "bytes": 28920,
+      "bytes": 29129,
       "writes": true
     },
     {
       "file": "03-text-styles.js",
       "chunk": "text-styles",
-      "bytes": 11011,
+      "bytes": 11404,
       "writes": true
     },
     {
       "file": "04-glyphs.js",
       "chunk": "glyphs",
-      "bytes": 22988,
+      "bytes": 23185,
       "writes": true
     },
     {
       "file": "05-icon.js",
       "chunk": "icon",
-      "bytes": 18461,
+      "bytes": 18755,
       "writes": true
     },
     {
       "file": "06-button.js",
       "chunk": "button",
-      "bytes": 53214,
+      "bytes": 53508,
       "writes": true
     }
   ]

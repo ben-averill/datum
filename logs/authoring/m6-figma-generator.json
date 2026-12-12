@@ -7,6 +7,13 @@
     {"at":"2026-12-12T15:24:57.434Z","kind":"check","check":"validate","ok":true},
     {"at":"2026-12-12T15:24:57.434Z","kind":"write","category":"project","path":"progress.yaml"},
     {"at":"2026-12-12T15:25:16.113Z","kind":"check","check":"test","ok":true},
-    {"at":"2026-12-12T15:25:16.113Z","kind":"read","category":"outside"}
+    {"at":"2026-12-12T15:25:16.113Z","kind":"read","category":"outside"},
+    {"at":"2026-12-12T15:26:58.922Z","kind":"owner"},
+    {"at":"2026-12-12T15:27:07.132Z","kind":"figma"},
+    {"at":"2026-12-12T15:27:14.754Z","kind":"figma"},
+    {"at":"2026-12-12T15:27:23.972Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T15:27:23.972Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T15:27:23.972Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T15:27:23.972Z","kind":"write","category":"references","path":"docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md"}
   ]
 }

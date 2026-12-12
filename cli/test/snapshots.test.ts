@@ -28,7 +28,11 @@ import { progressFiles } from '../src/stages/generate-progress.ts';
 import { authoringFiles, readLogs } from '../src/stages/generate-authoring.ts';
 
 /** Stages whose output is snapshotted elsewhere, and where. */
-const ELSEWHERE: Record<string, string> = { 'build-tokens': 'cli/test/fixtures/outputs/expected.*' };
+const ELSEWHERE: Record<string, string> = {
+  'build-tokens': 'cli/test/fixtures/outputs/expected.*',
+  // Writes to the Figma file, not the repo; it runs generate-figma's chunks, whose snapshot is above.
+  'figma-sync': 'cli/test/figma-sync.test.ts',
+};
 
 /** A fixed time for the Storybook status data, which otherwise stamps the time it was generated. */
 const GENERATED_AT = '2026-01-05T12:00:00.000Z';

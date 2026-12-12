@@ -55,8 +55,8 @@ test('a done task needs completed and by', () => {
 
 test('a stage marked implemented without code fails, and so does code without a stage', () => {
   const dir = fixture();
-  edit(dir, 'pipeline.yaml', /(id: figma-sync[\s\S]*?status:) planned/, '$1 implemented');
-  assert.ok(errors(dir).some((i) => i.field === 'figma-sync.status' && /registry/.test(i.fix)));
+  edit(dir, 'pipeline.yaml', /(id: generate-docs[\s\S]*?status:) planned/, '$1 implemented');
+  assert.ok(errors(dir).some((i) => i.field === 'generate-docs.status' && /registry/.test(i.fix)));
 
   const dir2 = fixture();
   edit(dir2, 'pipeline.yaml', /(id: generate-progress[\s\S]*?status:) implemented/, '$1 planned');
