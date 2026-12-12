@@ -124,9 +124,9 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (to do, 0 of 12)
+### M7 Docs, agents, and release (in progress, 0 of 12)
 
-- [ ] `m7-docs` Generated component docs
+- [ ] `m7-docs` Generated component docs (in progress)
 - [ ] `m7-diagram` Living pipeline diagram with state overlay and change scenarios
 - [ ] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram
 - [ ] `m7-playbooks` Change lifecycle playbooks
@@ -142,6 +142,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M7
+
+PR 62 merged and the Publish Code Connect workflow, run by hand once the owner added the secret, uploaded the templates. Started milestone 7 with a proposal for m7-docs, in the format of earlier milestones. Each component's Storybook Docs entry becomes a generated page (usage, anatomy, props, states, tokens with a brand, theme, and density picker, accessibility, Figma, decisions, source) through the docs.page parameter. Its data is packages/docs/<name>.json plus a Markdown copy for agents and llms.txt, both committed. ADRs gain a Components line naming the components they shaped. The page shows what the accessibility tests check rather than a run's results. Next: m7-docs, once the owner decides the four questions in the proposal.
+
+- Tasks: `m7-docs`
+- Files: `docs/proposals/m7-component-docs.md`, `progress.yaml`
 
 ### 2026-12-12, claude-code, M6
 
