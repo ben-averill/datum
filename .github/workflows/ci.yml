@@ -94,6 +94,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Temporary failure to check the gate
+        run: exit 1
+
       - name: Accessibility and visual tests
         run: npm run test-storybook
 

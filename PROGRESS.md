@@ -555,3 +555,4 @@ Ran the milestone 0 spike in /spike. Style Dictionary 5.8 resolved all 8 axis co
 
 - Tasks: `m0-figma`, `m0-axes`, `m0-modes`, `m0-adr`
 - Files: `spike/`, `docs/decisions/001-spike-findings.md`
+Hand edit to check the gate
