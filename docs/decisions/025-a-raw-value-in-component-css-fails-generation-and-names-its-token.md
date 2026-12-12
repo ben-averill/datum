@@ -29,7 +29,7 @@ What was already true when the task started:
    - It names the token with the same value in the default brand, theme, and density, as its path and its custom property: `8px is space.sm (var(--space-sm))`.
    - It prefers tokens a spec may bind (semantic and shared) and those that suit the property (spacing tokens for padding, color.border tokens for a border color). It names a primitive only when no other tier has that type, as with font weights.
    - With no exact match, it names the nearest token that suits the property: by pixel distance for lengths, by CIEDE2000 for colors.
-   - There is no auto-fix: the CSS is generated, so the fix belongs in a spec or template, not in the output.
+   - There is no auto-fix (see Alternatives). The owner chose to leave it for the consumer rule (Follow-up).
 5. **Storybook's own stylesheets are checked for raw colors only,** in a test, so the docs follow brand and theme. Their layout widths (a chip, a table column) are the docs' own, not component values, and forcing a token onto them would pick tokens by value rather than by meaning.
 
 ## Alternatives considered
@@ -37,7 +37,7 @@ What was already true when the task started:
 - **A Stylelint plugin, as the brief suggests.** This is the common form: Primer, Carbon, and Atlassian ship one, and Stylelint 18's `value-type-custom-property-required-list` can require custom properties with no plugin at all. All of these are built for hand-written CSS, which Datum's components do not have. A Stylelint rule would run after `ds generate` has written the output, where the error can only point at generated lines. It also adds Stylelint and its 19 direct dependencies beyond the core stack. ADR 019 turned it down for the same reasons. Revisit when Datum ships a rule for apps that use it (below).
 - **Stylelint's built-in rules, with no Datum plugin.** They block raw values but cannot name a replacement ("Expected "1rem" to be a custom property"), and the brief asks for the rule to point to the correct token.
 - **Check the templates' TypeScript instead of their output.** A template builds CSS from strings and spec data, so only its output shows the final value. Checking the output covers every template, including ones not yet written.
-- **Auto-fix to the matching token,** as Primer, Carbon, and Atlassian do for spacing. A fix to generated output is lost on the next `ds generate`, and a value that matches a token by number may not match it by meaning (32px is both `space.2xl` and `control.sm.height`). The error names candidates and a person chooses.
+- **Auto-fix to the matching token,** as Primer, Carbon, and Atlassian do for spacing. A fix would rewrite the template source, which is hand-written, so it would last; the reasons against it are judgment and payoff. The error offers two fixes, and the right one depends on whether the value should vary by variant (bind it in the spec) or never varies (its `var()` in the template); a fix cannot tell, so it would always choose the template, and values that belong in specs would collect there. A value that matches a token by number may not match it by meaning (32px is both `space.2xl` and `control.sm.height`), and a wrong pick would pass silently. With two templates, written by agents that read the error, there is little to save. Primer itself auto-fixes only spacing and type and leaves colors to a person.
 - **Check every property, including durations and z-index,** as Polaris did. Without a token to name, the error could only say "don't", and the spinner's `1s` would need a suppression. Each family is added when its tokens arrive.
 
 ## Consequences
@@ -50,7 +50,7 @@ What was already true when the task started:
   - Matching uses the default modes, so a suggested color is right in brand A light and is only the same token, not the same color, elsewhere. That is the point of a semantic token, and the error says which token, not which color.
 - **Follow-up:**
   - When motion tokens arrive, the duration and easing families are added, and the Button spinner's `1s linear` becomes a token.
-  - Milestone 7 (versioning and release) or dogfooding: if apps built with Datum should be held to the same rule, ship it as a Stylelint plugin over this same module. That is the form other systems use for consumer code, and it would need the owner's approval for the dependency.
+  - Milestone 7 (versioning and release) or dogfooding: if apps built with Datum should be held to the same rule, ship it as a Stylelint plugin over this same module. That is the form other systems use for consumer code, and it would need the owner's approval for the dependency. Consumer CSS is hand-written, has no spec to bind in, and comes in many files, so that rule is where an auto-fix earns its keep: offer `--fix` there, replacing a value only when exactly one token of the property's family has it.
 
 ## Industry practice
 
