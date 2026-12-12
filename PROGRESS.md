@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M5 Quality, 5 of 7 tasks done (71%)
-- **Next task:** `m5-agents` Spec reviewer and accessibility checker subagents
+- **Milestone:** M5 Quality, 6 of 7 tasks done (86%)
+- **Next task:** `m5-review` Owner review of milestone 5
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 77% |
+| Build | in progress | 78% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -101,14 +101,14 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
-### M5 Quality (in progress, 5 of 7)
+### M5 Quality (in progress, 6 of 7)
 
 - [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
 - [x] `m5-visual` Visual regression tests (2026-12-11, claude-code)
 - [x] `m5-snapshots` Generator snapshot tests (2026-12-11, claude-code)
 - [x] `m5-lint` Lint rule blocking raw values in component code (2026-12-11, claude-code)
 - [x] `m5-ci` Full CI gating every pull request (2026-12-11, claude-code)
-- [ ] `m5-agents` Spec reviewer and accessibility checker subagents
+- [x] `m5-agents` Spec reviewer and accessibility checker subagents (2026-12-11, claude-code)
 - [ ] `m5-review` Owner review of milestone 5 (assigned to Ben Averill)
 
 ### M6 Figma (to do, 0 of 4)
@@ -135,6 +135,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M5
+
+Built the spec-reviewer and accessibility-checker subagents (ADR 027, proposed for the milestone 5 review). Each in .claude/agents/ is read-only, runs ds validate first, reads the spec, its resolved table, the other specs or the generated React, CSS, stories, and APG pattern, gives each of twelve checklist items a verdict (pass, finding, not applicable, or not checked with the reason), and reports must, should, and could findings with file, line, reason, and fix, noting any a rule could catch. Authors run both before a pull request that changes a spec or template and put the verdicts in it (AGENTS.md, specs/AGENTS.md, the brief). Trials: on Button both said ready with should and could findings; with five problems planted that pass ds validate, each reviewer found all five. Their findings on Button (loading without a loading label, fixed height and no wrap, the size description, no form submit, and rule candidates for ds validate) are listed in ADR 027 for the owner to weigh. Research: Primer, Fluent, Spectrum, Salesforce, and Coinbase ship similar reviewers. Next: m5-review.
+
+- Tasks: `m5-agents`
+- Files: `progress.yaml`, `.claude/agents/spec-reviewer.md`, `.claude/agents/accessibility-checker.md`, `docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md`, `AGENTS.md`, `specs/AGENTS.md`, `docs/product-brief.md`
 
 ### 2026-12-11, claude-code, M5
 

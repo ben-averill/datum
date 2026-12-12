@@ -199,7 +199,7 @@ No official Anthropic or OpenAI folder standard exists. These conventions follow
 
 - Root AGENTS.md (open standard backed by OpenAI and others) as the primary agent entry point: what the repo is, the source of truth rule, the CLI commands, and a map of every top-level folder. A short CLAUDE.md at the root points to AGENTS.md.
 - Nested AGENTS.md files in /tokens, /specs, /schema, and /generators with local rules only, such as naming conventions and how to add a new file there. Each is added when its folder first gains local rules, never as a placeholder (ADR 003); /tokens and /specs have them today.
-- A .claude folder for Claude Code: /commands (reusable slash commands such as new-component and release), /skills (packaged workflows such as writing a spec or an ADR), and /agents (subagents such as a spec reviewer or accessibility checker).
+- A .claude folder for Claude Code: /commands (reusable slash commands such as new-component and release), /skills (packaged workflows such as writing a spec or an ADR), and /agents (subagents). Two ship: `spec-reviewer` and `accessibility-checker`, read-only reviewers that give every checklist item a verdict and report findings with a fix, run before a pull request that changes a spec or template, with their verdicts in it (ADR 027).
 - One component per folder in /specs (for example /specs/button/button.spec.yaml), with matching names in every generated output.
 - Generated folders carry a GENERATED.md stating they are build output and must not be edited, and are listed in AGENTS.md as read-only.
 - /docs/decisions holds ADRs numbered sequentially (001-spec-first.md), so agents can read the reasoning behind past choices before changing them.
