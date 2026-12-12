@@ -22,6 +22,8 @@ export interface SyncOptions {
   json: boolean;
   check?: boolean;
   prune?: boolean;
+  /** Rewrite what each chunk's hash mark says is current. */
+  force?: boolean;
   /** Seconds to wait for the plugin to connect. */
   wait?: number;
   /** Seconds each chunk may run in Figma. */
@@ -46,7 +48,7 @@ export async function runFigmaSync(root: string, component: string | undefined, 
     const figma = buildFigmaChunks(root, tokens, specs.tables, specs.specs.map((s) => s.data), specs.categories ?? [], buildIcons(icons.set));
     issues.push(...figma.issues, ...checkFigma(root, figma.files));
     if (!hasErrors(issues)) {
-      const picked = chunksToRun(figma.files, component, !!opts.prune);
+      const picked = chunksToRun(figma.files, component, !!opts.prune, !!opts.force);
       issues.push(...picked.issues, ...parseChunks(picked.chunks));
       ran = picked.chunks;
       const configPath = join(root, CODE_CONNECT_CONFIG);

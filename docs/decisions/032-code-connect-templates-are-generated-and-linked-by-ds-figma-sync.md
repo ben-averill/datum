@@ -57,7 +57,8 @@ The facts that shape the choice:
 - **Nested templates must be published first.** A template that reads another component's template (Button reading Icon, Icon reading a glyph) resolves only once that template is published. Until then, preview shows the glyph name as unset.
 - **Professional is enough.** The owner's file is on Professional, and it accepted all 30 mappings on the first publish.
 - **A file written by a command.** `figma.config.json` is not generated from the sources: it records the file's ids. Commit it after a sync that changes it, the same way the sync changes the Figma file.
-- **Published 2026-12-12.** The owner published the library and set a token, then the mappings were published. Republish with `npx figma connect publish` after a change to a spec's props, an icon, or `figma.config.json`.
+- **Published 2026-12-12.** The owner published the library and set a token, then the mappings were published.
+- **Republished from CI.** At the milestone 6 review the owner chose to publish on every merge to main. The Publish Code Connect workflow runs when a merge changes `packages/figma/code-connect/`, `figma.config.json`, or the lockfile (and by hand). It checks the templates are current, then publishes with the repository secret `FIGMA_ACCESS_TOKEN`, the owner's token; without the secret it warns and publishes nothing. When the token expires, the run fails until the secret is replaced.
 
 ## Industry practice
 

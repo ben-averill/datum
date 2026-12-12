@@ -23,6 +23,15 @@ function guard() {
 
 function mark(node, key, value) { node.setSharedPluginData(NS, key, value); }
 function marked(node, key) { return node.getSharedPluginData(NS, key); }
+/**
+ * Whether a node or style already holds what its data asks for: its hash mark (of that data and the runtime
+ * that writes it) matches. Counted as unchanged and left alone, unless FORCE rewrites everything.
+ */
+function unchanged(node, hash) {
+  if (FORCE || marked(node, 'hash') !== hash) return false;
+  report.unchanged++;
+  return true;
+}
 
 async function variablesByName() {
   const map = new Map();
@@ -143,7 +152,7 @@ async function main() {
     const v = vars.get(name);
     if (!v) report.created++;
     else if (v.resolvedType !== type) fail(`variable ${name} to be ${type}, as in the tokens, but it is ${v.resolvedType} in Figma`, 'a type change breaks every binding, so delete the variable in Figma by hand, then run again');
-    else report.updated++;
+    else report.unchanged++;
   }
   const names = new Set(DATA.collections);
   for (const c of collections) {
@@ -153,7 +162,7 @@ async function main() {
       if (v && !want.has(v.name)) report.stale.push(`${c.name}: ${v.name}`);
     }
   }
-  return { ...done(), plan: `variables: ${report.created} to create, ${report.updated} to update, ${report.stale.length} stale` };
+  return { ...done(), plan: `variables: ${report.created} to create, ${report.unchanged} already in the file, ${report.stale.length} stale` };
 }
 
 // @section variables
@@ -227,10 +236,12 @@ async function main() {
   for (const s of DATA.styles) {
     const available = fonts.get(s.family);
     if (!available) { skipped.set(s.family, [...(skipped.get(s.family) || []), s.name]); continue; }
+    let style = styles.find((x) => x.name === s.name);
+    if (style && unchanged(style, s.hash)) continue;
     const fontName = { family: s.family, style: pickStyle(available, s.weight) };
     await figma.loadFontAsync(fontName);
-    let style = styles.find((x) => x.name === s.name);
     if (!style) { style = figma.createTextStyle(); style.name = s.name; report.created++; } else report.updated++;
+    mark(style, 'hash', s.hash);
     style.fontName = fontName;
     style.description = s.description;
     for (const [field, value] of Object.entries(s.bind)) {
@@ -255,9 +266,12 @@ async function main() {
   const wanted = new Set(DATA.glyphs.map((g) => g.name));
   for (let i = 0; i < DATA.glyphs.length; i++) {
     const g = DATA.glyphs[i];
+    let comp = section.children.find((n) => n.type === 'COMPONENT' && marked(n, 'glyph') === g.name);
+    const x = 40 + (i % DATA.columns) * (DATA.size + 40);
+    const y = 80 + Math.floor(i / DATA.columns) * (DATA.size + 40);
+    if (comp && unchanged(comp, g.hash)) { comp.x = x; comp.y = y; continue; }
     const temp = figma.createNodeFromSvg(g.svg);
     const shape = figma.flatten(temp.children, temp);
-    let comp = section.children.find((n) => n.type === 'COMPONENT' && marked(n, 'glyph') === g.name);
     let vector;
     if (!comp) {
       comp = figma.createComponent();
@@ -283,8 +297,8 @@ async function main() {
     bindPaints(vector, 'strokes', color);
     vector.setBoundVariable('strokeWeight', width);
     vector.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
-    comp.x = 40 + (i % DATA.columns) * (DATA.size + 40);
-    comp.y = 80 + Math.floor(i / DATA.columns) * (DATA.size + 40);
+    comp.x = x; comp.y = y;
+    mark(comp, 'hash', g.hash);
   }
   for (const n of [...section.children]) {
     if (n.type !== 'COMPONENT' || wanted.has(marked(n, 'glyph'))) continue;
@@ -475,9 +489,11 @@ async function main() {
   const comps = [];
   for (const v of DATA.variants) {
     let comp = set && set.children.find((c) => c.name === v.name);
+    if (comp && unchanged(comp, v.hash)) { comps.push(comp); continue; }
     if (!comp) { comp = figma.createComponent(); comp.name = v.name; section.appendChild(comp); report.created++; } else report.updated++;
     await applyPart(comp, v.tree, ctx);
     place(comp, v.tree);
+    mark(comp, 'hash', v.hash);
     comps.push(comp);
   }
   if (!set) {

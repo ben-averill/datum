@@ -45,6 +45,7 @@ export interface RunChunk extends ManifestChunk {
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor as new (code: string) => unknown;
 const PRUNE_OFF = 'const PRUNE = false;';
+const FORCE_OFF = 'const FORCE = false;';
 
 export function manifestOf(files: Map<string, string>): Manifest {
   return JSON.parse(files.get(`${FIGMA_PACKAGE}/manifest.json`)!) as Manifest;
@@ -53,8 +54,9 @@ export function manifestOf(files: Map<string, string>): Manifest {
 /**
  * The chunks to run: all of them in order, or for one component the preflight and its own chunk.
  * @param prune whether each chunk removes what its data no longer lists
+ * @param force whether each chunk rewrites what its hash mark says is current
  */
-export function chunksToRun(files: Map<string, string>, component: string | undefined, prune: boolean): { chunks: RunChunk[]; issues: Issue[] } {
+export function chunksToRun(files: Map<string, string>, component: string | undefined, prune: boolean, force = false): { chunks: RunChunk[]; issues: Issue[] } {
   const manifest = manifestOf(files);
   const issues: Issue[] = [];
   let picked = manifest.chunks;
@@ -70,6 +72,7 @@ export function chunksToRun(files: Map<string, string>, component: string | unde
   const chunks = picked.map((c) => {
     let code = files.get(`${FIGMA_PACKAGE}/${c.file}`)!;
     if (prune) code = code.replace(PRUNE_OFF, 'const PRUNE = true;');
+    if (force) code = code.replace(FORCE_OFF, 'const FORCE = true;');
     return { ...c, code };
   });
   return { chunks, issues };

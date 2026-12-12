@@ -12,6 +12,7 @@ import { runGenerate } from './commands/generate.ts';
 import { sessionStart, stop } from './commands/hook.ts';
 import { runLogImport } from './commands/log.ts';
 import { runFigmaSync } from './commands/figma.ts';
+import { runSync } from './commands/sync.ts';
 
 const HELP = `ds: the Datum pipeline CLI
 
@@ -24,10 +25,14 @@ Usage
   ds generate [component] [--check] [--json]
                                             Validate, then write packages/react/ (one component's folder when named),
                                             stories/, and packages/figma/; --check fails on drift instead
-  ds figma sync [component] [--check] [--prune] [--wait <s>] [--timeout <s>] [--json]
+  ds figma sync [component] [--check] [--prune] [--force] [--wait <s>] [--timeout <s>] [--json]
                                             Run packages/figma/ in the Figma file through the Desktop Bridge plugin,
                                             all chunks or the preflight and one component's; --check stops before
-                                            Figma; --prune removes what the data no longer lists
+                                            Figma; --prune removes what the data no longer lists; --force rewrites
+                                            what is already current, to repair an edit made in Figma
+  ds sync [--check] [--prune] [--force] [--json]
+                                            ds build, ds generate, then ds figma sync: every output from the sources,
+                                            the Figma file included; --check runs each step's check instead
   ds icon add <name...> [--mirror|--no-mirror] [--json]
                                             Add Lucide glyphs to icons/icons.yaml and rebuild packages/icons/;
                                             mirror is judged from the name unless a flag says otherwise
@@ -55,12 +60,14 @@ async function main(argv: string[]): Promise<number> {
       since: { type: 'string' },
       mirror: { type: 'boolean' },
       prune: { type: 'boolean', default: false },
+      force: { type: 'boolean', default: false },
       wait: { type: 'string' },
       timeout: { type: 'string' },
     },
     allowNegative: true,
   });
   const root = findRoot();
+  const syncOptions = { json: values.json, check: values.check, prune: values.prune, force: values.force, wait: values.wait ? Number(values.wait) : undefined, timeout: values.timeout ? Number(values.timeout) : undefined };
   switch (command) {
     case 'status':
       return runStatus(root, { json: values.json, since: values.since });
@@ -76,9 +83,11 @@ async function main(argv: string[]): Promise<number> {
       if (positionals[0] === 'add') return runIconAdd(root, positionals.slice(1), { json: values.json, mirror: values.mirror });
       console.error('ds icon: expected add <name...>');
       return 2;
+    case 'sync':
+      return runSync(root, syncOptions);
     case 'figma':
       if (positionals[0] === 'sync') {
-        return runFigmaSync(root, positionals[1], { json: values.json, check: values.check, prune: values.prune, wait: values.wait ? Number(values.wait) : undefined, timeout: values.timeout ? Number(values.timeout) : undefined });
+        return runFigmaSync(root, positionals[1], syncOptions);
       }
       console.error('ds figma: expected sync [component]');
       return 1;

@@ -108,3 +108,32 @@ test('the runtime picks the font style CSS would render for a weight', () => {
   assert.equal(lib.weightOf('Semi Bold'), 600);
   assert.equal(lib.weightOf('Bold Italic'), null);
 });
+
+test('each text style, glyph, and variant carries a hash that changes only with its own data', () => {
+  const hashes = (i: FigmaInputs) => {
+    const files = generateFigma(i).files;
+    const glyphs = DATA(files.get(`${FIGMA_PACKAGE}/04-glyphs.js`)!).glyphs as Array<{ name: string; hash: string }>;
+    const styles = DATA(files.get(`${FIGMA_PACKAGE}/03-text-styles.js`)!).styles as Array<{ name: string; hash: string }>;
+    const variants = DATA(files.get(`${FIGMA_PACKAGE}/06-button.js`)!).variants as Array<{ name: string; hash: string }>;
+    return new Map([...glyphs, ...styles, ...variants].map((x) => [x.name, x.hash]));
+  };
+  const before = hashes(inputs);
+  assert.ok([...before.values()].every((h) => /^[0-9a-f]{12}$/.test(h)));
+  assert.deepEqual(hashes(inputs), before, 'the same sources give the same hashes');
+  const icons = structuredClone(inputs.icons);
+  icons.icons.find((g) => g.name === 'plus')!.tags.push('more');
+  const after = hashes({ ...inputs, icons });
+  const changed = [...before].filter(([name, h]) => after.get(name) !== h).map(([name]) => name);
+  assert.deepEqual(changed, ['plus']);
+});
+
+test('the runtime leaves a node whose hash mark matches, unless FORCE is set', () => {
+  const lib = (force: boolean) => new Function('DATA', 'figma', 'FORCE', `${runtimeSection('glyphs')}\nreturn { unchanged, report };`)({ chunk: 'test' }, {}, force) as { unchanged: (n: object, h: string) => boolean; report: { unchanged: number } };
+  const node = { getSharedPluginData: (_ns: string, key: string) => (key === 'hash' ? 'abc' : '') };
+  const run = lib(false);
+  assert.equal(run.unchanged(node, 'abc'), true);
+  assert.equal(run.unchanged(node, 'abd'), false);
+  assert.equal(run.report.unchanged, 1);
+  assert.equal(lib(true).unchanged(node, 'abc'), false);
+});
+

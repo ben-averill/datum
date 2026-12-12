@@ -18,11 +18,30 @@ function existing(root: string, pkg: string): string[] {
 /** Writes every file of a package and deletes the package's files the build no longer produces. */
 export function writePackage(root: string, pkg: string, files: Map<string, string>): string[] {
   for (const stale of existing(root, pkg).filter((f) => !files.has(f))) rmSync(join(root, stale));
-  for (const [rel, content] of files) {
-    mkdirSync(dirname(join(root, rel)), { recursive: true });
-    writeFileSync(join(root, rel), content);
-  }
+  for (const [rel, content] of files) writeOutput(join(root, rel), content);
   return [...files.keys()];
+}
+
+/** Errors Windows gives while another program (a file watcher, an indexer, antivirus) briefly holds a file. */
+const BUSY = new Set(['EBUSY', 'EPERM', 'EACCES', 'UNKNOWN']);
+
+/**
+ * Writes a generated file, leaving it untouched when its content is already current, so a rebuild changes no
+ * timestamps but its own. A write that Windows refuses while another program briefly holds the file, as a
+ * watcher does just after ds build writes packages/, is retried for up to about two seconds.
+ */
+export function writeOutput(path: string, content: string): void {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      if (existsSync(path) && readFileSync(path, 'utf8') === content) return;
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, content);
+      return;
+    } catch (e) {
+      if (attempt >= 20 || !BUSY.has((e as NodeJS.ErrnoException).code ?? '')) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
+    }
+  }
 }
 
 /** Reports each file of a package that differs from what the build produces, and each stray file. */

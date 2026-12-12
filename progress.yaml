@@ -1694,3 +1694,20 @@ sessions:
       Mode. A nested template resolves only once the template it reads is published. ADR 032, the brief, and
       AGENTS.md record this. Next: m6-review.
     files: [progress.yaml, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: [m6-review]
+    summary: >-
+      Acted on four of the owner's milestone 6 review decisions. ds sync (npm run sync) runs ds build, ds
+      generate, and ds figma sync as one command, stopping at the first failure. The mono font stack now lists
+      Roboto Mono before SFMono-Regular, so Figma's three code text styles are created instead of skipped. Each
+      text style, glyph, and variant carries a hash of its data and runtime, so a sync rewrites only what
+      changed and the counts show it (a second run: 214 variables, 12 styles, 28 glyphs, 45 variants
+      unchanged); --force rewrites all, to undo an edit made in Figma. A Publish Code Connect workflow publishes
+      the templates on each merge to main that changes them, with the owner's token as the repository secret
+      FIGMA_ACCESS_TOKEN, which the owner adds. Generated files are now written only when their content
+      changes, with a short retry for a file Windows briefly holds, which running build and generate in one
+      process exposed. ADRs 031 and 032 (still proposed), the brief, and AGENTS.md record it. Next: m6-review,
+      the owner's: accept ADRs 029 to 032, add the secret, then close the milestone.
+    files: [cli/src/commands/sync.ts, cli/src/main.ts, cli/src/commands/figma.ts, cli/src/commands/generate.ts, cli/src/lib/outputs.ts, cli/src/stages/figma-sync.ts, generators/figma/runtime.js, generators/figma/index.ts, tokens/primitives/font.json, .github/workflows/publish-code-connect.yml, package.json, docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md, cli/test/figma-generator.test.ts, cli/test/figma-sync.test.ts, progress.yaml]

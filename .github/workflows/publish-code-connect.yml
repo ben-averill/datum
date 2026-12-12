@@ -1,0 +1,53 @@
+# Publish Code Connect (ADR 032): sends the generated templates in packages/figma/code-connect/ to Figma after a
+# merge to main changes them, figma.config.json, or the Code Connect version, so Dev Mode shows the React code of
+# what main holds. Start it by hand to republish without a change.
+#
+# It reads the repository secret FIGMA_ACCESS_TOKEN: the owner's token, with the Code Connect write and file
+# content read scopes. Without it the run warns and publishes nothing. The Datum library must be published in
+# Figma first, and figma.config.json must hold the URLs of the file's current nodes (ds figma sync writes them).
+name: Publish Code Connect
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/figma/code-connect/**
+      - figma.config.json
+      - package-lock.json
+      - .github/workflows/publish-code-connect.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-code-connect
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check that the templates are current
+        run: npm run ds -- generate --check
+
+      - name: Publish the templates
+        run: |
+          if [ -z "$FIGMA_ACCESS_TOKEN" ]; then
+            echo "::warning::No FIGMA_ACCESS_TOKEN secret, so nothing was published. Add it under Settings > Secrets and variables > Actions, then run this workflow by hand."
+            exit 0
+          fi
+          npx figma connect publish --exit-on-unreadable-files

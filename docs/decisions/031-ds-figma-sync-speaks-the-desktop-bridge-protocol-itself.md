@@ -29,8 +29,11 @@ The facts that shape the choice:
    - A chunk's warnings and errors carry a problem and its fix, which the CLI prints like any other issue.
    - Naming a component runs the preflight and that component's chunk alone.
 5. **Prune only when asked.** With `--prune` it sets each chunk's `PRUNE` to true. Without it, stale items in the file are listed, and nothing is removed.
-6. **Check in CI.** CI has no Figma, so it runs `ds figma sync --check`, which stops before the file: the chunks match their sources, and each parses as the plugin will run it.
-7. **Warn on an untested plugin.** It warns when the plugin's major version differs from the one the protocol was checked against, 2.5.2.
+6. **Write only what changed.** Variables are compared value by value. Each text style, glyph, and variant carries a hash of its data and of the runtime section that writes it, stored on the node as shared plugin data. A chunk skips an item whose mark matches and counts it as unchanged, so the counts show what really changed. `--force` sets each chunk's `FORCE` to true and rewrites everything, to repair an edit made by hand in Figma, which the hash cannot see.
+7. **Check in CI.** CI has no Figma, so it runs `ds figma sync --check`, which stops before the file: the chunks match their sources, and each parses as the plugin will run it.
+8. **Warn on an untested plugin.** It warns when the plugin's major version differs from the one the protocol was checked against, 2.5.2.
+
+`ds sync` runs `ds build`, `ds generate`, and `ds figma sync` in that order and stops at the first that fails, so a source change reaches every output, the Figma file included, with one command (the owner's choice at the milestone 6 review). `ds sync --check` runs each step's check and never reaches Figma.
 
 Running chunks through `figma_execute` stays a working path, for an agent that is already in the file.
 
@@ -44,14 +47,15 @@ Running chunks through `figma_execute` stays a working path, for an agent that i
 
 ## Consequences
 
-- **One command.** `npm run ds -- figma sync` updates the file in about five seconds. A token change now reaches CSS, Storybook, and Figma with `ds build`, `ds generate`, and `ds figma sync`.
+- **One command.** `npm run sync` (`ds sync`) takes a token or spec change to CSS, TypeScript, Swift, React, the stories, and the Figma file in about ten seconds; `ds figma sync` alone updates the file in about five.
+- **Generated files are written only when they change.** Running `ds build` and `ds generate` in one process tripped a Windows lock: a file just written by `ds build` was briefly held (by a watcher or an indexer) when `ds generate` rewrote it. Each output now skips a file whose content is current and retries a briefly held one for about two seconds, so a rebuild touches only what changed.
 - **A third-party protocol.** `ds figma sync` depends on the plugin's protocol, which is not a public API.
   - All of it lives in one module.
   - The tests check that module against a fake plugin on Node's own WebSocket client.
   - The command warns when the plugin's major version differs from 2.5.2.
   - A breaking change shows up as a failed sync, never as a wrong file, because each chunk still guards the file and reports what it did.
 - **One port.** The sync holds one of the plugin's ten ports while it runs. With ten MCP instances open it fails, and says which range is full.
-- **No comparison in CI.** The Figma file is not in the repo, so CI cannot compare it. `--check` proves only that what would be sent is current and parses. Variable drift between the file and the repo shows on the next sync as a nonzero `updated` count. Text styles, glyphs, and components are rewritten in place on every run, so their counts do not show drift.
+- **No comparison in CI.** The Figma file is not in the repo, so CI cannot compare it. `--check` proves only that what would be sent is current and parses. A change in the repo shows on the next sync as a nonzero `updated` count, for variables, text styles, glyphs, and variants alike. An edit made by hand in Figma to a variable shows the same way; one to a style, glyph, or variant does not, since only its hash is compared, so `--force` rewrites them.
 - **Follow-up (m6, Code Connect):** the sync is where Code Connect links will be written once that task lands.
 
 ## Industry practice
