@@ -453,6 +453,16 @@ milestones:
     title: Quality
     phase: build
     status: in_progress
+    summary: >-
+      Every pull request is gated. Every story is a test in Chromium in each brand and theme, once compact,
+      and once right to left, with axe-core on each and each spec's accessibility contract checked on its
+      Accessibility story (ADR 022), and its screenshot compared with a Linux reference image made in a
+      pinned Playwright container (ADR 023). Every generator stage's whole output is snapshotted from one
+      frozen sample project (ADR 024). Generation fails on a raw color, length, or font in component CSS and
+      names the token with that value (ADR 025). CI's checks job is the one required check and passes only
+      when every job succeeded, and ds validate keeps every job and stage behind it (ADR 026). Two read-only
+      subagents, spec-reviewer and accessibility-checker, review what rules cannot judge before a spec or
+      template pull request (ADR 027). ADRs 022 and 023 are Accepted; 024 to 027 await the owner's review.
     tasks:
       - id: m5-a11y-tests
         title: Accessibility tests for every generated state
@@ -608,7 +618,7 @@ sessions:
       branches, and open pull requests, and a human approves them; with one account that approval is the
       owner's merge. Pushed m1/foundation and opened the milestone 1 pull request so CI runs on GitHub for
       the first time. Next is the owner review of milestone 1 on that pull request.
-    files: [progress.yaml]
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md]
   - date: 2026-12-06
     by: claude-code
     milestone: m1
@@ -619,7 +629,7 @@ sessions:
       progress.yaml failed CI with a clear handoff error (draft pull request 2, closed unmerged), and the
       Stop hook blocked the session on the same change. Every milestone 1 build task is now done; next is
       the owner review of milestone 1.
-    files: [progress.yaml]
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md]
   - date: 2026-12-06
     by: claude-code
     milestone: m2
@@ -1332,7 +1342,7 @@ sessions:
       already reached main, so the stories never reached main. Cherry-picked its two commits unchanged onto
       m4/stories-to-main and opened PR 41 to main; validate, generate --check, progress --check, and CI pass.
       Next is the owner's milestone 4 review once PR 41 merges; m4/container can be deleted.
-    files: [progress.yaml]
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md]
   - date: 2026-12-11
     by: claude-code
     milestone: m4
@@ -1503,3 +1513,15 @@ sessions:
       no form submit, and rule candidates for ds validate) are listed in ADR 027 for the owner to weigh.
       Research: Primer, Fluent, Spectrum, Salesforce, and Coinbase ship similar reviewers. Next: m5-review.
     files: [progress.yaml, .claude/agents/spec-reviewer.md, .claude/agents/accessibility-checker.md, docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md, AGENTS.md, specs/AGENTS.md, docs/product-brief.md]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-review]
+    summary: >-
+      Prepared the milestone 5 review. Wrote the milestone summary. ADRs 025 to 027 already carry an
+      Industry practice section; added one to ADR 024: whole-output snapshots from a fixed input are common
+      (Style Dictionary, Terrazzo, Mitosis, Go's golden files, Rust's insta, Jest), while one shared sample
+      project and the coverage check are Datum's own. On main, Claude Code now loads spec-reviewer and
+      accessibility-checker as agent types with the tools their files name. Next: the owner reviews
+      milestone 5 and decides on ADRs 024 to 027 and on the reviewers' findings on Button listed in ADR 027.
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md]

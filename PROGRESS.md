@@ -103,6 +103,8 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 
 ### M5 Quality (in progress, 6 of 7)
 
+Every pull request is gated. Every story is a test in Chromium in each brand and theme, once compact, and once right to left, with axe-core on each and each spec's accessibility contract checked on its Accessibility story (ADR 022), and its screenshot compared with a Linux reference image made in a pinned Playwright container (ADR 023). Every generator stage's whole output is snapshotted from one frozen sample project (ADR 024). Generation fails on a raw color, length, or font in component CSS and names the token with that value (ADR 025). CI's checks job is the one required check and passes only when every job succeeded, and ds validate keeps every job and stage behind it (ADR 026). Two read-only subagents, spec-reviewer and accessibility-checker, review what rules cannot judge before a spec or template pull request (ADR 027). ADRs 022 and 023 are Accepted; 024 to 027 await the owner's review.
+
 - [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
 - [x] `m5-visual` Visual regression tests (2026-12-11, claude-code)
 - [x] `m5-snapshots` Generator snapshot tests (2026-12-11, claude-code)
@@ -135,6 +137,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M5
+
+Prepared the milestone 5 review. Wrote the milestone summary. ADRs 025 to 027 already carry an Industry practice section; added one to ADR 024: whole-output snapshots from a fixed input are common (Style Dictionary, Terrazzo, Mitosis, Go's golden files, Rust's insta, Jest), while one shared sample project and the coverage check are Datum's own. On main, Claude Code now loads spec-reviewer and accessibility-checker as agent types with the tools their files name. Next: the owner reviews milestone 5 and decides on ADRs 024 to 027 and on the reviewers' findings on Button listed in ADR 027.
+
+- Tasks: `m5-review`
+- Files: `progress.yaml`, `docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md`
 
 ### 2026-12-11, claude-code, M5
 
@@ -211,7 +220,7 @@ Prepared the milestone 4 review. Wrote the milestone summary. As the owner asked
 PR 40 (the generated stories) was stacked on m4/container and merged into that branch after PR 39 had already reached main, so the stories never reached main. Cherry-picked its two commits unchanged onto m4/stories-to-main and opened PR 41 to main; validate, generate --check, progress --check, and CI pass. Next is the owner's milestone 4 review once PR 41 merges; m4/container can be deleted.
 
 - Tasks: `m4-stories`
-- Files: `progress.yaml`
+- Files: `progress.yaml`, `docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md`
 
 ### 2026-12-11, claude-code, M4
 
@@ -526,14 +535,14 @@ The owner finished the milestone 1 review, so M1 is marked done with a summary a
 The owner merged the milestone 1 pull request after its first CI run passed, and the run on main passed too. Finished the handoff test on GitHub: a branch that changed README.md without updating progress.yaml failed CI with a clear handoff error (draft pull request 2, closed unmerged), and the Stop hook blocked the session on the same change. Every milestone 1 build task is now done; next is the owner review of milestone 1.
 
 - Tasks: `m1-handoff-test`
-- Files: `progress.yaml`
+- Files: `progress.yaml`, `docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md`
 
 ### 2026-12-06, claude-code, M1
 
 Created the private GitHub repo ben-averill/datum; the owner pushed main. Protected main: changes need a pull request and the passing checks job, conversations must be resolved, the rules apply to admins, and force pushes and deletion are blocked. The owner clarified that agents may commit, push branches, and open pull requests, and a human approves them; with one account that approval is the owner's merge. Pushed m1/foundation and opened the milestone 1 pull request so CI runs on GitHub for the first time. Next is the owner review of milestone 1 on that pull request.
 
 - Tasks: `m1-github`, `m1-handoff-test`
-- Files: `progress.yaml`
+- Files: `progress.yaml`, `docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md`
 
 ### 2026-12-06, claude-code, M1
 
