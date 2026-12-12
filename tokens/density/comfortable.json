@@ -81,6 +81,9 @@
       "padding-inline": {
         "$value": "{dimension.size.12}"
       },
+      "padding-block": {
+        "$value": "{dimension.size.6}"
+      },
       "gap": {
         "$value": "{dimension.size.6}"
       },
@@ -98,6 +101,9 @@
       "padding-inline": {
         "$value": "{dimension.size.16}"
       },
+      "padding-block": {
+        "$value": "{dimension.size.8}"
+      },
       "gap": {
         "$value": "{dimension.size.8}"
       },
@@ -114,6 +120,9 @@
       },
       "padding-inline": {
         "$value": "{dimension.size.20}"
+      },
+      "padding-block": {
+        "$value": "{dimension.size.8}"
       },
       "gap": {
         "$value": "{dimension.size.8}"

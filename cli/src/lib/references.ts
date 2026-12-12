@@ -43,6 +43,12 @@ export function checkReferences(y: LoadedYaml<Spec>, tokens?: Map<string, TokenI
   // A state a prop turns on is one the spec has.
   for (const [name, p] of Object.entries(props)) {
     if (p.state && !states.includes(p.state)) err(['props', name, 'state'], `${p.state} among the states, since ${name} turns it on`, `add ${p.state} to states`);
+    const w = p['required-with'];
+    if (w !== undefined && (p.default !== null || w === name)) {
+      err(['props', name, 'required-with'], `default: null and another prop, since ${name} is unset until ${w} is true`, w === name ? `name the boolean prop ${name} must come with` : 'set default: null');
+    } else if (w !== undefined && props[w]?.type !== 'boolean') {
+      err(['props', name, 'required-with'], `a boolean prop of ${s.name}, since ${name} must be set whenever it is true, but ${w} is ${props[w] ? aType(props[w]!.type) : 'not declared'}`, `name a boolean prop such as loading, or remove required-with`);
+    }
   }
 
   // Layer keys.

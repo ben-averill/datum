@@ -7257,6 +7257,67 @@
       "provisional": true
     },
     {
+      "path": "control.sm.padding-block",
+      "cssVar": "--control-sm-padding-block",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "4px",
+          "chain": [
+            "dimension.size.4"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
       "path": "control.sm.gap",
       "cssVar": "--control-sm-gap",
       "type": "dimension",
@@ -7578,6 +7639,67 @@
       "provisional": true
     },
     {
+      "path": "control.md.padding-block",
+      "cssVar": "--control-md-padding-block",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        },
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
+          ]
+        },
+        {
+          "value": "6px",
+          "chain": [
+            "dimension.size.6"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
       "path": "control.md.gap",
       "cssVar": "--control-md-gap",
       "type": "dimension",
@@ -7893,6 +8015,23 @@
           "value": "16px",
           "chain": [
             "dimension.size.16"
+          ]
+        }
+      ],
+      "provisional": true
+    },
+    {
+      "path": "control.lg.padding-block",
+      "cssVar": "--control-lg-padding-block",
+      "type": "dimension",
+      "tier": "shared",
+      "layer": "modifier:density",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "8px",
+          "chain": [
+            "dimension.size.8"
           ]
         }
       ],

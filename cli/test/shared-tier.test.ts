@@ -20,11 +20,11 @@ function spec(dir: string, name: string, text: string): void {
   writeFileSync(join(dir, 'specs', `${name}.yaml`), text);
 }
 
-test('every size of the control group has the same five properties in both densities', async () => {
+test('every size of the control group has the same six properties in both densities', async () => {
   const r = await validateTokens(fixture());
   for (const p of r.permutations) {
     const names = p.tokens.filter((t) => t.path.startsWith('control.')).map((t) => t.path.slice('control.'.length)).sort();
-    const props = ['font-size', 'gap', 'height', 'padding-inline', 'radius'];
+    const props = ['font-size', 'gap', 'height', 'padding-block', 'padding-inline', 'radius'];
     assert.deepEqual(names, ['lg', 'md', 'sm'].flatMap((s) => props.map((q) => `${s}.${q}`)), p.key);
   }
 });

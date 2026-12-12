@@ -198,6 +198,7 @@
         "default": { "description": "The value when the prop is not set. null means unset, for an optional enum, string, number, or icon prop. Required unless the prop is required." },
         "example": { "type": "string", "minLength": 1, "description": "For a string or icon prop: a sample value that reads like real use (Save, or a glyph name), for generated stories and docs. The component never sees it." },
         "required": { "type": "boolean", "description": "True when every use must set this prop (and it then has no default)." },
+        "required-with": { "$ref": "#/$defs/name", "description": "A boolean prop of this component: every use that sets it true must also set this prop, as a loading label must come with loading. The prop stays optional otherwise, with a null default." },
         "state": { "$ref": "#/$defs/state", "description": "For a boolean prop: the state it turns on, such as disabled." }
       },
       "allOf": [
@@ -229,7 +230,7 @@
         },
         {
           "if": { "properties": { "required": { "const": true } }, "required": ["required"] },
-          "then": { "description": "no default on a required prop, since every use sets it", "not": { "required": ["default"] } },
+          "then": { "description": "no default and no required-with on a required prop, since every use sets it", "not": { "anyOf": [{ "required": ["default"] }, { "required": ["required-with"] }] } },
           "else": { "required": ["default"] }
         }
       ]
@@ -291,6 +292,7 @@
         "radius": { "$ref": "#/$defs/ref", "description": "Corner radius (a dimension token)." },
         "height": { "$ref": "#/$defs/ref", "description": "A dimension token." },
         "min-width": { "$ref": "#/$defs/ref", "description": "A dimension token." },
+        "min-height": { "$ref": "#/$defs/ref", "description": "A dimension token: the least height, so content that wraps or grows makes the part taller." },
         "size": { "$ref": "#/$defs/ref", "description": "Width and height of a square part, such as an icon (a dimension token)." },
         "stroke-width": { "$ref": "#/$defs/ref", "description": "Width of the strokes a part is drawn with, such as an icon glyph; it stays the same at every size of the part (a dimension token)." },
         "padding-inline": { "$ref": "#/$defs/ref", "description": "Padding at the start and end of the line (a dimension token)." },

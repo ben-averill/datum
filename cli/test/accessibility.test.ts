@@ -108,3 +108,21 @@ test('contrast minimums cannot go below WCAG AA', () => {
   const issue = find(dir, 'accessibility.contrast.text');
   assert.match(issue.expected, /at least 4.5/);
 });
+
+test('a pattern lists every key it activates on', () => {
+  const dir = withSamples();
+  edit(dir, BUTTON, '    - keys: [Enter, Space]', '    - keys: [Enter]');
+  assert.match(find(dir, 'accessibility.keyboard').expected, /Enter and Space among the keys, since the button pattern activates on each, but Space is missing/);
+});
+
+test('required-with names a boolean prop', () => {
+  const dir = withSamples();
+  edit(dir, BUTTON, '    description: The text naming the action.\n    required: true', '    description: The text naming the action.\n    required: true\n  note:\n    type: string\n    description: A note.\n    default: null\n    required-with: label');
+  assert.match(find(dir, 'props.note.required-with').expected, /a boolean prop of button, since note must be set whenever it is true, but label is a string/);
+});
+
+test('required-with keeps a null default and names another prop', () => {
+  const dir = withSamples();
+  edit(dir, BUTTON, '    description: The text naming the action.\n    required: true', '    description: The text naming the action.\n    required: true\n  note:\n    type: string\n    description: A note.\n    default: Hi\n    required-with: disabled');
+  assert.match(find(dir, 'props.note.required-with').expected, /default: null and another prop, since note is unset until disabled is true/);
+});

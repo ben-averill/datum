@@ -22,13 +22,13 @@ export const STATES = ['hover', 'pressed', 'focus-visible', 'loading', 'disabled
 export type State = (typeof STATES)[number];
 
 export type Property =
-  | 'background' | 'foreground' | 'border-color' | 'border-width' | 'radius' | 'height' | 'min-width' | 'size' | 'stroke-width'
+  | 'background' | 'foreground' | 'border-color' | 'border-width' | 'radius' | 'height' | 'min-width' | 'min-height' | 'size' | 'stroke-width'
   | 'padding-inline' | 'padding-block' | 'gap' | 'typography' | 'focus-ring-color' | 'focus-ring-width' | 'focus-ring-offset';
 
 /** The DTCG token type each binding property takes. */
 export const PROPERTY_TYPES: Record<Property, 'color' | 'dimension' | 'typography'> = {
   background: 'color', foreground: 'color', 'border-color': 'color', 'focus-ring-color': 'color',
-  'border-width': 'dimension', radius: 'dimension', height: 'dimension', 'min-width': 'dimension', size: 'dimension', 'stroke-width': 'dimension',
+  'border-width': 'dimension', radius: 'dimension', height: 'dimension', 'min-width': 'dimension', 'min-height': 'dimension', size: 'dimension', 'stroke-width': 'dimension',
   'padding-inline': 'dimension', 'padding-block': 'dimension', gap: 'dimension', 'focus-ring-width': 'dimension', 'focus-ring-offset': 'dimension',
   typography: 'typography',
 };
@@ -77,6 +77,8 @@ export interface Prop {
   /** For a string or icon prop: a sample value for generated stories and docs, never seen by the component. */
   example?: string;
   required?: boolean;
+  /** A boolean prop: every use that sets it true must also set this prop. */
+  'required-with'?: string;
   state?: State;
 }
 

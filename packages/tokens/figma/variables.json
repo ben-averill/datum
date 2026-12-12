@@ -2104,6 +2104,18 @@
           }
         },
         {
+          "name": "control/sm/padding-block",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "comfortable": {
+              "alias": "dimension/size/6"
+            },
+            "compact": {
+              "alias": "dimension/size/4"
+            }
+          }
+        },
+        {
           "name": "control/sm/gap",
           "type": "FLOAT",
           "valuesByMode": {
@@ -2164,6 +2176,18 @@
           }
         },
         {
+          "name": "control/md/padding-block",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "comfortable": {
+              "alias": "dimension/size/8"
+            },
+            "compact": {
+              "alias": "dimension/size/6"
+            }
+          }
+        },
+        {
           "name": "control/md/gap",
           "type": "FLOAT",
           "valuesByMode": {
@@ -2220,6 +2244,18 @@
             },
             "compact": {
               "alias": "dimension/size/16"
+            }
+          }
+        },
+        {
+          "name": "control/lg/padding-block",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "comfortable": {
+              "alias": "dimension/size/8"
+            },
+            "compact": {
+              "alias": "dimension/size/8"
             }
           }
         },

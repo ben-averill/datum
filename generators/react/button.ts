@@ -2,19 +2,19 @@
 // event, the child Icons and the props each gets, and every styled value; this template gives the markup and
 // the loading layout (ADR 015): the icons and label stay in place but hidden, keeping the button's width, with
 // the spinner centered over them. With a loading label the spinner is named by it and the hidden content
-// leaves the accessible tree (visibility), so the button's name is the loading label; without one the content
-// stays in the name (opacity) and the spinner is decorative. The label is the app's text, like the button's
+// leaves the accessible tree (visibility), so the button's name is the loading label; without one (which the
+// props type refuses, but untyped code can do) the content stays in the name (opacity) and the spinner is decorative. The label is the app's text, like the button's
 // label, so the system ships no words of its own to translate.
 // React Aria supplies the behavior: a native disabled button, and a pending one that keeps focus, sets
 // aria-disabled, ignores presses, and announces its name when loading starts and ends.
 
 import type { Spec } from '../../cli/src/lib/specs.ts';
 import { componentCss } from './css.ts';
-import { childElement, eventMembers, propBindings, propMembers, whenOf } from './props.ts';
+import { childElement, eventMembers, propBindings, propMembers, requiredWith, whenOf } from './props.ts';
 import { banner } from './banner.ts';
 
 /** The props and parts the template's render code reads. The generator fails if the spec stops declaring one. */
-const NEEDS = { props: ['emphasis', 'size', 'label', 'icon-leading', 'icon-trailing', 'disabled', 'loading', 'loading-label'], parts: ['container', 'icon-leading', 'label', 'icon-trailing', 'spinner'], events: ['press'] };
+const NEEDS = { props: ['emphasis', 'size', 'label', 'icon-leading', 'icon-trailing', 'disabled', 'loading', 'loading-label', 'type'], parts: ['container', 'icon-leading', 'label', 'icon-trailing', 'spinner'], events: ['press'] };
 
 function buttonTsx(spec: Spec): string {
   const child = (part: string) => {
@@ -29,8 +29,8 @@ import type { PressEvent } from 'react-aria-components';
 import { Icon } from '../icon/Icon.tsx';
 import type { IconName } from '../icon/glyphs.ts';
 
-/** The props of ${spec.title}, from its spec. */
-export interface ButtonProps extends AriaAttributes {
+/** The props of ${spec.title}, from its spec, before the props one prop brings with it. */
+interface ButtonBaseProps extends Omit<AriaAttributes, 'aria-label' | 'aria-labelledby'> {
 ${propMembers(spec).join('\n')}
 ${eventMembers(spec, () => '(event: PressEvent) => void').join('\n')}
   /** The rendered button element. */
@@ -39,12 +39,15 @@ ${eventMembers(spec, () => '(event: PressEvent) => void').join('\n')}
   [attribute: \`data-\${string}\`]: string | number | boolean | undefined;
 }
 
+/** The props of ${spec.title}, from its spec. */
+export type ButtonProps = ButtonBaseProps${requiredWith(spec)};
+
 /**
  * ${spec.description}
  *
  * Disabled, it leaves the tab order as a native disabled button does. Loading, it keeps its focus and width,
- * ignores presses, and shows the spinner over its hidden icons and label; with a loading label, that label is
- * its accessible name until loading ends.
+ * ignores presses, and shows the spinner over its hidden icons and label; its loading label, required with
+ * loading, is its accessible name until loading ends. Its type is button unless set to submit or reset a form.
  */
 export function Button({ ${propBindings(spec).join(', ')}, onPress, ref, ...attributes }: ButtonProps) {
   return (
@@ -52,6 +55,7 @@ export function Button({ ${propBindings(spec).join(', ')}, onPress, ref, ...attr
       {...attributes}
       ref={ref}
       className="datum-button"
+      type={type}
       data-emphasis={emphasis}
       data-size={size}
       data-loading-label={loadingLabel ? '' : undefined}
@@ -75,20 +79,33 @@ export function Button({ ${propBindings(spec).join(', ')}, onPress, ref, ...attr
 `;
 }
 
-// Layout mechanics only; every design value is a token rule after these. The native border and outline are
+// Layout mechanics only; every design value is a token rule after these. The label may wrap, and the
+// container's height is a minimum that includes its padding and border, so zoomed or spaced text is never
+// clipped. The name comes from label (and loading-label), so the props leave out aria-label and
+// aria-labelledby, which would hide the loading label. In forced colors a border draws every button's edge. The native border and outline are
 // cleared so only the spec's bindings draw them. The spinner turns at one revolution a second until the
 // system has motion tokens, and stands still when the reader asks for reduced motion.
 const STRUCTURE = `
 .datum-button {
   position: relative;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin: 0;
   border-style: none;
   outline: none;
-  white-space: nowrap;
   user-select: none;
+}
+.datum-button-label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+@media (forced-colors: active) {
+  .datum-button {
+    border: var(--border-width-default) solid ButtonText;
+  }
 }
 .datum-button[data-pending] > :not(.datum-button-spinner) {
   opacity: 0;

@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M5 Quality, 7 of 7 tasks done (100%)
-- **Next task:** `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it
+- **Next task:** `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking)
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 78% |
+| Build | in progress | 79% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -113,10 +113,10 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 - [x] `m5-agents` Spec reviewer and accessibility checker subagents (2026-12-11, claude-code)
 - [x] `m5-review` Owner review of milestone 5 (2026-12-12, Ben Averill)
 
-### M6 Figma (in progress, 1 of 6)
+### M6 Figma (in progress, 2 of 6)
 
 - [x] `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page (2026-12-12, claude-code)
-- [ ] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it
+- [x] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it (2026-12-12, claude-code)
 - [ ] `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking)
 - [ ] `m6-sync` ds figma sync command
 - [ ] `m6-code-connect` Code Connect links from Figma components to React components
@@ -140,6 +140,13 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M6
+
+PR 53 merged into its stacked base after PR 52 had merged, so PR 54 carries the authoring log to main; this branch stacks on it. Fixed the reviewers' Button findings (ADR 027's follow-up, now marked resolved). Specs gain required-with (ADR 029, proposed): Button's loading-label is required with loading, and the React props type is a union that refuses loading, or any boolean, without loadingLabel (checked with a type test). height now emits min-block-size and the label may wrap, so zoomed or spaced text is not clipped. The size description names typography.label. A type prop (button, submit, reset) lets a Button submit its form. ds validate now requires every activation key of an APG pattern (Enter and Space for button) and checks that a bordered part stands apart from every surface by its border or background and that a focus ring contrasts with every surface. 227 tests, typecheck, build and generate --check, and test-storybook (36) pass. Both reviewers then said ready with no must findings, and their should findings are fixed: a min-height binding (min-block-size) keeps height fixed; control.{size}.padding-block tokens and border-box sizing give a wrapped label room without changing one-line heights; reset is dropped (a loading reset would still reset); the loading label's description says it is announced only while focused and usage asks for a live region when a form submits from a field; the props leave out aria-label and aria-labelledby, which would hide the loading label; forced colors draw every button's edge. Also: a long word breaks, required-with needs default null and another prop, and the spinner, size, and loading wording. 228 tests pass. Next: m6-generator.
+
+- Tasks: `m6-button-fixes`
+- Files: `progress.yaml`, `specs/button/button.spec.yaml`, `specs/AGENTS.md`, `schema/spec.schema.json`, `docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md`, `docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md`, `docs/product-brief.md`, `generators/react/button.ts`, `generators/react/props.ts`, `generators/react/css.ts`, `cli/src/lib/accessibility.ts`, `cli/src/lib/references.ts`, `cli/src/lib/spec-contrast.ts`, `cli/src/lib/specs.ts`, `cli/test/accessibility.test.ts`, `cli/test/expand.test.ts`, `cli/test/react.test.ts`, `cli/test/specs.test.ts`, `cli/test/stories.test.ts`, `cli/test/fixtures/project/specs/button/button.spec.yaml`, `cli/test/shared-tier.test.ts`, `tokens/density/comfortable.json`, `tokens/density/compact.json`, `packages/tokens/`, `packages/react/`, `stories/`, `cli/test/fixtures/snapshots/`
 
 ### 2026-12-12, claude-code, M6
 

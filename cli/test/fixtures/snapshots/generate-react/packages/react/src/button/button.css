@@ -4,14 +4,24 @@
 @layer datum.components {
   .datum-button {
     position: relative;
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin: 0;
     border-style: none;
     outline: none;
-    white-space: nowrap;
     user-select: none;
+  }
+  .datum-button-label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  @media (forced-colors: active) {
+    .datum-button {
+      border: var(--border-width-default) solid ButtonText;
+    }
   }
   .datum-button[data-pending] > :not(.datum-button-spinner) {
     opacity: 0;

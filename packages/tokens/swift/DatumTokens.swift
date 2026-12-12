@@ -464,6 +464,8 @@ public struct DatumTokens: Equatable, Sendable {
     public let controlSmHeight: Double
     /// control.sm.padding-inline
     public let controlSmPaddingInline: Double
+    /// control.sm.padding-block
+    public let controlSmPaddingBlock: Double
     /// control.sm.gap
     public let controlSmGap: Double
     /// control.sm.font-size
@@ -474,6 +476,8 @@ public struct DatumTokens: Equatable, Sendable {
     public let controlMdHeight: Double
     /// control.md.padding-inline
     public let controlMdPaddingInline: Double
+    /// control.md.padding-block
+    public let controlMdPaddingBlock: Double
     /// control.md.gap
     public let controlMdGap: Double
     /// control.md.font-size
@@ -484,6 +488,8 @@ public struct DatumTokens: Equatable, Sendable {
     public let controlLgHeight: Double
     /// control.lg.padding-inline
     public let controlLgPaddingInline: Double
+    /// control.lg.padding-block
+    public let controlLgPaddingBlock: Double
     /// control.lg.gap
     public let controlLgGap: Double
     /// control.lg.font-size
@@ -716,16 +722,19 @@ public struct DatumTokens: Equatable, Sendable {
         typeLgLeading: 28,
         controlSmHeight: 32,
         controlSmPaddingInline: 12,
+        controlSmPaddingBlock: 6,
         controlSmGap: 6,
         controlSmFontSize: 14,
         controlSmRadius: 6,
         controlMdHeight: 40,
         controlMdPaddingInline: 16,
+        controlMdPaddingBlock: 8,
         controlMdGap: 8,
         controlMdFontSize: 16,
         controlMdRadius: 6,
         controlLgHeight: 48,
         controlLgPaddingInline: 20,
+        controlLgPaddingBlock: 8,
         controlLgGap: 8,
         controlLgFontSize: 18,
         controlLgRadius: 6
@@ -942,16 +951,19 @@ public struct DatumTokens: Equatable, Sendable {
         typeLgLeading: 24,
         controlSmHeight: 24,
         controlSmPaddingInline: 8,
+        controlSmPaddingBlock: 4,
         controlSmGap: 4,
         controlSmFontSize: 12,
         controlSmRadius: 6,
         controlMdHeight: 32,
         controlMdPaddingInline: 12,
+        controlMdPaddingBlock: 6,
         controlMdGap: 6,
         controlMdFontSize: 14,
         controlMdRadius: 6,
         controlLgHeight: 40,
         controlLgPaddingInline: 16,
+        controlLgPaddingBlock: 8,
         controlLgGap: 8,
         controlLgFontSize: 16,
         controlLgRadius: 6
@@ -1168,16 +1180,19 @@ public struct DatumTokens: Equatable, Sendable {
         typeLgLeading: 28,
         controlSmHeight: 32,
         controlSmPaddingInline: 12,
+        controlSmPaddingBlock: 6,
         controlSmGap: 6,
         controlSmFontSize: 14,
         controlSmRadius: 6,
         controlMdHeight: 40,
         controlMdPaddingInline: 16,
+        controlMdPaddingBlock: 8,
         controlMdGap: 8,
         controlMdFontSize: 16,
         controlMdRadius: 6,
         controlLgHeight: 48,
         controlLgPaddingInline: 20,
+        controlLgPaddingBlock: 8,
         controlLgGap: 8,
         controlLgFontSize: 18,
         controlLgRadius: 6
@@ -1394,16 +1409,19 @@ public struct DatumTokens: Equatable, Sendable {
         typeLgLeading: 24,
         controlSmHeight: 24,
         controlSmPaddingInline: 8,
+        controlSmPaddingBlock: 4,
         controlSmGap: 4,
         controlSmFontSize: 12,
         controlSmRadius: 6,
         controlMdHeight: 32,
         controlMdPaddingInline: 12,
+        controlMdPaddingBlock: 6,
         controlMdGap: 6,
         controlMdFontSize: 14,
         controlMdRadius: 6,
         controlLgHeight: 40,
         controlLgPaddingInline: 16,
+        controlLgPaddingBlock: 8,
         controlLgGap: 8,
         controlLgFontSize: 16,
         controlLgRadius: 6
@@ -1620,16 +1638,19 @@ public struct DatumTokens: Equatable, Sendable {
         typeLgLeading: 28,
         controlSmHeight: 32,
         controlSmPaddingInline: 12,
+        controlSmPaddingBlock: 6,
         controlSmGap: 6,
         controlSmFontSize: 14,
         controlSmRadius: 999,
         controlMdHeight: 40,
         controlMdPaddingInline: 16,
+        controlMdPaddingBlock: 8,
         controlMdGap: 8,
         controlMdFontSize: 16,
         controlMdRadius: 999,
         controlLgHeight: 48,
         controlLgPaddingInline: 20,
+        controlLgPaddingBlock: 8,
         controlLgGap: 8,
         controlLgFontSize: 18,
         controlLgRadius: 999
@@ -1846,16 +1867,19 @@ public struct DatumTokens: Equatable, Sendable {
         typeLgLeading: 24,
         controlSmHeight: 24,
         controlSmPaddingInline: 8,
+        controlSmPaddingBlock: 4,
         controlSmGap: 4,
         controlSmFontSize: 12,
         controlSmRadius: 999,
         controlMdHeight: 32,
         controlMdPaddingInline: 12,
+        controlMdPaddingBlock: 6,
         controlMdGap: 6,
         controlMdFontSize: 14,
         controlMdRadius: 999,
         controlLgHeight: 40,
         controlLgPaddingInline: 16,
+        controlLgPaddingBlock: 8,
         controlLgGap: 8,
         controlLgFontSize: 16,
         controlLgRadius: 999
@@ -2072,16 +2096,19 @@ public struct DatumTokens: Equatable, Sendable {
         typeLgLeading: 28,
         controlSmHeight: 32,
         controlSmPaddingInline: 12,
+        controlSmPaddingBlock: 6,
         controlSmGap: 6,
         controlSmFontSize: 14,
         controlSmRadius: 999,
         controlMdHeight: 40,
         controlMdPaddingInline: 16,
+        controlMdPaddingBlock: 8,
         controlMdGap: 8,
         controlMdFontSize: 16,
         controlMdRadius: 999,
         controlLgHeight: 48,
         controlLgPaddingInline: 20,
+        controlLgPaddingBlock: 8,
         controlLgGap: 8,
         controlLgFontSize: 18,
         controlLgRadius: 999
@@ -2298,16 +2325,19 @@ public struct DatumTokens: Equatable, Sendable {
         typeLgLeading: 24,
         controlSmHeight: 24,
         controlSmPaddingInline: 8,
+        controlSmPaddingBlock: 4,
         controlSmGap: 4,
         controlSmFontSize: 12,
         controlSmRadius: 999,
         controlMdHeight: 32,
         controlMdPaddingInline: 12,
+        controlMdPaddingBlock: 6,
         controlMdGap: 6,
         controlMdFontSize: 14,
         controlMdRadius: 999,
         controlLgHeight: 40,
         controlLgPaddingInline: 16,
+        controlLgPaddingBlock: 8,
         controlLgGap: 8,
         controlLgFontSize: 16,
         controlLgRadius: 999
