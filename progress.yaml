@@ -1479,6 +1479,8 @@ sessions:
       requires checks by name, so no repository setting changed. ds validate (cli/src/lib/ci.ts) now fails when
       a job is outside the gate, the gate lacks always() or its result step, an implemented ds stage has no CI
       step (a generator with --check), or another workflow has a job named checks; five tests cover it. Every
-      job has a timeout. Also carried the ADR 025 auto-fix note, which missed the PR 47 merge. The brief,
+      job has a timeout. A temporary commit that hand-edited PROGRESS.md and failed storybook-tests showed
+      verify running every later check, the gate failing, and the pull request blocked; it was removed.
+      Also carried the ADR 025 auto-fix note, which missed the PR 47 merge. The brief,
       AGENTS.md, and pipeline.yaml (validate-project) cite ADR 026. Next: m5-agents.
     files: [progress.yaml, docs/decisions/026-one-required-check-gates-every-pull-request.md, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, cli/src/lib/ci.ts, cli/src/stages/validate-project.ts, cli/test/validate.test.ts, cli/test/helpers.ts]
