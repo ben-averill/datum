@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m7-docs
+next: m7-diagram
 
 blockers: []
 
@@ -567,8 +567,13 @@ milestones:
     tasks:
       - id: m7-docs
         title: Generated component docs
-        status: in_progress
-        notes: Proposal docs/proposals/m7-component-docs.md awaits the owner's approval before building.
+        status: done
+        completed: 2026-12-12
+        by: claude-code
+        notes: >-
+          The owner approved docs/proposals/m7-component-docs.md as written (ADR 033). ds generate writes
+          packages/docs/<name>.json and .md; each component's Docs page is storybook/blocks/docs.tsx; ADRs name the
+          components they shaped in a Components line, checked by ds validate.
       - id: m7-diagram
         title: Living pipeline diagram with state overlay and change scenarios
         status: todo
@@ -1767,3 +1772,19 @@ sessions:
       accessibility tests check rather than a run's results. Next: m7-docs, once the owner decides the four
       questions in the proposal.
     files: [docs/proposals/m7-component-docs.md, progress.yaml]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m7
+    tasks: [m7-docs]
+    summary: >-
+      The owner approved the component docs proposal as written, and m7-docs is built (ADR 033, accepted with
+      the proposal). A new generate-docs stage writes packages/docs/<name>.json and <name>.md for each component.
+      The generated stories set each component's Docs page to the ComponentDocs block, which shows usage,
+      anatomy, props and events, states, each token layer, and a picker for every row's resolved values in each
+      brand, theme, and density. It also shows the accessibility contract and what the tests check, the Figma
+      link (read from figma.config.json), the ADRs that name the component, and its source. ADRs gain an
+      optional Components line, checked by ds validate; 005, 009, 010, 011, 014, 019, 027, and 029 are tagged.
+      Checked in Storybook: both pages render, the picker resolves secondary hover in dark to #1d1f23, and axe
+      finds nothing in the page's own content (Storybook's Controls panel has two contrast failures of its own).
+      Next: m7-diagram, the living pipeline diagram, built with m7-analysis.
+    files: [docs/decisions/033-component-docs-are-generated-data-shown-as-each-components-docs-page.md, docs/proposals/m7-component-docs.md, generators/docs/index.ts, generators/docs/types.ts, cli/src/stages/generate-docs.ts, cli/src/lib/adrs.ts, cli/src/stages/validate-specs.ts, cli/src/commands/generate.ts, cli/src/stages/registry.ts, generators/stories/index.ts, storybook/blocks/docs.tsx, storybook/blocks/docs.css, pipeline.yaml, packages/docs/, stories/, templates/adr.md, .claude/skills/write-adr/SKILL.md, AGENTS.md, docs/product-brief.md, cli/test/docs.test.ts, cli/test/snapshots.test.ts, cli/test/validate.test.ts, cli/test/fixtures/project/docs/decisions/, progress.yaml]

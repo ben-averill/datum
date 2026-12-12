@@ -3,6 +3,7 @@
 - Date: 2026-12-11
 - Author: Claude Code, for the project owner (Ben Averill)
 - Status: Accepted (2026-12-12, by Ben Averill, in the milestone 5 review, as written)
+- Components: button
 
 ## Context
 

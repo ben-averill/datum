@@ -10,7 +10,8 @@ controls), Combinations (every combination at rest and in each state), Accessibi
 contract, checked on the rendered component by `storybook/blocks/contract.tsx`), and Containers for a component
 that responds to its container. `npm run test-storybook` runs every story as a test, with axe-core on each
 (ADR 022). The Storybook toolbar sets brand, theme, density, direction, and the pseudo-locale for every
-story; the helpers the stories render with live in `storybook/blocks/stories.tsx`.
+story; the helpers the stories render with live in `storybook/blocks/stories.tsx`. Each file sets its
+component's Docs page to `storybook/blocks/docs.tsx`, which shows `packages/docs/<name>.json` (ADR 033).
 
 | Component | Story |
 | --- | --- |

@@ -1,0 +1,692 @@
+{
+  "version": 1,
+  "name": "icon",
+  "title": "Icon",
+  "description": "A symbol from the icon set, sized to sit beside text at the same size. It follows the text color around it unless a tone is set.",
+  "status": "draft",
+  "category": {
+    "id": "media",
+    "title": "Media"
+  },
+  "component": "Icon",
+  "import": "import { Icon } from '@datum/react';",
+  "example": "<Icon name=\"settings\" />",
+  "usage": {
+    "do": [
+      "Give an icon that stands alone, with no text beside it, a label saying what it means.",
+      "Set the size to the size of the text it sits beside."
+    ],
+    "dont": [
+      "Label an icon that repeats the text next to it; leave it decorative.",
+      "Rely on an icon's color alone to carry meaning."
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "glyph",
+      "description": "The symbol, drawn as strokes in the foreground color. A glyph that points along the reading direction mirrors in right-to-left layouts; its entry in icons/icons.yaml says whether it does, so no prop sets it."
+    }
+  ],
+  "props": [
+    {
+      "name": "name",
+      "type": "IconName",
+      "required": true,
+      "description": "Which glyph to draw, by its name in icons/icons.yaml."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What the icon means, for an icon that stands alone. Without it the icon is decorative and hidden from assistive technology."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Matches the line height of text at the same size, so an icon beside a label lines up with it."
+    },
+    {
+      "name": "tone",
+      "type": "'inherit' | 'default' | 'muted'",
+      "default": "inherit",
+      "required": false,
+      "description": "The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own."
+    }
+  ],
+  "events": [],
+  "states": [],
+  "dimensions": [
+    {
+      "prop": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    {
+      "prop": "tone",
+      "values": [
+        "inherit",
+        "default",
+        "muted"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "title": "Base",
+      "from": "base",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.{size}"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width"
+        }
+      ]
+    },
+    {
+      "title": "tone: default",
+      "from": "variants.tone.default",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "foreground",
+          "token": "color.icon.default"
+        }
+      ]
+    },
+    {
+      "title": "tone: muted",
+      "from": "variants.tone.muted",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "foreground",
+          "token": "color.icon.muted"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "props": {
+        "size": "sm",
+        "tone": "inherit"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.sm",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        }
+      ]
+    },
+    {
+      "props": {
+        "size": "sm",
+        "tone": "default"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.sm",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "foreground",
+          "token": "color.icon.default",
+          "from": "variants.tone.default"
+        }
+      ]
+    },
+    {
+      "props": {
+        "size": "sm",
+        "tone": "muted"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.sm",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "foreground",
+          "token": "color.icon.muted",
+          "from": "variants.tone.muted"
+        }
+      ]
+    },
+    {
+      "props": {
+        "size": "md",
+        "tone": "inherit"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.md",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        }
+      ]
+    },
+    {
+      "props": {
+        "size": "md",
+        "tone": "default"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.md",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "foreground",
+          "token": "color.icon.default",
+          "from": "variants.tone.default"
+        }
+      ]
+    },
+    {
+      "props": {
+        "size": "md",
+        "tone": "muted"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.md",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "foreground",
+          "token": "color.icon.muted",
+          "from": "variants.tone.muted"
+        }
+      ]
+    },
+    {
+      "props": {
+        "size": "lg",
+        "tone": "inherit"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.lg",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        }
+      ]
+    },
+    {
+      "props": {
+        "size": "lg",
+        "tone": "default"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.lg",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "foreground",
+          "token": "color.icon.default",
+          "from": "variants.tone.default"
+        }
+      ]
+    },
+    {
+      "props": {
+        "size": "lg",
+        "tone": "muted"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "glyph",
+          "property": "size",
+          "token": "icon.size.lg",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "stroke-width",
+          "token": "icon.stroke-width",
+          "from": "base"
+        },
+        {
+          "part": "glyph",
+          "property": "foreground",
+          "token": "color.icon.muted",
+          "from": "variants.tone.muted"
+        }
+      ]
+    }
+  ],
+  "axes": [
+    {
+      "name": "brand",
+      "contexts": [
+        "a",
+        "b"
+      ],
+      "default": "a"
+    },
+    {
+      "name": "theme",
+      "contexts": [
+        "light",
+        "dark"
+      ],
+      "default": "light"
+    },
+    {
+      "name": "density",
+      "contexts": [
+        "comfortable",
+        "compact"
+      ],
+      "default": "comfortable"
+    }
+  ],
+  "permutations": [
+    {
+      "brand": "a",
+      "theme": "light",
+      "density": "comfortable"
+    },
+    {
+      "brand": "a",
+      "theme": "light",
+      "density": "compact"
+    },
+    {
+      "brand": "a",
+      "theme": "dark",
+      "density": "comfortable"
+    },
+    {
+      "brand": "a",
+      "theme": "dark",
+      "density": "compact"
+    },
+    {
+      "brand": "b",
+      "theme": "light",
+      "density": "comfortable"
+    },
+    {
+      "brand": "b",
+      "theme": "light",
+      "density": "compact"
+    },
+    {
+      "brand": "b",
+      "theme": "dark",
+      "density": "comfortable"
+    },
+    {
+      "brand": "b",
+      "theme": "dark",
+      "density": "compact"
+    }
+  ],
+  "tokens": {
+    "color.icon.default": {
+      "cssVar": "--color-icon-default",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359"
+        },
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359"
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9"
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9"
+        },
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359"
+        },
+        {
+          "value": "oklch(0.4400 0.0110 260.00)",
+          "hex": "#4f5359"
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9"
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9"
+        }
+      ]
+    },
+    "color.icon.muted": {
+      "cssVar": "--color-icon-muted",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b"
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b"
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5"
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5"
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b"
+        },
+        {
+          "value": "oklch(0.6100 0.0120 260.00)",
+          "hex": "#7f838b"
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5"
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5"
+        }
+      ]
+    },
+    "icon.size.lg": {
+      "cssVar": "--icon-size-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "28px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "28px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "28px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "28px"
+        },
+        {
+          "value": "24px"
+        }
+      ]
+    },
+    "icon.size.md": {
+      "cssVar": "--icon-size-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "24px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "20px"
+        }
+      ]
+    },
+    "icon.size.sm": {
+      "cssVar": "--icon-size-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "20px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "16px"
+        }
+      ]
+    },
+    "icon.stroke-width": {
+      "cssVar": "--icon-stroke-width",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px"
+        }
+      ]
+    }
+  },
+  "accessibility": {
+    "pattern": "none",
+    "role": "img",
+    "name": "label",
+    "keyboard": [],
+    "announced": [],
+    "contrast": {
+      "nonText": 3
+    },
+    "tests": {
+      "modes": [
+        "brand a, light theme",
+        "brand a, dark theme",
+        "brand b, light theme",
+        "brand b, dark theme",
+        "right to left, at the defaults",
+        "compact density, at the defaults"
+      ],
+      "checks": [
+        "axe-core, with the WCAG 2.0 to 2.2 A and AA rules, on every story",
+        "the contract on this page (role, name, keyboard, focus, and announced states), on the Accessibility story",
+        "in CI on Linux, each story's screenshot against its reference image"
+      ],
+      "ci": "https://github.com/ben-averill/datum/actions/workflows/ci.yml?query=branch%3Amain"
+    }
+  },
+  "decisions": [
+    {
+      "number": "019",
+      "title": "Components follow the reading direction: logical CSS, checked when generated, with keyboard direction from React Aria's locale",
+      "status": "Accepted",
+      "href": "https://github.com/ben-averill/datum/blob/main/docs/decisions/019-components-follow-the-reading-direction.md"
+    },
+    {
+      "number": "014",
+      "title": "Only props cross a component boundary, and foreground is the one value that carries into a child",
+      "status": "Accepted",
+      "href": "https://github.com/ben-averill/datum/blob/main/docs/decisions/014-only-props-cross-a-component-boundary.md"
+    },
+    {
+      "number": "011",
+      "title": "Icon strokes keep one width at every size, set by the icon.stroke-width token",
+      "status": "Accepted",
+      "href": "https://github.com/ben-averill/datum/blob/main/docs/decisions/011-icon-strokes-keep-one-width.md"
+    },
+    {
+      "number": "010",
+      "title": "A glyph name is a prop of its own type, icon, checked against the icon set",
+      "status": "Accepted",
+      "href": "https://github.com/ben-averill/datum/blob/main/docs/decisions/010-glyph-names-are-an-icon-prop-type.md"
+    },
+    {
+      "number": "009",
+      "title": "The icon set is a foundation, and the Icon component lives in Components > Media",
+      "status": "Accepted",
+      "href": "https://github.com/ben-averill/datum/blob/main/docs/decisions/009-icon-set-in-foundations.md"
+    }
+  ],
+  "source": [
+    {
+      "label": "Spec",
+      "path": "specs/icon/icon.spec.yaml",
+      "href": "https://github.com/ben-averill/datum/blob/main/specs/icon/icon.spec.yaml"
+    },
+    {
+      "label": "React component",
+      "path": "packages/react/src/icon/",
+      "href": "https://github.com/ben-averill/datum/blob/main/packages/react/src/icon/"
+    },
+    {
+      "label": "Resolved table",
+      "path": "packages/specs/icon.json",
+      "href": "https://github.com/ben-averill/datum/blob/main/packages/specs/icon.json"
+    },
+    {
+      "label": "Stories",
+      "path": "stories/icon.stories.tsx",
+      "href": "https://github.com/ben-averill/datum/blob/main/stories/icon.stories.tsx"
+    }
+  ]
+}

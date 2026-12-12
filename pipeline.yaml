@@ -158,8 +158,9 @@ stages:
   - id: generate-docs
     kind: generator
     title: Generate component docs
+    description: Writes packages/docs/ from each spec that has a React component (ADR 033). <name>.json is the data of the component's Storybook Docs page (usage, anatomy, props, states, tokens with every row and permutation, accessibility and what the tests check, decisions, source); <name>.md is the same page as Markdown for agents. The decisions are the ADRs whose Components line names the component. ds generate --check fails on drift.
     milestone: m7
-    status: planned
+    status: implemented
     command: ds generate
   - id: generate-manifest
     kind: generator
@@ -243,6 +244,13 @@ stages:
     milestone: m6
     status: implemented
     paths: [packages/figma/]
+  - id: out-docs
+    kind: output
+    title: Component docs
+    description: Committed, with GENERATED.md. <component>.json and <component>.md per component; the generated stories set each component's Docs page to storybook/blocks/docs.tsx, which shows the JSON.
+    milestone: m7
+    status: implemented
+    paths: [packages/docs/]
   - id: out-figma
     kind: output
     title: Figma variables and components
@@ -322,7 +330,9 @@ edges:
   - { from: figma-sync, to: out-figma-links }
   - { from: out-specs, to: generate-docs }
   - { from: src-adrs, to: generate-docs }
-  - { from: generate-docs, to: build-storybook }
+  - { from: out-tokens, to: generate-docs }
+  - { from: generate-docs, to: out-docs }
+  - { from: out-docs, to: build-storybook }
   - { from: out-specs, to: generate-manifest }
   - { from: build-tokens, to: generate-manifest }
   - { from: generate-manifest, to: out-manifest }

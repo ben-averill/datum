@@ -1,5 +1,5 @@
 // ds generate [component]: validates the tokens, the icon set, and the specs, then writes packages/react/,
-// stories/ (ADR 021), and packages/figma/ (ADR 030). With a component name it writes only that component's folder and story and leaves
+// stories/ (ADR 021), packages/docs/ (ADR 033), and packages/figma/ (ADR 030). With a component name it writes only that component's folder and story and leaves
 // the rest alone. With --check it writes nothing and fails when the committed package does not
 // match its sources.
 
@@ -14,6 +14,7 @@ import { REACT_PACKAGE } from '../stages/generate-react.ts';
 import { buildStories, checkStories, storyOf, writeStories } from '../stages/generate-stories.ts';
 import { STORIES_DIR } from '../../../generators/stories/index.ts';
 import { FIGMA_PACKAGE, buildFigmaChunks, checkFigma, writeFigma } from '../stages/generate-figma.ts';
+import { DOCS_PACKAGE, buildDocs, checkDocs, docsOf, writeDocs } from '../stages/generate-docs.ts';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 
@@ -36,8 +37,10 @@ export async function runGenerate(root: string, component: string | undefined, o
     generated = out.generated;
     skipped = out.skipped;
     const stories = buildStories(specs.specs.map((s) => s.data).filter((s) => generated.includes(s.name)), specs.categories ?? [], steps);
+    const docs = buildDocs(root, tokens, specs.tables, specs.specs.map((s) => s.data).filter((s) => generated.includes(s.name)), specs.categories ?? []);
     let react = out.files;
     let story = stories;
+    let doc = docs;
     if (component) {
       if (!specs.specs.some((s) => s.data.name === component)) {
         issues.push({ severity: 'error', file: 'specs/', field: '', expected: `a spec named ${component}`, fix: `use one of: ${specs.specs.map((s) => s.data.name).join(', ')}` });
@@ -46,18 +49,20 @@ export async function runGenerate(root: string, component: string | undefined, o
       }
       react = filesOf(out.files, component);
       story = storyOf(stories, component);
+      doc = docsOf(docs, component);
     }
     if (!hasErrors(issues)) {
       if (opts.check) {
         if (component) {
-          const selected = new Map([...react, ...story]);
+          const selected = new Map([...react, ...story, ...doc]);
           issues.push(...checkPackage(root, REACT_PACKAGE, react, 'the specs', 'npm run generate').filter((i) => selected.has(i.file)));
           issues.push(...checkPackage(root, STORIES_DIR, story, 'the specs', 'npm run generate').filter((i) => selected.has(i.file)));
-        } else issues.push(...checkReact(root, react), ...checkStories(root, story), ...checkFigma(root, figma.files));
+          issues.push(...checkDocs(root, doc).filter((i) => selected.has(i.file)));
+        } else issues.push(...checkReact(root, react), ...checkStories(root, story), ...checkDocs(root, doc), ...checkFigma(root, figma.files));
       } else if (component) {
-        for (const [rel, content] of [...react, ...story]) writeOutput(join(root, rel), content);
-        files = [...react.keys(), ...story.keys()];
-      } else files = [...writeReact(root, react), ...writeStories(root, story), ...writeFigma(root, figma.files)];
+        for (const [rel, content] of [...react, ...story, ...doc]) writeOutput(join(root, rel), content);
+        files = [...react.keys(), ...story.keys(), ...doc.keys()];
+      } else files = [...writeReact(root, react), ...writeStories(root, story), ...writeDocs(root, doc), ...writeFigma(root, figma.files)];
     }
   } else if (!icons.set) {
     issues.push({ severity: 'error', file: 'icons/icons.yaml', field: '', expected: 'the icon set, which the Icon component draws from', fix: 'restore icons/icons.yaml, then run npm run validate' });
@@ -71,7 +76,7 @@ export async function runGenerate(root: string, component: string | undefined, o
     for (const i of issues) console.log(formatIssue(i));
     if (ok) for (const f of files) console.log(`  ${f}`);
     const skip = skipped.length ? `; no React template yet for ${skipped.join(', ')}` : '';
-    console.log(ok ? `ds generate: ${verb} ${(component ? [REACT_PACKAGE, STORIES_DIR] : [REACT_PACKAGE, STORIES_DIR, FIGMA_PACKAGE]).map((p) => `${p}/`).join(', ')} (${(component ? [component] : generated).join(', ') || 'no components'})${component ? '' : skip} (${summarize(issues)})` : `ds generate: failed (${summarize(issues)})`);
+    console.log(ok ? `ds generate: ${verb} ${(component ? [REACT_PACKAGE, STORIES_DIR, DOCS_PACKAGE] : [REACT_PACKAGE, STORIES_DIR, DOCS_PACKAGE, FIGMA_PACKAGE]).map((p) => `${p}/`).join(', ')} (${(component ? [component] : generated).join(', ') || 'no components'})${component ? '' : skip} (${summarize(issues)})` : `ds generate: failed (${summarize(issues)})`);
   }
   return ok ? 0 : 1;
 }
