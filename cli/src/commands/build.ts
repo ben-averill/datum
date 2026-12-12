@@ -3,6 +3,7 @@
 // Swift), packages/icons/ (the curated Lucide glyphs), and packages/specs/ (each spec's resolved table).
 // With --check it writes nothing and fails when a committed package does not match its source.
 
+import { takeChanged } from '../lib/outputs.ts';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateTokens } from '../stages/validate-tokens.ts';
@@ -59,8 +60,10 @@ export async function runBuild(root: string, opts: { json: boolean; check?: bool
     console.log('ds build: no tokens/resolver.json, icons/icons.yaml, or specs/, so there is nothing to build');
   } else {
     for (const i of issues) console.log(formatIssue(i));
-    if (ok) for (const f of files) console.log(`  ${f}`);
-    console.log(ok ? `ds build: ${packages.map((p) => p.summary).join('; ')} (${summarize(issues)})` : `ds build: failed (${summarize(issues)})`);
+    const touched = takeChanged(root);
+    if (ok) for (const f of touched) console.log(`  ${f}`);
+    const count = opts.check ? '' : `; ${touched.length || 'no'} file${touched.length === 1 ? '' : 's'} changed`;
+    console.log(ok ? `ds build: ${packages.map((p) => p.summary).join('; ')}${count} (${summarize(issues)})` : `ds build: failed (${summarize(issues)})`);
   }
   return ok ? 0 : 1;
 }

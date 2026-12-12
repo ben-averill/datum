@@ -1,0 +1,4 @@
+#!/bin/sh
+# Datum's pre-commit check (ADR 034): every output a staged source affects is current and staged.
+# npm install points git here (ds hook install). git commit --no-verify skips it.
+exec node cli/bin/ds.mjs hook pre-commit

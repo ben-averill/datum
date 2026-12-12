@@ -15,9 +15,19 @@ function existing(root: string, pkg: string): string[] {
     .sort();
 }
 
+/** The files writeOutput and writePackage changed or deleted since the last takeChanged, as given to them. */
+const changed = new Set<string>();
+
+/** The paths changed since the last call, relative to root with forward slashes, and starts a fresh list. */
+export function takeChanged(root: string): string[] {
+  const out = [...changed].map((p) => (p.startsWith(root) ? p.slice(root.length + 1) : p).replaceAll('\\', '/'));
+  changed.clear();
+  return out;
+}
+
 /** Writes every file of a package and deletes the package's files the build no longer produces. */
 export function writePackage(root: string, pkg: string, files: Map<string, string>): string[] {
-  for (const stale of existing(root, pkg).filter((f) => !files.has(f))) rmSync(join(root, stale));
+  for (const stale of existing(root, pkg).filter((f) => !files.has(f))) { rmSync(join(root, stale)); changed.add(join(root, stale)); }
   for (const [rel, content] of files) writeOutput(join(root, rel), content);
   return [...files.keys()];
 }
@@ -36,6 +46,7 @@ export function writeOutput(path: string, content: string): void {
       if (existsSync(path) && readFileSync(path, 'utf8') === content) return;
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, content);
+      changed.add(path);
       return;
     } catch (e) {
       if (attempt >= 20 || !BUSY.has((e as NodeJS.ErrnoException).code ?? '')) throw e;
