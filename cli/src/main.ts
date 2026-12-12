@@ -10,6 +10,7 @@ import { runStatus } from './commands/status.ts';
 import { runIconAdd } from './commands/icon.ts';
 import { runGenerate } from './commands/generate.ts';
 import { sessionStart, stop } from './commands/hook.ts';
+import { runLogImport } from './commands/log.ts';
 
 const HELP = `ds: the Datum pipeline CLI
 
@@ -26,6 +27,8 @@ Usage
                                             Add Lucide glyphs to icons/icons.yaml and rebuild packages/icons/;
                                             mirror is judged from the name unless a flag says otherwise
   ds progress [--check] [--json]            Regenerate PROGRESS.md and Storybook data; --check reports drift
+  ds log import [transcript...] [--json]    Read Claude Code transcripts into logs/authoring/, one file per task;
+                                            with none named, every transcript kept for this repository
   ds hook session-start|stop                Claude Code hooks (reads hook JSON on stdin)
 
 Later milestones add: figma sync, new, manifest, check.`;
@@ -64,6 +67,10 @@ async function main(argv: string[]): Promise<number> {
     case 'icon':
       if (positionals[0] === 'add') return runIconAdd(root, positionals.slice(1), { json: values.json, mirror: values.mirror });
       console.error('ds icon: expected add <name...>');
+      return 2;
+    case 'log':
+      if (positionals[0] === 'import') return runLogImport(root, positionals.slice(1), { json: values.json });
+      console.error('ds log: expected import [transcript...]');
       return 2;
     case 'hook':
       if (positionals[0] === 'session-start') return sessionStart(root);

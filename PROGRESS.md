@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M5 Quality, 7 of 7 tasks done (100%)
-- **Next task:** `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page
+- **Next task:** `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 76% |
+| Build | in progress | 78% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -113,9 +113,9 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 - [x] `m5-agents` Spec reviewer and accessibility checker subagents (2026-12-11, claude-code)
 - [x] `m5-review` Owner review of milestone 5 (2026-12-12, Ben Averill)
 
-### M6 Figma (to do, 0 of 6)
+### M6 Figma (in progress, 1 of 6)
 
-- [ ] `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page
+- [x] `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page (2026-12-12, claude-code)
 - [ ] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it
 - [ ] `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking)
 - [ ] `m6-sync` ds figma sync command
@@ -140,6 +140,13 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M6
+
+Built the authoring log (ADR 028), approved by the owner with the logs committed. ds log import reads Claude Code transcripts into logs/authoring/, one file per task branch: each read by category, write, check with its result, review, and owner message, with times and repository paths only (never prompts, contents, command text, or outside paths, which a test checks). Shell commands are read for paths, since most reads and writes go through them; a check fails on its exit code or on its output, since pipes hide the code; reading before a task's checkout counts toward it. The Stop hook imports each session, and logs/ is not work for its handoff check. A new generate-authoring stage in ds progress computes active time, time to first write, reads before it, repeated reads, corrections, and failed checks for the Agents / Authoring log page: a milestone filter, a table, and a timeline per task with a lane per category (checked in the browser). Backfilled milestones 2 to 5 (48 branches) from the local transcript. 224 tests (9 new, plus a generate-authoring snapshot) and every check pass. Next: m6-button-fixes.
+
+- Tasks: `m6-authoring-log`
+- Files: `progress.yaml`, `docs/decisions/028-the-authoring-log-is-read-from-agent-transcripts.md`, `docs/product-brief.md`, `AGENTS.md`, `pipeline.yaml`, `cli/src/lib/authoring.ts`, `cli/src/commands/log.ts`, `cli/src/commands/hook.ts`, `cli/src/commands/progress.ts`, `cli/src/lib/changes.ts`, `cli/src/main.ts`, `cli/src/stages/generate-authoring.ts`, `cli/src/stages/registry.ts`, `cli/test/authoring.test.ts`, `cli/test/snapshots.test.ts`, `cli/test/fixtures/transcripts/sample.jsonl`, `cli/test/fixtures/project/logs/authoring/m1-cli.json`, `storybook/blocks/authoring.tsx`, `storybook/blocks/authoring.css`, `storybook/pages/Agents/AuthoringLog.mdx`, `logs/authoring/`
 
 ### 2026-12-12, claude-code, M6
 

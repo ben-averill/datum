@@ -1,0 +1,17 @@
+{
+  "branch": "m4/loading-label",
+  "task": null,
+  "milestone": "m4",
+  "events": [
+    {"at":"2026-12-07T23:42:39.327Z","kind":"check","check":"build","ok":true},
+    {"at":"2026-12-07T23:42:39.327Z","kind":"check","check":"generate","ok":true},
+    {"at":"2026-12-07T23:42:39.327Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-07T23:42:39.327Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-07T23:42:39.327Z","kind":"check","check":"typecheck","ok":true},
+    {"at":"2026-12-07T23:42:39.327Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-07T23:42:39.327Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-07T23:42:59.991Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-07T23:42:59.991Z","kind":"read","category":"outside"},
+    {"at":"2026-12-07T23:44:26.736Z","kind":"check","check":"ci","ok":true}
+  ]
+}

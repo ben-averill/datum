@@ -1,0 +1,25 @@
+{
+  "branch": "m5/review",
+  "task": "m5-review",
+  "milestone": "m5",
+  "events": [
+    {"at":"2026-12-12T03:06:41.608Z","kind":"owner"},
+    {"at":"2026-12-12T03:06:47.298Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-12T03:06:54.074Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T03:06:54.074Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-12T03:07:01.297Z","kind":"read","category":"outside"},
+    {"at":"2026-12-12T03:07:01.297Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-12T03:07:09.524Z","kind":"agent"},
+    {"at":"2026-12-12T03:07:28.881Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T03:07:28.881Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T03:07:28.881Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T03:08:53.833Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-12T03:08:53.833Z","kind":"read","category":"code","path":".github"},
+    {"at":"2026-12-12T03:08:53.833Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-12T03:08:53.833Z","kind":"write","category":"references","path":"docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md"},
+    {"at":"2026-12-12T03:09:02.692Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T03:09:02.692Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T03:09:02.692Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T03:09:20.923Z","kind":"check","check":"ci","ok":true}
+  ]
+}

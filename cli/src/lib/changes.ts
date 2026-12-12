@@ -1,6 +1,6 @@
 // Which changed files count as work that must be logged in progress.yaml.
 // Everything counts except the progress files themselves and generated or local-only output,
-// which change as a consequence of other work.
+// which change as a consequence of other work. The authoring log is written by the Stop hook itself.
 
 const NOT_WORK = [
   /^progress\.yaml$/,
@@ -11,6 +11,7 @@ const NOT_WORK = [
   /^stories\//,
   /(^|\/)node_modules\//,
   /^\.claude\/\.session-state\//,
+  /^logs\/authoring\//,
   /^\.claude\/settings\.local\.json$/,
 ];
 

@@ -22,6 +22,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `specs/` | source | Component specs, `<name>/<name>.spec.yaml`, and `categories.yaml`; read `specs/AGENTS.md` before editing |
 | `docs/decisions/` | source | ADRs, numbered `NNN-title.md` |
 | `docs/proposals/` | source | Proposals awaiting owner approval |
+| `logs/authoring/` | source | The authoring log: one file per task branch of what the agent read, wrote, and checked, with paths and times only (ADR 028). Written by `ds log import` and the Stop hook, never by hand |
 | `templates/` | source | Templates for ADRs (later: specs, component docs) |
 | `.claude/` | tooling | Claude Code settings and hooks, `commands/`, `skills/` (`write-adr`), and `agents/`: the `spec-reviewer` and `accessibility-checker` subagents (ADR 027) |
 | `cli/` | tooling | The `ds` CLI: `src/commands`, `src/stages` (one module per pipeline stage), `src/lib/tokens` (the resolver adapter, token checks, and one module per token output), `test` (token output snapshots in `test/fixtures/outputs`; every other generator stage's output in `test/fixtures/snapshots/<stage>/`, built from the frozen sample project in `test/fixtures/project`; sample specs for spec validation in `test/fixtures/specs`) |
@@ -34,7 +35,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
 | `stories/` | generated | From `specs/` and `generators/stories/` by `ds generate`: one `<component>.stories.tsx` per component, rendered with `storybook/blocks/stories.tsx` (committed; see its `GENERATED.md`) |
 | `storybook/__screenshots__/` | generated | Reference images, one per story and mode, made by the Update screenshots workflow in the pinned Playwright container (committed; ADR 023) |
-| `storybook/.generated/` | generated | From `progress.yaml`, `pipeline.yaml`, and `specs/` by `ds progress`: status data and the Components navigation (gitignored) |
+| `storybook/.generated/` | generated | From `progress.yaml`, `pipeline.yaml`, `specs/`, and `logs/authoring/` by `ds progress`: status data, the Components navigation, and the authoring log data (gitignored) |
 
 Later milestones add more of `packages/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
 
@@ -47,7 +48,8 @@ Run from the repo root. Each command is non-interactive, accepts `--json`, and e
 - `npm run build`: validates the tokens, the icon set, and the specs, resolves every brand, theme, and density, and writes `packages/tokens/`, `packages/icons/`, and `packages/specs/`. Commit the result with the source change; `npm run ds -- build --check` (run in CI) fails when they differ.
 - `npm run generate`: validates, then writes `packages/react/` and `stories/` (`npm run ds -- generate <component>` writes one component's folder and story). A spec without a template in `generators/react/` is skipped and named. It fails when a template writes a color, a length, or a font by hand, naming the token with that value (ADR 025). Commit the result; `npm run ds -- generate --check` (run in CI) fails when they differ. `npm run typecheck` also typechecks the package and the Storybook workspace, stories included.
 - `npm run ds -- icon add <name...>`: adds Lucide glyphs to `icons/icons.yaml` and rebuilds `packages/icons/`. It judges the right-to-left mirror flag from the name and prints why; pass `--mirror` or `--no-mirror` to override.
-- `npm run progress`: regenerates PROGRESS.md and the Storybook data (status and Components navigation). Run it after every edit to `progress.yaml` or a spec.
+- `npm run progress`: regenerates PROGRESS.md and the Storybook data (status, Components navigation, and the authoring log). Run it after every edit to `progress.yaml` or a spec.
+- `npm run ds -- log import [transcript...]`: reads Claude Code transcripts into `logs/authoring/` (ADR 028). The Stop hook imports each session as it ends, so run it by hand only to backfill; commit the files it changes.
 - `npm run test-storybook`: every story as a test in Chromium, in each brand and theme, once right to left, and once compact, with axe-core on each and each spec's accessibility contract on its Accessibility story (ADR 022). On Linux it also compares each story's screenshot with its reference image (ADR 023); on Windows that comparison is skipped, so CI is where visual changes show. Run `npx playwright install chromium` once first.
 - Reference images in `storybook/__screenshots__/` are made only in CI's pinned Playwright container: to accept a visual change, add the `update screenshots` label to the pull request (or run the Update screenshots workflow on the branch), review the image diffs it commits, then re-run the checks.
 - `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`. Each token output has a snapshot built from a small fixture token set, and every other generator stage's whole output has one built from the sample project (ADR 024). After an intended output change, run `UPDATE_SNAPSHOTS=1 npm test` and review the diff; a failure lists each file as changed, new, or gone. CI also typechecks the Swift output with `swiftc`, which is not installed locally.

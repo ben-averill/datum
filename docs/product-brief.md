@@ -285,7 +285,7 @@ Progress is tracked as data so it can be visualized, following the same source-o
 - Pipeline diagram overlay: the living pipeline diagram colors each stage by state (not started, in progress, working, failing), so the build state is visible at a glance.
 - Since-you-were-away summary: ds status --since <date> lists what changed, which agent did it, which checks are failing, and the single recommended next task.
 - Agent activity log: every agent session appends a dated entry with what it did, files touched, and links to pull requests, so agent work is never invisible.
-- Authoring log: logs/authoring/ (committed) records how each task was built, read from Claude Code transcripts: reads by category, writes, checks passed and failed, active time, and time to first write, with paths and times only (docs/proposals/m6-analysis-and-authoring-log.md).
+- Authoring log: logs/authoring/ (committed) records how each task was built, read from Claude Code transcripts: reads by category, writes, checks passed and failed, active time, and time to first write, with paths and times only (ADR 028).
 - Session handoff rule in AGENTS.md: no agent session ends without updating progress.yaml and writing a one-paragraph handoff note.
 
 ## Success Criteria

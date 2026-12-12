@@ -1,0 +1,28 @@
+{
+  "branch": "m3/brief",
+  "task": null,
+  "milestone": "m3",
+  "events": [
+    {"at":"2026-12-07T21:33:43.228Z","kind":"owner"},
+    {"at":"2026-12-07T21:33:57.038Z","kind":"read","category":"references","path":"docs/decisions/003-repo-structure.md"},
+    {"at":"2026-12-07T21:34:02.503Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:03.557Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:05.557Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:06.908Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:09.060Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:14.299Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:17.098Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:19.717Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:21.199Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:25.149Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:30.396Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-07T21:34:30.396Z","kind":"read","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:38.545Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:44.251Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-07T21:34:51.253Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-07T21:34:51.253Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-07T21:34:51.253Z","kind":"read","category":"outside"},
+    {"at":"2026-12-07T21:34:51.253Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-07T21:35:23.422Z","kind":"check","check":"ci","ok":true}
+  ]
+}

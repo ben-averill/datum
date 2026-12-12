@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m6-authoring-log
+next: m6-button-fixes
 
 blockers: []
 
@@ -506,11 +506,13 @@ milestones:
   - id: m6
     title: Figma
     phase: build
-    status: todo
+    status: in_progress
     tasks:
       - id: m6-authoring-log
         title: Authoring log read from agent transcripts, with an Agents / Authoring log page
-        status: todo
+        status: done
+        completed: 2026-12-12
+        by: claude-code
         notes: Approved by the owner on 2026-12-12 (docs/proposals/m6-analysis-and-authoring-log.md), with the logs committed. ds log import, the Stop hook import, the backfill of milestones 2 to 5, and the Storybook page.
       - id: m6-button-fixes
         title: Fix the reviewers' findings on Button (ADR 027) before Figma generates it
@@ -1571,3 +1573,21 @@ sessions:
       is first in milestone 6, m7-analysis sits beside m7-diagram, and the brief names both. Next:
       m6-authoring-log.
     files: [progress.yaml, docs/proposals/m6-analysis-and-authoring-log.md, docs/product-brief.md]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: [m6-authoring-log]
+    summary: >-
+      Built the authoring log (ADR 028), approved by the owner with the logs committed. ds log import reads
+      Claude Code transcripts into logs/authoring/, one file per task branch: each read by category, write,
+      check with its result, review, and owner message, with times and repository paths only (never prompts,
+      contents, command text, or outside paths, which a test checks). Shell commands are read for paths,
+      since most reads and writes go through them; a check fails on its exit code or on its output, since
+      pipes hide the code; reading before a task's checkout counts toward it. The Stop hook imports each
+      session, and logs/ is not work for its handoff check. A new generate-authoring stage in ds progress
+      computes active time, time to first write, reads before it, repeated reads, corrections, and failed
+      checks for the Agents / Authoring log page: a milestone filter, a table, and a timeline per task with
+      a lane per category (checked in the browser). Backfilled milestones 2 to 5 (48 branches) from the local
+      transcript. 224 tests (9 new, plus a generate-authoring snapshot) and every check pass. Next:
+      m6-button-fixes.
+    files: [progress.yaml, docs/decisions/028-the-authoring-log-is-read-from-agent-transcripts.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, cli/src/lib/authoring.ts, cli/src/commands/log.ts, cli/src/commands/hook.ts, cli/src/commands/progress.ts, cli/src/lib/changes.ts, cli/src/main.ts, cli/src/stages/generate-authoring.ts, cli/src/stages/registry.ts, cli/test/authoring.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/transcripts/sample.jsonl, cli/test/fixtures/project/logs/authoring/m1-cli.json, storybook/blocks/authoring.tsx, storybook/blocks/authoring.css, storybook/pages/Agents/AuthoringLog.mdx, logs/authoring/]

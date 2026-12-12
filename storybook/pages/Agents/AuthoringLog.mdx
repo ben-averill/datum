@@ -1,0 +1,10 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { AuthoringLog } from '../../blocks/authoring.tsx';
+
+<Meta title="Agents/Authoring log" />
+
+# Authoring log
+
+How each task was built: what the agent read, by category, what it wrote, and the checks it ran, from the first owner message to the handoff. It is read from Claude Code transcripts by `ds log import` into `logs/authoring/`, one file per task, with paths and times only, and the Stop hook adds each session as it ends.
+
+<AuthoringLog />

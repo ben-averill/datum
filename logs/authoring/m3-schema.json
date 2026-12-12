@@ -1,0 +1,12 @@
+{
+  "branch": "m3/schema",
+  "task": "m3-schema",
+  "milestone": "m3",
+  "events": [
+    {"at":"2026-12-07T17:23:36.431Z","kind":"read","category":"outside"},
+    {"at":"2026-12-07T17:42:29.595Z","kind":"owner"},
+    {"at":"2026-12-07T17:42:43.996Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-07T17:42:43.996Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-07T17:42:43.996Z","kind":"write","category":"project","path":"progress.yaml"}
+  ]
+}

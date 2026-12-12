@@ -1,0 +1,30 @@
+{
+  "branch": "m2/semantic",
+  "task": "m2-semantic",
+  "milestone": "m2",
+  "events": [
+    {"at":"2026-12-06T23:25:23.186Z","kind":"read","category":"code","path":"cli/src/lib/tokens/contrast.ts"},
+    {"at":"2026-12-06T23:25:33.529Z","kind":"check","check":"typecheck","ok":false},
+    {"at":"2026-12-06T23:25:36.865Z","kind":"read","category":"code","path":"cli/src/lib/tokens/contrast.ts"},
+    {"at":"2026-12-06T23:25:46.816Z","kind":"write","category":"code","path":"cli/src/lib/tokens/contrast.ts"},
+    {"at":"2026-12-06T23:25:48.416Z","kind":"write","category":"code","path":"cli/src/lib/tokens/contrast.ts"},
+    {"at":"2026-12-06T23:25:50.333Z","kind":"check","check":"typecheck","ok":true},
+    {"at":"2026-12-06T23:26:00.206Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-06T23:26:00.206Z","kind":"write","category":"code","path":"cli/_probe.ts"},
+    {"at":"2026-12-06T23:26:13.875Z","kind":"read","category":"code","path":"cli/test/scales.test.ts"},
+    {"at":"2026-12-06T23:26:14.576Z","kind":"read","category":"code","path":"cli/test/tokens.test.ts"},
+    {"at":"2026-12-06T23:26:16.815Z","kind":"write","category":"code","path":"cli/test/tokens.test.ts"},
+    {"at":"2026-12-06T23:26:17.815Z","kind":"write","category":"code","path":"cli/test/tokens.test.ts"},
+    {"at":"2026-12-06T23:26:23.113Z","kind":"write","category":"code","path":"cli/test/scales.test.ts"},
+    {"at":"2026-12-06T23:26:24.272Z","kind":"write","category":"code","path":"cli/test/scales.test.ts"},
+    {"at":"2026-12-06T23:26:28.510Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-06T23:26:28.510Z","kind":"check","check":"typecheck","ok":true},
+    {"at":"2026-12-06T23:26:45.495Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-06T23:26:58.671Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-06T23:26:58.671Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-06T23:26:58.671Z","kind":"check","check":"typecheck","ok":true},
+    {"at":"2026-12-06T23:26:58.671Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-06T23:26:58.671Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-06T23:27:06.934Z","kind":"check","check":"ci","ok":true}
+  ]
+}

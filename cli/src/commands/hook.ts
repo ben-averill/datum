@@ -2,7 +2,8 @@
 //
 // session-start: records a snapshot of the working tree and prints the project status, which
 //   Claude Code adds to the session context.
-// stop: runs whenever an agent tries to end its turn. If work files changed during the session
+// stop: runs whenever an agent tries to end its turn. It first imports the session's transcript into
+//   the authoring log (logs/authoring/, which is not work), never failing on it. Then, if work files changed during the session
 //   and progress.yaml was not updated after them, it blocks (exit 2) and asks for the handoff.
 //   It blocks once per stop attempt chain: if the agent is already continuing because of this
 //   hook (stop_hook_active), it lets the stop through with a warning, so it can never loop. CI
@@ -14,9 +15,11 @@ import { join } from 'node:path';
 import { changedInWorkingTree, headCommit, isGitRepo } from '../lib/git.ts';
 import { countsAsWork, normalize } from '../lib/changes.ts';
 import { runStatus } from './status.ts';
+import { importTranscripts } from './log.ts';
 
 interface HookInput {
   session_id?: string;
+  transcript_path?: string;
   stop_hook_active?: boolean;
 }
 
@@ -93,6 +96,9 @@ export function checkHandoff(root: string, snap: Snapshot): HandoffCheck {
 export function stop(root: string): number {
   const input = readStdin();
   if (!isGitRepo(root)) return 0;
+  if (input.transcript_path && existsSync(input.transcript_path)) {
+    try { importTranscripts(root, [input.transcript_path]); } catch (e) { console.error(`Authoring log not updated: ${e instanceof Error ? e.message : String(e)}`); }
+  }
   const path = snapshotPath(root, input.session_id);
   const snap: Snapshot = existsSync(path)
     ? (JSON.parse(readFileSync(path, 'utf8')) as Snapshot)
