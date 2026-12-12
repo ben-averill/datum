@@ -1,7 +1,7 @@
 # Proposal: analysis pages and an authoring log in Storybook
 
 - Date: 2026-12-12
-- Status: Proposed (for the owner)
+- Status: Accepted (2026-12-12, by Ben Averill, as written, logs committed). The authoring log is m6-authoring-log; the analysis pages are m7-analysis.
 - Covers: which architecture and analysis pages Storybook gains, an authoring log of how agents build each task, where their data comes from, what is committed, and when each is built
 
 At the milestone 5 review the owner asked when Storybook would chart the architecture and the flow of generation from YAML, pointed at the analysis pages in Nathan Curtis's Spectacular (a dependency graph per component), and asked for an authoring log like his session timelines. His timelines plot what an agent read while authoring a component (skills and rules, references and guides, schema types, tokens, existing specs, conventions), each write, correction, failure, and pass, and the time to first write.

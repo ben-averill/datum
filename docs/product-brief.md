@@ -115,13 +115,13 @@ Storybook contains:
 
 1. Start Here: a home dashboard showing current phase, milestone progress bars, the next task, failing checks, and recent agent activity, with links into every section below.
 2. Project Status: full progress by phase and milestone, blockers, and the since-you-were-away summary.
-3. Architecture: the interactive living pipeline diagram with state overlay, change scenarios, and lifecycle playbooks.
+3. Architecture: the interactive living pipeline diagram with state overlay, change scenarios, and lifecycle playbooks; and analysis pages generated from the specs and tokens: Dependencies (what each component binds, places, and generates, and the blast radius of a change) and Styling (token usage by component and by token, and unused tokens) (docs/proposals/m6-analysis-and-authoring-log.md).
 4. Decisions: the full ADR log, filterable by status, with links to related specs.
 5. Foundations: token explorer showing every token across brand, theme, and density, with tier and references; and Iconography, showing the icon set with its size tokens and usage rules.
 6. Components: generated docs, stories, resolved token tables, and accessibility test results.
 7. Patterns: documented combinations.
 8. Releases: changelog, migration guides, and deprecations.
-9. Agents: manifest viewer, DESIGN.md, skills, AGENTS.md rules, and the agent activity log.
+9. Agents: manifest viewer, DESIGN.md, skills, AGENTS.md rules, the agent activity log, and the authoring log: a timeline per task of what the agent read, wrote, and checked.
 10. Governance: contribution process, naming rules, and repo map showing where every file type lives.
 
 ### Information Architecture
@@ -133,7 +133,7 @@ Storybook top-level sections:
 1. Foundations: tokens, color, typography, spacing, iconography, motion. The icon set is a foundation (ADR 009): it is shared by every component that draws a symbol and changes one glyph at a time.
 2. Components: grouped by purpose: Actions, Forms, Navigation, Feedback, Data Display, Media, Layout (listed in specs/categories.yaml). Button lives in Actions; the Icon component lives in Media.
 3. Patterns: documented combinations of components.
-4. Architecture: pipeline overview, token axes, spec schema, and the ADR log.
+4. Architecture: pipeline overview, token axes, spec schema, the ADR log, and the analysis pages.
 
 Component folders in /specs stay flat. Each spec declares its category in metadata (for example category: actions), and the Storybook navigation is generated from it, so recategorizing a component is a one-field change.
 
@@ -285,6 +285,7 @@ Progress is tracked as data so it can be visualized, following the same source-o
 - Pipeline diagram overlay: the living pipeline diagram colors each stage by state (not started, in progress, working, failing), so the build state is visible at a glance.
 - Since-you-were-away summary: ds status --since <date> lists what changed, which agent did it, which checks are failing, and the single recommended next task.
 - Agent activity log: every agent session appends a dated entry with what it did, files touched, and links to pull requests, so agent work is never invisible.
+- Authoring log: logs/authoring/ (committed) records how each task was built, read from Claude Code transcripts: reads by category, writes, checks passed and failed, active time, and time to first write, with paths and times only (docs/proposals/m6-analysis-and-authoring-log.md).
 - Session handoff rule in AGENTS.md: no agent session ends without updating progress.yaml and writing a one-paragraph handoff note.
 
 ## Success Criteria

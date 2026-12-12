@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m6-button-fixes
+next: m6-authoring-log
 
 blockers: []
 
@@ -508,6 +508,10 @@ milestones:
     phase: build
     status: todo
     tasks:
+      - id: m6-authoring-log
+        title: Authoring log read from agent transcripts, with an Agents / Authoring log page
+        status: todo
+        notes: Approved by the owner on 2026-12-12 (docs/proposals/m6-analysis-and-authoring-log.md), with the logs committed. ds log import, the Stop hook import, the backfill of milestones 2 to 5, and the Storybook page.
       - id: m6-button-fixes
         title: Fix the reviewers' findings on Button (ADR 027) before Figma generates it
         status: todo
@@ -537,6 +541,10 @@ milestones:
       - id: m7-diagram
         title: Living pipeline diagram with state overlay and change scenarios
         status: todo
+      - id: m7-analysis
+        title: Dependencies and Styling analysis pages, built with the pipeline diagram
+        status: todo
+        notes: Approved on 2026-12-12 (docs/proposals/m6-analysis-and-authoring-log.md). ds analyze writes storybook/.generated/analysis.json; Props waits for more components.
       - id: m7-playbooks
         title: Change lifecycle playbooks
         status: todo
@@ -1559,5 +1567,7 @@ sessions:
       the local transcript covers milestones 2 to 5 and is deleted after 30 days by default. It adds
       Dependencies (tokens, glyphs, components, outputs, and blast radius) and Styling pages in milestone 7
       beside the pipeline diagram, with Props deferred. A prototype over milestone 5 found most reads and
-      writes run through the shell. Next: m6-button-fixes, or m6-authoring-log if the owner approves.
-    files: [progress.yaml, docs/proposals/m6-analysis-and-authoring-log.md]
+      writes run through the shell. The owner approved it as written, with the logs committed: m6-authoring-log
+      is first in milestone 6, m7-analysis sits beside m7-diagram, and the brief names both. Next:
+      m6-authoring-log.
+    files: [progress.yaml, docs/proposals/m6-analysis-and-authoring-log.md, docs/product-brief.md]
