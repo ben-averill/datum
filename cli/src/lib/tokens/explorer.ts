@@ -26,11 +26,12 @@ function hexOf(css: string): string {
   return new Color(css).toGamut({ space: 'srgb' }).to('srgb').toString({ format: 'hex' });
 }
 
-function show(type: string, value: unknown): string {
+/** A resolved token value as one string, such as 8px, a color, or the typography shorthand. */
+export function displayValue(type: string, value: unknown): string {
   if (type === 'fontFamily') return (Array.isArray(value) ? value : [value]).join(', ');
   if (type === 'typography' && value && typeof value === 'object') {
     const v = value as Record<string, unknown>;
-    return `${show('fontWeight', v.fontWeight)} ${show('dimension', v.fontSize)}/${show('number', v.lineHeight)} ${show('fontFamily', v.fontFamily)}; letter-spacing ${show('dimension', v.letterSpacing)}`;
+    return `${displayValue('fontWeight', v.fontWeight)} ${displayValue('dimension', v.fontSize)}/${displayValue('number', v.lineHeight)} ${displayValue('fontFamily', v.fontFamily)}; letter-spacing ${displayValue('dimension', v.letterSpacing)}`;
   }
   // A literal inside a composite is not transformed, so a dimension can still be a DTCG object.
   const d = value as { value?: unknown; unit?: unknown };
@@ -53,7 +54,7 @@ export function buildExplorer(root: string, resolver: Resolver, perms: { key: st
       chain.push(m[1]!);
       o = maps[i]!.get(m[1]!)?.original;
     }
-    const value = show(t.type, t.value);
+    const value = displayValue(t.type, t.value);
     return t.type === 'color' ? { value, hex: hexOf(value), chain } : { value, chain };
   };
 

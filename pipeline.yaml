@@ -116,7 +116,7 @@ stages:
   - id: generate-react
     kind: generator
     title: Generate React components
-    description: Writes packages/react/ from the valid specs, the icon set, and a template per component in generators/react/ (ADR 017). Props, defaults, and descriptions come from each spec, and its token layers become CSS in the datum.components cascade layer, with every condition in :where() so later layers win by order. A spec without a template yet is skipped and reported. ds generate --check fails on drift.
+    description: Writes packages/react/ from the valid specs, the icon set, and a template per component in generators/react/ (ADR 017). Props, defaults, and descriptions come from each spec, and its token layers become CSS in the datum.components cascade layer, with every condition in :where() so later layers win by order. A spec without a template yet is skipped and reported. A stylesheet with a raw color, length, or font fails generation, naming the token with that value (ADR 025). ds generate --check fails on drift.
     milestone: m4
     status: implemented
     command: ds generate

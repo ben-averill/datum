@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M5 Quality, 3 of 7 tasks done (43%)
-- **Next task:** `m5-lint` Lint rule blocking raw values in component code
+- **Milestone:** M5 Quality, 4 of 7 tasks done (57%)
+- **Next task:** `m5-ci` Full CI gating every pull request
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 74% |
+| Build | in progress | 75% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -101,12 +101,12 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
-### M5 Quality (in progress, 3 of 7)
+### M5 Quality (in progress, 4 of 7)
 
 - [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
 - [x] `m5-visual` Visual regression tests (2026-12-11, claude-code)
 - [x] `m5-snapshots` Generator snapshot tests (2026-12-11, claude-code)
-- [ ] `m5-lint` Lint rule blocking raw values in component code
+- [x] `m5-lint` Lint rule blocking raw values in component code (2026-12-11, claude-code)
 - [ ] `m5-ci` Full CI gating every pull request
 - [ ] `m5-agents` Spec reviewer and accessibility checker subagents
 - [ ] `m5-review` Owner review of milestone 5 (assigned to Ben Averill)
@@ -135,6 +135,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M5
+
+Built the raw-value rule (ADR 025, proposed for the milestone 5 review). Component CSS is generated, so the rule runs inside ds generate, as ADR 019's left-or-right check does, with no new dependency: cli/src/lib/raw-values.ts finds each color, non-zero length, or font written by hand where Datum has tokens for it, and generateReact fails on any in a template's stylesheet. The error names each line and the token with that value in the default modes (8px is space.sm (var(--space-sm))), preferring bindable tokens that suit the property, or the nearest one by pixels or CIEDE2000. Durations, z-index, opacity, and shadows are not checked until tokens exist for them. Storybook's stylesheets are checked for raw colors in a test. Adding padding-block: 4px and color: #fff to the Button template failed generation with both tokens named, and was reverted. Research found Primer, Carbon, Atlassian, and SLDS name the matching token the same way; a Stylelint plugin for apps is a later option. The brief, AGENTS.md, and pipeline.yaml (generate-react) cite ADR 025. Next: m5-ci.
+
+- Tasks: `m5-lint`
+- Files: `progress.yaml`, `docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md`, `docs/product-brief.md`, `AGENTS.md`, `pipeline.yaml`, `cli/src/lib/raw-values.ts`, `cli/src/lib/tokens/explorer.ts`, `cli/src/stages/generate-react.ts`, `cli/src/commands/generate.ts`, `generators/react/index.ts`, `cli/test/raw-values.test.ts`, `cli/test/snapshots.test.ts`
 
 ### 2026-12-11, claude-code, M5
 

@@ -9,17 +9,21 @@ import type { ReactOutput } from '../../../generators/react/index.ts';
 import type { IconPackage } from '../lib/icon-package-types.ts';
 import type { Spec } from '../lib/specs.ts';
 import { ICONS_PACKAGE } from '../lib/icons.ts';
+import type { TokenValue } from '../lib/raw-values.ts';
+import { displayValue } from '../lib/tokens/explorer.ts';
+import type { SpecTokens } from './validate-specs.ts';
 
 export const REACT_PACKAGE = 'packages/react';
 const COMMAND = 'npm run generate';
 
 /**
  * The package's files keyed by their path from the repo root, from the icon package build-icons produces
- * and the container steps' widths (container.<step> in CSS, from the tokens).
+ * the container steps' widths (container.<step> in CSS, from the tokens), and every token's value, which a raw
+ * value's error names (ADR 025).
  */
-export function buildReact(specs: Spec[], iconFiles: Map<string, string>, containers: Map<string, string>): ReactOutput {
+export function buildReact(specs: Spec[], iconFiles: Map<string, string>, containers: Map<string, string>, tokens?: TokenValue[]): ReactOutput {
   const icons = JSON.parse(iconFiles.get(`${ICONS_PACKAGE}/icons.json`)!) as IconPackage;
-  const out = generateReact(specs, { icons, lucideLicense: iconFiles.get(`${ICONS_PACKAGE}/LICENSE`)!, containers });
+  const out = generateReact(specs, { icons, lucideLicense: iconFiles.get(`${ICONS_PACKAGE}/LICENSE`)!, containers, tokens });
   return { ...out, files: new Map([...out.files].map(([path, content]) => [`${REACT_PACKAGE}/${path}`, content])) };
 }
 
@@ -29,3 +33,10 @@ export const filesOf = (files: Map<string, string>, component: string) =>
 
 export const writeReact = (root: string, files: Map<string, string>): string[] => writePackage(root, REACT_PACKAGE, files);
 export const checkReact = (root: string, files: Map<string, string>): Issue[] => checkPackage(root, REACT_PACKAGE, files, 'the specs, the icon set, and generators/react/', COMMAND);
+
+/** Each token's value in the first permutation (the default brand, theme, and density), with its tier. */
+export function tokenValues(tokens: SpecTokens | undefined): TokenValue[] | undefined {
+  const first = tokens?.permutations[0];
+  if (!tokens || !first) return undefined;
+  return first.tokens.map((t) => ({ path: t.path, type: t.type, tier: tokens.info.get(t.path)?.tier ?? 'primitive', value: displayValue(t.type, t.value) }));
+}

@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m5-lint
+next: m5-ci
 
 blockers: []
 
@@ -471,7 +471,9 @@ milestones:
         by: claude-code
       - id: m5-lint
         title: Lint rule blocking raw values in component code
-        status: todo
+        status: done
+        completed: 2026-12-11
+        by: claude-code
       - id: m5-ci
         title: Full CI gating every pull request
         status: todo
@@ -1442,3 +1444,20 @@ sessions:
       new generator stage each failed as expected and were reverted. The brief and AGENTS.md cite ADR 024.
       Next: m5-lint.
     files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md, docs/product-brief.md, AGENTS.md, tsconfig.json, cli/src/stages/generate-progress.ts, cli/src/stages/generate-navigation.ts, cli/test/snapshot.ts, cli/test/snapshots.test.ts, cli/test/fixtures/project/, cli/test/fixtures/snapshots/]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-lint]
+    summary: >-
+      Built the raw-value rule (ADR 025, proposed for the milestone 5 review). Component CSS is generated, so
+      the rule runs inside ds generate, as ADR 019's left-or-right check does, with no new dependency:
+      cli/src/lib/raw-values.ts finds each color, non-zero length, or font written by hand where Datum has
+      tokens for it, and generateReact fails on any in a template's stylesheet. The error names each line
+      and the token with that value in the default modes (8px is space.sm (var(--space-sm))), preferring
+      bindable tokens that suit the property, or the nearest one by pixels or CIEDE2000. Durations, z-index,
+      opacity, and shadows are not checked until tokens exist for them. Storybook's stylesheets are checked
+      for raw colors in a test. Adding padding-block: 4px and color: #fff to the Button template failed
+      generation with both tokens named, and was reverted. Research found Primer, Carbon, Atlassian, and
+      SLDS name the matching token the same way; a Stylelint plugin for apps is a later option. The brief,
+      AGENTS.md, and pipeline.yaml (generate-react) cite ADR 025. Next: m5-ci.
+    files: [progress.yaml, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, cli/src/lib/raw-values.ts, cli/src/lib/tokens/explorer.ts, cli/src/stages/generate-react.ts, cli/src/commands/generate.ts, generators/react/index.ts, cli/test/raw-values.test.ts, cli/test/snapshots.test.ts]
