@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m5-ci
+next: m5-agents
 
 blockers: []
 
@@ -476,7 +476,9 @@ milestones:
         by: claude-code
       - id: m5-ci
         title: Full CI gating every pull request
-        status: todo
+        status: done
+        completed: 2026-12-11
+        by: claude-code
       - id: m5-agents
         title: Spec reviewer and accessibility checker subagents
         status: todo
@@ -1464,3 +1466,19 @@ sessions:
       for that consumer plugin, where CSS is hand-written. The brief,
       AGENTS.md, and pipeline.yaml (generate-react) cite ADR 025. Next: m5-ci.
     files: [progress.yaml, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, cli/src/lib/raw-values.ts, cli/src/lib/tokens/explorer.ts, cli/src/stages/generate-react.ts, cli/src/commands/generate.ts, generators/react/index.ts, cli/test/raw-values.test.ts, cli/test/snapshots.test.ts]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-ci]
+    summary: >-
+      Built full CI gating (ADR 026, proposed for the milestone 5 review). Branch protection required only the
+      checks job, so a failing accessibility or visual test in storybook-tests could still be merged. The old
+      checks job is now verify, where every check after npm ci runs even when an earlier one failed, so one run
+      reports every failure; a new checks job needs every other job, runs with if: always() (GitHub counts a
+      skipped required check as passing), and fails unless every job succeeded. Branch protection still
+      requires checks by name, so no repository setting changed. ds validate (cli/src/lib/ci.ts) now fails when
+      a job is outside the gate, the gate lacks always() or its result step, an implemented ds stage has no CI
+      step (a generator with --check), or another workflow has a job named checks; five tests cover it. Every
+      job has a timeout. Also carried the ADR 025 auto-fix note, which missed the PR 47 merge. The brief,
+      AGENTS.md, and pipeline.yaml (validate-project) cite ADR 026. Next: m5-agents.
+    files: [progress.yaml, docs/decisions/026-one-required-check-gates-every-pull-request.md, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, cli/src/lib/ci.ts, cli/src/stages/validate-project.ts, cli/test/validate.test.ts, cli/test/helpers.ts]

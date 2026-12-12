@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { validateProject } from '../src/stages/validate-project.ts';
 import { generateProgress } from '../src/stages/generate-progress.ts';
 import { REPO, fixture, edit } from './helpers.ts';
-import { writeFileSync, appendFileSync, readFileSync } from 'node:fs';
+import { writeFileSync, appendFileSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 const errors = (dir: string) => validateProject(dir).issues.filter((i) => i.severity === 'error');
@@ -87,4 +87,42 @@ test('progress --check reports drift when PROGRESS.md is edited by hand', () => 
   appendFileSync(join(dir, 'PROGRESS.md'), '\nhand edit\n');
   const [issue] = generateProgress(dir, files, { check: true }).issues;
   assert.match(issue?.fix ?? '', /run ds progress/);
+});
+
+// ADR 026: the checks job is the one required check, so ds validate keeps every job and stage behind it.
+const ciErrors = (dir: string) => errors(dir).filter((i) => i.file.startsWith('.github/'));
+
+test('the CI gate must need every other job', () => {
+  const dir = fixture();
+  edit(dir, '.github/workflows/ci.yml', 'needs: [verify, storybook-tests]', 'needs: [verify]');
+  assert.ok(ciErrors(dir).some((i) => i.field === 'jobs.checks.needs' && /storybook-tests is missing/.test(i.expected) && i.line));
+});
+
+test('the CI gate must run with always(), since a skipped required check counts as passing', () => {
+  const dir = fixture();
+  edit(dir, '.github/workflows/ci.yml', 'if: always()', 'if: success()');
+  assert.ok(ciErrors(dir).some((i) => i.field === 'jobs.checks.if'));
+});
+
+test('the CI gate must fail on any job result other than success', () => {
+  const dir = fixture();
+  edit(dir, '.github/workflows/ci.yml', 'RESULTS: ${{ toJSON(needs) }}', 'RESULTS: none');
+  assert.ok(ciErrors(dir).some((i) => i.field === 'jobs.checks.steps'));
+});
+
+test('every implemented ds stage needs a CI step, a generator with --check', () => {
+  const dir = fixture();
+  edit(dir, '.github/workflows/ci.yml', 'run: npm run ds -- generate --check', 'run: npm run ds -- generate');
+  const found = ciErrors(dir).filter((i) => /ds generate --check/.test(i.expected)).map((i) => i.expected);
+  assert.ok(found.some((e) => /generate-react/.test(e)) && found.some((e) => /generate-stories/.test(e)), found.join('\n'));
+});
+
+test('a missing CI workflow, or a second job named checks, fails', () => {
+  const dir = fixture();
+  rmSync(join(dir, '.github/workflows/ci.yml'));
+  assert.ok(ciErrors(dir).some((i) => /gates every pull request/.test(i.expected)));
+
+  const dir2 = fixture();
+  edit(dir2, '.github/workflows/update-screenshots.yml', /^  update:$/m, '  checks:');
+  assert.ok(ciErrors(dir2).some((i) => i.file.endsWith('update-screenshots.yml') && i.field === 'jobs.checks'));
 });

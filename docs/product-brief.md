@@ -271,6 +271,7 @@ No code reaches main without a human reviewing it.
 
 - Agents always work on branches and open pull requests. They never push to main and never merge.
 - Branch protection on main requires a pull request and all CI checks passing, with zero required approvals: agents commit as the owner's own account, and GitHub does not let an account approve its own pull request. The human gate is the merge itself, which only the owner performs (ADR 003, revised in the milestone 1 review; there is no separate bot account).
+- "All CI checks" is one required check, the `checks` job, which passes only when every other CI job succeeded, accessibility and visual tests included. `ds validate` fails when a job is outside it or an implemented pipeline stage has no CI step (ADR 026).
 - Agent work stays identifiable through its m<N>/ branch, its pull request, and the by field of its progress.yaml session entry.
 - Claude Code permission settings deny git push to main, merging, and force pushes, so the rule holds even if instructions are ignored.
 - Every pull request includes a generated summary: what changed, why, the related milestone, and screenshots or visual regression diffs for UI changes.

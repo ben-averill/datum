@@ -1,4 +1,5 @@
-// Stage validate-project: schema and cross-reference checks for progress.yaml and pipeline.yaml.
+// Stage validate-project: schema and cross-reference checks for progress.yaml and pipeline.yaml, and the CI
+// workflow's gate against the pipeline (ADR 026).
 
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,6 +11,7 @@ import type { Progress } from '../lib/progress.ts';
 import type { Pipeline } from '../lib/pipeline.ts';
 import { topoOrder, isDsStage } from '../lib/pipeline.ts';
 import { IMPLEMENTED_STAGES } from './registry.ts';
+import { checkCi } from '../lib/ci.ts';
 
 export interface ProjectFiles {
   progress?: Progress;
@@ -134,6 +136,6 @@ export function validateProject(root: string): ProjectFiles {
   const progress = progressSchema.length ? undefined : progressY.data;
   const pipeline = pipelineSchema.length ? undefined : pipelineY.data;
   if (progress) issues.push(...checkProgress(progressY));
-  if (pipeline) issues.push(...checkPipeline(root, pipelineY, progress));
+  if (pipeline) issues.push(...checkPipeline(root, pipelineY, progress), ...checkCi(root, pipeline));
   return { progress, pipeline, issues };
 }

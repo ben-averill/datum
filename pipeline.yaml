@@ -52,7 +52,7 @@ stages:
   - id: validate-project
     kind: validator
     title: Validate project files
-    description: Schema and cross-reference checks for progress.yaml and pipeline.yaml.
+    description: Schema and cross-reference checks for progress.yaml and pipeline.yaml, and the CI workflow's gate (ADR 026). The checks job, the one required check, must need every other job and run with always(), and each implemented ds stage must have a CI step, a generator with --check.
     milestone: m1
     status: implemented
     command: ds validate
