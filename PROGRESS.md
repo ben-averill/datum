@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M5 Quality, 7 of 7 tasks done (100%)
-- **Next task:** `m6-review` Owner review of milestone 6
+- **Next task:** `m7-docs` Generated component docs
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 83% |
+| Build | in progress | 84% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -113,14 +113,16 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 - [x] `m5-agents` Spec reviewer and accessibility checker subagents (2026-12-11, claude-code)
 - [x] `m5-review` Owner review of milestone 5 (2026-12-12, Ben Averill)
 
-### M6 Figma (in progress, 5 of 6)
+### M6 Figma (done, 6 of 6)
+
+Figma is generated from the specs and tokens and kept in step with one sync. ds generate writes packages/figma/: Plugin API chunks that upsert 214 variables, 9 text styles, 28 glyphs, and a component set per component (Icon 9 variants, Button 36), every value bound to a variable and nothing removed unless asked (ADR 030). ds figma sync runs them in the Datum file with no agent, through the Desktop Bridge plugin's own protocol, in about five seconds (ADR 031). Code Connect templates generated from the specs are published, so Dev Mode shows the Datum React element for each instance, nested icons included, and each component links to its spec (ADR 032). Before Figma, the reviewers' Button findings were fixed (ADR 029), and the authoring log records what each session read, wrote, and checked (ADR 028). A semantic token change reached CSS, the TypeScript and Swift outputs, and the one Figma variable it names, through ds build, ds generate, and ds figma sync, now one command, ds sync. ADRs 028 to 032 are Accepted.
 
 - [x] `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page (2026-12-12, claude-code)
 - [x] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it (2026-12-12, claude-code)
 - [x] `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking) (2026-12-12, claude-code)
 - [x] `m6-sync` ds figma sync command (2026-12-12, claude-code)
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
-- [ ] `m6-review` Owner review of milestone 6 (assigned to Ben Averill)
+- [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
 ### M7 Docs, agents, and release (to do, 0 of 12)
 
@@ -143,10 +145,24 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-12, claude-code, M6
 
+PR 61 merged and the owner accepted ADRs 029 to 032, which closes milestone 6. Merged main into PR 62, keeping both session entries, marked the four ADRs Accepted, set m6-review and the milestone done, and pointed next at m7-docs, the first task of milestone 7. Still the owner's: adding the FIGMA_ACCESS_TOKEN repository secret, so the Publish Code Connect workflow can publish after PR 62 merges.
+
+- Tasks: `m6-review`
+- Files: `progress.yaml`, `docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md`, `docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md`, `docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md`, `docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md`
+
+### 2026-12-12, claude-code, M6
+
 Acted on four of the owner's milestone 6 review decisions. ds sync (npm run sync) runs ds build, ds generate, and ds figma sync as one command, stopping at the first failure. The mono font stack now lists Roboto Mono before SFMono-Regular, so Figma's three code text styles are created instead of skipped. Each text style, glyph, and variant carries a hash of its data and runtime, so a sync rewrites only what changed and the counts show it (a second run: 214 variables, 12 styles, 28 glyphs, 45 variants unchanged); --force rewrites all, to undo an edit made in Figma. A Publish Code Connect workflow publishes the templates on each merge to main that changes them, with the owner's token as the repository secret FIGMA_ACCESS_TOKEN, which the owner adds. Generated files are now written only when their content changes, with a short retry for a file Windows briefly holds, which running build and generate in one process exposed. ADRs 031 and 032 (still proposed), the brief, and AGENTS.md record it. Next: m6-review, the owner's: accept ADRs 029 to 032, add the secret, then close the milestone.
 
 - Tasks: `m6-review`
 - Files: `cli/src/commands/sync.ts`, `cli/src/main.ts`, `cli/src/commands/figma.ts`, `cli/src/commands/generate.ts`, `cli/src/lib/outputs.ts`, `cli/src/stages/figma-sync.ts`, `generators/figma/runtime.js`, `generators/figma/index.ts`, `tokens/primitives/font.json`, `.github/workflows/publish-code-connect.yml`, `package.json`, `docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md`, `docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md`, `docs/product-brief.md`, `AGENTS.md`, `cli/test/figma-generator.test.ts`, `cli/test/figma-sync.test.ts`, `progress.yaml`
+
+### 2026-12-12, claude-code, M6
+
+PR 60 merged. Prepared the milestone 6 review: the milestone summary, and the success criterion tested end to end. Pointing radius.md at dimension.radius.lg changed CSS (--radius-md), the TypeScript and Swift outputs, and the Figma chunk; ds figma sync updated exactly one variable (radius/md, now aliasing dimension/radius/lg); the token was then restored and synced back, and nothing was committed. It took three commands (build, generate, figma sync), where the brief says one. Decisions for the owner: accept ADRs 029 to 032; one command or three; the missing SFMono font that skips the code text styles; whether to report unchanged styles and components as unchanged; and whether CI should publish Code Connect. Next: m6-review, the owner's.
+
+- Tasks: `m6-review`
+- Files: `progress.yaml`
 
 ### 2026-12-12, claude-code, M6
 

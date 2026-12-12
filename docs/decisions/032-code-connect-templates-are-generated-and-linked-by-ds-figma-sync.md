@@ -2,7 +2,7 @@
 
 - Date: 2026-12-12
 - Author: claude-code, for Ben Averill
-- Status: Proposed
+- Status: Accepted (2026-12-12, by Ben Averill, at the milestone 6 review, with publishing from CI added from that review's decisions)
 
 ## Context
 

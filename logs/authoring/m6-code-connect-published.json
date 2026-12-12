@@ -1,0 +1,17 @@
+{
+  "branch": "m6/code-connect-published",
+  "task": null,
+  "milestone": "m6",
+  "events": [
+    {"at":"2026-12-12T16:06:47.562Z","kind":"owner"},
+    {"at":"2026-12-12T16:06:52.501Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T16:06:55.697Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-12T16:07:09.387Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T16:07:09.387Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T16:07:09.387Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T16:07:09.387Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-12T16:07:09.387Z","kind":"write","category":"rules","path":"AGENTS.md"},
+    {"at":"2026-12-12T16:07:19.578Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T16:07:25.971Z","kind":"check","check":"ci","ok":true}
+  ]
+}
