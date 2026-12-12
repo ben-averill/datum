@@ -3,6 +3,7 @@
 - Date: 2026-12-07
 - Author: Claude Code, for the project owner (Ben Averill)
 - Status: Accepted (2026-12-06, by Ben Averill, approving the milestone 2 proposal, decision 9)
+- Components: button
 
 ## Context
 

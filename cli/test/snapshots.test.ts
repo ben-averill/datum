@@ -1,6 +1,6 @@
 // Generator snapshot tests (ADR 024): every implemented generator stage runs against one frozen sample
-// project, cli/test/fixtures/project/ (tokens, icon set, specs, categories, progress, pipeline, and one
-// task's authoring log), and
+// project, cli/test/fixtures/project/ (tokens, icon set, specs, categories, two decisions, progress, pipeline,
+// and one task's authoring log), and
 // its whole output is compared with
 // cli/test/fixtures/snapshots/<stage>/. A change to a generator, a template, a schema, or a pinned
 // dependency shows as exactly the outputs it changes. The token outputs have their own snapshots from a
@@ -23,6 +23,7 @@ import { buildSpecTables } from '../src/stages/expand-specs.ts';
 import { buildReact, tokenValues } from '../src/stages/generate-react.ts';
 import { buildStories } from '../src/stages/generate-stories.ts';
 import { buildFigmaChunks } from '../src/stages/generate-figma.ts';
+import { buildDocs } from '../src/stages/generate-docs.ts';
 import { navigationFiles } from '../src/stages/generate-navigation.ts';
 import { progressFiles } from '../src/stages/generate-progress.ts';
 import { authoringFiles, readLogs } from '../src/stages/generate-authoring.ts';
@@ -72,13 +73,14 @@ before(async () => {
   const figma = buildFigmaChunks(root, tokens, specs.tables, data, specs.categories ?? [], iconFiles);
   assert.deepEqual(figma.issues, [], 'the sample project must generate Figma chunks');
   outputs.set('generate-figma', figma.files);
+  outputs.set('generate-docs', buildDocs(root, tokens, specs.tables, data.filter((s) => react.generated.includes(s.name)), specs.categories ?? []));
   outputs.set('generate-navigation', navigationFiles(specs));
   // The sample pipeline declares only a few stages, so the stage registry check's issues are left out.
   outputs.set('generate-authoring', authoringFiles(readLogs(root), project));
   outputs.set('generate-progress', progressFiles({ progress: project.progress, pipeline: project.pipeline, issues: [] }, GENERATED_AT));
 });
 
-for (const stage of ['build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
+for (const stage of ['build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-docs', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
   test(`${stage} output matches its snapshot`, () => matchSnapshot(stage, outputs.get(stage)!));
 }
 
