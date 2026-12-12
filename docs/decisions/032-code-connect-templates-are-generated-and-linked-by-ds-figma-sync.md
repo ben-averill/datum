@@ -50,14 +50,14 @@ The facts that shape the choice:
 
 - **Accurate snippets.** Dev Mode will show `<Button emphasis="secondary" iconLeading="plus" disabled label="Save" />` for an instance, once published. The snippet follows the spec, because it is generated from the same props as the React component.
 - **A heavy devDependency.** `@figma/code-connect` brings TypeScript 6, jsdom, ts-morph, and Prettier into `node_modules`. It runs only in CI's parse step and the owner's publish.
-- **The tests mirror Figma's documentation.** They run templates against a stand-in for the API, not Figma's renderer. The first `figma connect preview` with a valid token is the check that the stand-in matches. Any difference it shows is a bug in the template generator.
-- **The plan may not allow it.** On Professional, publishing may be rejected despite the documentation. Then the description and documentation links remain, and the templates wait for a plan that accepts them.
+- **The tests mirror Figma's documentation.** They run templates against a stand-in for the API, not Figma's renderer. On 2026-12-12 Figma's renderer agreed with them:
+  - `figma connect preview` rendered all 500 Button combinations, and Icon as `<Icon name="settings" size="sm" tone="muted" />`.
+  - In Dev Mode, a Button instance with its leading icon on showed `iconLeading`.
+- **Preview cannot show nested icons.** For every variant, `figma connect preview` gives the template only the default variant's visible layers, a Button with just its label, even when `--props` turns an icon on. So Button's `iconLeading` and `iconTrailing` show only in Dev Mode, on a real instance. Check nested parts there, not in preview.
+- **Nested templates must be published first.** A template that reads another component's template (Button reading Icon, Icon reading a glyph) resolves only once that template is published. Until then, preview shows the glyph name as unset.
+- **Professional is enough.** The owner's file is on Professional, and it accepted all 30 mappings on the first publish.
 - **A file written by a command.** `figma.config.json` is not generated from the sources: it records the file's ids. Commit it after a sync that changes it, the same way the sync changes the Figma file.
-- **Follow-up (owner):**
-  1. Publish the Datum library.
-  2. Create the token.
-  3. Run `npx figma connect preview`, then `npx figma connect publish`.
-  4. Report whether Professional accepts the mappings.
+- **Published 2026-12-12.** The owner published the library and set a token, then the mappings were published. Republish with `npx figma connect publish` after a change to a spec's props, an icon, or `figma.config.json`.
 
 ## Industry practice
 
