@@ -23,6 +23,8 @@
     "build": "ds build",
     "generate": "ds generate",
     "sync": "ds sync",
+    "dev": "ds dev",
+    "prepare": "node cli/bin/ds.mjs hook install",
     "progress": "ds progress",
     "typecheck": "tsc -p tsconfig.json && tsc -p packages/react && npm run typecheck -w storybook",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"cli/test/**/*.test.ts\"",

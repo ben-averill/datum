@@ -156,7 +156,7 @@ Everything factual is generated from source; only judgment is hand-written. This
 The pipeline itself is defined as data, so its visual representation can never drift from how it actually runs.
 
 - pipeline.yaml declares every stage as a node (sources, validators, generators, outputs) and every dependency as an edge, plus the CLI command that runs each stage.
-- The CLI reads pipeline.yaml to decide what runs and in what order. Because the CLI and the diagram share one definition, changing the pipeline changes the diagram automatically.
+- The CLI reads pipeline.yaml to decide what runs and in what order (ds sync, ADR 034). Because the CLI and the diagram share one definition, changing the pipeline changes the diagram automatically.
 - The Architecture section of Storybook renders pipeline.yaml as an interactive flowchart (for example with React Flow).
 - Interactive scenarios: the viewer picks a change type and the diagram highlights affected nodes, shows the commands that run, the files that change, and the resulting version bump.
 - Validation fails if a stage exists in code but not in pipeline.yaml, or the reverse.
@@ -261,7 +261,7 @@ This project will be paused and resumed often, so the repo must always say where
 
 Instructions alone cannot guarantee handoffs, because agents do not reliably know when a session ends. Enforcement is layered:
 
-- Claude Code hooks: a Stop hook checks whether source files changed without a matching progress.yaml update and, if so, requires the handoff before stopping. A SessionStart hook loads the progress summary automatically. Confirm current hook names in the Claude Code docs.
+- Claude Code hooks: a Stop hook checks whether source files changed without a matching progress.yaml update and, if so, requires the handoff before stopping. A SessionStart hook loads the progress summary automatically. A PostToolUse hook regenerates the outputs an agent's edit affects, and a git pre-commit hook blocks a source committed without its outputs (ADR 034). Confirm current hook names in the Claude Code docs.
 - CI backstop: a pull request fails if source files changed but progress.yaml did not.
 - Git fallback: if a session ends abruptly, ds status reconstructs recent work from commit history.
 - Test: deliberately skip a handoff in one session and confirm both the hook and CI catch it.
@@ -340,7 +340,7 @@ A lightweight CLI wraps the pipeline so humans and agents use the same commands.
 2. ds build: build tokens to CSS, TypeScript, and Figma variable payloads.
 3. ds generate [component]: generate React, Storybook, and docs output for one or all components.
 4. ds figma sync [component]: push generated components and variables to Figma through the Figma Desktop Bridge plugin, the one the Figma Console MCP uses (ADR 031).
-   ds sync: ds build, ds generate, then ds figma sync, so a source change reaches every output, Figma included, with one command (ADR 031).
+   ds sync [path...]: every output from the sources, Figma included, with one command (ADR 031). Decided. Its steps (ds build, ds generate, ds figma sync, ds progress) and their order come from pipeline.yaml, and given changed paths it runs only the steps they affect. It runs on each save under npm run dev (ds dev, with Storybook, and Figma while the plugin is open), after each agent edit (a Claude Code PostToolUse hook, without Figma), and as a check before each commit (a git pre-commit hook that blocks a source staged without its outputs). ds sync --check with paths covers what ds check was planned for (ADR 034).
 5. ds new component <name>: scaffold a new YAML spec from a template.
 6. ds manifest: regenerate manifest.json for agents.
 7. ds check: run validate, build, and generate in dry-run mode and report what would change.

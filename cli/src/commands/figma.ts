@@ -28,6 +28,10 @@ export interface SyncOptions {
   wait?: number;
   /** Seconds each chunk may run in Figma. */
   timeout?: number;
+  /** A bridge that stays open across runs (ds dev); the run uses it and leaves it open. */
+  bridge?: FigmaBridge;
+  /** With a bridge: skip, and succeed, when the plugin is not open in the file. */
+  figmaIfOpen?: boolean;
 }
 
 const line = (c: RunChunk, r: ChunkReport) => {
@@ -54,10 +58,14 @@ export async function runFigmaSync(root: string, component: string | undefined, 
       const configPath = join(root, CODE_CONNECT_CONFIG);
       if (opts.check) issues.push(...unlinked(figma.files, existsSync(configPath) ? readFileSync(configPath, 'utf8') : undefined));
       target = manifestOf(figma.files).file;
+      if (!hasErrors(issues) && !opts.check && opts.bridge && opts.figmaIfOpen && !opts.bridge.connections.some((c) => c.file.fileName === target)) {
+        if (!opts.json) console.log(`ds figma sync: skipped; the Figma Desktop Bridge plugin is not open in ${target}`);
+        return 0;
+      }
       if (!hasErrors(issues) && !opts.check) {
-        const bridge = await FigmaBridge.start();
+        const bridge = opts.bridge ?? await FigmaBridge.start();
         try {
-          if (!opts.json) console.log(`ds figma sync: waiting for the Figma Desktop Bridge plugin in ${target} (port ${bridge.port})`);
+          if (!opts.json && !bridge.connections.some((c) => c.file.fileName === target)) console.log(`ds figma sync: waiting for the Figma Desktop Bridge plugin in ${target} (port ${bridge.port})`);
           const conn = await bridge.waitForFile(target, (opts.wait ?? 30) * 1000);
           const version = pluginVersionWarning(conn.file.pluginVersion);
           if (version) issues.push({ severity: 'warning', file: 'cli/src/lib/figma-bridge.ts', field: 'PLUGIN_TESTED', expected: version, fix: 'if a chunk fails to send or its report never arrives, compare the plugin protocol with this module and update it' });
@@ -75,7 +83,7 @@ export async function runFigmaSync(root: string, component: string | undefined, 
         } catch (e) {
           issues.push({ severity: 'error', file: 'packages/figma/manifest.json', field: 'file', expected: `the Figma Desktop Bridge plugin running in ${target}, but ${(e as Error).message}`, fix: `open ${target} in the Figma desktop app, run Plugins > Development > Figma Desktop Bridge, then run ds figma sync again` });
         } finally {
-          await bridge.close();
+          if (!opts.bridge) await bridge.close();
         }
       }
     }
