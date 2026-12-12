@@ -120,6 +120,9 @@
     {"at":"2026-12-12T14:00:54.644Z","kind":"check","check":"test","ok":true},
     {"at":"2026-12-12T14:00:54.644Z","kind":"read","category":"outside"},
     {"at":"2026-12-12T14:00:54.644Z","kind":"read","category":"project","path":"logs/authoring"},
-    {"at":"2026-12-12T14:00:59.983Z","kind":"check","check":"ci","ok":true}
+    {"at":"2026-12-12T14:00:59.983Z","kind":"check","check":"ci","ok":true},
+    {"at":"2026-12-12T14:01:18.674Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T14:01:18.674Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T14:01:18.674Z","kind":"write","category":"project","path":"progress.yaml"}
   ]
 }
