@@ -2,13 +2,17 @@ import { validateProject } from '../stages/validate-project.ts';
 import { generateProgress } from '../stages/generate-progress.ts';
 import { validateSpecs } from '../stages/validate-specs.ts';
 import { generateNavigation } from '../stages/generate-navigation.ts';
+import { generateAuthoring } from '../stages/generate-authoring.ts';
 import { formatIssue } from '../lib/issues.ts';
 
 export function runProgress(root: string, opts: { json: boolean; check: boolean }): number {
   const files = validateProject(root);
   const result = generateProgress(root, files, { check: opts.check });
-  // The navigation data is gitignored, so --check has nothing to compare it with.
-  if (!opts.check && result.issues.length === 0) result.written.push(...generateNavigation(root, validateSpecs(root)).written);
+  // The navigation and authoring data are gitignored, so --check has nothing to compare them with.
+  if (!opts.check && result.issues.length === 0) {
+    result.written.push(...generateNavigation(root, validateSpecs(root)).written);
+    result.written.push(...generateAuthoring(root, files).written);
+  }
   const ok = result.issues.length === 0;
   if (opts.json) console.log(JSON.stringify({ ok, written: result.written, issues: result.issues }, null, 2));
   else {

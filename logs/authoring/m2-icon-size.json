@@ -1,0 +1,14 @@
+{
+  "branch": "m2/icon-size",
+  "task": "m2-icon-size",
+  "milestone": "m2",
+  "events": [
+    {"at":"2026-12-07T02:01:56.713Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-07T02:01:56.713Z","kind":"write","category":"code","path":"cli/test/type.test.ts"},
+    {"at":"2026-12-07T02:02:15.038Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-07T02:02:15.038Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-07T02:02:15.038Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-07T02:02:15.038Z","kind":"write","category":"rules","path":"tokens/AGENTS.md"},
+    {"at":"2026-12-07T02:02:23.357Z","kind":"check","check":"ci","ok":true}
+  ]
+}

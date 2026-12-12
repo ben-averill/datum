@@ -40,6 +40,13 @@ stages:
     milestone: m3
     status: implemented
     paths: [specs/]
+  - id: src-authoring
+    kind: source
+    title: Authoring log
+    description: logs/authoring/, one file per task of what the agent read, wrote, and checked, with paths and times only. ds log import writes it from Claude Code transcripts, and the Stop hook imports each session as it ends.
+    milestone: m6
+    status: implemented
+    paths: [logs/authoring/]
   - id: src-icons
     kind: source
     title: Icon set
@@ -90,6 +97,13 @@ stages:
     title: Generate Storybook navigation
     description: The Components section of the Storybook sidebar, from specs/categories.yaml and each spec's category, written to storybook/.generated/navigation.json.
     milestone: m3
+    status: implemented
+    command: ds progress
+  - id: generate-authoring
+    kind: generator
+    title: Generate the authoring log data
+    description: The Agents / Authoring log page's data, from logs/authoring/ and the task titles in progress.yaml, written to storybook/.generated/authoring.json. Each task's events sit in active time, with idle gaps over ten minutes cut out, beside its measures (time to first write, reads, writes, corrections, checks).
+    milestone: m6
     status: implemented
     command: ds progress
   - id: build-tokens
@@ -241,6 +255,9 @@ edges:
   - { from: generate-progress, to: out-storybook-data }
   - { from: validate-specs, to: generate-navigation }
   - { from: generate-navigation, to: out-storybook-data }
+  - { from: src-authoring, to: generate-authoring }
+  - { from: src-progress, to: generate-authoring }
+  - { from: generate-authoring, to: out-storybook-data }
   - { from: out-storybook-data, to: build-storybook }
   - { from: build-storybook, to: out-storybook }
 

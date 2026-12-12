@@ -1,0 +1,13 @@
+{
+  "branch": "m4/stories-to-main",
+  "task": null,
+  "milestone": "m4",
+  "events": [
+    {"at":"2026-12-11T21:11:08.891Z","kind":"check","check":"ci","ok":true},
+    {"at":"2026-12-11T21:11:08.891Z","kind":"read","category":"outside"},
+    {"at":"2026-12-11T21:13:18.420Z","kind":"check","check":"ci","ok":true},
+    {"at":"2026-12-11T21:13:18.420Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-11T21:13:18.420Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-11T21:13:18.420Z","kind":"write","category":"project","path":"progress.yaml"}
+  ]
+}

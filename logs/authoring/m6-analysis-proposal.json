@@ -1,0 +1,19 @@
+{
+  "branch": "m6/analysis-proposal",
+  "task": null,
+  "milestone": "m6",
+  "events": [
+    {"at":"2026-12-12T13:48:12.965Z","kind":"write","category":"references","path":"docs/proposals/m6-analysis-and-authoring-log.md"},
+    {"at":"2026-12-12T13:48:21.057Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T13:48:21.057Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T13:48:21.057Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T13:48:31.798Z","kind":"read","category":"outside"},
+    {"at":"2026-12-12T13:51:12.959Z","kind":"owner"},
+    {"at":"2026-12-12T13:51:35.096Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T13:51:35.096Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-12T13:51:35.096Z","kind":"write","category":"references","path":"docs/proposals/m6-analysis-and-authoring-log.md"},
+    {"at":"2026-12-12T13:51:42.967Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T13:51:42.967Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-12T13:51:42.967Z","kind":"write","category":"project","path":"progress.yaml"}
+  ]
+}
