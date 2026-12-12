@@ -35,6 +35,16 @@ A React template is tied to its spec (ADR 018): it refuses a spec that lacks a p
 - The snapshot folder holds `.ts` and `.tsx` copies, so the root `tsconfig.json` excludes it; the real `packages/react/` is still typechecked.
 - Follow-up: generate-docs and generate-manifest (milestone 6) each get a snapshot folder when built; the coverage check enforces it.
 
+## Industry practice
+
+Snapshotting a generator's whole output from a fixed input is common; the frozen sample project and the coverage check are Datum's own additions.
+
+- **Style Dictionary** builds real outputs from a fixture token folder in its integration tests and compares each with a committed snapshot file, updated with `npm run test:update-snapshots`.
+- **Terrazzo** runs its CLI build per fixture and compares with a committed `*.want.css`, using real design system token sets (GitHub Primer's among them) as input. Its CONTRIBUTING says: "Never blindly accept snapshot changes." Tokens Studio's sd-transforms writes the expected CSS inline in each test instead.
+- **Mitosis** compiles shared fixture components to every target and commits a snapshot per target. It also has CI produce updated snapshots as an artifact when local and CI output differ, as Datum's screenshots are made only in CI (ADR 023).
+- **Go** keeps `testdata/*.golden` files beside `gofmt` and `go/printer`, rewritten only with an `-update` flag. **Rust's insta** never writes snapshots in CI and stages local changes for a per-snapshot review. **Jest** says snapshots are committed and reviewed with the code, are updated with `-u`, and should stay focused and short.
+- Where Datum differs: one sample project feeds every stage, so a change to the shared input shows in every stage at once, and Datum's snapshots are whole files rather than short. A failure names each changed file instead of printing one large diff. The coverage test (every implemented generator stage has a snapshot) has no counterpart in these tools.
+
 ## Links
 
 - Brief: Testing strategy, milestone 5
