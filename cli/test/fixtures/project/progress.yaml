@@ -1,0 +1,73 @@
+# Frozen progress for the generator snapshots (cli/test/snapshots.test.ts): every task status, a blocker,
+# and two sessions.
+version: 1
+project: Sample
+
+current:
+  phase: build
+  milestone: m2
+
+next: m2-tokens
+
+blockers:
+  - id: figma-plan
+    title: Waiting on a Figma plan with more modes
+    since: 2026-01-05
+    task: m2-figma
+    owner: owner
+
+phases:
+  - id: spike
+    title: Spike
+    status: done
+    description: Prove the risky parts.
+  - id: build
+    title: Build
+    status: in_progress
+    description: Build the system.
+
+milestones:
+  - id: m1
+    title: Foundation
+    phase: spike
+    status: done
+    summary: Set up the repo and the CLI.
+    tasks:
+      - id: m1-cli
+        title: Build the CLI
+        status: done
+        completed: 2026-01-02
+        by: agent
+  - id: m2
+    title: Tokens
+    phase: build
+    status: in_progress
+    tasks:
+      - id: m2-schema
+        title: Write the token schema
+        status: done
+        completed: 2026-01-04
+        by: agent
+      - id: m2-tokens
+        title: Build the tokens
+        status: in_progress
+      - id: m2-figma
+        title: Sync to Figma
+        status: blocked
+      - id: m2-review
+        title: Owner review
+        status: todo
+
+sessions:
+  - date: 2026-01-02
+    by: agent
+    milestone: m1
+    tasks: [m1-cli]
+    summary: Built the CLI.
+    files: [cli/]
+  - date: 2026-01-04
+    by: agent
+    milestone: m2
+    tasks: [m2-schema]
+    summary: Wrote the token schema. Next, build the tokens.
+    files: [schema/]

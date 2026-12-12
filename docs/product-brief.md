@@ -377,7 +377,7 @@ These are part of v1.
 ### Generator Testing
 
 - Snapshot tests run each generator against a fixed set of sample specs and tokens.
-- Any pipeline change shows a diff of exactly which outputs changed, and snapshots are updated deliberately, never automatically.
+- Any pipeline change shows a diff of exactly which outputs changed, and snapshots are updated deliberately, never automatically. Every generator stage runs against one frozen sample project in `cli/test/fixtures/project/`, and each stage's whole output is a snapshot folder; a new generator stage fails the tests until it has one (ADR 024).
 
 ### Internationalization
 

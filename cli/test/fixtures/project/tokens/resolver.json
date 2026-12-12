@@ -1,0 +1,95 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Datum",
+  "version": "2025.10",
+  "description": "Two sets (primitives, then axis-independent semantics) and three independent axes: brand, theme, density. Every context of a modifier defines the same token names.",
+  "sets": {
+    "primitives": {
+      "sources": [
+        {
+          "$ref": "primitives/palette.scales.json"
+        },
+        {
+          "$ref": "primitives/dimension.json"
+        },
+        {
+          "$ref": "primitives/type-scale.json"
+        },
+        {
+          "$ref": "primitives/font.json"
+        }
+      ]
+    },
+    "semantic": {
+      "sources": [
+        {
+          "$ref": "semantic/base.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "brand": {
+      "contexts": {
+        "a": [
+          {
+            "$ref": "brand/a.json"
+          }
+        ],
+        "b": [
+          {
+            "$ref": "brand/b.json"
+          }
+        ]
+      },
+      "default": "a"
+    },
+    "theme": {
+      "contexts": {
+        "light": [
+          {
+            "$ref": "theme/light.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "theme/dark.json"
+          }
+        ]
+      },
+      "default": "light"
+    },
+    "density": {
+      "contexts": {
+        "comfortable": [
+          {
+            "$ref": "density/comfortable.json"
+          }
+        ],
+        "compact": [
+          {
+            "$ref": "density/compact.json"
+          }
+        ]
+      },
+      "default": "comfortable"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/primitives"
+    },
+    {
+      "$ref": "#/sets/semantic"
+    },
+    {
+      "$ref": "#/modifiers/brand"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/modifiers/density"
+    }
+  ]
+}

@@ -8,9 +8,15 @@ import type { SpecResult } from './validate-specs.ts';
 
 export const NAVIGATION_DATA = 'storybook/.generated/navigation.json';
 
-export function generateNavigation(root: string, specs: SpecResult): { written: string[] } {
+/** The file this stage writes. */
+export function navigationFiles(specs: SpecResult): Map<string, string> {
   const data = buildNavigation(specs.categories ?? [], specs.specs.map((s) => s.data));
+  return new Map([[NAVIGATION_DATA, JSON.stringify(data, null, 2) + '\n']]);
+}
+
+export function generateNavigation(root: string, specs: SpecResult): { written: string[] } {
   mkdirSync(join(root, 'storybook/.generated'), { recursive: true });
-  writeFileSync(join(root, NAVIGATION_DATA), JSON.stringify(data, null, 2) + '\n');
-  return { written: [NAVIGATION_DATA] };
+  const out = navigationFiles(specs);
+  for (const [rel, content] of out) writeFileSync(join(root, rel), content);
+  return { written: [...out.keys()] };
 }

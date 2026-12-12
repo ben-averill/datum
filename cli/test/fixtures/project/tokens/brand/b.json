@@ -1,0 +1,48 @@
+{
+  "brand": {
+    "accent": {
+      "200": {
+        "$value": "{palette.violet.200}"
+      },
+      "300": {
+        "$value": "{palette.violet.300}"
+      },
+      "400": {
+        "$value": "{palette.violet.400}"
+      },
+      "500": {
+        "$value": "{palette.violet.500}"
+      },
+      "600": {
+        "$value": "{palette.violet.600}"
+      },
+      "700": {
+        "$value": "{palette.violet.700}"
+      },
+      "800": {
+        "$value": "{palette.violet.800}"
+      },
+      "$type": "color"
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{dimension.radius.full}"
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "body": {
+          "$value": "{font.family.sans}"
+        },
+        "heading": {
+          "$value": "{font.family.serif}"
+        },
+        "code": {
+          "$value": "{font.family.mono}"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3722 @@
+{
+  "version": 1,
+  "component": "button",
+  "precedence": [
+    "hover",
+    "pressed",
+    "focus-visible",
+    "loading",
+    "disabled"
+  ],
+  "dimensions": [
+    {
+      "prop": "emphasis",
+      "values": [
+        "primary",
+        "secondary"
+      ]
+    },
+    {
+      "prop": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    }
+  ],
+  "states": [
+    "rest",
+    "hover",
+    "pressed",
+    "focus-visible",
+    "loading",
+    "disabled"
+  ],
+  "rows": [
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "hover",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background-hover",
+              "from": "states.hover"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "pressed",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background-active",
+              "from": "states.pressed"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "loading",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.disabled.background",
+              "from": "states.disabled"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.disabled.border",
+              "from": "states.disabled"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "hover",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background-hover",
+              "from": "states.hover"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "pressed",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background-active",
+              "from": "states.pressed"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "loading",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.disabled.background",
+              "from": "states.disabled"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.disabled.border",
+              "from": "states.disabled"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "hover",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background-hover",
+              "from": "states.hover"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "pressed",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background-active",
+              "from": "states.pressed"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "loading",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.primary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.primary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.disabled.background",
+              "from": "states.disabled"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.disabled.border",
+              "from": "states.disabled"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "hover",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background-hover",
+              "from": "states.hover"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "pressed",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background-active",
+              "from": "states.pressed"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "loading",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.disabled.background",
+              "from": "states.disabled"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled"
+            },
+            "height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.sm.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.disabled.border",
+              "from": "states.disabled"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "sm"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "sm",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "hover",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background-hover",
+              "from": "states.hover"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "pressed",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background-active",
+              "from": "states.pressed"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "loading",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.disabled.background",
+              "from": "states.disabled"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled"
+            },
+            "height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.md.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.disabled.border",
+              "from": "states.disabled"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "md"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "md",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "hover",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background-hover",
+              "from": "states.hover"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "pressed",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background-active",
+              "from": "states.pressed"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "loading",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.secondary.background",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.secondary.border",
+              "from": "variants.emphasis.secondary"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.secondary.foreground",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "background": {
+              "token": "color.action.disabled.background",
+              "from": "states.disabled"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled"
+            },
+            "height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "gap": {
+              "token": "control.lg.gap",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.action.disabled.border",
+              "from": "states.disabled"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "variants.emphasis.secondary"
+            }
+          }
+        },
+        "icon-leading": {
+          "component": "icon",
+          "when": "icon-leading",
+          "props": {
+            "name": "{icon-leading}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "icon-trailing": {
+          "component": "icon",
+          "when": "icon-trailing",
+          "props": {
+            "name": "{icon-trailing}",
+            "size": "lg"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        },
+        "spinner": {
+          "component": "icon",
+          "when": "loading",
+          "props": {
+            "name": "loader-circle",
+            "size": "lg",
+            "label": "{loading-label}"
+          },
+          "bindings": {
+            "foreground": {
+              "token": "color.action.disabled.foreground",
+              "from": "states.disabled",
+              "inherited": "container"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M5 Quality, 2 of 7 tasks done (29%)
-- **Next task:** `m5-snapshots` Generator snapshot tests
+- **Milestone:** M5 Quality, 3 of 7 tasks done (43%)
+- **Next task:** `m5-lint` Lint rule blocking raw values in component code
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 73% |
+| Build | in progress | 74% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -101,11 +101,11 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
-### M5 Quality (in progress, 2 of 7)
+### M5 Quality (in progress, 3 of 7)
 
 - [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
 - [x] `m5-visual` Visual regression tests (2026-12-11, claude-code)
-- [ ] `m5-snapshots` Generator snapshot tests
+- [x] `m5-snapshots` Generator snapshot tests (2026-12-11, claude-code)
 - [ ] `m5-lint` Lint rule blocking raw values in component code
 - [ ] `m5-ci` Full CI gating every pull request
 - [ ] `m5-agents` Spec reviewer and accessibility checker subagents
@@ -135,6 +135,13 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-11, claude-code, M5
+
+Built generator snapshot tests (ADR 024, proposed for the milestone 5 review). Every implemented generator stage beyond the tokens (build-icons, expand-specs, generate-react, generate-stories, generate-navigation, generate-progress) now runs against one frozen sample project in cli/test/fixtures/project/ (a copy of today's tokens, the current Button and Icon specs, the sample Card, a four-glyph icon set, and small progress and pipeline files), and each stage's whole output is a snapshot folder in cli/test/fixtures/snapshots/<stage>/. A failure lists each file as changed, new, or gone; UPDATE_SNAPSHOTS=1 npm test rewrites the folders. A coverage test fails when a ds generator stage in pipeline.yaml has no snapshot. The progress and navigation stages now return their files as maps like the others. Renaming the React CSS layer, renaming a PROGRESS.md heading, and declaring a new generator stage each failed as expected and were reverted. The brief and AGENTS.md cite ADR 024. Next: m5-lint.
+
+- Tasks: `m5-snapshots`
+- Files: `progress.yaml`, `docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md`, `docs/product-brief.md`, `AGENTS.md`, `tsconfig.json`, `cli/src/stages/generate-progress.ts`, `cli/src/stages/generate-navigation.ts`, `cli/test/snapshot.ts`, `cli/test/snapshots.test.ts`, `cli/test/fixtures/project/`, `cli/test/fixtures/snapshots/`
 
 ### 2026-12-11, claude-code, M5
 

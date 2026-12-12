@@ -14,6 +14,15 @@ export interface GenerateResult {
   issues: Issue[];
 }
 
+/** The files this stage writes, from parsed and valid project files. generatedAt stamps the Storybook data. */
+export function progressFiles(files: Required<Pick<ProjectFiles, 'progress'>> & ProjectFiles, generatedAt: string): Map<string, string> {
+  const data = buildStatusData(files.progress, files.pipeline, files.issues, generatedAt);
+  return new Map([
+    [PROGRESS_MD, renderProgressMarkdown(files.progress)],
+    [STORYBOOK_DATA, JSON.stringify(data, null, 2) + '\n'],
+  ]);
+}
+
 // check=true writes nothing and reports drift between progress.yaml and PROGRESS.md.
 export function generateProgress(root: string, files: ProjectFiles, opts: { check: boolean }): GenerateResult {
   if (!files.progress) {
@@ -29,9 +38,8 @@ export function generateProgress(root: string, files: ProjectFiles, opts: { chec
       issues: [{ severity: 'error', file: PROGRESS_MD, field: '', expected: current === null ? 'PROGRESS.md to exist' : 'PROGRESS.md to match progress.yaml', fix: 'run ds progress and commit the result; never edit PROGRESS.md by hand' }],
     };
   }
-  writeFileSync(mdPath, markdown);
-  const data = buildStatusData(files.progress, files.pipeline, files.issues, new Date().toISOString());
+  const out = progressFiles({ ...files, progress: files.progress }, new Date().toISOString());
   mkdirSync(join(root, 'storybook/.generated'), { recursive: true });
-  writeFileSync(join(root, STORYBOOK_DATA), JSON.stringify(data, null, 2) + '\n');
-  return { written: [PROGRESS_MD, STORYBOOK_DATA], issues: [] };
+  for (const [rel, content] of out) writeFileSync(join(root, rel), content);
+  return { written: [...out.keys()], issues: [] };
 }

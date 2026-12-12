@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "group": "font",
+  "steps": {
+    "100": {
+      "size": 12,
+      "leading": 16
+    },
+    "200": {
+      "size": 14,
+      "leading": 20
+    },
+    "300": {
+      "size": 16,
+      "leading": 24
+    },
+    "400": {
+      "size": 18,
+      "leading": 28
+    },
+    "500": {
+      "size": 20,
+      "leading": 28
+    },
+    "600": {
+      "size": 24,
+      "leading": 32
+    },
+    "700": {
+      "size": 30,
+      "leading": 36
+    },
+    "800": {
+      "size": 36,
+      "leading": 44
+    }
+  }
+}
