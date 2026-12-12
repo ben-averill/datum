@@ -23,6 +23,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `docs/decisions/` | source | ADRs, numbered `NNN-title.md` |
 | `docs/proposals/` | source | Proposals awaiting owner approval |
 | `templates/` | source | Templates for ADRs (later: specs, component docs) |
+| `.claude/` | tooling | Claude Code settings and hooks, `commands/`, `skills/` (`write-adr`), and `agents/`: the `spec-reviewer` and `accessibility-checker` subagents (ADR 027) |
 | `cli/` | tooling | The `ds` CLI: `src/commands`, `src/stages` (one module per pipeline stage), `src/lib/tokens` (the resolver adapter, token checks, and one module per token output), `test` (token output snapshots in `test/fixtures/outputs`; every other generator stage's output in `test/fixtures/snapshots/<stage>/`, built from the frozen sample project in `test/fixtures/project`; sample specs for spec validation in `test/fixtures/specs`) |
 | `generators/` | tooling | Generators; `progress/` renders PROGRESS.md and Storybook data, `react/` writes the React components (a template per component, with props and CSS from its spec), `stories/` writes their Storybook stories |
 | `storybook/` | tooling | Storybook app; `pages/` and `blocks/` display generated data only (Foundations/Tokens reads `packages/tokens/`, Foundations/Iconography reads `packages/icons/`), styled with Datum tokens from `packages/tokens/css/datum.css` |
@@ -58,6 +59,7 @@ A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `p
 - Work on a branch (`m<N>/<topic>`) and open a pull request. Pushing to `main`, force pushing, and merging are the owner's; `.claude/settings.json` denies them.
 - Ask the owner before adding a dependency beyond the core stack (TypeScript, React, Storybook, Vite, Style Dictionary, yaml, ajv).
 - Record every significant decision as an ADR from `templates/adr.md` (the `write-adr` skill does this).
+- Before opening a pull request that adds or changes a spec or a React template, run the two reviewers in `.claude/agents/` on each component it touches: `spec-reviewer` (API, naming, token intent, usage) and `accessibility-checker` (the APG pattern and WCAG 2.2 AA, beyond what the tests catch). Fix the must findings, and put each reviewer's verdict and open findings in the pull request (ADR 027). Without Claude Code subagents, follow the same file as a checklist.
 - Keep the brief current. When a decision (an ADR, an owner's choice, or a change in what the repo does) contradicts or adds to `docs/product-brief.md`, update the brief in the same pull request, naming the ADR or file that holds the decision.
 - Use throwaway placeholder token values until real color and type decisions are made.
 - Write with commas, colons, or parentheses where an em dash might go. This holds for every doc, comment, and commit message.

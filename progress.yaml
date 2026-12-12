@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m5-agents
+next: m5-review
 
 blockers: []
 
@@ -481,7 +481,9 @@ milestones:
         by: claude-code
       - id: m5-agents
         title: Spec reviewer and accessibility checker subagents
-        status: todo
+        status: done
+        completed: 2026-12-11
+        by: claude-code
       - id: m5-review
         title: Owner review of milestone 5
         status: todo
@@ -1484,3 +1486,20 @@ sessions:
       Also carried the ADR 025 auto-fix note, which missed the PR 47 merge. The brief,
       AGENTS.md, and pipeline.yaml (validate-project) cite ADR 026. Next: m5-agents.
     files: [progress.yaml, docs/decisions/026-one-required-check-gates-every-pull-request.md, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, cli/src/lib/ci.ts, cli/src/stages/validate-project.ts, cli/test/validate.test.ts, cli/test/helpers.ts]
+  - date: 2026-12-11
+    by: claude-code
+    milestone: m5
+    tasks: [m5-agents]
+    summary: >-
+      Built the spec-reviewer and accessibility-checker subagents (ADR 027, proposed for the milestone 5
+      review). Each in .claude/agents/ is read-only, runs ds validate first, reads the spec, its resolved
+      table, the other specs or the generated React, CSS, stories, and APG pattern, gives each of twelve
+      checklist items a verdict (pass, finding, not applicable, or not checked with the reason), and reports
+      must, should, and could findings with file, line, reason, and fix, noting any a rule could catch.
+      Authors run both before a pull request that changes a spec or template and put the verdicts in it
+      (AGENTS.md, specs/AGENTS.md, the brief). Trials: on Button both said ready with should and could
+      findings; with five problems planted that pass ds validate, each reviewer found all five. Their
+      findings on Button (loading without a loading label, fixed height and no wrap, the size description,
+      no form submit, and rule candidates for ds validate) are listed in ADR 027 for the owner to weigh.
+      Research: Primer, Fluent, Spectrum, Salesforce, and Coinbase ship similar reviewers. Next: m5-review.
+    files: [progress.yaml, .claude/agents/spec-reviewer.md, .claude/agents/accessibility-checker.md, docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md, AGENTS.md, specs/AGENTS.md, docs/product-brief.md]
