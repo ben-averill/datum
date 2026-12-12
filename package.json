@@ -4,6 +4,10 @@
   "type": "module",
   "description": "Datum: a small, unbranded, spec-driven design system.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ben-averill/datum"
+  },
   "engines": {
     "node": ">=22.16"
   },
@@ -26,6 +30,7 @@
     "test-storybook": "npm run test -w storybook"
   },
   "devDependencies": {
+    "@figma/code-connect": "2.2.0",
     "@types/node": "22.20.7",
     "typescript": "7.0.2"
   }

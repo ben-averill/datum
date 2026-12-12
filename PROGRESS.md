@@ -4,7 +4,7 @@
 
 - **Phase:** Build (in progress)
 - **Milestone:** M5 Quality, 7 of 7 tasks done (100%)
-- **Next task:** `m6-code-connect` Code Connect links from Figma components to React components
+- **Next task:** `m6-review` Owner review of milestone 6
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 82% |
+| Build | in progress | 83% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -113,13 +113,13 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 - [x] `m5-agents` Spec reviewer and accessibility checker subagents (2026-12-11, claude-code)
 - [x] `m5-review` Owner review of milestone 5 (2026-12-12, Ben Averill)
 
-### M6 Figma (in progress, 4 of 6)
+### M6 Figma (in progress, 5 of 6)
 
 - [x] `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page (2026-12-12, claude-code)
 - [x] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it (2026-12-12, claude-code)
 - [x] `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking) (2026-12-12, claude-code)
 - [x] `m6-sync` ds figma sync command (2026-12-12, claude-code)
-- [ ] `m6-code-connect` Code Connect links from Figma components to React components
+- [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [ ] `m6-review` Owner review of milestone 6 (assigned to Ben Averill)
 
 ### M7 Docs, agents, and release (to do, 0 of 12)
@@ -140,6 +140,13 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M6
+
+PR 58 merged. The owner approved @figma/code-connect (2.2.0, MIT) as a devDependency, chose Code Connect plus links that work on any plan, and named the plan as Professional. Built Code Connect (ADR 032, proposed): ds generate writes packages/figma/code-connect/, a template per component (Code Connect 2 reads only templates) mapping each spec prop from its Figma property with defaults left out, a nested icon read through its own template, and the loading label from the spec example; plus a batch template making each of the 28 glyphs an Icon. Their URLs are placeholders; ds figma sync now reads every marked node's id after a run and writes figma.config.json, and sets each component set's description to carry its React import and its documentation link to its spec. figma connect parse reads all 30 mappings with every URL resolved, and CI runs it; ds figma sync --check warns on an unlinked placeholder. Preview and publish need a token (the one in this environment has expired) and the library published, both the owner's. 249 tests (six run the templates against a stand-in for Figma's template API), typecheck, validate, and the build, generate, and sync checks pass. Next: m6-review.
+
+- Tasks: `m6-code-connect`
+- Files: `progress.yaml`, `docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md`, `docs/product-brief.md`, `AGENTS.md`, `pipeline.yaml`, `.github/workflows/ci.yml`, `package.json`, `package-lock.json`, `figma.config.json`, `generators/figma/`, `cli/src/commands/figma.ts`, `cli/src/stages/figma-sync.ts`, `cli/src/stages/generate-figma.ts`, `cli/test/code-connect.test.ts`, `cli/test/fixtures/snapshots/generate-figma/`, `packages/figma/`
 
 ### 2026-12-12, claude-code, M6
 

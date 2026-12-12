@@ -239,17 +239,24 @@ stages:
   - id: out-figma-chunks
     kind: output
     title: Figma chunks
-    description: Committed, with GENERATED.md. One .js chunk per step (preflight, variables, text-styles, glyphs, then one per component) and manifest.json, which lists their order and size.
+    description: Committed, with GENERATED.md. One .js chunk per step (preflight, variables, text-styles, glyphs, then one per component) and manifest.json, which lists their order and size; code-connect/ holds a Code Connect template per component and a batch template for the glyphs (ADR 032).
     milestone: m6
     status: implemented
     paths: [packages/figma/]
   - id: out-figma
     kind: output
     title: Figma variables and components
-    description: The Datum Figma file, written by ds figma sync. Not in the repo, so nothing in CI compares it.
+    description: The Datum Figma file, written by ds figma sync. Not in the repo, so nothing in CI compares it. Each component set carries its React import and a link to its spec.
     milestone: m6
     status: implemented
     paths: [figma://Datum]
+  - id: out-figma-links
+    kind: output
+    title: Code Connect links
+    description: Committed. Each Code Connect placeholder mapped to its node's URL in the Figma file, written by ds figma sync after a run; npx figma connect publish reads it (ADR 032).
+    milestone: m6
+    status: implemented
+    paths: [figma.config.json]
   - id: out-manifest
     kind: output
     title: manifest.json, llms.txt, DESIGN.md
@@ -312,6 +319,7 @@ edges:
   - { from: generate-figma, to: out-figma-chunks }
   - { from: out-figma-chunks, to: figma-sync }
   - { from: figma-sync, to: out-figma }
+  - { from: figma-sync, to: out-figma-links }
   - { from: out-specs, to: generate-docs }
   - { from: src-adrs, to: generate-docs }
   - { from: generate-docs, to: build-storybook }

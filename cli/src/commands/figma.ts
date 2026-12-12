@@ -9,7 +9,10 @@ import { glyphsOf, validateIcons } from '../stages/validate-icons.ts';
 import { buildIcons } from '../stages/build-icons.ts';
 import { tokensFor, validateSpecs } from '../stages/validate-specs.ts';
 import { buildFigmaChunks, checkFigma } from '../stages/generate-figma.ts';
-import { chunksToRun, manifestOf, parseChunks, runChunks } from '../stages/figma-sync.ts';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { CODE_CONNECT_CONFIG, LINKS_QUERY, chunksToRun, codeConnectConfig, manifestOf, parseChunks, runChunks, unlinked } from '../stages/figma-sync.ts';
+import type { FileLinks } from '../stages/figma-sync.ts';
 import type { ChunkReport, RunChunk } from '../stages/figma-sync.ts';
 import { FigmaBridge, pluginVersionWarning } from '../lib/figma-bridge.ts';
 import type { Issue } from '../lib/issues.ts';
@@ -46,6 +49,8 @@ export async function runFigmaSync(root: string, component: string | undefined, 
       const picked = chunksToRun(figma.files, component, !!opts.prune);
       issues.push(...picked.issues, ...parseChunks(picked.chunks));
       ran = picked.chunks;
+      const configPath = join(root, CODE_CONNECT_CONFIG);
+      if (opts.check) issues.push(...unlinked(figma.files, existsSync(configPath) ? readFileSync(configPath, 'utf8') : undefined));
       target = manifestOf(figma.files).file;
       if (!hasErrors(issues) && !opts.check) {
         const bridge = await FigmaBridge.start();
@@ -57,6 +62,14 @@ export async function runFigmaSync(root: string, component: string | undefined, 
           const run = await runChunks(ran, (code) => conn.execute(code, (opts.timeout ?? 300) * 1000), (c, r) => { if (!opts.json) console.log(line(c, r)); });
           reports = run.reports;
           issues.push(...run.issues);
+          if (!hasErrors(run.issues)) {
+            const config = codeConnectConfig((await conn.execute(LINKS_QUERY, 60_000)) as FileLinks);
+            const path = join(root, CODE_CONNECT_CONFIG);
+            if (!existsSync(path) || readFileSync(path, 'utf8') !== config) {
+              writeFileSync(path, config);
+              if (!opts.json) console.log(`  wrote ${CODE_CONNECT_CONFIG}: each component's and glyph's URL, for Code Connect; commit it`);
+            }
+          }
         } catch (e) {
           issues.push({ severity: 'error', file: 'packages/figma/manifest.json', field: 'file', expected: `the Figma Desktop Bridge plugin running in ${target}, but ${(e as Error).message}`, fix: `open ${target} in the Figma desktop app, run Plugins > Development > Figma Desktop Bridge, then run ds figma sync again` });
         } finally {

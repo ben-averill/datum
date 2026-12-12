@@ -14,6 +14,8 @@
     {"at":"2026-12-12T15:27:23.972Z","kind":"check","check":"progress","ok":true},
     {"at":"2026-12-12T15:27:23.972Z","kind":"check","check":"validate","ok":true},
     {"at":"2026-12-12T15:27:23.972Z","kind":"write","category":"project","path":"progress.yaml"},
-    {"at":"2026-12-12T15:27:23.972Z","kind":"write","category":"references","path":"docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md"}
+    {"at":"2026-12-12T15:27:23.972Z","kind":"write","category":"references","path":"docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md"},
+    {"at":"2026-12-12T15:28:29.788Z","kind":"owner"},
+    {"at":"2026-12-12T15:28:42.397Z","kind":"check","check":"ci","ok":true}
   ]
 }

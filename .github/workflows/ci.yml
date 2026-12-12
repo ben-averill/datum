@@ -59,6 +59,11 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run ds -- figma sync --check
 
+      # The Code Connect CLI's own parser, offline: every template and the glyph batch read, every URL resolved.
+      - name: Code Connect templates parse
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx figma connect parse --exit-on-unreadable-files > /dev/null
+
       # The runner image ships Swift. The output has no imports, so it typechecks on Linux.
       - name: Swift tokens typecheck
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

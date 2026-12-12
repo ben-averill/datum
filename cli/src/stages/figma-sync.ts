@@ -5,6 +5,7 @@
 
 import type { Issue } from '../lib/issues.ts';
 import { FIGMA_PACKAGE } from '../../../generators/figma/index.ts';
+import { CODE_CONNECT_DIR, placeholdersIn } from '../../../generators/figma/code-connect.ts';
 
 export interface ManifestChunk {
   file: string;
@@ -113,4 +114,48 @@ export async function runChunks(chunks: RunChunk[], execute: (code: string) => P
     }
   }
   return { reports, issues };
+}
+
+/** Where the Code Connect CLI reads its settings, and where ds figma sync writes each node's URL (ADR 032). */
+export const CODE_CONNECT_CONFIG = 'figma.config.json';
+
+/** Plugin API code that lists the node id of every component set and glyph the chunks marked. */
+export const LINKS_QUERY = `await figma.loadAllPagesAsync();
+const links = {};
+for (const n of figma.root.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] })) {
+  const component = n.type === 'COMPONENT_SET' && n.getSharedPluginData('datum', 'component');
+  const glyph = n.type === 'COMPONENT' && n.getSharedPluginData('datum', 'glyph');
+  if (component) links['component/' + component] = n.id;
+  if (glyph) links['glyph/' + glyph] = n.id;
+}
+return { fileName: figma.root.name, fileKey: figma.fileKey || null, links };`;
+
+export interface FileLinks {
+  fileName: string;
+  fileKey: string | null;
+  links: Record<string, string>;
+}
+
+/** figma.config.json: the Code Connect files, and each placeholder they use mapped to its node's URL. */
+export function codeConnectConfig(found: FileLinks): string {
+  const base = `https://www.figma.com/design/${found.fileKey}/${encodeURIComponent(found.fileName)}?node-id=`;
+  const substitutions = Object.fromEntries(Object.entries(found.links).sort(([a], [b]) => a.localeCompare(b)).map(([key, id]) => [`<figma:${key}>`, base + id.replace(':', '-')]));
+  const config = {
+    codeConnect: {
+      include: [`${FIGMA_PACKAGE}/${CODE_CONNECT_DIR}/*.figma.ts`, `${FIGMA_PACKAGE}/${CODE_CONNECT_DIR}/*.figma.batch.json`],
+      label: 'React',
+      language: 'tsx',
+      documentUrlSubstitutions: substitutions,
+    },
+  };
+  return JSON.stringify(config, null, 2) + '\n';
+}
+
+/** A warning for each placeholder the Code Connect files use that figma.config.json does not resolve. */
+export function unlinked(files: Map<string, string>, config: string | undefined): Issue[] {
+  const known = new Set(Object.keys((config ? (JSON.parse(config) as { codeConnect?: { documentUrlSubstitutions?: Record<string, string> } }) : {}).codeConnect?.documentUrlSubstitutions ?? {}));
+  const missing = new Set<string>();
+  for (const [path, text] of files) if (path.startsWith(`${FIGMA_PACKAGE}/${CODE_CONNECT_DIR}/`)) for (const p of placeholdersIn(text)) if (!known.has(p)) missing.add(p);
+  if (!missing.size) return [];
+  return [{ severity: 'warning', file: CODE_CONNECT_CONFIG, field: 'codeConnect.documentUrlSubstitutions', expected: `a Figma URL for ${[...missing].join(', ')}`, fix: 'run npm run ds -- figma sync, which writes each node\'s URL, then commit figma.config.json' }];
 }

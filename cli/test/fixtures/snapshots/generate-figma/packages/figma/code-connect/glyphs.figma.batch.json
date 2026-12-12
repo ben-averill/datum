@@ -1,0 +1,21 @@
+{
+  "templateFile": "./glyphs.figma.batch.ts",
+  "components": [
+    {
+      "url": "<figma:glyph/arrow-left>",
+      "name": "arrow-left"
+    },
+    {
+      "url": "<figma:glyph/check>",
+      "name": "check"
+    },
+    {
+      "url": "<figma:glyph/loader-circle>",
+      "name": "loader-circle"
+    },
+    {
+      "url": "<figma:glyph/settings>",
+      "name": "settings"
+    }
+  ]
+}

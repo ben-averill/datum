@@ -1,0 +1,42 @@
+{
+  "codeConnect": {
+    "include": [
+      "packages/figma/code-connect/*.figma.ts",
+      "packages/figma/code-connect/*.figma.batch.json"
+    ],
+    "label": "React",
+    "language": "tsx",
+    "documentUrlSubstitutions": {
+      "<figma:component/button>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-806",
+      "<figma:component/icon>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-486",
+      "<figma:glyph/arrow-left>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-257",
+      "<figma:glyph/arrow-right>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-269",
+      "<figma:glyph/check>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-275",
+      "<figma:glyph/chevron-down>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-281",
+      "<figma:glyph/chevron-left>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-287",
+      "<figma:glyph/chevron-right>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-293",
+      "<figma:glyph/chevron-up>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-299",
+      "<figma:glyph/circle-check>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-306",
+      "<figma:glyph/circle-exclamation-point>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-314",
+      "<figma:glyph/copy>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-321",
+      "<figma:glyph/external-link>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-329",
+      "<figma:glyph/eye>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-336",
+      "<figma:glyph/eye-off>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-345",
+      "<figma:glyph/house>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-352",
+      "<figma:glyph/info>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-360",
+      "<figma:glyph/loader-circle>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-366",
+      "<figma:glyph/log-out>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-374",
+      "<figma:glyph/menu>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-382",
+      "<figma:glyph/minus>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-388",
+      "<figma:glyph/plus>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-395",
+      "<figma:glyph/redo-2>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-402",
+      "<figma:glyph/search>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-409",
+      "<figma:glyph/settings>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-416",
+      "<figma:glyph/trash>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-426",
+      "<figma:glyph/triangle-exclamation-point>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-434",
+      "<figma:glyph/undo-2>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-441",
+      "<figma:glyph/user>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-448",
+      "<figma:glyph/x>": "https://www.figma.com/design/g6fK6uaqb2IEpPHFTuo9Nf/Datum?node-id=17-455"
+    }
+  }
+}
