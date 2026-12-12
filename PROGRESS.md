@@ -143,6 +143,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-12, claude-code, M6
 
+PR 59 merged. The owner published the Datum library and set a Code Connect token; at the owner's request the 30 mappings were then published, and the Professional plan accepted them. Preview rendered all 500 Button combinations and Icon with its glyph name; Button's nested icons do not show in preview, which gives a template only the default variant's visible layers, but the owner confirmed iconLeading in Dev Mode. A nested template resolves only once the template it reads is published. ADR 032, the brief, and AGENTS.md record this. Next: m6-review.
+
+- Tasks: `m6-code-connect`
+- Files: `progress.yaml`, `docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md`, `docs/product-brief.md`, `AGENTS.md`
+
+### 2026-12-12, claude-code, M6
+
 PR 58 merged. The owner approved @figma/code-connect (2.2.0, MIT) as a devDependency, chose Code Connect plus links that work on any plan, and named the plan as Professional. Built Code Connect (ADR 032, proposed): ds generate writes packages/figma/code-connect/, a template per component (Code Connect 2 reads only templates) mapping each spec prop from its Figma property with defaults left out, a nested icon read through its own template, and the loading label from the spec example; plus a batch template making each of the 28 glyphs an Icon. Their URLs are placeholders; ds figma sync now reads every marked node's id after a run and writes figma.config.json, and sets each component set's description to carry its React import and its documentation link to its spec. figma connect parse reads all 30 mappings with every URL resolved, and CI runs it; ds figma sync --check warns on an unlinked placeholder. Preview and publish need a token (the one in this environment has expired) and the library published, both the owner's. 249 tests (six run the templates against a stand-in for Figma's template API), typecheck, validate, and the build, generate, and sync checks pass. Next: m6-review.
 
 - Tasks: `m6-code-connect`

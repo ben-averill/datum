@@ -537,7 +537,7 @@ milestones:
         status: done
         completed: 2026-12-12
         by: claude-code
-        notes: ADR 032 (proposed). Templates generated and linked; publishing waits on the owner publishing the Datum library and a token with Code Connect write scope. On Professional, Figma may reject the mappings.
+        notes: ADR 032 (proposed). Templates generated, linked, and published on 2026-12-12 (Professional accepted all 30); Dev Mode shows Button's nested icon.
       - id: m6-review
         title: Owner review of milestone 6
         status: todo
@@ -1682,3 +1682,15 @@ sessions:
       owner's. 249 tests (six run the templates against a stand-in for Figma's template API), typecheck,
       validate, and the build, generate, and sync checks pass. Next: m6-review.
     files: [progress.yaml, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, package.json, package-lock.json, figma.config.json, generators/figma/, cli/src/commands/figma.ts, cli/src/stages/figma-sync.ts, cli/src/stages/generate-figma.ts, cli/test/code-connect.test.ts, cli/test/fixtures/snapshots/generate-figma/, packages/figma/]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: [m6-code-connect]
+    summary: >-
+      PR 59 merged. The owner published the Datum library and set a Code Connect token; at the owner's request
+      the 30 mappings were then published, and the Professional plan accepted them. Preview rendered all 500
+      Button combinations and Icon with its glyph name; Button's nested icons do not show in preview, which
+      gives a template only the default variant's visible layers, but the owner confirmed iconLeading in Dev
+      Mode. A nested template resolves only once the template it reads is published. ADR 032, the brief, and
+      AGENTS.md record this. Next: m6-review.
+    files: [progress.yaml, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md]

@@ -82,6 +82,18 @@
     {"at":"2026-12-12T15:37:18.081Z","kind":"check","check":"progress","ok":true},
     {"at":"2026-12-12T15:37:18.081Z","kind":"check","check":"validate","ok":true},
     {"at":"2026-12-12T15:37:18.081Z","kind":"write","category":"project","path":"progress.yaml"},
-    {"at":"2026-12-12T15:37:26.853Z","kind":"check","check":"ci","ok":true}
+    {"at":"2026-12-12T15:37:26.853Z","kind":"check","check":"ci","ok":true},
+    {"at":"2026-12-12T15:41:23.290Z","kind":"owner"},
+    {"at":"2026-12-12T15:41:32.101Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T15:41:32.101Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-12T15:41:32.101Z","kind":"read","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-12T15:41:34.281Z","kind":"read","category":"web"},
+    {"at":"2026-12-12T15:41:49.005Z","kind":"figma"},
+    {"at":"2026-12-12T15:41:51.280Z","kind":"read","category":"web"},
+    {"at":"2026-12-12T15:42:05.452Z","kind":"read","category":"code","path":".github/workflows"},
+    {"at":"2026-12-12T15:43:21.902Z","kind":"read","category":"code","path":"package.json"},
+    {"at":"2026-12-12T15:43:21.902Z","kind":"read","category":"code","path":"packages/react/package.json"},
+    {"at":"2026-12-12T15:43:21.902Z","kind":"read","category":"code","path":"packages/react/src/button"},
+    {"at":"2026-12-12T15:43:21.902Z","kind":"read","category":"code","path":"packages/react/src"}
   ]
 }
