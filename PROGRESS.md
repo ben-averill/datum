@@ -115,6 +115,8 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 
 ### M6 Figma (in progress, 5 of 6)
 
+Figma is generated from the specs and tokens and kept in step with one sync. ds generate writes packages/figma/: Plugin API chunks that upsert 214 variables, 9 text styles, 28 glyphs, and a component set per component (Icon 9 variants, Button 36), every value bound to a variable and nothing removed unless asked (ADR 030). ds figma sync runs them in the Datum file with no agent, through the Desktop Bridge plugin's own protocol, in about five seconds (ADR 031). Code Connect templates generated from the specs are published, so Dev Mode shows the Datum React element for each instance, nested icons included, and each component links to its spec (ADR 032). Before Figma, the reviewers' Button findings were fixed (ADR 029), and the authoring log records what each session read, wrote, and checked (ADR 028). A semantic token change reached CSS, the TypeScript and Swift outputs, and the one Figma variable it names, through ds build, ds generate, and ds figma sync. ADR 028 is Accepted; 029 to 032 await the owner's review.
+
 - [x] `m6-authoring-log` Authoring log read from agent transcripts, with an Agents / Authoring log page (2026-12-12, claude-code)
 - [x] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it (2026-12-12, claude-code)
 - [x] `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking) (2026-12-12, claude-code)
@@ -140,6 +142,13 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M6
+
+PR 60 merged. Prepared the milestone 6 review: the milestone summary, and the success criterion tested end to end. Pointing radius.md at dimension.radius.lg changed CSS (--radius-md), the TypeScript and Swift outputs, and the Figma chunk; ds figma sync updated exactly one variable (radius/md, now aliasing dimension/radius/lg); the token was then restored and synced back, and nothing was committed. It took three commands (build, generate, figma sync), where the brief says one. Decisions for the owner: accept ADRs 029 to 032; one command or three; the missing SFMono font that skips the code text styles; whether to report unchanged styles and components as unchanged; and whether CI should publish Code Connect. Next: m6-review, the owner's.
+
+- Tasks: `m6-review`
+- Files: `progress.yaml`
 
 ### 2026-12-12, claude-code, M6
 
