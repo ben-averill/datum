@@ -7,15 +7,15 @@ import type { PressEvent } from 'react-aria-components';
 import { Icon } from '../icon/Icon.tsx';
 import type { IconName } from '../icon/glyphs.ts';
 
-/** The props of Button, from its spec. */
-export interface ButtonProps extends AriaAttributes {
+/** The props of Button, from its spec, before the props one prop brings with it. */
+interface ButtonBaseProps extends Omit<AriaAttributes, 'aria-label' | 'aria-labelledby'> {
   /**
    * How much attention the button draws. Use one primary button per view; secondary for the actions beside it.
    * @default 'primary'
    */
   emphasis?: 'primary' | 'secondary';
   /**
-   * Height, padding, gap, corner radius, and text size, from the shared control tier. Match the size of the controls around it.
+   * How large the button is, from its minimum height and padding to its text and icons. Match the size of the controls around it.
    * @default 'md'
    */
   size?: 'sm' | 'md' | 'lg';
@@ -37,14 +37,19 @@ export interface ButtonProps extends AriaAttributes {
    */
   disabled?: boolean;
   /**
-   * Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile.
+   * Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile; a loading submit button does not submit its form again, by press or by Enter in a field.
    * @default false
    */
   loading?: boolean;
   /**
-   * What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends.
+   * What is happening while loading, such as Saving, in the same language as the label. Required whenever loading may be true. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends, while the button has focus. When loading starts elsewhere, such as Enter in a form field, the app announces progress or the result in a live region.
    */
   loadingLabel?: string;
+  /**
+   * What pressing it does inside a form. button runs only its own action; submit submits the form it is in, as Enter in a field also does.
+   * @default 'button'
+   */
+  type?: 'button' | 'submit';
   /**
    * The user activated the button, by pointer, touch, Enter, or Space. Not called while disabled or loading.
    */
@@ -55,19 +60,23 @@ export interface ButtonProps extends AriaAttributes {
   [attribute: `data-${string}`]: string | number | boolean | undefined;
 }
 
+/** The props of Button, from its spec. */
+export type ButtonProps = ButtonBaseProps & ({ loading?: false; loadingLabel?: string } | { loading: boolean; loadingLabel: string });
+
 /**
  * Starts an action, such as saving a form or opening a dialog.
  *
  * Disabled, it leaves the tab order as a native disabled button does. Loading, it keeps its focus and width,
- * ignores presses, and shows the spinner over its hidden icons and label; with a loading label, that label is
- * its accessible name until loading ends.
+ * ignores presses, and shows the spinner over its hidden icons and label; its loading label, required with
+ * loading, is its accessible name until loading ends. Its type is button unless set to submit or reset a form.
  */
-export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, onPress, ref, ...attributes }: ButtonProps) {
+export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, type = 'button', onPress, ref, ...attributes }: ButtonProps) {
   return (
     <AriaButton
       {...attributes}
       ref={ref}
       className="datum-button"
+      type={type}
       data-emphasis={emphasis}
       data-size={size}
       data-loading-label={loadingLabel ? '' : undefined}

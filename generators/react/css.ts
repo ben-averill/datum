@@ -33,6 +33,8 @@ export function declarations(property: Property, path: string): string[] {
     case 'border-width': return [`border-width: ${v}`, 'border-style: solid'];
     case 'radius': return [`border-radius: ${v}`];
     case 'height': return [`block-size: ${v}`];
+    // A minimum, so text that wraps or grows (200% zoom, text spacing) is never clipped (WCAG 1.4.10, 1.4.12).
+    case 'min-height': return [`min-block-size: ${v}`];
     case 'min-width': return [`min-inline-size: ${v}`];
     case 'size': return [`inline-size: ${v}`, `block-size: ${v}`];
     case 'stroke-width': return [`stroke-width: ${v}`];

@@ -16,7 +16,7 @@ const meta = {
     // The string props the pseudo-locale toolbar expands. A fill component gets the full width of the story.
     datum: { text: ['label', 'loadingLabel'], width: 'hug' },
   },
-  args: { emphasis: 'primary', size: 'md', label: 'Save', disabled: false, loading: false, loadingLabel: 'Saving', onPress: fn() },
+  args: { emphasis: 'primary', size: 'md', label: 'Save', disabled: false, loading: false, loadingLabel: 'Saving', type: 'button', onPress: fn() },
   argTypes: {
     emphasis: { description: 'How much attention the button draws. Use one primary button per view; secondary for the actions beside it.', control: 'inline-radio', options: ['primary', 'secondary'], table: { type: { summary: "'primary' | 'secondary'" }, defaultValue: { summary: "primary" } } },
     size: { description: 'Height, padding, gap, corner radius, and text size, from the shared control tier. Match the size of the controls around it.', control: 'inline-radio', options: ['sm', 'md', 'lg'], table: { type: { summary: "'sm' | 'md' | 'lg'" }, defaultValue: { summary: "md" } } },
@@ -26,6 +26,7 @@ const meta = {
     disabled: { description: 'Prevents the action and shows the disabled state. A disabled button leaves the tab order, as a native disabled button does; say nearby what would enable it.', control: 'boolean', table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } } },
     loading: { description: 'Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile.', control: 'boolean', table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } } },
     loadingLabel: { description: 'What is happening while loading, such as Saving, in the same language as the label. It becomes the button\'s accessible name while loading, so a screen reader announces it when loading starts and the label when it ends.', control: 'text', table: { type: { summary: "string" } } },
+    type: { description: 'What pressing it does inside a form.', control: 'inline-radio', options: ['button', 'submit'], table: { type: { summary: "'button' | 'submit'" }, defaultValue: { summary: "button" } } },
     onPress: { description: 'The user activated the button, by pointer, touch, Enter, or Space.', table: { category: 'events' } },
   },
 } satisfies Meta<typeof Button>;

@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m6-button-fixes
+next: m6-generator
 
 blockers: []
 
@@ -516,7 +516,9 @@ milestones:
         notes: Approved by the owner on 2026-12-12 (docs/proposals/m6-analysis-and-authoring-log.md), with the logs committed. ds log import, the Stop hook import, the backfill of milestones 2 to 5, and the Storybook page.
       - id: m6-button-fixes
         title: Fix the reviewers' findings on Button (ADR 027) before Figma generates it
-        status: todo
+        status: done
+        completed: 2026-12-12
+        by: claude-code
         notes: From ADR 027's follow-up, accepted at the milestone 5 review. Require loading-label with loading (or record why not); let the label wrap or use min-block-size so text does not clip at 200% or with text spacing; correct the size description (text size comes from typography.label); add a form submit type; add ds validate rules that a button pattern lists Enter and Space and that border-color and focus-ring-color meet contrast against the surface. Done first so the Figma generator builds the fixed Button.
       - id: m6-generator
         title: Figma generator through the Figma Console MCP (upsert, preflight, chunking)
@@ -1592,3 +1594,27 @@ sessions:
       committed logs hold no home-folder path. 224 tests (9 new, plus a generate-authoring snapshot) and every
       check pass. Next: m6-button-fixes.
     files: [progress.yaml, docs/decisions/028-the-authoring-log-is-read-from-agent-transcripts.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, cli/src/lib/authoring.ts, cli/src/commands/log.ts, cli/src/commands/hook.ts, cli/src/commands/progress.ts, cli/src/lib/changes.ts, cli/src/main.ts, cli/src/stages/generate-authoring.ts, cli/src/stages/registry.ts, cli/test/authoring.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/transcripts/sample.jsonl, cli/test/fixtures/project/logs/authoring/m1-cli.json, storybook/blocks/authoring.tsx, storybook/blocks/authoring.css, storybook/pages/Agents/AuthoringLog.mdx, logs/authoring/]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: [m6-button-fixes]
+    summary: >-
+      PR 53 merged into its stacked base after PR 52 had merged, so PR 54 carries the authoring log to main;
+      this branch stacks on it. Fixed the reviewers' Button findings (ADR 027's follow-up, now marked
+      resolved). Specs gain required-with (ADR 029, proposed): Button's loading-label is required with
+      loading, and the React props type is a union that refuses loading, or any boolean, without
+      loadingLabel (checked with a type test). height now emits min-block-size and the label may wrap, so
+      zoomed or spaced text is not clipped. The size description names typography.label. A type prop
+      (button, submit, reset) lets a Button submit its form. ds validate now requires every activation key
+      of an APG pattern (Enter and Space for button) and checks that a bordered part stands apart from every
+      surface by its border or background and that a focus ring contrasts with every surface. 227 tests,
+      typecheck, build and generate --check, and test-storybook (36) pass. Both reviewers then said ready
+      with no must findings, and their should findings are fixed: a min-height binding (min-block-size)
+      keeps height fixed; control.{size}.padding-block tokens and border-box sizing give a wrapped label
+      room without changing one-line heights; reset is dropped (a loading reset would still reset); the
+      loading label's description says it is announced only while focused and usage asks for a live region
+      when a form submits from a field; the props leave out aria-label and aria-labelledby, which would hide
+      the loading label; forced colors draw every button's edge. Also: a long word breaks, required-with
+      needs default null and another prop, and the spinner, size, and loading wording. 228 tests pass.
+      Next: m6-generator.
+    files: [progress.yaml, specs/button/button.spec.yaml, specs/AGENTS.md, schema/spec.schema.json, docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md, docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md, docs/product-brief.md, generators/react/button.ts, generators/react/props.ts, generators/react/css.ts, cli/src/lib/accessibility.ts, cli/src/lib/references.ts, cli/src/lib/spec-contrast.ts, cli/src/lib/specs.ts, cli/test/accessibility.test.ts, cli/test/expand.test.ts, cli/test/react.test.ts, cli/test/specs.test.ts, cli/test/stories.test.ts, cli/test/fixtures/project/specs/button/button.spec.yaml, cli/test/shared-tier.test.ts, tokens/density/comfortable.json, tokens/density/compact.json, packages/tokens/, packages/react/, stories/, cli/test/fixtures/snapshots/]

@@ -83,6 +83,7 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 - Props versus variants: props are the component API (size, emphasis, icon placement). Variants are the visual combinations props produce. Keep them separate so Figma variant thinking does not leak into code.
 - States: hover, pressed, focus-visible, and loading are states, not props. Disabled is both a prop and a visual state; the schema defines it as a prop that activates a disabled state.
 - Platform neutrality: no React-specific terms in specs, so native generators can consume them.
+- A prop can be required with another: an optional prop names the boolean prop it must come with (`required-with`), and each generator enforces it in that platform's API, such as a TypeScript union in React (ADR 029).
 - Token bindings use layered overrides: a base binding per part, then overrides only where something changes.
 - Fixed resolution order: base, then variant, then size, then container, then state. Each override has exactly one predictable result.
 - Container queries: a spec says whether it is width hug (sized by its content, the default) or fill (takes its parent's width). Only a fill component responds to its width, with container layers keyed by a shared scale of container.{sm,md,lg} tokens, the same in every brand, theme, and density. The generated CSS makes its root a named container and writes each step's width into an @container rule; a container layer binds only the parts inside the root (ADR 020, which amends ADR 012). Icon and Button are hug.

@@ -16,16 +16,17 @@ const meta = {
     // The string props the pseudo-locale toolbar expands. A fill component gets the full width of the story.
     datum: { text: ['label', 'loadingLabel'], width: 'hug' },
   },
-  args: { emphasis: 'primary', size: 'md', label: 'Save', disabled: false, loading: false, loadingLabel: 'Saving', onPress: fn() },
+  args: { emphasis: 'primary', size: 'md', label: 'Save', disabled: false, loading: false, loadingLabel: 'Saving', type: 'button', onPress: fn() },
   argTypes: {
     emphasis: { description: 'How much attention the button draws. Use one primary button per view; secondary for the actions beside it.', control: 'inline-radio', options: ['primary', 'secondary'], table: { type: { summary: "'primary' | 'secondary'" }, defaultValue: { summary: "primary" } } },
-    size: { description: 'Height, padding, gap, corner radius, and text size, from the shared control tier. Match the size of the controls around it.', control: 'inline-radio', options: ['sm', 'md', 'lg'], table: { type: { summary: "'sm' | 'md' | 'lg'" }, defaultValue: { summary: "md" } } },
+    size: { description: 'How large the button is, from its minimum height and padding to its text and icons. Match the size of the controls around it.', control: 'inline-radio', options: ['sm', 'md', 'lg'], table: { type: { summary: "'sm' | 'md' | 'lg'" }, defaultValue: { summary: "md" } } },
     label: { description: 'The text naming the action, a verb such as Save. It is also the accessible name.', control: 'text', table: { type: { summary: "string" } }, type: { name: 'string', required: true } },
     iconLeading: { description: 'A glyph to show before the label, reinforcing what the action does.', control: 'select', options: ['none', ...iconNames], mapping: { none: undefined }, table: { type: { summary: "IconName" } } },
     iconTrailing: { description: 'A glyph to show after the label, such as a chevron for an action that opens something.', control: 'select', options: ['none', ...iconNames], mapping: { none: undefined }, table: { type: { summary: "IconName" } } },
     disabled: { description: 'Prevents the action and shows the disabled state. A disabled button leaves the tab order, as a native disabled button does; say nearby what would enable it.', control: 'boolean', table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } } },
-    loading: { description: 'Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile.', control: 'boolean', table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } } },
-    loadingLabel: { description: 'What is happening while loading, such as Saving, in the same language as the label. It becomes the button\'s accessible name while loading, so a screen reader announces it when loading starts and the label when it ends.', control: 'text', table: { type: { summary: "string" } } },
+    loading: { description: 'Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile; a loading submit button does not submit its form again, by press or by Enter in a field.', control: 'boolean', table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } } },
+    loadingLabel: { description: 'What is happening while loading, such as Saving, in the same language as the label. Required whenever loading may be true. It becomes the button\'s accessible name while loading, so a screen reader announces it when loading starts and the label when it ends, while the button has focus. When loading starts elsewhere, such as Enter in a form field, the app announces progress or the result in a live region.', control: 'text', table: { type: { summary: "string" } } },
+    type: { description: 'What pressing it does inside a form. button runs only its own action; submit submits the form it is in, as Enter in a field also does.', control: 'inline-radio', options: ['button', 'submit'], table: { type: { summary: "'button' | 'submit'" }, defaultValue: { summary: "button" } } },
     onPress: { description: 'The user activated the button, by pointer, touch, Enter, or Space.', table: { category: 'events' } },
   },
 } satisfies Meta<typeof Button>;

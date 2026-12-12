@@ -118,7 +118,9 @@ test('Button builds on React Aria: native disabled, pending while loading, and i
   assert.match(tsx, /isDisabled=\{disabled\}\n {6}isPending=\{loading\}\n {6}onPress=\{onPress\}/);
   assert.match(tsx, /The user activated the button, by pointer, touch, Enter, or Space\. Not called while disabled or loading\.\n {3}\*\/\n {2}onPress\?: \(event: PressEvent\) => void;/);
   assert.match(tsx, /iconLeading\?: IconName;/);
-  assert.match(tsx, /emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, onPress, ref/);
+  assert.match(tsx, /emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, type = 'button', onPress, ref/);
+  assert.match(tsx, /export type ButtonProps = ButtonBaseProps & \(\{ loading\?: false; loadingLabel\?: string \} \| \{ loading: boolean; loadingLabel: string \}\);/, 'a loading label is required with loading');
+  assert.match(tsx, /type=\{type\}/);
   assert.doesNotMatch(tsx, /className\?|style\?/, 'no className or style props (ADR 017)');
 });
 

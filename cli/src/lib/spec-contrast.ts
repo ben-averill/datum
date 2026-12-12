@@ -6,6 +6,9 @@
 // - A part sits on its own background, or else the root part's. A part with no background in that chain
 //   sits on whatever surface holds the component, which the token gate (org.datum.contrast) covers.
 // - Disabled rows are skipped: WCAG 2.2 exempts inactive components from contrast minimums.
+// - Against the page: a part with a border is told apart from every surface (color.surface.default, raised,
+//   sunken) by its background or its border, and a focus ring, drawn outside the part, meets the non-text
+//   minimum against every surface (WCAG 1.4.11).
 // - A failing pair of tokens is reported once, with the rows and axes where it fails.
 
 import type { Issue } from './issues.ts';
@@ -82,5 +85,65 @@ export function checkTableContrast(y: LoadedYaml<Spec>, table: ResolvedTable, pe
       fix: `change ${pair.foreground} or ${pair.background} in tokens/ (and declare the pair in org.datum.contrast so the token gate guards it), or bind other tokens in ${[...pair.layers].map((l) => `tokens.${l}`).join(' or ')}`,
     });
   }
+  issues.push(...checkAgainstSurfaces(y, checked, label, mins['non-text'], perms, maps));
   return issues;
+}
+
+/** The surfaces a component can sit on. */
+export const SURFACES = ['color.surface.default', 'color.surface.raised', 'color.surface.sunken'] as const;
+
+function checkAgainstSurfaces(
+  y: LoadedYaml<Spec>,
+  rows: ResolvedTable['rows'],
+  label: (r: ResolvedTable['rows'][number]) => Record<string, string>,
+  min: number | undefined,
+  perms: PermutationTokens[],
+  maps: Map<string, unknown>[],
+): Issue[] {
+  if (min === undefined) return [];
+  interface Failure { what: string; tokens: string; worst: number; rows: Array<Record<string, string>>; failed: PermutationTokens['inputs'][]; layer: string }
+  const failures = new Map<string, Failure>();
+  const ratio = (i: number, a: string, b: string) => {
+    const fa = maps[i]!.get(a);
+    const fb = maps[i]!.get(b);
+    return typeof fa === 'string' && typeof fb === 'string' ? contrastRatio(fa, fb) : Infinity;
+  };
+  const note = (key: string, f: Omit<Failure, 'rows' | 'failed' | 'worst'>, row: Record<string, string>, inputs: PermutationTokens['inputs'], r: number) => {
+    const cur = failures.get(key) ?? { ...f, worst: Infinity, rows: [], failed: [] };
+    if (!cur.rows.some((x) => JSON.stringify(x) === JSON.stringify(row))) cur.rows.push(row);
+    if (!cur.failed.includes(inputs)) cur.failed.push(inputs);
+    cur.worst = Math.min(cur.worst, r);
+    failures.set(key, cur);
+  };
+  for (const row of rows) {
+    for (const [name, part] of Object.entries(row.parts)) {
+      const border = part.bindings['border-color'];
+      const ring = part.bindings['focus-ring-color'];
+      const bg = part.bindings.background;
+      perms.forEach((p, i) => {
+        for (const surface of SURFACES) {
+          if (border) {
+            const r = ratio(i, border.token, surface);
+            const viaBackground = bg ? ratio(i, bg.token, surface) : 0;
+            if (r < min && viaBackground < min) {
+              note(`border|${name}|${border.token}|${surface}`, { what: `${name}'s border, or its background, against ${surface}`, tokens: `${border.token} on ${surface}`, layer: border.from }, label(row), p.inputs, r);
+            }
+          }
+          if (ring) {
+            const r = ratio(i, ring.token, surface);
+            if (r < min) note(`ring|${name}|${ring.token}|${surface}`, { what: `${name}'s focus ring against ${surface}`, tokens: `${ring.token} on ${surface}`, layer: ring.from }, label(row), p.inputs, r);
+          }
+        }
+      });
+    }
+  }
+  const field = ['accessibility', 'contrast', 'non-text'];
+  return [...failures.values()].map((f) => ({
+    severity: 'error' as const,
+    file: y.file,
+    line: y.lineOf(field),
+    field: field.join('.'),
+    expected: `non-text contrast of at least ${min}:1 for ${f.what}, but ${f.tokens} is ${f.worst.toFixed(2)}:1 (${describe(f.rows, rows.map(label))}; ${describe(f.failed, perms.map((p) => p.inputs))})`,
+    fix: `change the token in tokens/ (and declare the pair in org.datum.contrast so the token gate guards it), or bind another in tokens.${f.layer}`,
+  }));
 }

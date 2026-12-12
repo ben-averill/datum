@@ -1,0 +1,10 @@
+{
+  "branch": "m6/authoring-log-to-main",
+  "task": null,
+  "milestone": "m6",
+  "events": [
+    {"at":"2026-12-12T14:03:32.066Z","kind":"read","category":"code","path":"generators/react/button.tsx"},
+    {"at":"2026-12-12T14:03:32.066Z","kind":"read","category":"code","path":"generators/react"},
+    {"at":"2026-12-12T14:03:32.066Z","kind":"read","category":"specs","path":"specs/button/button.spec.yaml"}
+  ]
+}

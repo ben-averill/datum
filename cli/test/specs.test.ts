@@ -85,7 +85,7 @@ test('a prop needs a default unless it is required, and a required prop has none
   edit(dir, FILE, '    required: true\n', '    required: true\n    default: Save\n');
   const issues = errors(dir);
   assert.ok(issues.some((i) => i.field === 'props.emphasis.default'), JSON.stringify(issues));
-  assert.ok(issues.some((i) => i.field === 'props.label' && /no default on a required prop/.test(i.expected)), JSON.stringify(issues));
+  assert.ok(issues.some((i) => i.field === 'props.label' && /no default and no required-with on a required prop/.test(i.expected)), JSON.stringify(issues));
 });
 
 test('an enum default must be a valid name and a boolean default a boolean', () => {

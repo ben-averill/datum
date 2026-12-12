@@ -123,6 +123,8 @@
     {"at":"2026-12-12T14:00:59.983Z","kind":"check","check":"ci","ok":true},
     {"at":"2026-12-12T14:01:18.674Z","kind":"check","check":"progress","ok":true},
     {"at":"2026-12-12T14:01:18.674Z","kind":"check","check":"validate","ok":true},
-    {"at":"2026-12-12T14:01:18.674Z","kind":"write","category":"project","path":"progress.yaml"}
+    {"at":"2026-12-12T14:01:18.674Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T14:03:02.339Z","kind":"owner"},
+    {"at":"2026-12-12T14:03:04.906Z","kind":"check","check":"ci","ok":true}
   ]
 }
