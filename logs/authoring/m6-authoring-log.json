@@ -113,9 +113,13 @@
     {"at":"2026-12-12T14:00:21.824Z","kind":"read","category":"project","path":"logs/authoring"},
     {"at":"2026-12-12T14:00:21.824Z","kind":"write","category":"project","path":"progress.yaml"},
     {"at":"2026-12-12T14:00:30.221Z","kind":"read","category":"project","path":"logs/authoring"},
-    {"at":"2026-12-12T14:00:36.686Z","kind":"check","check":"progress"},
-    {"at":"2026-12-12T14:00:36.686Z","kind":"check","check":"test"},
+    {"at":"2026-12-12T14:00:36.686Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-12T14:00:36.686Z","kind":"check","check":"test","ok":true},
     {"at":"2026-12-12T14:00:36.686Z","kind":"read","category":"project","path":"logs/authoring"},
-    {"at":"2026-12-12T14:00:36.686Z","kind":"write","category":"code","path":"cli/src/lib/authoring.ts"}
+    {"at":"2026-12-12T14:00:36.686Z","kind":"write","category":"code","path":"cli/src/lib/authoring.ts"},
+    {"at":"2026-12-12T14:00:54.644Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-12T14:00:54.644Z","kind":"read","category":"outside"},
+    {"at":"2026-12-12T14:00:54.644Z","kind":"read","category":"project","path":"logs/authoring"},
+    {"at":"2026-12-12T14:00:59.983Z","kind":"check","check":"ci","ok":true}
   ]
 }

@@ -1588,6 +1588,7 @@ sessions:
       computes active time, time to first write, reads before it, repeated reads, corrections, and failed
       checks for the Agents / Authoring log page: a milestone filter, a table, and a timeline per task with
       a lane per category (checked in the browser). Backfilled milestones 2 to 5 (48 branches) from the local
-      transcript. 224 tests (9 new, plus a generate-authoring snapshot) and every check pass. Next:
-      m6-button-fixes.
+      transcript, then trimmed stray punctuation from paths read out of inline scripts and checked the
+      committed logs hold no home-folder path. 224 tests (9 new, plus a generate-authoring snapshot) and every
+      check pass. Next: m6-button-fixes.
     files: [progress.yaml, docs/decisions/028-the-authoring-log-is-read-from-agent-transcripts.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, cli/src/lib/authoring.ts, cli/src/commands/log.ts, cli/src/commands/hook.ts, cli/src/commands/progress.ts, cli/src/lib/changes.ts, cli/src/main.ts, cli/src/stages/generate-authoring.ts, cli/src/stages/registry.ts, cli/test/authoring.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/transcripts/sample.jsonl, cli/test/fixtures/project/logs/authoring/m1-cli.json, storybook/blocks/authoring.tsx, storybook/blocks/authoring.css, storybook/pages/Agents/AuthoringLog.mdx, logs/authoring/]
