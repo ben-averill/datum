@@ -82,6 +82,22 @@
     {"at":"2026-12-12T19:33:55.992Z","kind":"check","check":"validate","ok":true},
     {"at":"2026-12-12T19:33:55.992Z","kind":"write","category":"project","path":"progress.yaml"},
     {"at":"2026-12-12T19:34:32.953Z","kind":"check","check":"ci","ok":true},
-    {"at":"2026-12-12T19:35:59.896Z","kind":"read","category":"outside"}
+    {"at":"2026-12-12T19:35:59.896Z","kind":"read","category":"outside"},
+    {"at":"2026-12-12T21:36:59.443Z","kind":"owner"},
+    {"at":"2026-12-12T21:37:10.207Z","kind":"read","category":"project","path":"logs/authoring/m7-docs.json"},
+    {"at":"2026-12-12T21:37:21.159Z","kind":"read","category":"code","path":"cli/src/commands/generate.ts"},
+    {"at":"2026-12-12T21:37:21.812Z","kind":"read","category":"rules","path":"AGENTS.md"},
+    {"at":"2026-12-12T21:37:27.471Z","kind":"write","category":"code","path":"cli/src/commands/generate.ts"},
+    {"at":"2026-12-12T21:37:30.871Z","kind":"write","category":"rules","path":"AGENTS.md"},
+    {"at":"2026-12-12T21:37:33.704Z","kind":"write","category":"rules","path":"AGENTS.md"},
+    {"at":"2026-12-12T21:37:39.223Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T21:37:43.689Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T21:37:45.614Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T21:37:48.515Z","kind":"read","category":"outside"},
+    {"at":"2026-12-12T21:37:55.748Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-12T21:38:15.873Z","kind":"check","check":"generate","ok":true},
+    {"at":"2026-12-12T21:38:15.873Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-12T21:38:28.630Z","kind":"check","check":"ci","ok":true},
+    {"at":"2026-12-12T21:39:44.742Z","kind":"read","category":"outside"}
   ]
 }

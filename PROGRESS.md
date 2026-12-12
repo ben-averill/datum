@@ -128,7 +128,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
-- [ ] `m7-diagram` Living pipeline diagram with state overlay and change scenarios
+- [ ] `m7-diagram` Living pipeline diagram with state overlay and change scenarios (in progress)
 - [ ] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram
 - [ ] `m7-playbooks` Change lifecycle playbooks
 - [ ] `m7-manifest` manifest.json and llms.txt
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M7
+
+PR 65 merged, so ADR 034 is accepted. Started m7-diagram with a proposal (docs/proposals/m7-pipeline-diagram.md), as m7-docs started. A throwaway prototype laid out the real pipeline.yaml (39 stages, 56 edges) in nine layers: left to right it is 2,144 px wide, top to bottom 1,252 by 836, which fits Storybook without pan or zoom. The proposal draws it with a layout ds analyze computes and hand-written SVG (no React Flow, which would also need dagre), colours each stage from planned status and the last local ds sync run (recorded, gitignored), and runs the playbook's eight change types through the same affected.ts that ds sync uses, splitting what runs locally from what runs in CI. Next: m7-diagram, once the owner decides the three questions; m7-analysis follows in its own pull request.
+
+- Tasks: `m7-auto-sync`, `m7-diagram`
+- Files: `docs/proposals/m7-pipeline-diagram.md`, `docs/decisions/034-ds-sync-runs-the-steps-a-change-affects-automatically.md`, `logs/authoring/m7-auto-sync.json`, `progress.yaml`
 
 ### 2026-12-12, claude-code, M7
 
