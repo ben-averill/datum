@@ -15,6 +15,8 @@ import { buttonTemplate } from './button.ts';
 import { iconTemplate } from './icon.ts';
 import type { Context, FigmaTemplate, PartSpec, PropertySpec } from './parts.ts';
 import { title, variantName } from './parts.ts';
+import { CODE_CONNECT_DIR, REACT_IMPORT, componentTemplate, glyphTemplates } from './code-connect.ts';
+import { pascal } from '../react/props.ts';
 
 export const FIGMA_PACKAGE = 'packages/figma';
 /** The Figma file the chunks write to; each chunk refuses to run in any other (ADR 001). */
@@ -32,6 +34,8 @@ export interface FigmaInputs {
   specs: Spec[];
   categories: Category[];
   icons: IconPackage;
+  /** The repository's web address, for each component's documentation link to its spec. */
+  repository?: string;
 }
 
 export interface FigmaOutput {
@@ -160,7 +164,7 @@ function byDependency(specs: Spec[]): Spec[] {
   return out;
 }
 
-function componentData(spec: Spec, template: FigmaTemplate, ctx: Context, categories: Category[]) {
+function componentData(spec: Spec, template: FigmaTemplate, ctx: Context, categories: Category[], repository?: string) {
   const table = ctx.tables.get(spec.name)!;
   const combos = [...new Set(table.rows.map((r) => JSON.stringify(r.props)))];
   const variants = table.rows.map((row) => ({
@@ -174,7 +178,8 @@ function componentData(spec: Spec, template: FigmaTemplate, ctx: Context, catego
   return {
     id: spec.name,
     name: spec.title ?? title(spec.name),
-    description: spec.description,
+    description: `${spec.description}\n\nReact: import { ${pascal(spec.name)} } from '${REACT_IMPORT}'`,
+    docs: repository ? `${repository}/blob/main/specs/${spec.name}/${spec.name}.spec.yaml` : undefined,
     page: 'Components',
     section: categories[order]?.title ?? title(spec.category ?? 'components'),
     order: order < 0 ? categories.length : order,
@@ -194,7 +199,7 @@ function namesIn(tree: PartSpec, out: { variables: Set<string>; styles: Set<stri
 }
 
 export function generateFigma(inputs: FigmaInputs): FigmaOutput {
-  const { payload, tables, specs, categories, icons } = inputs;
+  const { payload, tables, specs, categories, icons, repository } = inputs;
   const issues: Issue[] = [];
   const files = new Map<string, string>();
   const variableNames = new Set(allVariables(payload).map((x) => x.v.name));
@@ -226,7 +231,7 @@ export function generateFigma(inputs: FigmaInputs): FigmaOutput {
     const template = TEMPLATES[spec.name];
     if (!template || !tables.has(spec.name)) { skipped.push(spec.name); continue; }
     const before = issues.length;
-    const data = componentData(spec, template, ctx, categories);
+    const data = componentData(spec, template, ctx, categories, repository);
     const used = { variables: new Set<string>(), styles: new Set<string>(), glyphs: new Set<string>() };
     for (const v of data.variants) namesIn(v.tree, used);
     const file = `specs/${spec.name}/${spec.name}.spec.yaml`;
@@ -235,8 +240,12 @@ export function generateFigma(inputs: FigmaInputs): FigmaOutput {
     for (const g of used.glyphs) if (!glyphNames.has(g)) issues.push({ severity: 'error', file, field: 'props', expected: `a glyph named ${g} in icons/icons.yaml`, fix: `run npm run ds -- icon add ${g}` });
     if (issues.length > before) continue;
     chunks.push({ name: spec.name, summary: `the ${data.name} component set: ${data.variants.length} variants, every value bound to a variable.`, data });
+    files.set(`${FIGMA_PACKAGE}/${CODE_CONNECT_DIR}/${spec.name}.figma.ts`, componentTemplate(spec, tables.get(spec.name)!, data.properties));
     generated.push(spec.name);
   }
+  const glyphs = glyphTemplates(icons.icons.map((g) => g.name));
+  files.set(`${FIGMA_PACKAGE}/${CODE_CONNECT_DIR}/glyphs.figma.batch.ts`, glyphs.template);
+  files.set(`${FIGMA_PACKAGE}/${CODE_CONNECT_DIR}/glyphs.figma.batch.json`, glyphs.batch);
 
   const manifest: Array<{ file: string; chunk: string; bytes: number; writes: boolean }> = [];
   chunks.forEach((c, i) => {
@@ -274,5 +283,11 @@ created, updated, or left unchanged, what is stale, and any warnings or errors. 
 | \`03-text-styles.js\` | A text style per typography token, its font, size, weight, letter spacing, and line height bound to variables. |
 | \`04-glyphs.js\` | A component per glyph on the Icons page, its stroke color and width bound to variables. |
 | the rest | One component set per component with a Figma template, after the components it uses: a variant per row of its resolved table, every value bound. |
+
+\`code-connect/\` holds the Code Connect templates (ADR 032): one per component, reading the selected instance's
+properties and writing the React element it stands for, and a batch template that makes each glyph an Icon with
+its name. Each names its Figma node by a placeholder, which \`figma.config.json\` at the repo root replaces with the
+node's URL; \`ds figma sync\` writes that file. \`npx figma connect publish\` sends them to Figma, with a token that
+has the Code Connect write scope, once the library is published.
 `;
 

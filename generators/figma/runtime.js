@@ -487,6 +487,7 @@ async function main() {
   } else for (const c of comps) if (c.parent !== set) set.appendChild(c);
   set.name = DATA.name;
   set.description = DATA.description;
+  if (DATA.docs) set.documentationLinks = [{ uri: DATA.docs }];
   const names = new Set(DATA.variants.map((v) => v.name));
   for (const c of [...set.children]) {
     if (names.has(c.name)) continue;

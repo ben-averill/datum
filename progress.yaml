@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m5
 
-next: m6-code-connect
+next: m6-review
 
 blockers: []
 
@@ -534,7 +534,10 @@ milestones:
         notes: ADR 031 (proposed). ds figma sync serves the Desktop Bridge plugin's local protocol itself, no new dependency; CI runs it with --check.
       - id: m6-code-connect
         title: Code Connect links from Figma components to React components
-        status: todo
+        status: done
+        completed: 2026-12-12
+        by: claude-code
+        notes: ADR 032 (proposed). Templates generated and linked; publishing waits on the owner publishing the Datum library and a token with Code Connect write scope. On Professional, Figma may reject the mappings.
       - id: m6-review
         title: Owner review of milestone 6
         status: todo
@@ -1661,3 +1664,21 @@ sessions:
       validate, and the build and generate checks pass. Next:
       m6-code-connect.
     files: [progress.yaml, docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, cli/src/main.ts, cli/src/commands/figma.ts, cli/src/stages/figma-sync.ts, cli/src/stages/registry.ts, cli/src/lib/figma-bridge.ts, cli/test/figma-sync.test.ts, cli/test/snapshots.test.ts, cli/test/validate.test.ts, generators/figma/, packages/figma/, cli/test/fixtures/snapshots/generate-figma/]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: [m6-code-connect]
+    summary: >-
+      PR 58 merged. The owner approved @figma/code-connect (2.2.0, MIT) as a devDependency, chose Code Connect
+      plus links that work on any plan, and named the plan as Professional. Built Code Connect (ADR 032,
+      proposed): ds generate writes packages/figma/code-connect/, a template per component (Code Connect 2
+      reads only templates) mapping each spec prop from its Figma property with defaults left out, a nested
+      icon read through its own template, and the loading label from the spec example; plus a batch template
+      making each of the 28 glyphs an Icon. Their URLs are placeholders; ds figma sync now reads every marked
+      node's id after a run and writes figma.config.json, and sets each component set's description to carry
+      its React import and its documentation link to its spec. figma connect parse reads all 30 mappings with
+      every URL resolved, and CI runs it; ds figma sync --check warns on an unlinked placeholder. Preview and
+      publish need a token (the one in this environment has expired) and the library published, both the
+      owner's. 249 tests (six run the templates against a stand-in for Figma's template API), typecheck,
+      validate, and the build, generate, and sync checks pass. Next: m6-review.
+    files: [progress.yaml, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, package.json, package-lock.json, figma.config.json, generators/figma/, cli/src/commands/figma.ts, cli/src/stages/figma-sync.ts, cli/src/stages/generate-figma.ts, cli/test/code-connect.test.ts, cli/test/fixtures/snapshots/generate-figma/, packages/figma/]

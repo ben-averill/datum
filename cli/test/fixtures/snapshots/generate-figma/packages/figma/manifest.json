@@ -29,13 +29,13 @@
     {
       "file": "05-icon.js",
       "chunk": "icon",
-      "bytes": 18479,
+      "bytes": 18589,
       "writes": true
     },
     {
       "file": "06-button.js",
       "chunk": "button",
-      "bytes": 51888,
+      "bytes": 52000,
       "writes": true
     }
   ]

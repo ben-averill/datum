@@ -20,3 +20,9 @@ created, updated, or left unchanged, what is stale, and any warnings or errors. 
 | `03-text-styles.js` | A text style per typography token, its font, size, weight, letter spacing, and line height bound to variables. |
 | `04-glyphs.js` | A component per glyph on the Icons page, its stroke color and width bound to variables. |
 | the rest | One component set per component with a Figma template, after the components it uses: a variant per row of its resolved table, every value bound. |
+
+`code-connect/` holds the Code Connect templates (ADR 032): one per component, reading the selected instance's
+properties and writing the React element it stands for, and a batch template that makes each glyph an Icon with
+its name. Each names its Figma node by a placeholder, which `figma.config.json` at the repo root replaces with the
+node's URL; `ds figma sync` writes that file. `npx figma connect publish` sends them to Figma, with a token that
+has the Code Connect write scope, once the library is published.
