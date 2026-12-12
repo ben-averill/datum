@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M5 Quality, 6 of 7 tasks done (86%)
-- **Next task:** `m5-review` Owner review of milestone 5
+- **Milestone:** M5 Quality, 7 of 7 tasks done (100%)
+- **Next task:** `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it
 - **Blockers:** none
 
 ## Phases
@@ -101,9 +101,9 @@ ds generate writes two committed, drift-checked outputs from the specs. packages
 - [x] `m4-stories` Generated stories with brand, theme, density, direction, and pseudo-locale toggles (2026-12-11, claude-code)
 - [x] `m4-review` Owner review of milestone 4 (2026-12-11, Ben Averill)
 
-### M5 Quality (in progress, 6 of 7)
+### M5 Quality (done, 7 of 7)
 
-Every pull request is gated. Every story is a test in Chromium in each brand and theme, once compact, and once right to left, with axe-core on each and each spec's accessibility contract checked on its Accessibility story (ADR 022), and its screenshot compared with a Linux reference image made in a pinned Playwright container (ADR 023). Every generator stage's whole output is snapshotted from one frozen sample project (ADR 024). Generation fails on a raw color, length, or font in component CSS and names the token with that value (ADR 025). CI's checks job is the one required check and passes only when every job succeeded, and ds validate keeps every job and stage behind it (ADR 026). Two read-only subagents, spec-reviewer and accessibility-checker, review what rules cannot judge before a spec or template pull request (ADR 027). ADRs 022 and 023 are Accepted; 024 to 027 await the owner's review.
+Every pull request is gated. Every story is a test in Chromium in each brand and theme, once compact, and once right to left, with axe-core on each and each spec's accessibility contract checked on its Accessibility story (ADR 022), and its screenshot compared with a Linux reference image made in a pinned Playwright container (ADR 023). Every generator stage's whole output is snapshotted from one frozen sample project (ADR 024). Generation fails on a raw color, length, or font in component CSS and names the token with that value (ADR 025). CI's checks job is the one required check and passes only when every job succeeded, and ds validate keeps every job and stage behind it (ADR 026). Two read-only subagents, spec-reviewer and accessibility-checker, review what rules cannot judge before a spec or template pull request (ADR 027). Approved by the owner on 2026-12-12, who accepted ADRs 024 to 027 as written and the reviewers' findings on Button, scheduled as m6-button-fixes.
 
 - [x] `m5-a11y-tests` Accessibility tests for every generated state (2026-12-11, claude-code)
 - [x] `m5-visual` Visual regression tests (2026-12-11, claude-code)
@@ -111,10 +111,11 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 - [x] `m5-lint` Lint rule blocking raw values in component code (2026-12-11, claude-code)
 - [x] `m5-ci` Full CI gating every pull request (2026-12-11, claude-code)
 - [x] `m5-agents` Spec reviewer and accessibility checker subagents (2026-12-11, claude-code)
-- [ ] `m5-review` Owner review of milestone 5 (assigned to Ben Averill)
+- [x] `m5-review` Owner review of milestone 5 (2026-12-12, Ben Averill)
 
-### M6 Figma (to do, 0 of 4)
+### M6 Figma (to do, 0 of 5)
 
+- [ ] `m6-button-fixes` Fix the reviewers' findings on Button (ADR 027) before Figma generates it
 - [ ] `m6-generator` Figma generator through the Figma Console MCP (upsert, preflight, chunking)
 - [ ] `m6-sync` ds figma sync command
 - [ ] `m6-code-connect` Code Connect links from Figma components to React components
@@ -137,6 +138,13 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-12, claude-code, M5
+
+Closed milestone 5 after the owner's review. The owner accepted ADRs 024 to 027 as written and the reviewers' findings on Button listed in ADR 027, so each ADR's status is Accepted, ADR 027's follow-up names the new task, and milestone 6 starts with m6-button-fixes: the loading label, text that can wrap or grow, the size description, a form submit type, and two ds validate rules (Enter and Space for the button pattern; contrast for border and focus ring). It comes before m6-generator so Figma builds the fixed Button. The owner also asked about architecture and authoring charts in Storybook; that is a separate proposal. Next: m6-button-fixes.
+
+- Tasks: `m5-review`
+- Files: `progress.yaml`, `docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md`, `docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md`, `docs/decisions/026-one-required-check-gates-every-pull-request.md`, `docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md`
 
 ### 2026-12-11, claude-code, M5
 

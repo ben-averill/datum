@@ -2,7 +2,7 @@
 
 - Date: 2026-12-11
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Proposed (for the owner at the milestone 5 review; it carries out the brief's `.claude/agents` line and adds no dependency)
+- Status: Accepted (2026-12-12, by Ben Averill, in the milestone 5 review, as written)
 
 ## Context
 
@@ -44,7 +44,7 @@ What was already true when the task started:
 - **Trials,** with each definition run as written:
   - On Button as it is, both said ready. The spec reviewer gave 2 should and 6 could findings, and the accessibility checker 2 should and 3 could.
   - Five problems planted in Button that all pass `ds validate` (a vague description, a lorem ipsum example, a text token on the secondary border, Enter without Space, and a usage line that dropped the link alternative): the spec reviewer found all five (3 must, 2 should), and the accessibility checker all five (Space as must), plus the existing findings.
-- **Follow-up,** for the owner to weigh at the milestone 5 review (findings on Button as it is):
+- **Follow-up,** accepted as written at the milestone 5 review and scheduled as m6-button-fixes, the first task of milestone 6 (findings on Button as it is):
   - A loading Button without a loading label announces nothing new; make `loading-label` required with `loading`, or say why not.
   - The container's height is a fixed `block-size` and the label does not wrap, which can clip text at 200% or with text spacing (WCAG 1.4.10, 1.4.12); emit `min-block-size`, or say why one line is safe.
   - The `size` description says text size comes from the control tier, but the label binds `typography.label.{size}`.
