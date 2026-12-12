@@ -1546,3 +1546,18 @@ sessions:
       fixed Button. The owner also asked about architecture and authoring charts in Storybook; that is a
       separate proposal. Next: m6-button-fixes.
     files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/decisions/026-one-required-check-gates-every-pull-request.md, docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m6
+    tasks: []
+    summary: >-
+      Wrote a proposal for the owner, who asked at the milestone 5 review when Storybook would chart the
+      architecture and for pages like Nathan Curtis's Spectacular analysis and his authoring timelines. The
+      pipeline diagram is already m7-diagram. The proposal adds an authoring log first in milestone 6: ds log
+      import reads Claude Code transcripts (each line carries its time and git branch, so its task) into
+      condensed per-task files of paths, times, and check results, shown on an Agents / Authoring log page;
+      the local transcript covers milestones 2 to 5 and is deleted after 30 days by default. It adds
+      Dependencies (tokens, glyphs, components, outputs, and blast radius) and Styling pages in milestone 7
+      beside the pipeline diagram, with Props deferred. A prototype over milestone 5 found most reads and
+      writes run through the shell. Next: m6-button-fixes, or m6-authoring-log if the owner approves.
+    files: [progress.yaml, docs/proposals/m6-analysis-and-authoring-log.md]

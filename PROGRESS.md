@@ -139,6 +139,12 @@ Every pull request is gated. Every story is a test in Chromium in each brand and
 
 Newest first. Every session ends with an entry here.
 
+### 2026-12-12, claude-code, M6
+
+Wrote a proposal for the owner, who asked at the milestone 5 review when Storybook would chart the architecture and for pages like Nathan Curtis's Spectacular analysis and his authoring timelines. The pipeline diagram is already m7-diagram. The proposal adds an authoring log first in milestone 6: ds log import reads Claude Code transcripts (each line carries its time and git branch, so its task) into condensed per-task files of paths, times, and check results, shown on an Agents / Authoring log page; the local transcript covers milestones 2 to 5 and is deleted after 30 days by default. It adds Dependencies (tokens, glyphs, components, outputs, and blast radius) and Styling pages in milestone 7 beside the pipeline diagram, with Props deferred. A prototype over milestone 5 found most reads and writes run through the shell. Next: m6-button-fixes, or m6-authoring-log if the owner approves.
+
+- Files: `progress.yaml`, `docs/proposals/m6-analysis-and-authoring-log.md`
+
 ### 2026-12-12, claude-code, M5
 
 Closed milestone 5 after the owner's review. The owner accepted ADRs 024 to 027 as written and the reviewers' findings on Button listed in ADR 027, so each ADR's status is Accepted, ADR 027's follow-up names the new task, and milestone 6 starts with m6-button-fixes: the loading label, text that can wrap or grow, the size description, a form submit type, and two ds validate rules (Enter and Space for the button pattern; contrast for border and focus ring). It comes before m6-generator so Figma builds the fixed Button. The owner also asked about architecture and authoring charts in Storybook; that is a separate proposal. Next: m6-button-fixes.
