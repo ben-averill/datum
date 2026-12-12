@@ -563,11 +563,12 @@ milestones:
   - id: m7
     title: Docs, agents, and release
     phase: build
-    status: todo
+    status: in_progress
     tasks:
       - id: m7-docs
         title: Generated component docs
-        status: todo
+        status: in_progress
+        notes: Proposal docs/proposals/m7-component-docs.md awaits the owner's approval before building.
       - id: m7-diagram
         title: Living pipeline diagram with state overlay and change scenarios
         status: todo
@@ -1752,3 +1753,17 @@ sessions:
       pointed next at m7-docs, the first task of milestone 7. Still the owner's: adding the FIGMA_ACCESS_TOKEN
       repository secret, so the Publish Code Connect workflow can publish after PR 62 merges.
     files: [progress.yaml, docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md, docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md, docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md]
+  - date: 2026-12-12
+    by: claude-code
+    milestone: m7
+    tasks: [m7-docs]
+    summary: >-
+      PR 62 merged and the Publish Code Connect workflow, run by hand once the owner added the secret, uploaded
+      the templates. Started milestone 7 with a proposal for m7-docs, in the format of earlier milestones. Each
+      component's Storybook Docs entry becomes a generated page (usage, anatomy, props, states, tokens with a
+      brand, theme, and density picker, accessibility, Figma, decisions, source) through the docs.page
+      parameter. Its data is packages/docs/<name>.json plus a Markdown copy for agents and llms.txt, both
+      committed. ADRs gain a Components line naming the components they shaped. The page shows what the
+      accessibility tests check rather than a run's results. Next: m7-docs, once the owner decides the four
+      questions in the proposal.
+    files: [docs/proposals/m7-component-docs.md, progress.yaml]
