@@ -5,7 +5,8 @@
 // depend on, at rest and in each state), Accessibility (the spec's accessibility contract, checked on the
 // rendered component; ADR 022), and, for a component that responds to its container, Containers (one frame
 // per container step). The toolbar in storybook/.storybook/preview.ts applies brand, theme, density, direction,
-// and the pseudo-locale to every story.
+// and the pseudo-locale to every story. Each file also sets the component's Docs page to the ComponentDocs
+// block with its packages/docs/<name>.json (ADR 033).
 
 import type { Spec } from '../../cli/src/lib/specs.ts';
 import { dimensionsOf } from '../../cli/src/lib/expand.ts';
@@ -139,12 +140,17 @@ ${spec.behavior.events && Object.keys(spec.behavior.events).length ? "import { f
 import { ${blocks.join(', ')} } from '../storybook/blocks/stories.tsx';
 import { ContractCases, checkContract } from '../storybook/blocks/contract.tsx';
 import type { Contract } from '../storybook/blocks/contract.tsx';
+import { ComponentDocs } from '../storybook/blocks/docs.tsx';
+import type { DocsData } from '../generators/docs/types.ts';
+import docs from '../packages/docs/${spec.name}.json';
 
 const meta = {
   title: '${title}',
   component: ${component},
   tags: ['autodocs'],
   parameters: {
+    // The Docs page, generated from the spec (ADR 033): storybook/blocks/docs.tsx shows packages/docs/${spec.name}.json.
+    docs: { page: () => <ComponentDocs data={docs as unknown as DocsData} /> },
     // The string props the pseudo-locale toolbar expands. A fill component gets the full width of the story.
     datum: { text: [${text.join(', ')}], width: '${fill ? 'fill' : 'hug'}' },
   },
@@ -200,7 +206,8 @@ controls), Combinations (every combination at rest and in each state), Accessibi
 contract, checked on the rendered component by \`storybook/blocks/contract.tsx\`), and Containers for a component
 that responds to its container. \`npm run test-storybook\` runs every story as a test, with axe-core on each
 (ADR 022). The Storybook toolbar sets brand, theme, density, direction, and the pseudo-locale for every
-story; the helpers the stories render with live in \`storybook/blocks/stories.tsx\`.
+story; the helpers the stories render with live in \`storybook/blocks/stories.tsx\`. Each file sets its
+component's Docs page to \`storybook/blocks/docs.tsx\`, which shows \`packages/docs/<name>.json\` (ADR 033).
 
 | Component | Story |
 | --- | --- |

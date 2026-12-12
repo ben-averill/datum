@@ -1,0 +1,4696 @@
+{
+  "version": 1,
+  "name": "button",
+  "title": "Button",
+  "description": "Starts an action, such as saving a form or opening a dialog.",
+  "status": "draft",
+  "category": {
+    "id": "actions",
+    "title": "Actions"
+  },
+  "component": "Button",
+  "import": "import { Button } from '@datum/react';",
+  "example": "<Button label=\"Save\" />",
+  "usage": {
+    "do": [
+      "Name the action with a verb, such as Save or Delete, in a word or two.",
+      "Use one primary button per view, for the action most people take next; make the others secondary.",
+      "Show loading while the action runs, rather than disabling the button.",
+      "Give a button that can load a loading label saying what is happening, such as Saving."
+    ],
+    "dont": [
+      "Use a button to go to another page; use a link.",
+      "Disable a button without saying nearby what would enable it.",
+      "Put an icon on every button in a group; save icons for the ones they make easier to tell apart."
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "container",
+      "description": "The pressable surface that holds the other parts. The icons and label sit in a row in reading order; the spinner sits over them."
+    },
+    {
+      "part": "icon-leading",
+      "description": "An optional icon before the label.",
+      "component": "Icon",
+      "when": "iconLeading"
+    },
+    {
+      "part": "label",
+      "description": "The visible text naming the action, on one line."
+    },
+    {
+      "part": "icon-trailing",
+      "description": "An optional icon after the label.",
+      "component": "Icon",
+      "when": "iconTrailing"
+    },
+    {
+      "part": "spinner",
+      "description": "Shows that the action is in progress, centered over the icons and label, which stay in place but hidden so the button keeps its width. With a loading label, the spinner is named by it and the hidden content leaves the accessible name, so the button is announced by what is happening (Saving); without one, the spinner is decorative and the name stays the label. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.",
+      "component": "Icon",
+      "when": "loading"
+    }
+  ],
+  "props": [
+    {
+      "name": "emphasis",
+      "type": "'primary' | 'secondary'",
+      "default": "primary",
+      "required": false,
+      "description": "How much attention the button draws. Use one primary button per view; secondary for the actions beside it."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Height, padding, gap, corner radius, and text size, from the shared control tier. Match the size of the controls around it."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The text naming the action, a verb such as Save. It is also the accessible name."
+    },
+    {
+      "name": "iconLeading",
+      "type": "IconName",
+      "required": false,
+      "description": "A glyph to show before the label, reinforcing what the action does."
+    },
+    {
+      "name": "iconTrailing",
+      "type": "IconName",
+      "required": false,
+      "description": "A glyph to show after the label, such as a chevron for an action that opens something."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "state": "disabled",
+      "description": "Prevents the action and shows the disabled state. A disabled button leaves the tab order, as a native disabled button does; say nearby what would enable it."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "state": "loading",
+      "description": "Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile."
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "requiredWith": "loading",
+      "description": "What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends."
+    },
+    {
+      "name": "type",
+      "type": "'button' | 'submit'",
+      "default": "button",
+      "required": false,
+      "description": "What pressing it does inside a form."
+    }
+  ],
+  "events": [
+    {
+      "name": "onPress",
+      "description": "The user activated the button, by pointer, touch, Enter, or Space.",
+      "blockedBy": [
+        "disabled",
+        "loading"
+      ]
+    }
+  ],
+  "states": [
+    "hover",
+    "pressed",
+    "focus-visible",
+    "loading",
+    "disabled"
+  ],
+  "dimensions": [
+    {
+      "prop": "emphasis",
+      "values": [
+        "primary",
+        "secondary"
+      ]
+    },
+    {
+      "prop": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "title": "Base",
+      "from": "base",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.{emphasis}.background"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.{emphasis}.foreground"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.{size}.height"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.{size}.padding-inline"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.{size}.gap"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.{size}.radius"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.{size}"
+        }
+      ]
+    },
+    {
+      "title": "emphasis: secondary",
+      "from": "variants.emphasis.secondary",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default"
+        }
+      ]
+    },
+    {
+      "title": "hover state",
+      "from": "states.hover",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.{emphasis}.background-hover"
+        }
+      ]
+    },
+    {
+      "title": "pressed state",
+      "from": "states.pressed",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.{emphasis}.background-active"
+        }
+      ]
+    },
+    {
+      "title": "focus-visible state",
+      "from": "states.focus-visible",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "focus-ring-color",
+          "token": "color.focus.ring"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-width",
+          "token": "focus.ring.width"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-offset",
+          "token": "focus.ring.offset"
+        }
+      ]
+    },
+    {
+      "title": "disabled state",
+      "from": "states.disabled",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.disabled.background"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.disabled.border"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "hover",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background-hover",
+          "from": "states.hover"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "pressed",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background-active",
+          "from": "states.pressed"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "focus-visible",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-color",
+          "token": "color.focus.ring",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-width",
+          "token": "focus.ring.width",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-offset",
+          "token": "focus.ring.offset",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "loading",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "sm"
+      },
+      "state": "disabled",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.disabled.background",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.disabled.border",
+          "from": "states.disabled"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "hover",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background-hover",
+          "from": "states.hover"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "pressed",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background-active",
+          "from": "states.pressed"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "focus-visible",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-color",
+          "token": "color.focus.ring",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-width",
+          "token": "focus.ring.width",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-offset",
+          "token": "focus.ring.offset",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "loading",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "md"
+      },
+      "state": "disabled",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.disabled.background",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.disabled.border",
+          "from": "states.disabled"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "hover",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background-hover",
+          "from": "states.hover"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "pressed",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background-active",
+          "from": "states.pressed"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "focus-visible",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-color",
+          "token": "color.focus.ring",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-width",
+          "token": "focus.ring.width",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-offset",
+          "token": "focus.ring.offset",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "loading",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.primary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.primary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "primary",
+        "size": "lg"
+      },
+      "state": "disabled",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.disabled.background",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.disabled.border",
+          "from": "states.disabled"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "hover",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background-hover",
+          "from": "states.hover"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "pressed",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background-active",
+          "from": "states.pressed"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "focus-visible",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-color",
+          "token": "color.focus.ring",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-width",
+          "token": "focus.ring.width",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-offset",
+          "token": "focus.ring.offset",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "loading",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "sm"
+      },
+      "state": "disabled",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.disabled.background",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.sm.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.sm.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.sm.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.sm.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.disabled.border",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.sm",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "hover",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background-hover",
+          "from": "states.hover"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "pressed",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background-active",
+          "from": "states.pressed"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "focus-visible",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-color",
+          "token": "color.focus.ring",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-width",
+          "token": "focus.ring.width",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-offset",
+          "token": "focus.ring.offset",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "loading",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "md"
+      },
+      "state": "disabled",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.disabled.background",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.md.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.md.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.md.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.md.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.disabled.border",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.md",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "rest",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "hover",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background-hover",
+          "from": "states.hover"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "pressed",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background-active",
+          "from": "states.pressed"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "focus-visible",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-color",
+          "token": "color.focus.ring",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-width",
+          "token": "focus.ring.width",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "container",
+          "property": "focus-ring-offset",
+          "token": "focus.ring.offset",
+          "from": "states.focus-visible"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "loading",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.secondary.background",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.secondary.border",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.secondary.foreground",
+          "from": "base",
+          "inherited": "container"
+        }
+      ]
+    },
+    {
+      "props": {
+        "emphasis": "secondary",
+        "size": "lg"
+      },
+      "state": "disabled",
+      "bindings": [
+        {
+          "part": "container",
+          "property": "background",
+          "token": "color.action.disabled.background",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "height",
+          "token": "control.lg.height",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "padding-inline",
+          "token": "control.lg.padding-inline",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "gap",
+          "token": "control.lg.gap",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "radius",
+          "token": "control.lg.radius",
+          "from": "base"
+        },
+        {
+          "part": "container",
+          "property": "border-color",
+          "token": "color.action.disabled.border",
+          "from": "states.disabled"
+        },
+        {
+          "part": "container",
+          "property": "border-width",
+          "token": "border.width.default",
+          "from": "variants.emphasis.secondary"
+        },
+        {
+          "part": "icon-leading",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "label",
+          "property": "typography",
+          "token": "typography.label.lg",
+          "from": "base"
+        },
+        {
+          "part": "label",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "icon-trailing",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        },
+        {
+          "part": "spinner",
+          "property": "foreground",
+          "token": "color.action.disabled.foreground",
+          "from": "states.disabled",
+          "inherited": "container"
+        }
+      ]
+    }
+  ],
+  "axes": [
+    {
+      "name": "brand",
+      "contexts": [
+        "a",
+        "b"
+      ],
+      "default": "a"
+    },
+    {
+      "name": "theme",
+      "contexts": [
+        "light",
+        "dark"
+      ],
+      "default": "light"
+    },
+    {
+      "name": "density",
+      "contexts": [
+        "comfortable",
+        "compact"
+      ],
+      "default": "comfortable"
+    }
+  ],
+  "permutations": [
+    {
+      "brand": "a",
+      "theme": "light",
+      "density": "comfortable"
+    },
+    {
+      "brand": "a",
+      "theme": "light",
+      "density": "compact"
+    },
+    {
+      "brand": "a",
+      "theme": "dark",
+      "density": "comfortable"
+    },
+    {
+      "brand": "a",
+      "theme": "dark",
+      "density": "compact"
+    },
+    {
+      "brand": "b",
+      "theme": "light",
+      "density": "comfortable"
+    },
+    {
+      "brand": "b",
+      "theme": "light",
+      "density": "compact"
+    },
+    {
+      "brand": "b",
+      "theme": "dark",
+      "density": "comfortable"
+    },
+    {
+      "brand": "b",
+      "theme": "dark",
+      "density": "compact"
+    }
+  ],
+  "tokens": {
+    "border.width.default": {
+      "cssVar": "--border-width-default",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "1px"
+        }
+      ]
+    },
+    "color.action.disabled.background": {
+      "cssVar": "--color-action-disabled-background",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea"
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea"
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        }
+      ]
+    },
+    "color.action.disabled.border": {
+      "cssVar": "--color-action-disabled-border",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9"
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9"
+        },
+        {
+          "value": "oklch(0.8700 0.0066 260.00)",
+          "hex": "#d2d4d9"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        }
+      ]
+    },
+    "color.action.disabled.foreground": {
+      "cssVar": "--color-action-disabled-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5"
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5"
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970"
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970"
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5"
+        },
+        {
+          "value": "oklch(0.7000 0.0108 260.00)",
+          "hex": "#9a9fa5"
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970"
+        },
+        {
+          "value": "oklch(0.5200 0.0120 260.00)",
+          "hex": "#656970"
+        }
+      ]
+    },
+    "color.action.primary.background": {
+      "cssVar": "--color-action-primary-background",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8"
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8"
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff"
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff"
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca"
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca"
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff"
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff"
+        }
+      ]
+    },
+    "color.action.primary.background-active": {
+      "cssVar": "--color-action-primary-background-active",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672"
+        },
+        {
+          "value": "oklch(0.3400 0.1161 256.00)",
+          "hex": "#003672"
+        },
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff"
+        },
+        {
+          "value": "oklch(0.8700 0.0646 256.00)",
+          "hex": "#b9d7ff"
+        },
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d"
+        },
+        {
+          "value": "oklch(0.3400 0.1600 298.00)",
+          "hex": "#45147d"
+        },
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff"
+        },
+        {
+          "value": "oklch(0.8700 0.0734 298.00)",
+          "hex": "#dacbff"
+        }
+      ]
+    },
+    "color.action.primary.background-hover": {
+      "cssVar": "--color-action-primary-background-hover",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3"
+        },
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3"
+        },
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb"
+        },
+        {
+          "value": "oklch(0.7000 0.1530 256.00)",
+          "hex": "#5a9ffb"
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8"
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8"
+        },
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe"
+        },
+        {
+          "value": "oklch(0.7000 0.1800 298.00)",
+          "hex": "#ad81fe"
+        }
+      ]
+    },
+    "color.action.primary.foreground": {
+      "cssVar": "--color-action-primary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff"
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff"
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12"
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12"
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff"
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff"
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12"
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12"
+        }
+      ]
+    },
+    "color.action.secondary.background": {
+      "cssVar": "--color-action-secondary-background",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff"
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff"
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12"
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12"
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff"
+        },
+        {
+          "value": "oklch(1.0000 0.0000 0.00)",
+          "hex": "#fff"
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12"
+        },
+        {
+          "value": "oklch(0.1700 0.0060 260.00)",
+          "hex": "#0e0f12"
+        }
+      ]
+    },
+    "color.action.secondary.background-active": {
+      "cssVar": "--color-action-secondary-background-active",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea"
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea"
+        },
+        {
+          "value": "oklch(0.9300 0.0036 260.00)",
+          "hex": "#e6e8ea"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        },
+        {
+          "value": "oklch(0.3400 0.0096 260.00)",
+          "hex": "#35383d"
+        }
+      ]
+    },
+    "color.action.secondary.background-hover": {
+      "cssVar": "--color-action-secondary-background-hover",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6"
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6"
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23"
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23"
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6"
+        },
+        {
+          "value": "oklch(0.9700 0.0018 260.00)",
+          "hex": "#f4f5f6"
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23"
+        },
+        {
+          "value": "oklch(0.2400 0.0078 260.00)",
+          "hex": "#1d1f23"
+        }
+      ]
+    },
+    "color.action.secondary.border": {
+      "cssVar": "--color-action-secondary-border",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8"
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8"
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff"
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff"
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca"
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca"
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff"
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff"
+        }
+      ]
+    },
+    "color.action.secondary.foreground": {
+      "cssVar": "--color-action-secondary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3"
+        },
+        {
+          "value": "oklch(0.4400 0.1502 256.00)",
+          "hex": "#0050a3"
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff"
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff"
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8"
+        },
+        {
+          "value": "oklch(0.4400 0.1840 298.00)",
+          "hex": "#622da8"
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff"
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff"
+        }
+      ]
+    },
+    "color.focus.ring": {
+      "cssVar": "--color-focus-ring",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8"
+        },
+        {
+          "value": "oklch(0.5200 0.1700 256.00)",
+          "hex": "#0e66c8"
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff"
+        },
+        {
+          "value": "oklch(0.8000 0.1021 256.00)",
+          "hex": "#92c1ff"
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca"
+        },
+        {
+          "value": "oklch(0.5200 0.2000 298.00)",
+          "hex": "#7a42ca"
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff"
+        },
+        {
+          "value": "oklch(0.8000 0.1163 298.00)",
+          "hex": "#c7adff"
+        }
+      ]
+    },
+    "control.lg.gap": {
+      "cssVar": "--control-lg-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "8px"
+        }
+      ]
+    },
+    "control.lg.height": {
+      "cssVar": "--control-lg-height",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "48px"
+        },
+        {
+          "value": "40px"
+        },
+        {
+          "value": "48px"
+        },
+        {
+          "value": "40px"
+        },
+        {
+          "value": "48px"
+        },
+        {
+          "value": "40px"
+        },
+        {
+          "value": "48px"
+        },
+        {
+          "value": "40px"
+        }
+      ]
+    },
+    "control.lg.padding-inline": {
+      "cssVar": "--control-lg-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "20px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "20px"
+        },
+        {
+          "value": "16px"
+        }
+      ]
+    },
+    "control.lg.radius": {
+      "cssVar": "--control-lg-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        }
+      ]
+    },
+    "control.md.gap": {
+      "cssVar": "--control-md-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "8px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "8px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "8px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "8px"
+        },
+        {
+          "value": "6px"
+        }
+      ]
+    },
+    "control.md.height": {
+      "cssVar": "--control-md-height",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "40px"
+        },
+        {
+          "value": "32px"
+        },
+        {
+          "value": "40px"
+        },
+        {
+          "value": "32px"
+        },
+        {
+          "value": "40px"
+        },
+        {
+          "value": "32px"
+        },
+        {
+          "value": "40px"
+        },
+        {
+          "value": "32px"
+        }
+      ]
+    },
+    "control.md.padding-inline": {
+      "cssVar": "--control-md-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "16px"
+        },
+        {
+          "value": "12px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "12px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "12px"
+        },
+        {
+          "value": "16px"
+        },
+        {
+          "value": "12px"
+        }
+      ]
+    },
+    "control.md.radius": {
+      "cssVar": "--control-md-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        }
+      ]
+    },
+    "control.sm.gap": {
+      "cssVar": "--control-sm-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "6px"
+        },
+        {
+          "value": "4px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "4px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "4px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "4px"
+        }
+      ]
+    },
+    "control.sm.height": {
+      "cssVar": "--control-sm-height",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "32px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "32px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "32px"
+        },
+        {
+          "value": "24px"
+        },
+        {
+          "value": "32px"
+        },
+        {
+          "value": "24px"
+        }
+      ]
+    },
+    "control.sm.padding-inline": {
+      "cssVar": "--control-sm-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "12px"
+        },
+        {
+          "value": "8px"
+        },
+        {
+          "value": "12px"
+        },
+        {
+          "value": "8px"
+        },
+        {
+          "value": "12px"
+        },
+        {
+          "value": "8px"
+        },
+        {
+          "value": "12px"
+        },
+        {
+          "value": "8px"
+        }
+      ]
+    },
+    "control.sm.radius": {
+      "cssVar": "--control-sm-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "6px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        },
+        {
+          "value": "999px"
+        }
+      ]
+    },
+    "focus.ring.offset": {
+      "cssVar": "--focus-ring-offset",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px"
+        }
+      ]
+    },
+    "focus.ring.width": {
+      "cssVar": "--focus-ring-width",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "values": [
+        {
+          "value": "2px"
+        }
+      ]
+    },
+    "typography.label.lg": {
+      "cssVar": "--typography-label-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        }
+      ]
+    },
+    "typography.label.md": {
+      "cssVar": "--typography-label-md",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        }
+      ]
+    },
+    "typography.label.sm": {
+      "cssVar": "--typography-label-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "values": [
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        },
+        {
+          "value": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+        }
+      ]
+    }
+  },
+  "accessibility": {
+    "pattern": "button",
+    "patternUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+    "role": "button",
+    "name": "label",
+    "keyboard": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "fires": "onPress"
+      }
+    ],
+    "focus": {
+      "tabStop": true,
+      "disabled": "skipped"
+    },
+    "announced": [
+      {
+        "state": "disabled",
+        "attribute": "aria-disabled"
+      },
+      {
+        "state": "loading",
+        "attribute": "aria-disabled"
+      }
+    ],
+    "contrast": {
+      "text": 4.5,
+      "nonText": 3
+    },
+    "tests": {
+      "modes": [
+        "brand a, light theme",
+        "brand a, dark theme",
+        "brand b, light theme",
+        "brand b, dark theme",
+        "right to left, at the defaults",
+        "compact density, at the defaults"
+      ],
+      "checks": [
+        "axe-core, with the WCAG 2.0 to 2.2 A and AA rules, on every story",
+        "the contract on this page (role, name, keyboard, focus, and announced states), on the Accessibility story",
+        "in CI on Linux, each story's screenshot against its reference image"
+      ]
+    }
+  },
+  "decisions": [
+    {
+      "number": "001",
+      "title": "Buttons name their action with a verb",
+      "status": "Accepted",
+      "href": "docs/decisions/001-buttons-name-their-action.md"
+    }
+  ],
+  "source": [
+    {
+      "label": "Spec",
+      "path": "specs/button/button.spec.yaml",
+      "href": "specs/button/button.spec.yaml"
+    },
+    {
+      "label": "React component",
+      "path": "packages/react/src/button/",
+      "href": "packages/react/src/button/"
+    },
+    {
+      "label": "Resolved table",
+      "path": "packages/specs/button.json",
+      "href": "packages/specs/button.json"
+    },
+    {
+      "label": "Stories",
+      "path": "stories/button.stories.tsx",
+      "href": "stories/button.stories.tsx"
+    }
+  ]
+}
