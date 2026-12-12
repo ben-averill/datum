@@ -9,7 +9,7 @@ import { validateTokens } from '../stages/validate-tokens.ts';
 import { glyphsOf, validateIcons } from '../stages/validate-icons.ts';
 import { buildIcons } from '../stages/build-icons.ts';
 import { tokensFor, validateSpecs } from '../stages/validate-specs.ts';
-import { buildReact, checkReact, filesOf, writeReact } from '../stages/generate-react.ts';
+import { buildReact, checkReact, filesOf, tokenValues, writeReact } from '../stages/generate-react.ts';
 import { checkPackage } from '../lib/outputs.ts';
 import { REACT_PACKAGE } from '../stages/generate-react.ts';
 import { buildStories, checkStories, storyOf, writeStories } from '../stages/generate-stories.ts';
@@ -29,7 +29,7 @@ export async function runGenerate(root: string, component: string | undefined, o
 
   if (!hasErrors(issues) && icons.set) {
     const steps = specTokens?.steps ?? new Map<string, string>();
-    const out = buildReact(specs.specs.map((s) => s.data), buildIcons(icons.set), steps);
+    const out = buildReact(specs.specs.map((s) => s.data), buildIcons(icons.set), steps, tokenValues(specTokens));
     generated = out.generated;
     skipped = out.skipped;
     const stories = buildStories(specs.specs.map((s) => s.data).filter((s) => generated.includes(s.name)), specs.categories ?? [], steps);

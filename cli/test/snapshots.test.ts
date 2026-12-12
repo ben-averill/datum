@@ -19,7 +19,7 @@ import { tokensFor, validateSpecs } from '../src/stages/validate-specs.ts';
 import { validateProject } from '../src/stages/validate-project.ts';
 import { buildIcons } from '../src/stages/build-icons.ts';
 import { buildSpecTables } from '../src/stages/expand-specs.ts';
-import { buildReact } from '../src/stages/generate-react.ts';
+import { buildReact, tokenValues } from '../src/stages/generate-react.ts';
 import { buildStories } from '../src/stages/generate-stories.ts';
 import { navigationFiles } from '../src/stages/generate-navigation.ts';
 import { progressFiles } from '../src/stages/generate-progress.ts';
@@ -56,7 +56,7 @@ before(async () => {
   const steps = specTokens?.steps ?? new Map<string, string>();
   const data = specs.specs.map((s) => s.data);
   const iconFiles = buildIcons(icons.set!);
-  const react = buildReact(data, iconFiles, steps);
+  const react = buildReact(data, iconFiles, steps, tokenValues(specTokens));
 
   outputs.set('build-icons', iconFiles);
   outputs.set('expand-specs', buildSpecTables(specs.tables));

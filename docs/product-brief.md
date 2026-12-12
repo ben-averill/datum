@@ -58,7 +58,7 @@ The token system supports multiple brands from the start, demonstrated on the Bu
 These show the system can handle change at scale, which is what large organizations evaluate most.
 
 - Versioning and deprecation: semantic versioning for the token package, an auto-generated changelog, and deprecated tokens kept as aliases with $deprecated metadata and build warnings, so consumers migrate without breaking.
-- Enforcement: a lint rule (for example a Stylelint plugin) that blocks raw hex values and hardcoded spacing in component code and points to the correct token.
+- Enforcement: a lint rule that blocks raw hex values and hardcoded spacing in component code and points to the correct token. Component code is generated, so the rule runs inside `ds generate`: a template that writes a raw color, length, or font fails generation, naming the token with that value (ADR 025). A Stylelint plugin for apps built with Datum is a later option over the same check.
 - Multi-platform output: generate at least one native format (iOS Swift or Android) alongside web, to prove the pipeline is platform-agnostic.
 - Governance: a short contribution doc covering who can propose a token, the review process, naming rules, and when a new semantic token is justified versus reusing an existing one.
 

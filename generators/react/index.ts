@@ -9,6 +9,8 @@ import { banner } from './banner.ts';
 import { iconFiles } from './icon.ts';
 import { buttonFiles } from './button.ts';
 import { pascal } from './props.ts';
+import { rawValues } from '../../cli/src/lib/raw-values.ts';
+import type { TokenValue } from '../../cli/src/lib/raw-values.ts';
 
 export interface ReactOutput {
   /** Paths relative to packages/react. */
@@ -25,6 +27,8 @@ export interface ReactInputs {
   lucideLicense: string;
   /** Each container step's CSS width (container.<step>), for components with container layers (ADR 020). */
   containers: Map<string, string>;
+  /** Every token's value in the default modes, so a raw value's error can name the token that has it (ADR 025). */
+  tokens?: TokenValue[];
 }
 
 type Template = (spec: Spec, inputs: ReactInputs) => Map<string, string>;
@@ -87,11 +91,27 @@ ${generated.map((s) => `| ${s.title} (\`specs/${s.name}/${s.name}.spec.yaml\`) |
 | \`package.json\`, \`tsconfig.json\` | The package and how it typechecks. |
 `;
 
+/**
+ * Fails generation when a component's stylesheet writes a color, a length, or a font by hand where a token
+ * belongs (ADR 025), naming each line and the token that has its value.
+ */
+export function checkRawValues(spec: Spec, path: string, css: string, tokens?: TokenValue[]): void {
+  const raw = rawValues(css, tokens).map((r) => `line ${r.line}, ${r.declaration}, where ${r.use ?? `${r.raw} is raw`}`);
+  if (raw.length) {
+    throw new Error(`the ${spec.name} stylesheet (${path}) writes values by hand where a token belongs, so they would not follow brand, theme, or density: ${raw.join('; ')}; bind the token in specs/${spec.name}/${spec.name}.spec.yaml, or use its var() in the template in generators/react/, which writes only mechanics`);
+  }
+}
+
 export function generateReact(specs: Spec[], inputs: ReactInputs): ReactOutput {
   const sorted = [...specs].sort((a, b) => a.name.localeCompare(b.name));
   const withTemplate = sorted.filter((s) => TEMPLATES[s.name]);
   const files = new Map<string, string>();
-  for (const spec of withTemplate) for (const [path, content] of TEMPLATES[spec.name]!(spec, inputs)) files.set(path, content);
+  for (const spec of withTemplate) {
+    for (const [path, content] of TEMPLATES[spec.name]!(spec, inputs)) {
+      if (path.endsWith('.css')) checkRawValues(spec, path, content, inputs.tokens);
+      files.set(path, content);
+    }
+  }
 
   const index = withTemplate.flatMap((s) => {
     const component = pascal(s.name);
