@@ -54,6 +54,11 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run ds -- generate --check
 
+      # The Architecture pages' data is gitignored, so this only builds it: the layout and every change scenario.
+      - name: The pipeline diagram's data builds
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run ds -- analyze --check
+
       # CI has no Figma, so this stops before the file: the chunks match their sources and each parses.
       - name: packages/figma/ is ready to sync
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

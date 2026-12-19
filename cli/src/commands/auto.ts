@@ -13,7 +13,8 @@ import { readFileSync } from 'node:fs';
 import { isAbsolute, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isGitRepo } from '../lib/git.ts';
-import { STEP_COMMANDS, affectedSteps, outputsOf, readPipeline } from '../lib/affected.ts';
+import { STEP_COMMANDS, affectedSteps, outputsOf } from '../lib/affected.ts';
+import { readPipeline } from '../lib/pipeline-file.ts';
 import { runSync } from './sync.ts';
 
 const DS = fileURLToPath(new URL('../../bin/ds.mjs', import.meta.url));

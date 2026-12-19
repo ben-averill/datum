@@ -40,3 +40,11 @@ edges:
   - { from: validate-project, to: generate-progress }
   - { from: generate-progress, to: out-progress-md }
   - { from: validate-project, to: figma-sync }
+
+scenarios:
+  - id: edit-progress
+    title: Edit progress.yaml
+    description: Validate, then regenerate PROGRESS.md; the Figma sync joins once it is built.
+    paths: [progress.yaml]
+    bump: None
+    needs: [m2-figma]

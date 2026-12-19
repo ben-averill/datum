@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M5 Quality, 7 of 7 tasks done (100%)
-- **Next task:** `m7-diagram` Living pipeline diagram with state overlay and change scenarios
+- **Milestone:** M7 Docs, agents, and release, 3 of 13 tasks done (23%)
+- **Next task:** `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 86% |
+| Build | in progress | 87% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,11 +124,11 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 2 of 13)
+### M7 Docs, agents, and release (in progress, 3 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
-- [ ] `m7-diagram` Living pipeline diagram with state overlay and change scenarios (in progress)
+- [x] `m7-diagram` Living pipeline diagram with state overlay and change scenarios (2026-12-19, claude-code)
 - [ ] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram
 - [ ] `m7-playbooks` Change lifecycle playbooks
 - [ ] `m7-manifest` manifest.json and llms.txt
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-19, claude-code, M7
+
+The owner approved the pipeline diagram proposal as written, and m7-diagram is built (ADR 035). A new ds analyze stage and ds sync step writes storybook/.generated/analysis.json: a top-to-bottom layout of pipeline.yaml (cli/src/lib/layout.ts, 40 stages in nine layers, 1,262 units wide), each stage's ds sync step, and the playbook's eight change scenarios, now kept in pipeline.yaml and run through changeReport in affected.ts, the code ds sync runs. Each ds sync run records its steps' results and the newest source changes in state.json, so Architecture / Pipeline shows every stage as working, failing, stale, not checked here, in progress, or not started, with icons and labels. Stages are keyboard buttons with details, every stage is also a table, and any source file can be picked to see what a change to it runs. ds validate now checks scenarios and that next is in the current milestone, which had stayed on m5 and is now m7. Checked in Storybook: the scenarios, the file pick, and the stale and failing states render, and axe finds nothing on the page. Next: m7-analysis, the Dependencies and Styling pages and the blast radius in the scenarios.
+
+- Tasks: `m7-diagram`
+- Files: `docs/decisions/035-the-pipeline-diagram-is-drawn-from-pipeline-yaml-by-ds-analyze-with-state-from-ds-sync-runs.md`, `docs/proposals/m7-pipeline-diagram.md`, `cli/src/lib/layout.ts`, `cli/src/lib/affected.ts`, `cli/src/lib/analysis.ts`, `cli/src/lib/run-state.ts`, `cli/src/lib/pipeline.ts`, `cli/src/lib/pipeline-file.ts`, `cli/src/stages/analyze.ts`, `cli/src/stages/registry.ts`, `cli/src/stages/validate-project.ts`, `cli/src/commands/analyze.ts`, `cli/src/commands/sync.ts`, `cli/src/commands/figma.ts`, `cli/src/commands/auto.ts`, `cli/src/commands/dev.ts`, `cli/src/main.ts`, `schema/pipeline.schema.json`, `pipeline.yaml`, `.github/workflows/ci.yml`, `storybook/blocks/pipeline.tsx`, `storybook/blocks/pipeline.css`, `storybook/blocks/env.d.ts`, `storybook/pages/Architecture/Pipeline.mdx`, `storybook/package.json`, `cli/test/analyze.test.ts`, `cli/test/sync.test.ts`, `cli/test/validate.test.ts`, `cli/test/snapshots.test.ts`, `cli/test/fixtures/project/pipeline.yaml`, `cli/test/fixtures/snapshots/analyze/`, `AGENTS.md`, `docs/product-brief.md`, `progress.yaml`
 
 ### 2026-12-12, claude-code, M7
 

@@ -157,8 +157,8 @@ The pipeline itself is defined as data, so its visual representation can never d
 
 - pipeline.yaml declares every stage as a node (sources, validators, generators, outputs) and every dependency as an edge, plus the CLI command that runs each stage.
 - The CLI reads pipeline.yaml to decide what runs and in what order (ds sync, ADR 034). Because the CLI and the diagram share one definition, changing the pipeline changes the diagram automatically.
-- The Architecture section of Storybook renders pipeline.yaml as an interactive flowchart (for example with React Flow).
-- Interactive scenarios: the viewer picks a change type and the diagram highlights affected nodes, shows the commands that run, the files that change, and the resulting version bump.
+- The Architecture section of Storybook renders pipeline.yaml as an interactive flowchart (Architecture / Pipeline). ds analyze lays it out top to bottom into storybook/.generated/analysis.json, and the page draws it as SVG with no layout library (ADR 035).
+- Interactive scenarios: the viewer picks a change type and the diagram highlights affected nodes, shows the commands that run, the files that change, and the resulting version bump. The scenarios are the playbook's rows, kept in pipeline.yaml under scenarios and run through the same code as ds sync; the viewer can also pick any source file (ADR 035).
 - Validation fails if a stage exists in code but not in pipeline.yaml, or the reverse.
 
 ### Change Lifecycle Playbooks
@@ -283,7 +283,7 @@ Progress is tracked as data so it can be visualized, following the same source-o
 
 - progress.yaml is the source: phases, milestones, tasks, status per task, dates, and who completed it (person or named agent). PROGRESS.md is generated from it.
 - Storybook Project Status page, generated from progress.yaml: a progress bar per phase and per milestone, the current task highlighted, blockers flagged, and a timeline of completed work.
-- Pipeline diagram overlay: the living pipeline diagram colors each stage by state (not started, in progress, working, failing), so the build state is visible at a glance.
+- Pipeline diagram overlay: the living pipeline diagram colors each stage by state (not started, in progress, working, failing), so the build state is visible at a glance. Working and failing come from each step's last ds sync run on this machine, recorded in storybook/.generated/state.json; a stage whose source changed since is stale, and one that runs only in CI is not checked here (ADR 035).
 - Since-you-were-away summary: ds status --since <date> lists what changed, which agent did it, which checks are failing, and the single recommended next task.
 - Agent activity log: every agent session appends a dated entry with what it did, files touched, and links to pull requests, so agent work is never invisible.
 - Authoring log: logs/authoring/ (committed) records how each task was built, read from Claude Code transcripts: reads by category, writes, checks passed and failed, active time, and time to first write, with paths and times only (ADR 028).

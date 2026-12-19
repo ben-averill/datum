@@ -162,6 +162,13 @@ stages:
     milestone: m7
     status: implemented
     command: ds generate
+  - id: analyze
+    kind: generator
+    title: Analyze for the Architecture pages
+    description: storybook/.generated/analysis.json (ADR 035). Each stage with the ds sync step whose last run is its state, the pipeline diagram's layout, and every change scenario below run through the same code as ds sync. m7-analysis adds the Dependencies and Styling data. It is gitignored, so ds analyze --check only builds it.
+    milestone: m7
+    status: implemented
+    command: ds analyze
   - id: generate-manifest
     kind: generator
     title: Generate manifest and llms.txt
@@ -336,3 +343,56 @@ edges:
   - { from: out-specs, to: generate-manifest }
   - { from: build-tokens, to: generate-manifest }
   - { from: generate-manifest, to: out-manifest }
+  - { from: validate-project, to: analyze }
+  - { from: analyze, to: out-storybook-data }
+
+# Change scenarios for the pipeline diagram (ADR 035): one per row of the brief's change lifecycle playbook.
+# ds analyze runs each one's example paths through cli/src/lib/affected.ts, the code ds sync runs, so the
+# diagram shows what a change of that kind runs today. needs names the tasks that build the tools a change
+# still lacks; ds validate fails once one of them is done, so the list cannot go stale.
+scenarios:
+  - id: edit-token
+    title: Edit a token value
+    description: Validate, rebuild tokens, regenerate affected components, Figma variables update, visual regression flags diffs.
+    paths: [tokens/semantic/base.json]
+    bump: Patch or minor
+  - id: add-token
+    title: Add a token
+    description: Validate naming and that every brand and theme has a value, rebuild, manifest updates.
+    paths: [tokens/semantic/base.json]
+    bump: Minor
+    needs: [m7-manifest]
+  - id: add-component
+    title: Add a component
+    description: ds new component scaffolds the spec, validate, generate React, Storybook, Figma, docs, manifest. No task builds ds new yet, so today a spec folder is written by hand.
+    paths: [specs/]
+    bump: Minor
+    needs: [m7-manifest]
+  - id: add-variant
+    title: Add a variant or state
+    description: Edit the spec, expanded table regenerates, all outputs update, tests cover the new state.
+    paths: [specs/button/button.spec.yaml]
+    bump: Minor
+  - id: deprecate
+    title: Deprecate a token or component
+    description: Mark deprecated with a replacement, build warnings, alias kept, changelog and docs flag it.
+    paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
+    bump: Minor
+    needs: [m7-deprecation, m7-versioning]
+  - id: rename
+    title: Rename
+    description: Treated as deprecate plus add, old name aliased to new until the next major.
+    paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
+    bump: Minor, then major on removal
+    needs: [m7-deprecation, m7-versioning]
+  - id: remove
+    title: Remove
+    description: Only after a deprecation period; build fails for any remaining references.
+    paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
+    bump: Major
+    needs: [m7-deprecation, m7-versioning]
+  - id: change-pipeline
+    title: Change the pipeline itself
+    description: Edit pipeline.yaml and the stage code, write an ADR, diagram updates automatically.
+    paths: [pipeline.yaml, cli/src/stages/]
+    bump: Depends on output impact

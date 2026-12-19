@@ -6,13 +6,13 @@
   "description": "Datum home base. Displays only: every page reads data generated from repo files.",
   "license": "MIT",
   "scripts": {
-    "prestorybook": "ds progress",
+    "prestorybook": "ds progress && ds analyze",
     "storybook": "storybook dev -p 6006",
-    "prebuild-storybook": "ds progress",
+    "prebuild-storybook": "ds progress && ds analyze",
     "build-storybook": "storybook build -o ../storybook-static --quiet",
-    "pretypecheck": "ds progress",
+    "pretypecheck": "ds progress && ds analyze",
     "typecheck": "tsc -p .",
-    "pretest": "ds progress",
+    "pretest": "ds progress && ds analyze",
     "test": "vitest run"
   },
   "devDependencies": {

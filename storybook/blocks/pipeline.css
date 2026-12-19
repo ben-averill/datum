@@ -1,0 +1,70 @@
+/* Architecture / Pipeline (blocks/pipeline.tsx), on Datum tokens like the other blocks; it reuses status.css for
+   cards, lists, and type. Every color, font, space, border, radius, and focus ring is a semantic token. The only
+   literals are the diagram's own geometry: the dimmed opacity, the arrowhead, and the docs column it widens. */
+
+/* Storybook's docs column stops at 1000px; the diagram is wider, so this page takes the full width. */
+.sbdocs-content:has(.ds-pl) { max-width: none; }
+
+.ds-pl-controls { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-lg); align-items: end; margin-block: var(--space-lg) var(--space-sm); }
+.ds-pl-controls label { display: grid; gap: var(--space-2xs); font: var(--typography-label-sm); letter-spacing: var(--typography-label-sm-letter-spacing); }
+.ds-pl-controls select { font: var(--typography-body-sm); color: var(--color-text-default); background: var(--color-surface-raised); border: var(--border-width-default) solid var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-xs) var(--space-sm); max-width: 100%; }
+.ds-pl-controls select:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.ds-status .ds-pl-summary { margin: 0; flex: 1 1 320px; }
+
+.ds-pl-legend { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); align-items: center; margin-block: var(--space-sm) var(--space-md); }
+.ds-status .ds-pl-legend ul.ds-list { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-sm); }
+.ds-status .ds-pl-legend .ds-list li { border: 0; padding: 0; }
+.ds-status .ds-pl-legend p { margin: 0; font: var(--typography-body-sm); color: var(--ds-muted); }
+
+.ds-pl-tag { display: inline-flex; align-items: center; gap: var(--space-2xs); font: var(--typography-label-sm); letter-spacing: var(--typography-label-sm-letter-spacing); padding: 0 var(--space-sm); border-radius: var(--radius-full); border: var(--ds-border); background: var(--ds-soft); white-space: nowrap; vertical-align: middle; }
+.ds-pl-tag .ds-pl-glyph, .ds-pl-state { color: var(--color-icon-muted); }
+[data-state='working'] > .ds-pl-glyph, .ds-pl-state[data-state='working'] { color: var(--color-text-success); }
+[data-state='failing'] > .ds-pl-glyph, .ds-pl-state[data-state='failing'] { color: var(--color-text-danger); }
+[data-state='stale'] > .ds-pl-glyph, .ds-pl-state[data-state='stale'] { color: var(--color-text-warning); }
+[data-state='in-progress'] > .ds-pl-glyph, .ds-pl-state[data-state='in-progress'] { color: var(--color-text-link); }
+
+/* The diagram: drawn at its own size, and scaled down to fit a narrower column. */
+.ds-pl-canvas { border: var(--ds-border); border-radius: var(--ds-radius); background: var(--color-surface-default); padding: var(--space-md); }
+.ds-pl-svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.ds-pl-edge { fill: none; stroke: var(--color-border-strong); stroke-width: var(--border-width-default); }
+.ds-pl-edge[data-lit] { stroke: var(--color-text-link); stroke-width: var(--border-width-strong); }
+.ds-pl-edge[data-dim] { opacity: 0.25; }
+.ds-pl-arrowhead { fill: var(--color-border-strong); }
+.ds-pl-arrowhead[data-lit] { fill: var(--color-text-link); }
+
+.ds-pl-node { cursor: pointer; }
+.ds-pl-node:focus { outline: none; }
+.ds-pl-box { fill: var(--color-surface-raised); stroke: var(--color-border-strong); stroke-width: var(--border-width-default); }
+.ds-pl-node[data-kind='source'] .ds-pl-box { fill: var(--color-surface-sunken); }
+.ds-pl-node[data-kind='output'] .ds-pl-box { fill: var(--color-surface-default); }
+.ds-pl-node[data-planned] .ds-pl-box { stroke-dasharray: 5 4; }
+.ds-pl-node[data-state='failing'] .ds-pl-box { stroke: var(--color-text-danger); stroke-width: var(--border-width-strong); }
+.ds-pl-node[data-lit] .ds-pl-box { stroke: var(--color-text-link); stroke-width: var(--border-width-strong); }
+.ds-pl-node[data-dim] { opacity: 0.35; }
+.ds-pl-node:hover .ds-pl-box { stroke: var(--color-text-default); }
+.ds-pl-node[data-selected] .ds-pl-box { stroke: var(--color-text-default); stroke-width: var(--border-width-strong); }
+.ds-pl-node:focus-visible .ds-pl-box { stroke: var(--color-focus-ring); stroke-width: var(--focus-ring-width); }
+.ds-pl-title { font: var(--typography-label-md); letter-spacing: var(--typography-label-md-letter-spacing); fill: var(--color-text-default); }
+.ds-pl-sub { font: var(--typography-code-sm); font-size: var(--font-size-100); fill: var(--color-text-muted); }
+
+/* Under the diagram: the picked stage, the picked change, and the table. */
+.ds-pl-stage, .ds-pl-report { margin-top: var(--space-lg); }
+.ds-status .ds-pl-stage h2, .ds-status .ds-pl-report h2 { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; font: var(--typography-heading-sm); letter-spacing: var(--typography-heading-sm-letter-spacing); margin-bottom: var(--space-sm); }
+.ds-pl-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-xs) var(--space-lg); margin: var(--space-md) 0 0; }
+.ds-pl-facts dt { font: var(--typography-label-sm); color: var(--ds-muted); }
+.ds-pl-facts dd { margin: 0; }
+.ds-pl-cols { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: var(--space-md); }
+.ds-status .ds-pl-cols h3 { font: var(--typography-label-md); letter-spacing: var(--typography-label-md-letter-spacing); margin: 0 0 var(--space-xs); }
+.ds-status .ds-pl-cols h3:not(:first-child) { margin-top: var(--space-md); }
+.ds-pl-steps { margin: 0 0 var(--space-sm); padding-inline-start: var(--space-lg); }
+.ds-pl-steps li { padding: var(--space-2xs) 0; }
+.ds-status .ds-pl-needs { color: var(--color-text-warning); }
+
+.ds-pl-table { margin-top: var(--space-xl); }
+.ds-pl-table summary { font: var(--typography-label-md); cursor: pointer; }
+.ds-pl-table summary:focus-visible, .ds-pl-scroll:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.ds-pl-scroll { overflow-x: auto; margin-top: var(--space-sm); }
+.ds-pl-table table { border-collapse: collapse; width: 100%; font: var(--typography-body-sm); }
+.ds-pl-table th, .ds-pl-table td { text-align: start; vertical-align: top; padding: var(--space-xs) var(--space-sm); border-bottom: var(--ds-border); }
+.ds-pl-table thead th { font: var(--typography-label-sm); color: var(--ds-muted); }
+.ds-pl-table tbody th { font: var(--typography-label-md); }

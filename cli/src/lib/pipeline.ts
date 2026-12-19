@@ -11,10 +11,25 @@ export interface Stage {
   paths?: string[];
 }
 
+/** A change scenario on the pipeline diagram: one row of the brief's change lifecycle playbook (ADR 035). */
+export interface Scenario {
+  id: string;
+  title: string;
+  /** What happens, in the playbook's words. */
+  description: string;
+  /** Example paths the change touches; ds analyze runs them through affected.ts. */
+  paths: string[];
+  /** The version bump, from the playbook until m7-versioning computes it. */
+  bump: string;
+  /** Tasks in progress.yaml that build the tools this change needs, while they are not done. */
+  needs?: string[];
+}
+
 export interface Pipeline {
   version: 1;
   stages: Stage[];
   edges: Array<{ from: string; to: string }>;
+  scenarios?: Scenario[];
 }
 
 // Kahn's algorithm. Returns stage ids in run order, or the ids left over when there is a cycle.

@@ -1,6 +1,6 @@
 // Generator snapshot tests (ADR 024): every implemented generator stage runs against one frozen sample
-// project, cli/test/fixtures/project/ (tokens, icon set, specs, categories, two decisions, progress, pipeline,
-// and one task's authoring log), and
+// project, cli/test/fixtures/project/ (tokens, icon set, specs, categories, two decisions, progress, pipeline
+// with one change scenario, and one task's authoring log), and
 // its whole output is compared with
 // cli/test/fixtures/snapshots/<stage>/. A change to a generator, a template, a schema, or a pinned
 // dependency shows as exactly the outputs it changes. The token outputs have their own snapshots from a
@@ -27,6 +27,7 @@ import { buildDocs } from '../src/stages/generate-docs.ts';
 import { navigationFiles } from '../src/stages/generate-navigation.ts';
 import { progressFiles } from '../src/stages/generate-progress.ts';
 import { authoringFiles, readLogs } from '../src/stages/generate-authoring.ts';
+import { analysisFiles } from '../src/stages/analyze.ts';
 
 /** Stages whose output is snapshotted elsewhere, and where. */
 const ELSEWHERE: Record<string, string> = {
@@ -77,10 +78,11 @@ before(async () => {
   outputs.set('generate-navigation', navigationFiles(specs));
   // The sample pipeline declares only a few stages, so the stage registry check's issues are left out.
   outputs.set('generate-authoring', authoringFiles(readLogs(root), project));
+  outputs.set('analyze', analysisFiles(root, project.pipeline, project.progress));
   outputs.set('generate-progress', progressFiles({ progress: project.progress, pipeline: project.pipeline, issues: [] }, GENERATED_AT));
 });
 
-for (const stage of ['build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-docs', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
+for (const stage of ['analyze', 'build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-docs', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
   test(`${stage} output matches its snapshot`, () => matchSnapshot(stage, outputs.get(stage)!));
 }
 
