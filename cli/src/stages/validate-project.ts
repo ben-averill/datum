@@ -10,6 +10,7 @@ import { validateAgainstSchema } from '../lib/schema.ts';
 import type { Progress } from '../lib/progress.ts';
 import type { Pipeline } from '../lib/pipeline.ts';
 import { topoOrder, isDsStage } from '../lib/pipeline.ts';
+import { affectedStages } from '../lib/affected.ts';
 import { IMPLEMENTED_STAGES } from './registry.ts';
 import { checkCi } from '../lib/ci.ts';
 
@@ -48,6 +49,10 @@ function checkProgress(y: LoadedYaml<Progress>): Issue[] {
   const next = p.milestones.flatMap((m) => m.tasks).find((t) => t.id === p.next);
   if (!next) err(['next'], 'next', `an existing task id`, 'set next to the id of the single recommended next task');
   else if (next.status === 'done') err(['next'], 'next', `a task that is not done, but ${p.next} is done`, 'point next at the next open task');
+  else if (currentMilestone && !currentMilestone.tasks.includes(next)) {
+    const home = p.milestones.find((m) => m.tasks.includes(next))!;
+    err(['current', 'milestone'], 'current.milestone', `the milestone that holds next (${p.next} is in ${home.id})`, `set current.milestone to ${home.id}${home.phase !== p.current.phase ? ` and current.phase to ${home.phase}` : ''}, or point next at a task in ${currentMilestone.id}`);
+  }
 
   p.milestones.forEach((m, mi) => {
     const at = ['milestones', mi];
@@ -113,6 +118,19 @@ function checkPipeline(root: string, y: LoadedYaml<Pipeline>, progress: Progress
     if (isDsStage(s) && s.status === 'implemented' && !IMPLEMENTED_STAGES.includes(s.id)) {
       err([...at, 'status'], `${s.id}.status`, 'code for an implemented ds stage', `add ${s.id} to cli/src/stages/registry.ts, or mark it planned`);
     }
+  });
+  const tasks = new Map((progress?.milestones ?? []).flatMap((m) => m.tasks.map((t) => [t.id, t] as const)));
+  for (const d of dupes((p.scenarios ?? []).map((s) => s.id))) err(['scenarios'], 'scenarios', `unique scenario ids, but "${d}" repeats`, `rename one "${d}"`);
+  (p.scenarios ?? []).forEach((s, i) => {
+    const at = ['scenarios', i];
+    if (!cycle.length && !affectedStages(p, s.paths).stages.length) {
+      err([...at, 'paths'], `${s.id}.paths`, 'paths that a source stage holds, or the code under cli/src/, generators/, or schema/', 'name a file or folder a source stage lists in its paths');
+    }
+    (s.needs ?? []).forEach((id, j) => {
+      const task = tasks.get(id);
+      if (progress && !task) err([...at, 'needs', j], `${s.id}.needs`, `a task in progress.yaml, but "${id}" is unknown`, 'name an existing task id');
+      else if (task?.status === 'done') err([...at, 'needs', j], `${s.id}.needs`, `only tasks that are not done, but ${id} is done`, `remove ${id} from needs, since the tools it builds exist now`);
+    });
   });
   for (const id of IMPLEMENTED_STAGES) {
     const s = p.stages.find((x) => x.id === id);

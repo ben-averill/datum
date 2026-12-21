@@ -65,7 +65,7 @@ test('a stage marked implemented without code fails, and so does code without a 
 
 test('edges must reference declared stages and must not form a cycle', () => {
   const dir = fixture();
-  appendFileSync(join(dir, 'pipeline.yaml'), '  - { from: out-storybook, to: src-progress }\n  - { from: nowhere, to: src-progress }\n');
+  edit(dir, 'pipeline.yaml', /^edges:\n/m, 'edges:\n  - { from: out-storybook, to: src-progress }\n  - { from: nowhere, to: src-progress }\n');
   const issues = errors(dir);
   assert.ok(issues.some((i) => /"nowhere" is unknown/.test(i.expected)));
   assert.ok(issues.some((i) => i.field === 'edges' && /cycle/.test(i.fix)));

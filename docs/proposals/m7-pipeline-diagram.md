@@ -1,7 +1,7 @@
 # Proposal: the living pipeline diagram
 
 - Date: 2026-12-12
-- Status: Proposed
+- Status: Accepted (2026-12-19, by Ben Averill, all three decisions as written). Built in m7-diagram; ADR 035.
 - Covers: how Storybook draws `pipeline.yaml`, where each stage's state comes from, what a change scenario shows, the data behind it, and how it is built with the Dependencies and Styling pages (m7-analysis)
 
 The brief asks for this:

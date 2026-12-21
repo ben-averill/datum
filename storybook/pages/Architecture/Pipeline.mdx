@@ -1,0 +1,14 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PipelineDiagram } from '../../blocks/pipeline.tsx';
+
+<Meta title="Architecture/Pipeline" />
+
+# Pipeline
+
+Every stage that turns Datum's sources into its outputs, drawn from `pipeline.yaml`, the same file `ds sync` reads to decide what runs and in what order (ADRs 034 and 035). Sources are at the top and outputs at the bottom, and each arrow is a dependency.
+
+- **State:** each stage shows how its step did on the last `ds sync` run on this machine, which runs after each save in `npm run dev`, after each agent edit, and as the pre-commit check. Planned stages show whether their milestone is under way.
+- **Change scenarios:** pick a row of the change lifecycle playbook, or any source file, to see the stages it reaches, the commands that run on your machine and in CI, the files that change, and the version bump.
+- **Details:** select a stage, by click or keyboard, for its description, command, paths, and inputs. The table below the diagram lists every stage as text.
+
+<PipelineDiagram />

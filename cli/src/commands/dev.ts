@@ -9,7 +9,8 @@ import type { ChildProcess } from 'node:child_process';
 import { existsSync, statSync, watch } from 'node:fs';
 import { join } from 'node:path';
 import { FigmaBridge } from '../lib/figma-bridge.ts';
-import { TOOLING, readPipeline } from '../lib/affected.ts';
+import { TOOLING } from '../lib/affected.ts';
+import { readPipeline } from '../lib/pipeline-file.ts';
 import { runSync } from './sync.ts';
 
 const DEBOUNCE_MS = 300;

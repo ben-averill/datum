@@ -32,6 +32,8 @@ export interface SyncOptions {
   bridge?: FigmaBridge;
   /** With a bridge: skip, and succeed, when the plugin is not open in the file. */
   figmaIfOpen?: boolean;
+  /** Called when a figmaIfOpen run skips, so ds sync records no result for a step that ran nothing. */
+  onSkipped?: () => void;
 }
 
 const line = (c: RunChunk, r: ChunkReport) => {
@@ -60,6 +62,7 @@ export async function runFigmaSync(root: string, component: string | undefined, 
       target = manifestOf(figma.files).file;
       if (!hasErrors(issues) && !opts.check && opts.bridge && opts.figmaIfOpen && !opts.bridge.connections.some((c) => c.file.fileName === target)) {
         if (!opts.json) console.log(`ds figma sync: skipped; the Figma Desktop Bridge plugin is not open in ${target}`);
+        opts.onSkipped?.();
         return 0;
       }
       if (!hasErrors(issues) && !opts.check) {

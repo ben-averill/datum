@@ -9,7 +9,12 @@
   "properties": {
     "version": { "const": 1 },
     "stages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/stage" } },
-    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } },
+    "scenarios": {
+      "type": "array",
+      "description": "Change scenarios for the pipeline diagram, one per row of the change lifecycle playbook. ds analyze runs each one's paths through the same code as ds sync (ADR 035).",
+      "items": { "$ref": "#/$defs/scenario" }
+    }
   },
   "$defs": {
     "stageId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
@@ -31,6 +36,19 @@
         { "if": { "properties": { "kind": { "enum": ["validator", "generator"] } } }, "then": { "required": ["command"] } },
         { "if": { "properties": { "kind": { "enum": ["source", "output"] } } }, "then": { "required": ["paths"] } }
       ]
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "description", "paths", "bump"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1, "description": "What happens, in the playbook's words." },
+        "paths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Example repo paths the change touches. A path ending in / stands for a new file in that folder." },
+        "bump": { "type": "string", "minLength": 1, "description": "The version bump, from the playbook, until m7-versioning computes it." },
+        "needs": { "type": "array", "items": { "type": "string", "pattern": "^m[0-9]+-[a-z0-9-]+$" }, "description": "Tasks in progress.yaml that build the tools this change needs." }
+      }
     },
     "edge": {
       "type": "object",

@@ -5,31 +5,33 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { REPO } from './helpers.ts';
-import { affectedSteps, outputsOf, readPipeline, stepOrder } from '../src/lib/affected.ts';
+import { affectedSteps, outputsOf, stepOrder } from '../src/lib/affected.ts';
+import { readPipeline } from '../src/lib/pipeline-file.ts';
 import type { Pipeline } from '../src/lib/pipeline.ts';
 import { repoPath, unstaged } from '../src/commands/auto.ts';
 
 const pipeline = readPipeline(REPO);
 const steps = (...paths: string[]) => affectedSteps(pipeline, paths).steps;
 
-test('the steps run in the order the edges give: build, generate, figma sync, then progress', () => {
-  assert.deepEqual(stepOrder(pipeline), ['build', 'generate', 'figma', 'progress']);
-  assert.deepEqual(affectedSteps(pipeline).steps, ['build', 'generate', 'figma', 'progress'], 'no paths: every step');
+test('the steps run in the order the edges give: build, generate, figma sync, progress, then analyze', () => {
+  assert.deepEqual(stepOrder(pipeline), ['build', 'generate', 'figma', 'progress', 'analyze']);
+  assert.deepEqual(affectedSteps(pipeline).steps, ['build', 'generate', 'figma', 'progress', 'analyze'], 'no paths: every step');
 });
 
 test('a source runs the steps downstream of it, and nothing else', () => {
   assert.deepEqual(steps('tokens/primitives/color.json'), ['build', 'generate', 'figma', 'progress']);
   assert.deepEqual(steps('specs\\button\\button.spec.yaml'), ['build', 'generate', 'figma', 'progress'], 'Windows separators');
-  assert.deepEqual(steps('progress.yaml'), ['progress']);
+  assert.deepEqual(steps('progress.yaml'), ['progress', 'analyze']);
+  assert.deepEqual(steps('pipeline.yaml'), ['progress', 'analyze']);
   assert.deepEqual(steps('logs/authoring/m7-docs.json'), ['progress']);
-  assert.deepEqual(steps('progress.yaml', 'icons/icons.yaml'), ['build', 'generate', 'figma', 'progress']);
+  assert.deepEqual(steps('progress.yaml', 'icons/icons.yaml'), ['build', 'generate', 'figma', 'progress', 'analyze']);
   assert.deepEqual(affectedSteps(pipeline, ['progress.yaml', 'specs/icon/icon.spec.yaml']).because, {
-    progress: 'progress.yaml', build: 'specs/icon/icon.spec.yaml', generate: 'specs/icon/icon.spec.yaml', figma: 'specs/icon/icon.spec.yaml',
+    progress: 'progress.yaml', analyze: 'progress.yaml', build: 'specs/icon/icon.spec.yaml', generate: 'specs/icon/icon.spec.yaml', figma: 'specs/icon/icon.spec.yaml',
   });
 });
 
 test('the code that writes outputs reruns every step; docs and Storybook code run none', () => {
-  for (const p of ['generators/react/button.tsx', 'cli/src/lib/outputs.ts', 'schema/spec.schema.json']) assert.equal(steps(p).length, 4, p);
+  for (const p of ['generators/react/button.tsx', 'cli/src/lib/outputs.ts', 'schema/spec.schema.json']) assert.equal(steps(p).length, 5, p);
   for (const p of ['AGENTS.md', 'docs/product-brief.md', 'storybook/blocks/docs.tsx', 'tokens.json', 'specsheet.md']) assert.deepEqual(steps(p), [], p);
 });
 
