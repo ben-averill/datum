@@ -1862,3 +1862,14 @@ sessions:
       and the stale and failing states render, and axe finds nothing on the page. Next: m7-analysis, the Dependencies
       and Styling pages and the blast radius in the scenarios.
     files: [docs/decisions/035-the-pipeline-diagram-is-drawn-from-pipeline-yaml-by-ds-analyze-with-state-from-ds-sync-runs.md, docs/proposals/m7-pipeline-diagram.md, cli/src/lib/layout.ts, cli/src/lib/affected.ts, cli/src/lib/analysis.ts, cli/src/lib/run-state.ts, cli/src/lib/pipeline.ts, cli/src/lib/pipeline-file.ts, cli/src/stages/analyze.ts, cli/src/stages/registry.ts, cli/src/stages/validate-project.ts, cli/src/commands/analyze.ts, cli/src/commands/sync.ts, cli/src/commands/figma.ts, cli/src/commands/auto.ts, cli/src/commands/dev.ts, cli/src/main.ts, schema/pipeline.schema.json, pipeline.yaml, .github/workflows/ci.yml, storybook/blocks/pipeline.tsx, storybook/blocks/pipeline.css, storybook/blocks/env.d.ts, storybook/pages/Architecture/Pipeline.mdx, storybook/package.json, cli/test/analyze.test.ts, cli/test/sync.test.ts, cli/test/validate.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/project/pipeline.yaml, cli/test/fixtures/snapshots/analyze/, AGENTS.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-22
+    by: claude-code
+    milestone: m7
+    tasks: []
+    summary: >-
+      Brought README.md up to date at the owner's request: it still said milestone 3 of 7. It now gives the status
+      (six of seven milestones done, milestone 7 in progress), what works today and what milestone 7 has left, the
+      current commands (npm run dev, sync, and the tests among them), a table of each source and what it generates, and
+      a short list of ADRs to start with. It leaves task counts to PROGRESS.md so it goes stale less often. No code
+      changed. Next is still m7-analysis.
+    files: [README.md, progress.yaml]

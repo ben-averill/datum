@@ -144,6 +144,12 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 
 Newest first. Every session ends with an entry here.
 
+### 2026-12-22, claude-code, M7
+
+Brought README.md up to date at the owner's request: it still said milestone 3 of 7. It now gives the status (six of seven milestones done, milestone 7 in progress), what works today and what milestone 7 has left, the current commands (npm run dev, sync, and the tests among them), a table of each source and what it generates, and a short list of ADRs to start with. It leaves task counts to PROGRESS.md so it goes stale less often. No code changed. Next is still m7-analysis.
+
+- Files: `README.md`, `progress.yaml`
+
 ### 2026-12-19, claude-code, M7
 
 The owner approved the pipeline diagram proposal as written, and m7-diagram is built (ADR 035). A new ds analyze stage and ds sync step writes storybook/.generated/analysis.json: a top-to-bottom layout of pipeline.yaml (cli/src/lib/layout.ts, 40 stages in nine layers, 1,262 units wide), each stage's ds sync step, and the playbook's eight change scenarios, now kept in pipeline.yaml and run through changeReport in affected.ts, the code ds sync runs. Each ds sync run records its steps' results and the newest source changes in state.json, so Architecture / Pipeline shows every stage as working, failing, stale, not checked here, in progress, or not started, with icons and labels. Stages are keyboard buttons with details, every stage is also a table, and any source file can be picked to see what a change to it runs. ds validate now checks scenarios and that next is in the current milestone, which had stayed on m5 and is now m7. Checked in Storybook: the scenarios, the file pick, and the stale and failing states render, and axe finds nothing on the page. Next: m7-analysis, the Dependencies and Styling pages and the blast radius in the scenarios.
