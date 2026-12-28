@@ -1984,5 +1984,6 @@ sessions:
       0.5.0 (new dev dependency, approved); any error fails, as does any warning except contrast on disabled recipes
       and colors no recipe references. llms.txt and the manifest link it; Storybook's Agents / DESIGN.md page shows
       each brand's front matter, rendered body, and raw file, axe clean. No planned stage remains in pipeline.yaml.
-      Next: m7-skills.
+      The brief's Purpose now names a third goal, at the owner's request: Datum as a testbed and template to fork
+      for trying other pipelines and architectures. Next: m7-skills.
     files: [generators/design-md/, cli/src/stages/generate-design-md.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, generators/manifest/, schema/manifest.schema.json, packages/design/, DESIGN.md, packages/manifest/, llms.txt, pipeline.yaml, package.json, package-lock.json, storybook/blocks/design-md.tsx, storybook/blocks/manifest.css, storybook/blocks/env.d.ts, storybook/pages/Agents/DesignMd.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-design-md.md, docs/decisions/039-design-md-follows-google-labs-format-one-file-per-brand-linted-by-its-own-tool.md, progress.yaml]

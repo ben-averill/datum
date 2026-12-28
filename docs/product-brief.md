@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Build a small, unbranded design system as a standalone product, architected around a single source of truth. Component specs (YAML) and design tokens (DTCG JSON) are the only places changes are authored. Figma components, React components, and Storybook stories are generated outputs. The primary goal is a public portfolio piece that demonstrates system architecture, token governance, and documented reasoning. A secondary goal is a reusable base for personal projects such as High Tower.
+Build a small, unbranded design system as a standalone product, architected around a single source of truth. Component specs (YAML) and design tokens (DTCG JSON) are the only places changes are authored. Figma components, React components, and Storybook stories are generated outputs. The primary goal is a public portfolio piece that demonstrates system architecture, token governance, and documented reasoning. A secondary goal is a reusable base for personal projects such as High Tower. A third is a testbed and template: a working system to fork for trying other design system pipelines and architectures, and a starting point for new systems. So brand values and brand prose stay replaceable defaults, and what carries over is the structure: the sources, the token tiers, the axes, the pipeline, and its checks (the owner's direction, 2026-12-28; ADR 039 writes DESIGN.md this way).
 
 Inspiration: Nathan Curtis's spec-first component authoring work (see his Substack posts "Spec-Driven UI Component Development" and "A Spec-first Component Authoring Harness"), Brad Frost's atomic and global design system thinking, and current DTCG token practice.
 
