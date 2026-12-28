@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 3 of 13 tasks done (23%)
-- **Next task:** `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram
+- **Milestone:** M7 Docs, agents, and release, 4 of 13 tasks done (31%)
+- **Next task:** `m7-playbooks` Change lifecycle playbooks
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 87% |
+| Build | in progress | 88% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,12 +124,12 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 3 of 13)
+### M7 Docs, agents, and release (in progress, 4 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
 - [x] `m7-diagram` Living pipeline diagram with state overlay and change scenarios (2026-12-19, claude-code)
-- [ ] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram
+- [x] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram (2026-12-28, claude-code)
 - [ ] `m7-playbooks` Change lifecycle playbooks
 - [ ] `m7-manifest` manifest.json and llms.txt
 - [ ] `m7-design-md` Generated DESIGN.md
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+Built m7-analysis (ADR 036, Proposed) from the approved proposal. ds analyze now also reads the specs, the resolved tables, the token data, and each token's references from tokens/ (composite fields included, which the explorer data drops), and cli/src/lib/dependencies.ts turns them into what each component places, passes, binds, and generates, and what each token references and is bound by. Architecture / Dependencies shows a component between what it depends on and what depends on it, every token it binds traced to a literal, and a blast radius for any token or component; Architecture / Styling shows bindings by component and by token, and the 41 of 90 bindable tokens nothing binds or references. The pipeline page's change report gains the components a change reaches. Two experiments set the blast radius rules: a palette change rewrote the token outputs, the Figma variables chunk and manifest, and Button's docs, but not its CSS, React, or stories; an Icon description edit rewrote only Icon's files. pipeline.yaml gains edges from the token package and resolved tables to analyze, so token and spec edits rerun it, and ds analyze --json now prints the data. Checked in Storybook, with axe clean in the docs pages' light theme. Also: a README line saying Storybook's TypeScript 7 warning is expected (ADR 021). Next: m7-playbooks.
+
+- Tasks: `m7-analysis`
+- Files: `docs/decisions/036-dependencies-and-styling-are-built-by-ds-analyze-from-the-resolved-tables-and-token-references.md`, `cli/src/lib/dependencies.ts`, `cli/src/lib/analysis.ts`, `cli/src/stages/analyze.ts`, `cli/src/commands/analyze.ts`, `storybook/blocks/analysis.tsx`, `storybook/blocks/analysis.css`, `storybook/blocks/pipeline.tsx`, `storybook/pages/Architecture/Dependencies.mdx`, `storybook/pages/Architecture/Styling.mdx`, `pipeline.yaml`, `cli/test/analyze.test.ts`, `cli/test/sync.test.ts`, `cli/test/snapshots.test.ts`, `cli/test/fixtures/snapshots/analyze/`, `AGENTS.md`, `docs/product-brief.md`, `README.md`, `progress.yaml`
 
 ### 2026-12-22, claude-code, M7
 

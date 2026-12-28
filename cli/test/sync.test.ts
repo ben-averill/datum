@@ -19,8 +19,8 @@ test('the steps run in the order the edges give: build, generate, figma sync, pr
 });
 
 test('a source runs the steps downstream of it, and nothing else', () => {
-  assert.deepEqual(steps('tokens/primitives/color.json'), ['build', 'generate', 'figma', 'progress']);
-  assert.deepEqual(steps('specs\\button\\button.spec.yaml'), ['build', 'generate', 'figma', 'progress'], 'Windows separators');
+  assert.deepEqual(steps('tokens/primitives/color.json'), ['build', 'generate', 'figma', 'progress', 'analyze']);
+  assert.deepEqual(steps('specs\\button\\button.spec.yaml'), ['build', 'generate', 'figma', 'progress', 'analyze'], 'Windows separators');
   assert.deepEqual(steps('progress.yaml'), ['progress', 'analyze']);
   assert.deepEqual(steps('pipeline.yaml'), ['progress', 'analyze']);
   assert.deepEqual(steps('logs/authoring/m7-docs.json'), ['progress']);

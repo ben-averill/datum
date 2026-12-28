@@ -13,7 +13,9 @@ Working today:
 - **Quality:** every pull request runs accessibility, visual regression, and generator snapshot tests.
 - **Pipeline:** one command, `npm run sync`, carries a change to every output, Figma included. Storybook draws the pipeline from the same file the CLI runs.
 
-Still to come in milestone 7: dependency and styling analysis pages, change playbooks, a manifest, `llms.txt`, `DESIGN.md`, and published skills for agents, versioning, deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
+Storybook's Architecture section also shows each component's dependencies, how components use the tokens, and the blast radius of a change.
+
+Still to come in milestone 7: change playbooks, a manifest, `llms.txt`, `DESIGN.md`, and published skills for agents, versioning, deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
 
 ## Getting started
 
@@ -24,6 +26,8 @@ npm install              # also turns on the pre-commit hook
 npm run status           # phase, milestone, next task, checks
 npm run dev              # Storybook at http://localhost:6006, regenerating as you save a source
 ```
+
+Storybook warns at startup that it cannot read props under TypeScript 7; ignore it, since the generated stories take Controls from the spec instead ([ADR 021](docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md)).
 
 To run the steps yourself:
 

@@ -27,7 +27,8 @@ import { buildDocs } from '../src/stages/generate-docs.ts';
 import { navigationFiles } from '../src/stages/generate-navigation.ts';
 import { progressFiles } from '../src/stages/generate-progress.ts';
 import { authoringFiles, readLogs } from '../src/stages/generate-authoring.ts';
-import { analysisFiles } from '../src/stages/analyze.ts';
+import { analysisFiles, tokenReferences } from '../src/stages/analyze.ts';
+import { buildTokens } from '../src/stages/build-tokens.ts';
 
 /** Stages whose output is snapshotted elsewhere, and where. */
 const ELSEWHERE: Record<string, string> = {
@@ -78,7 +79,15 @@ before(async () => {
   outputs.set('generate-navigation', navigationFiles(specs));
   // The sample pipeline declares only a few stages, so the stage registry check's issues are left out.
   outputs.set('generate-authoring', authoringFiles(readLogs(root), project));
-  outputs.set('analyze', analysisFiles(root, project.pipeline, project.progress));
+  // analyze reads what build and generate wrote; here those are the other stages' outputs, never on disk.
+  const tokenFiles = buildTokens(root, tokens).files;
+  outputs.set('analyze', analysisFiles(root, project.pipeline, project.progress, {
+    specs: data,
+    tables: [...specs.tables.values()],
+    tokens: JSON.parse(tokenFiles.get('packages/tokens/explorer.json')!).tokens,
+    refs: tokenReferences(root),
+    outputs: [...tokenFiles.keys(), ...[...outputs.values()].flatMap((m) => [...m.keys()])].filter((p) => !p.endsWith('GENERATED.md')).sort(),
+  }));
   outputs.set('generate-progress', progressFiles({ progress: project.progress, pipeline: project.pipeline, issues: [] }, GENERATED_AT));
 });
 

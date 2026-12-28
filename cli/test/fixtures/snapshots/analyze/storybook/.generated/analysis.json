@@ -182,7 +182,8 @@
       ],
       "files": [
         "PROGRESS.md"
-      ]
+      ],
+      "blast": null
     }
   ],
   "files": [
@@ -204,5 +205,5179 @@
         "schema/type-scale.schema.json"
       ]
     }
+  ],
+  "dependencies": {
+    "components": [
+      {
+        "name": "button",
+        "title": "Button",
+        "category": "actions",
+        "status": "draft",
+        "spec": "specs/button/button.spec.yaml",
+        "places": [
+          {
+            "component": "icon",
+            "parts": [
+              "icon-leading",
+              "icon-trailing",
+              "spinner"
+            ]
+          }
+        ],
+        "placedBy": [],
+        "glyphs": [
+          "loader-circle"
+        ],
+        "iconProps": [
+          "icon-leading",
+          "icon-trailing"
+        ],
+        "bindings": [
+          {
+            "part": "container",
+            "property": "background",
+            "tokens": [
+              {
+                "token": "color.action.disabled.background",
+                "rows": 6,
+                "layers": [
+                  "states.disabled"
+                ]
+              },
+              {
+                "token": "color.action.primary.background",
+                "rows": 9,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "color.action.primary.background-active",
+                "rows": 3,
+                "layers": [
+                  "states.pressed"
+                ]
+              },
+              {
+                "token": "color.action.primary.background-hover",
+                "rows": 3,
+                "layers": [
+                  "states.hover"
+                ]
+              },
+              {
+                "token": "color.action.secondary.background",
+                "rows": 9,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "color.action.secondary.background-active",
+                "rows": 3,
+                "layers": [
+                  "states.pressed"
+                ]
+              },
+              {
+                "token": "color.action.secondary.background-hover",
+                "rows": 3,
+                "layers": [
+                  "states.hover"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.action.disabled.foreground",
+                "rows": 6,
+                "layers": [
+                  "states.disabled"
+                ]
+              },
+              {
+                "token": "color.action.primary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "color.action.secondary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "height",
+            "tokens": [
+              {
+                "token": "control.lg.height",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "control.md.height",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "control.sm.height",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "padding-inline",
+            "tokens": [
+              {
+                "token": "control.lg.padding-inline",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "control.md.padding-inline",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "control.sm.padding-inline",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "gap",
+            "tokens": [
+              {
+                "token": "control.lg.gap",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "control.md.gap",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "control.sm.gap",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "radius",
+            "tokens": [
+              {
+                "token": "control.lg.radius",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "control.md.radius",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "control.sm.radius",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "icon-leading",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.action.disabled.foreground",
+                "rows": 6,
+                "layers": [
+                  "states.disabled"
+                ],
+                "inherited": "container"
+              },
+              {
+                "token": "color.action.primary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              },
+              {
+                "token": "color.action.secondary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              }
+            ]
+          },
+          {
+            "part": "label",
+            "property": "typography",
+            "tokens": [
+              {
+                "token": "typography.label.lg",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "typography.label.md",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "typography.label.sm",
+                "rows": 12,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "label",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.action.disabled.foreground",
+                "rows": 6,
+                "layers": [
+                  "states.disabled"
+                ],
+                "inherited": "container"
+              },
+              {
+                "token": "color.action.primary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              },
+              {
+                "token": "color.action.secondary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              }
+            ]
+          },
+          {
+            "part": "icon-trailing",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.action.disabled.foreground",
+                "rows": 6,
+                "layers": [
+                  "states.disabled"
+                ],
+                "inherited": "container"
+              },
+              {
+                "token": "color.action.primary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              },
+              {
+                "token": "color.action.secondary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              }
+            ]
+          },
+          {
+            "part": "spinner",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.action.disabled.foreground",
+                "rows": 6,
+                "layers": [
+                  "states.disabled"
+                ],
+                "inherited": "container"
+              },
+              {
+                "token": "color.action.primary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              },
+              {
+                "token": "color.action.secondary.foreground",
+                "rows": 15,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "focus-ring-color",
+            "tokens": [
+              {
+                "token": "color.focus.ring",
+                "rows": 6,
+                "layers": [
+                  "states.focus-visible"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "focus-ring-width",
+            "tokens": [
+              {
+                "token": "focus.ring.width",
+                "rows": 6,
+                "layers": [
+                  "states.focus-visible"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "focus-ring-offset",
+            "tokens": [
+              {
+                "token": "focus.ring.offset",
+                "rows": 6,
+                "layers": [
+                  "states.focus-visible"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "border-color",
+            "tokens": [
+              {
+                "token": "color.action.disabled.border",
+                "rows": 6,
+                "layers": [
+                  "states.disabled"
+                ]
+              },
+              {
+                "token": "color.action.secondary.border",
+                "rows": 15,
+                "layers": [
+                  "variants.emphasis.secondary"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "border-width",
+            "tokens": [
+              {
+                "token": "border.width.default",
+                "rows": 18,
+                "layers": [
+                  "variants.emphasis.secondary"
+                ]
+              }
+            ]
+          }
+        ],
+        "rowTokens": [
+          [
+            140,
+            179,
+            182,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            140,
+            180,
+            182,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            140,
+            181,
+            182,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            131,
+            132,
+            140,
+            179,
+            182,
+            191,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            140,
+            179,
+            182,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            140,
+            188,
+            189,
+            190,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            141,
+            179,
+            182,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            141,
+            180,
+            182,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            141,
+            181,
+            182,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            131,
+            132,
+            141,
+            179,
+            182,
+            191,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            141,
+            179,
+            182,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            141,
+            188,
+            189,
+            190,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            142,
+            179,
+            182,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            142,
+            180,
+            182,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            142,
+            181,
+            182,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            131,
+            132,
+            142,
+            179,
+            182,
+            191,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            142,
+            179,
+            182,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            142,
+            188,
+            189,
+            190,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            125,
+            140,
+            183,
+            186,
+            187,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            125,
+            140,
+            184,
+            186,
+            187,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            125,
+            140,
+            185,
+            186,
+            187,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            125,
+            131,
+            132,
+            140,
+            183,
+            186,
+            187,
+            191,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            125,
+            140,
+            183,
+            186,
+            187,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            125,
+            140,
+            188,
+            189,
+            190,
+            208,
+            209,
+            210,
+            212
+          ],
+          [
+            125,
+            141,
+            183,
+            186,
+            187,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            125,
+            141,
+            184,
+            186,
+            187,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            125,
+            141,
+            185,
+            186,
+            187,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            125,
+            131,
+            132,
+            141,
+            183,
+            186,
+            187,
+            191,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            125,
+            141,
+            183,
+            186,
+            187,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            125,
+            141,
+            188,
+            189,
+            190,
+            213,
+            214,
+            215,
+            217
+          ],
+          [
+            125,
+            142,
+            183,
+            186,
+            187,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            125,
+            142,
+            184,
+            186,
+            187,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            125,
+            142,
+            185,
+            186,
+            187,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            125,
+            131,
+            132,
+            142,
+            183,
+            186,
+            187,
+            191,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            125,
+            142,
+            183,
+            186,
+            187,
+            218,
+            219,
+            220,
+            222
+          ],
+          [
+            125,
+            142,
+            188,
+            189,
+            190,
+            218,
+            219,
+            220,
+            222
+          ]
+        ],
+        "outputs": [
+          "packages/docs/button.json",
+          "packages/docs/button.md",
+          "packages/figma/06-button.js",
+          "packages/figma/code-connect/button.figma.ts",
+          "packages/react/src/button/Button.tsx",
+          "packages/react/src/button/button.css",
+          "packages/specs/button.json",
+          "stories/button.stories.tsx"
+        ]
+      },
+      {
+        "name": "card",
+        "title": "Card",
+        "category": "data-display",
+        "status": "draft",
+        "spec": "specs/card/card.spec.yaml",
+        "places": [],
+        "placedBy": [],
+        "glyphs": [],
+        "iconProps": [],
+        "bindings": [
+          {
+            "part": "container",
+            "property": "background",
+            "tokens": [
+              {
+                "token": "color.surface.default",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.text.default",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "container",
+            "property": "radius",
+            "tokens": [
+              {
+                "token": "radius.lg",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "body",
+            "property": "padding-inline",
+            "tokens": [
+              {
+                "token": "space.md",
+                "rows": 1,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "space.xl",
+                "rows": 2,
+                "layers": [
+                  "containers.md"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "body",
+            "property": "padding-block",
+            "tokens": [
+              {
+                "token": "space.lg",
+                "rows": 2,
+                "layers": [
+                  "containers.md"
+                ]
+              },
+              {
+                "token": "space.md",
+                "rows": 1,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "body",
+            "property": "gap",
+            "tokens": [
+              {
+                "token": "space.sm",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "body",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.text.default",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              }
+            ]
+          },
+          {
+            "part": "title",
+            "property": "typography",
+            "tokens": [
+              {
+                "token": "typography.heading.lg",
+                "rows": 1,
+                "layers": [
+                  "containers.lg"
+                ]
+              },
+              {
+                "token": "typography.heading.md",
+                "rows": 1,
+                "layers": [
+                  "containers.md"
+                ]
+              },
+              {
+                "token": "typography.heading.sm",
+                "rows": 1,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "title",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.text.default",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ],
+                "inherited": "container"
+              }
+            ]
+          }
+        ],
+        "rowTokens": [
+          [
+            129,
+            143,
+            163,
+            167,
+            194,
+            195
+          ],
+          [
+            129,
+            144,
+            163,
+            167,
+            194,
+            196,
+            197
+          ],
+          [
+            129,
+            145,
+            163,
+            167,
+            194,
+            196,
+            197
+          ]
+        ],
+        "outputs": [
+          "packages/specs/card.json"
+        ]
+      },
+      {
+        "name": "icon",
+        "title": "Icon",
+        "category": "media",
+        "status": "draft",
+        "spec": "specs/icon/icon.spec.yaml",
+        "places": [],
+        "placedBy": [
+          {
+            "component": "button",
+            "parts": [
+              "icon-leading",
+              "icon-trailing",
+              "spinner"
+            ]
+          }
+        ],
+        "glyphs": [],
+        "iconProps": [
+          "name"
+        ],
+        "bindings": [
+          {
+            "part": "glyph",
+            "property": "size",
+            "tokens": [
+              {
+                "token": "icon.size.lg",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "icon.size.md",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ]
+              },
+              {
+                "token": "icon.size.sm",
+                "rows": 3,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "glyph",
+            "property": "stroke-width",
+            "tokens": [
+              {
+                "token": "icon.stroke-width",
+                "rows": 9,
+                "layers": [
+                  "base"
+                ]
+              }
+            ]
+          },
+          {
+            "part": "glyph",
+            "property": "foreground",
+            "tokens": [
+              {
+                "token": "color.icon.default",
+                "rows": 3,
+                "layers": [
+                  "variants.tone.default"
+                ]
+              },
+              {
+                "token": "color.icon.muted",
+                "rows": 3,
+                "layers": [
+                  "variants.tone.muted"
+                ]
+              }
+            ]
+          }
+        ],
+        "rowTokens": [
+          [
+            133,
+            136
+          ],
+          [
+            133,
+            136,
+            175
+          ],
+          [
+            133,
+            136,
+            176
+          ],
+          [
+            134,
+            136
+          ],
+          [
+            134,
+            136,
+            175
+          ],
+          [
+            134,
+            136,
+            176
+          ],
+          [
+            135,
+            136
+          ],
+          [
+            135,
+            136,
+            175
+          ],
+          [
+            135,
+            136,
+            176
+          ]
+        ],
+        "outputs": [
+          "packages/docs/icon.json",
+          "packages/docs/icon.md",
+          "packages/figma/05-icon.js",
+          "packages/figma/code-connect/icon.figma.ts",
+          "packages/react/src/icon/Icon.tsx",
+          "packages/react/src/icon/LICENSE",
+          "packages/react/src/icon/glyphs.ts",
+          "packages/react/src/icon/icon.css",
+          "packages/specs/icon.json",
+          "stories/icon.stories.tsx"
+        ]
+      }
+    ],
+    "tokens": [
+      {
+        "path": "palette.blue.50",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.100",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.200",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.200"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.300",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.300"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.400",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.400"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.500",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.500"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.600",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.600"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.700",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.700"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.800",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.800"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.900",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.blue.950",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.50",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.100",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.200",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.200"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.300",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.300"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.400",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.400"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.500",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.500"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.600",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.600"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.700",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.700"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.800",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.accent.800"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.900",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.violet.950",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.50",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.secondary.background-hover",
+          "color.surface.inverse",
+          "color.surface.raised",
+          "color.text.default",
+          "color.text.inverse"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.100",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.disabled.background",
+          "color.action.secondary.background-active",
+          "color.surface.sunken"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.200",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.disabled.border",
+          "color.border.default",
+          "color.icon.default"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.300",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.400",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.disabled.foreground",
+          "color.border.strong",
+          "color.icon.muted",
+          "color.text.disabled",
+          "color.text.muted"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.500",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.border.strong",
+          "color.icon.muted"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.600",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.disabled.foreground",
+          "color.text.disabled",
+          "color.text.muted"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.700",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.icon.default"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.800",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.disabled.background",
+          "color.action.disabled.border",
+          "color.action.secondary.background-active",
+          "color.border.default"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.900",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.secondary.background-hover",
+          "color.surface.inverse",
+          "color.surface.raised",
+          "color.text.default",
+          "color.text.inverse"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.neutral.950",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.primary.foreground",
+          "color.action.secondary.background",
+          "color.surface.default"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.50",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.100",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.200",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.300",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.text.success"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.400",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.500",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.600",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.700",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.text.success"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.800",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.900",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.green.950",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.50",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.100",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.200",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.300",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.text.danger"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.400",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.500",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.600",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.700",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.text.danger"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.800",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.900",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.red.950",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.50",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.100",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.200",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.300",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.text.warning"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.400",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.500",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.600",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.700",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.text.warning"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.800",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.900",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.amber.950",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.white",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.action.primary.foreground",
+          "color.action.secondary.background",
+          "color.surface.default"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "palette.black",
+        "type": "color",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "color.surface.sunken"
+        ],
+        "files": [
+          "tokens/primitives/palette.scales.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.0",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.1",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "space.2xs"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.2",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "space.2xs",
+          "space.xs"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.4",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.sm.gap",
+          "space.sm",
+          "space.xs"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.6",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.md.gap",
+          "control.sm.gap"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.8",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.lg.gap",
+          "control.md.gap",
+          "control.sm.padding-inline",
+          "space.md",
+          "space.sm"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.12",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.md.padding-inline",
+          "control.sm.padding-inline",
+          "space.lg",
+          "space.md"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.16",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.lg.padding-inline",
+          "control.md.padding-inline",
+          "space.lg",
+          "space.xl"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.20",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.lg.padding-inline"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.24",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.sm.height",
+          "space.2xl",
+          "space.xl"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.32",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.md.height",
+          "control.sm.height",
+          "space.2xl"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.40",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.lg.height",
+          "control.md.height"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.48",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "control.lg.height"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.size.64",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.radius.none",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.radius.sm",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "radius.sm"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.radius.md",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.radius.control",
+          "radius.md"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.radius.lg",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "radius.lg"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.radius.full",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.radius.control",
+          "radius.full"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.border.thin",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "border.width.default"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.border.thick",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "border.width.strong",
+          "focus.ring.width",
+          "icon.stroke-width"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.offset.2",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "focus.ring.offset"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.container.sm",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "container.sm"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.container.md",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "container.md"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "dimension.container.lg",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "container.lg"
+        ],
+        "files": [
+          "tokens/primitives/dimension.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.size.100",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.sm.font-size"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.size.200",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.md.font-size",
+          "type.sm.font-size"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.size.300",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.lg.font-size",
+          "type.md.font-size"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.size.400",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.lg.font-size"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.size.500",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.heading.sm"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.size.600",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.heading.md"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.size.700",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.heading.lg"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.size.800",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.leading.100",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.sm.leading"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.leading.200",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.md.leading",
+          "type.sm.leading"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.leading.300",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.lg.leading",
+          "type.md.leading"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.leading.400",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.lg.leading"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.leading.500",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.leading.600",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.leading.700",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.leading.800",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.line-height.100",
+        "type": "number",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.sm.line-height"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.line-height.200",
+        "type": "number",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.md.line-height",
+          "type.sm.line-height"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.line-height.300",
+        "type": "number",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.lg.line-height",
+          "type.md.line-height"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.line-height.400",
+        "type": "number",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "type.lg.line-height"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.line-height.500",
+        "type": "number",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.heading.sm"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.line-height.600",
+        "type": "number",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.heading.md"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.line-height.700",
+        "type": "number",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.heading.lg"
+        ],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.line-height.800",
+        "type": "number",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [],
+        "files": [
+          "tokens/primitives/type-scale.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.family.sans",
+        "type": "fontFamily",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.font.family.body",
+          "brand.font.family.heading"
+        ],
+        "files": [
+          "tokens/primitives/font.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.family.serif",
+        "type": "fontFamily",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.font.family.heading"
+        ],
+        "files": [
+          "tokens/primitives/font.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.family.mono",
+        "type": "fontFamily",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "brand.font.family.code"
+        ],
+        "files": [
+          "tokens/primitives/font.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.weight.regular",
+        "type": "fontWeight",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.body.lg",
+          "typography.body.md",
+          "typography.body.sm",
+          "typography.code.lg",
+          "typography.code.md",
+          "typography.code.sm"
+        ],
+        "files": [
+          "tokens/primitives/font.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.weight.medium",
+        "type": "fontWeight",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.label.lg",
+          "typography.label.md",
+          "typography.label.sm"
+        ],
+        "files": [
+          "tokens/primitives/font.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.weight.semibold",
+        "type": "fontWeight",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.heading.lg",
+          "typography.heading.md",
+          "typography.heading.sm"
+        ],
+        "files": [
+          "tokens/primitives/font.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.letter-spacing.normal",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.body.lg",
+          "typography.body.md",
+          "typography.body.sm",
+          "typography.code.lg",
+          "typography.code.md",
+          "typography.code.sm",
+          "typography.label.lg",
+          "typography.label.md",
+          "typography.label.sm"
+        ],
+        "files": [
+          "tokens/primitives/font.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "font.letter-spacing.tight",
+        "type": "dimension",
+        "tier": "primitive",
+        "dependsOn": [],
+        "refs": [],
+        "referencedBy": [
+          "typography.heading.lg",
+          "typography.heading.md",
+          "typography.heading.sm"
+        ],
+        "files": [
+          "tokens/primitives/font.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "border.width.default",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.border.thin"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "border-width",
+            "rows": 18
+          }
+        ]
+      },
+      {
+        "path": "border.width.strong",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.border.thick"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "radius.sm",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.radius.sm"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "radius.md",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.radius.md"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "radius.lg",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.radius.lg"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "container",
+            "property": "radius",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "radius.full",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.radius.full"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "focus.ring.width",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.border.thick"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "focus-ring-width",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "path": "focus.ring.offset",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.offset.2"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "focus-ring-offset",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "path": "icon.size.sm",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "type.sm.leading"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "icon",
+            "part": "glyph",
+            "property": "size",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "icon.size.md",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "type.md.leading"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "icon",
+            "part": "glyph",
+            "property": "size",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "icon.size.lg",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "type.lg.leading"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "icon",
+            "part": "glyph",
+            "property": "size",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "icon.stroke-width",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.border.thick"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "icon",
+            "part": "glyph",
+            "property": "stroke-width",
+            "rows": 9
+          }
+        ]
+      },
+      {
+        "path": "typography.body.sm",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.body",
+          "font.letter-spacing.normal",
+          "font.weight.regular",
+          "type.sm.font-size",
+          "type.sm.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "typography.body.md",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.body",
+          "font.letter-spacing.normal",
+          "font.weight.regular",
+          "type.md.font-size",
+          "type.md.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "typography.body.lg",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.body",
+          "font.letter-spacing.normal",
+          "font.weight.regular",
+          "type.lg.font-size",
+          "type.lg.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "typography.label.sm",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.body",
+          "font.letter-spacing.normal",
+          "font.weight.medium",
+          "type.sm.font-size",
+          "type.sm.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "label",
+            "property": "typography",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "typography.label.md",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.body",
+          "font.letter-spacing.normal",
+          "font.weight.medium",
+          "type.md.font-size",
+          "type.md.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "label",
+            "property": "typography",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "typography.label.lg",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.body",
+          "font.letter-spacing.normal",
+          "font.weight.medium",
+          "type.lg.font-size",
+          "type.lg.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "label",
+            "property": "typography",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "typography.heading.sm",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "brand.font.family.heading",
+          "font.letter-spacing.tight",
+          "font.line-height.500",
+          "font.size.500",
+          "font.weight.semibold"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "title",
+            "property": "typography",
+            "rows": 1
+          }
+        ]
+      },
+      {
+        "path": "typography.heading.md",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "brand.font.family.heading",
+          "font.letter-spacing.tight",
+          "font.line-height.600",
+          "font.size.600",
+          "font.weight.semibold"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "title",
+            "property": "typography",
+            "rows": 1
+          }
+        ]
+      },
+      {
+        "path": "typography.heading.lg",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "brand.font.family.heading",
+          "font.letter-spacing.tight",
+          "font.line-height.700",
+          "font.size.700",
+          "font.weight.semibold"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "title",
+            "property": "typography",
+            "rows": 1
+          }
+        ]
+      },
+      {
+        "path": "typography.code.sm",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.code",
+          "font.letter-spacing.normal",
+          "font.weight.regular",
+          "type.sm.font-size",
+          "type.sm.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "typography.code.md",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.code",
+          "font.letter-spacing.normal",
+          "font.weight.regular",
+          "type.md.font-size",
+          "type.md.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "typography.code.lg",
+        "type": "typography",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "brand.font.family.code",
+          "font.letter-spacing.normal",
+          "font.weight.regular",
+          "type.lg.font-size",
+          "type.lg.line-height"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "container.sm",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.container.sm"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "container.md",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.container.md"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "container.lg",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [],
+        "refs": [
+          "dimension.container.lg"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/semantic/base.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.accent.200",
+        "type": "color",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "palette.blue.200",
+          "palette.violet.200"
+        ],
+        "referencedBy": [
+          "color.action.primary.background-active"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.accent.300",
+        "type": "color",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "palette.blue.300",
+          "palette.violet.300"
+        ],
+        "referencedBy": [
+          "color.action.primary.background",
+          "color.action.secondary.border",
+          "color.action.secondary.foreground",
+          "color.focus.ring",
+          "color.text.link"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.accent.400",
+        "type": "color",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "palette.blue.400",
+          "palette.violet.400"
+        ],
+        "referencedBy": [
+          "color.action.primary.background-hover"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.accent.500",
+        "type": "color",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "palette.blue.500",
+          "palette.violet.500"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.accent.600",
+        "type": "color",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "palette.blue.600",
+          "palette.violet.600"
+        ],
+        "referencedBy": [
+          "color.action.primary.background",
+          "color.action.secondary.border",
+          "color.focus.ring",
+          "color.text.link"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.accent.700",
+        "type": "color",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "palette.blue.700",
+          "palette.violet.700"
+        ],
+        "referencedBy": [
+          "color.action.primary.background-hover",
+          "color.action.secondary.foreground"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.accent.800",
+        "type": "color",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "palette.blue.800",
+          "palette.violet.800"
+        ],
+        "referencedBy": [
+          "color.action.primary.background-active"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.radius.control",
+        "type": "dimension",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "dimension.radius.full",
+          "dimension.radius.md"
+        ],
+        "referencedBy": [
+          "control.lg.radius",
+          "control.md.radius",
+          "control.sm.radius"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.font.family.body",
+        "type": "fontFamily",
+        "tier": "brand",
+        "dependsOn": [],
+        "refs": [
+          "font.family.sans"
+        ],
+        "referencedBy": [
+          "typography.body.lg",
+          "typography.body.md",
+          "typography.body.sm",
+          "typography.label.lg",
+          "typography.label.md",
+          "typography.label.sm"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.font.family.heading",
+        "type": "fontFamily",
+        "tier": "brand",
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "font.family.sans",
+          "font.family.serif"
+        ],
+        "referencedBy": [
+          "typography.heading.lg",
+          "typography.heading.md",
+          "typography.heading.sm"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "brand.font.family.code",
+        "type": "fontFamily",
+        "tier": "brand",
+        "dependsOn": [],
+        "refs": [
+          "font.family.mono"
+        ],
+        "referencedBy": [
+          "typography.code.lg",
+          "typography.code.md",
+          "typography.code.sm"
+        ],
+        "files": [
+          "tokens/brand/a.json",
+          "tokens/brand/b.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.surface.default",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.950",
+          "palette.white"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "container",
+            "property": "background",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "color.surface.raised",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.50",
+          "palette.neutral.900"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.surface.sunken",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.black",
+          "palette.neutral.100"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.surface.inverse",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.50",
+          "palette.neutral.900"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.text.default",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.50",
+          "palette.neutral.900"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "container",
+            "property": "foreground",
+            "rows": 3
+          },
+          {
+            "component": "card",
+            "part": "body",
+            "property": "foreground",
+            "rows": 3
+          },
+          {
+            "component": "card",
+            "part": "title",
+            "property": "foreground",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "color.text.muted",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.400",
+          "palette.neutral.600"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.text.inverse",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.50",
+          "palette.neutral.900"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.text.link",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand",
+          "theme"
+        ],
+        "refs": [
+          "brand.accent.300",
+          "brand.accent.600"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.text.disabled",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.400",
+          "palette.neutral.600"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.text.success",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.green.300",
+          "palette.green.700"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.text.danger",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.red.300",
+          "palette.red.700"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.text.warning",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.amber.300",
+          "palette.amber.700"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.icon.default",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.200",
+          "palette.neutral.700"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "icon",
+            "part": "glyph",
+            "property": "foreground",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "color.icon.muted",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.400",
+          "palette.neutral.500"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "icon",
+            "part": "glyph",
+            "property": "foreground",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "color.border.default",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.200",
+          "palette.neutral.800"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.border.strong",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.400",
+          "palette.neutral.500"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "color.action.primary.background",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand",
+          "theme"
+        ],
+        "refs": [
+          "brand.accent.300",
+          "brand.accent.600"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "background",
+            "rows": 9
+          }
+        ]
+      },
+      {
+        "path": "color.action.primary.background-hover",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand",
+          "theme"
+        ],
+        "refs": [
+          "brand.accent.400",
+          "brand.accent.700"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "background",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "color.action.primary.background-active",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand",
+          "theme"
+        ],
+        "refs": [
+          "brand.accent.200",
+          "brand.accent.800"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "background",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "color.action.primary.foreground",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.950",
+          "palette.white"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "foreground",
+            "rows": 15
+          },
+          {
+            "component": "button",
+            "part": "icon-leading",
+            "property": "foreground",
+            "rows": 15
+          },
+          {
+            "component": "button",
+            "part": "label",
+            "property": "foreground",
+            "rows": 15
+          },
+          {
+            "component": "button",
+            "part": "icon-trailing",
+            "property": "foreground",
+            "rows": 15
+          },
+          {
+            "component": "button",
+            "part": "spinner",
+            "property": "foreground",
+            "rows": 15
+          }
+        ]
+      },
+      {
+        "path": "color.action.secondary.background",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.950",
+          "palette.white"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "background",
+            "rows": 9
+          }
+        ]
+      },
+      {
+        "path": "color.action.secondary.background-hover",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.50",
+          "palette.neutral.900"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "background",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "color.action.secondary.background-active",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.100",
+          "palette.neutral.800"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "background",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "color.action.secondary.border",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand",
+          "theme"
+        ],
+        "refs": [
+          "brand.accent.300",
+          "brand.accent.600"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "border-color",
+            "rows": 15
+          }
+        ]
+      },
+      {
+        "path": "color.action.secondary.foreground",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand",
+          "theme"
+        ],
+        "refs": [
+          "brand.accent.300",
+          "brand.accent.700"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "foreground",
+            "rows": 15
+          },
+          {
+            "component": "button",
+            "part": "icon-leading",
+            "property": "foreground",
+            "rows": 15
+          },
+          {
+            "component": "button",
+            "part": "label",
+            "property": "foreground",
+            "rows": 15
+          },
+          {
+            "component": "button",
+            "part": "icon-trailing",
+            "property": "foreground",
+            "rows": 15
+          },
+          {
+            "component": "button",
+            "part": "spinner",
+            "property": "foreground",
+            "rows": 15
+          }
+        ]
+      },
+      {
+        "path": "color.action.disabled.background",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.100",
+          "palette.neutral.800"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "background",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "path": "color.action.disabled.foreground",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.400",
+          "palette.neutral.600"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "foreground",
+            "rows": 6
+          },
+          {
+            "component": "button",
+            "part": "icon-leading",
+            "property": "foreground",
+            "rows": 6
+          },
+          {
+            "component": "button",
+            "part": "label",
+            "property": "foreground",
+            "rows": 6
+          },
+          {
+            "component": "button",
+            "part": "icon-trailing",
+            "property": "foreground",
+            "rows": 6
+          },
+          {
+            "component": "button",
+            "part": "spinner",
+            "property": "foreground",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "path": "color.action.disabled.border",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "theme"
+        ],
+        "refs": [
+          "palette.neutral.200",
+          "palette.neutral.800"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "border-color",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "path": "color.focus.ring",
+        "type": "color",
+        "tier": "semantic",
+        "dependsOn": [
+          "brand",
+          "theme"
+        ],
+        "refs": [
+          "brand.accent.300",
+          "brand.accent.600"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/theme/dark.json",
+          "tokens/theme/light.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "focus-ring-color",
+            "rows": 6
+          }
+        ]
+      },
+      {
+        "path": "space.2xs",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.1",
+          "dimension.size.2"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "space.xs",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.2",
+          "dimension.size.4"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "space.sm",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.4",
+          "dimension.size.8"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "body",
+            "property": "gap",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "path": "space.md",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.12",
+          "dimension.size.8"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "body",
+            "property": "padding-inline",
+            "rows": 1
+          },
+          {
+            "component": "card",
+            "part": "body",
+            "property": "padding-block",
+            "rows": 1
+          }
+        ]
+      },
+      {
+        "path": "space.lg",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.12",
+          "dimension.size.16"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "body",
+            "property": "padding-block",
+            "rows": 2
+          }
+        ]
+      },
+      {
+        "path": "space.xl",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.16",
+          "dimension.size.24"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "card",
+            "part": "body",
+            "property": "padding-inline",
+            "rows": 2
+          }
+        ]
+      },
+      {
+        "path": "space.2xl",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.24",
+          "dimension.size.32"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.sm.font-size",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.size.100",
+          "font.size.200"
+        ],
+        "referencedBy": [
+          "control.sm.font-size",
+          "typography.body.sm",
+          "typography.code.sm",
+          "typography.label.sm"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.sm.line-height",
+        "type": "number",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.line-height.100",
+          "font.line-height.200"
+        ],
+        "referencedBy": [
+          "typography.body.sm",
+          "typography.code.sm",
+          "typography.label.sm"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.sm.leading",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.leading.100",
+          "font.leading.200"
+        ],
+        "referencedBy": [
+          "icon.size.sm"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.md.font-size",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.size.200",
+          "font.size.300"
+        ],
+        "referencedBy": [
+          "control.md.font-size",
+          "typography.body.md",
+          "typography.code.md",
+          "typography.label.md"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.md.line-height",
+        "type": "number",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.line-height.200",
+          "font.line-height.300"
+        ],
+        "referencedBy": [
+          "typography.body.md",
+          "typography.code.md",
+          "typography.label.md"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.md.leading",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.leading.200",
+          "font.leading.300"
+        ],
+        "referencedBy": [
+          "icon.size.md"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.lg.font-size",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.size.300",
+          "font.size.400"
+        ],
+        "referencedBy": [
+          "control.lg.font-size",
+          "typography.body.lg",
+          "typography.code.lg",
+          "typography.label.lg"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.lg.line-height",
+        "type": "number",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.line-height.300",
+          "font.line-height.400"
+        ],
+        "referencedBy": [
+          "typography.body.lg",
+          "typography.code.lg",
+          "typography.label.lg"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "type.lg.leading",
+        "type": "dimension",
+        "tier": "semantic",
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "font.leading.300",
+          "font.leading.400"
+        ],
+        "referencedBy": [
+          "icon.size.lg"
+        ],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "control.sm.height",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.24",
+          "dimension.size.32"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "height",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.sm.padding-inline",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.12",
+          "dimension.size.8"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "padding-inline",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.sm.gap",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.4",
+          "dimension.size.6"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "gap",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.sm.font-size",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "type.sm.font-size"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "control.sm.radius",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "brand.radius.control"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "radius",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.md.height",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.32",
+          "dimension.size.40"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "height",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.md.padding-inline",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.12",
+          "dimension.size.16"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "padding-inline",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.md.gap",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.6",
+          "dimension.size.8"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "gap",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.md.font-size",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "type.md.font-size"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "control.md.radius",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "brand.radius.control"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "radius",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.lg.height",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.40",
+          "dimension.size.48"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "height",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.lg.padding-inline",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "dimension.size.16",
+          "dimension.size.20"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "padding-inline",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.lg.gap",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [],
+        "refs": [
+          "dimension.size.8"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "gap",
+            "rows": 12
+          }
+        ]
+      },
+      {
+        "path": "control.lg.font-size",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "density"
+        ],
+        "refs": [
+          "type.lg.font-size"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": []
+      },
+      {
+        "path": "control.lg.radius",
+        "type": "dimension",
+        "tier": "shared",
+        "provisional": true,
+        "dependsOn": [
+          "brand"
+        ],
+        "refs": [
+          "brand.radius.control"
+        ],
+        "referencedBy": [],
+        "files": [
+          "tokens/density/comfortable.json",
+          "tokens/density/compact.json"
+        ],
+        "usedBy": [
+          {
+            "component": "button",
+            "part": "container",
+            "property": "radius",
+            "rows": 12
+          }
+        ]
+      }
+    ]
+  },
+  "outputs": [
+    "packages/docs/button.json",
+    "packages/docs/button.md",
+    "packages/docs/icon.json",
+    "packages/docs/icon.md",
+    "packages/figma/01-preflight.js",
+    "packages/figma/02-variables.js",
+    "packages/figma/03-text-styles.js",
+    "packages/figma/04-glyphs.js",
+    "packages/figma/05-icon.js",
+    "packages/figma/06-button.js",
+    "packages/figma/code-connect/button.figma.ts",
+    "packages/figma/code-connect/glyphs.figma.batch.json",
+    "packages/figma/code-connect/glyphs.figma.batch.ts",
+    "packages/figma/code-connect/icon.figma.ts",
+    "packages/figma/manifest.json",
+    "packages/icons/LICENSE",
+    "packages/icons/icons.json",
+    "packages/react/package.json",
+    "packages/react/src/button/Button.tsx",
+    "packages/react/src/button/button.css",
+    "packages/react/src/icon/Icon.tsx",
+    "packages/react/src/icon/LICENSE",
+    "packages/react/src/icon/glyphs.ts",
+    "packages/react/src/icon/icon.css",
+    "packages/react/src/index.ts",
+    "packages/react/src/styles.css",
+    "packages/react/tsconfig.json",
+    "packages/specs/button.json",
+    "packages/specs/card.json",
+    "packages/specs/icon.json",
+    "packages/tokens/css/datum.css",
+    "packages/tokens/explorer.json",
+    "packages/tokens/figma/variables.json",
+    "packages/tokens/swift/DatumTokens.swift",
+    "packages/tokens/ts/tokens.ts",
+    "stories/button.stories.tsx",
+    "stories/icon.stories.tsx",
+    "storybook/.generated/authoring.json",
+    "storybook/.generated/navigation.json"
   ]
 }
