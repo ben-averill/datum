@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 5 of 13 tasks done (38%)
-- **Next task:** `m7-manifest` manifest.json and llms.txt
+- **Milestone:** M7 Docs, agents, and release, 6 of 13 tasks done (46%)
+- **Next task:** `m7-design-md` Generated DESIGN.md
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 90% |
+| Build | in progress | 91% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,14 +124,14 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 5 of 13)
+### M7 Docs, agents, and release (in progress, 6 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
 - [x] `m7-diagram` Living pipeline diagram with state overlay and change scenarios (2026-12-19, claude-code)
 - [x] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram (2026-12-28, claude-code)
 - [x] `m7-playbooks` Change lifecycle playbooks (2026-12-28, claude-code)
-- [ ] `m7-manifest` manifest.json and llms.txt
+- [x] `m7-manifest` manifest.json and llms.txt (2026-12-28, claude-code)
 - [ ] `m7-design-md` Generated DESIGN.md
 - [ ] `m7-skills` Published agent skills
 - [ ] `m7-versioning` Semantic versioning and generated changelog
@@ -143,6 +143,20 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+Built m7-manifest as the owner approved it, with the viewer added (ADR 038). ds generate now writes packages/manifest/manifest.json (version 1, schema/manifest.schema.json), a 42 KB index built from the docs data: each component's props, parts, states, events, accessibility, usage, and bindings by part property; the 90 bindable tokens with what binds them; the icons; and the playbooks, linking to the files that hold every row and value. It also writes llms.txt at the repo root in the llmstxt.org format. The generate-manifest stage is implemented under ds generate (no ds manifest command); DESIGN.md got its own planned stage; the add-token and add-component playbooks no longer wait on m7-manifest. Storybook's Agents / Manifest page shows both files, with each component's entry, a searchable token table, and the raw JSON; axe is clean. Tests check the schema, that every linked path exists, and a snapshot from the sample project. Stacked on PR 71. Next: m7-design-md.
+
+- Tasks: `m7-manifest`
+- Files: `generators/manifest/`, `cli/src/stages/generate-manifest.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/generate.ts`, `schema/manifest.schema.json`, `packages/manifest/`, `llms.txt`, `pipeline.yaml`, `storybook/blocks/manifest.tsx`, `storybook/blocks/manifest.css`, `storybook/blocks/env.d.ts`, `storybook/pages/Agents/Manifest.mdx`, `cli/test/`, `AGENTS.md`, `README.md`, `docs/product-brief.md`, `docs/proposals/m7-manifest.md`, `docs/decisions/038-the-manifest-is-a-compact-index-written-by-ds-generate-with-llms-txt-and-a-viewer.md`, `progress.yaml`
+
+### 2026-12-28, claude-code, M7
+
+PR 70 merged at its proposal commit, before the playbooks build was pushed, so the build is re-landed unchanged in PR 71. Started m7-manifest with a proposal: a compact packages/manifest/manifest.json (components with props, parts, states, accessibility, usage, and bindings by part property; the bindable tokens with what binds them; icons; playbooks) linking to the large generated files, llms.txt at the repo root, both written by ds generate rather than a new ds manifest command, and the manifest viewer left for the Agents section. It notes that no token has a description. Next: m7-manifest, once the owner decides and PR 71 merges.
+
+- Tasks: `m7-playbooks`, `m7-manifest`
+- Files: `docs/proposals/m7-manifest.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

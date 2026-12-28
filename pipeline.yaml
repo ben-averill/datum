@@ -172,9 +172,16 @@ stages:
   - id: generate-manifest
     kind: generator
     title: Generate manifest and llms.txt
+    description: Writes packages/manifest/manifest.json and llms.txt at the repo root (ADR 038), from each component's docs data, the token explorer data, the icon set, and the change scenarios. The manifest is a compact index for agents (components with their props, parts, states, accessibility, usage, and bindings by part property; the bindable tokens and what binds them; icons; playbooks), linking to the files that hold every row and value; its shape is schema/manifest.schema.json. llms.txt maps the Markdown docs in the llmstxt.org format. Runs under ds generate; ds generate --check fails on drift.
+    milestone: m7
+    status: implemented
+    command: ds generate
+  - id: generate-design-md
+    kind: generator
+    title: Generate DESIGN.md
     milestone: m7
     status: planned
-    command: ds manifest
+    command: ds generate
   - id: test-a11y
     kind: validator
     title: Accessibility tests
@@ -274,10 +281,17 @@ stages:
     paths: [figma.config.json]
   - id: out-manifest
     kind: output
-    title: manifest.json, llms.txt, DESIGN.md
+    title: Manifest and llms.txt
+    description: Committed. packages/manifest/manifest.json, with GENERATED.md, and llms.txt at the repo root; shown on Storybook's Agents / Manifest page.
+    milestone: m7
+    status: implemented
+    paths: [packages/manifest/, llms.txt]
+  - id: out-design-md
+    kind: output
+    title: DESIGN.md
     milestone: m7
     status: planned
-    paths: [manifest.json, llms.txt, DESIGN.md]
+    paths: [DESIGN.md]
   - id: out-storybook
     kind: output
     title: Storybook site
@@ -341,9 +355,15 @@ edges:
   - { from: out-tokens, to: generate-docs }
   - { from: generate-docs, to: out-docs }
   - { from: out-docs, to: build-storybook }
-  - { from: out-specs, to: generate-manifest }
-  - { from: build-tokens, to: generate-manifest }
+  - { from: out-docs, to: generate-manifest }
+  - { from: out-tokens, to: generate-manifest }
+  - { from: out-icons, to: generate-manifest }
+  - { from: src-pipeline, to: generate-manifest }
   - { from: generate-manifest, to: out-manifest }
+  - { from: out-manifest, to: build-storybook }
+  - { from: out-specs, to: generate-design-md }
+  - { from: out-tokens, to: generate-design-md }
+  - { from: generate-design-md, to: out-design-md }
   - { from: validate-project, to: analyze }
   - { from: out-tokens, to: analyze }
   - { from: out-specs, to: analyze }
@@ -371,10 +391,9 @@ scenarios:
       - do: Open a pull request. CI runs every story in each brand, theme, and density with axe and compares screenshots; to accept an intended visual change, add the update screenshots label and review the image diffs it commits.
   - id: add-token
     title: Add a token
-    description: ds validate checks the name, that every brand and theme defines it, its contrast, and its tier; ds sync rebuilds and regenerates as for an edit. The manifest that lists it comes with m7-manifest.
+    description: ds validate checks the name, that every brand and theme defines it, its contrast, and its tier; ds sync rebuilds and regenerates as for an edit, the manifest included.
     paths: [tokens/semantic/base.json]
     bump: Minor
-    needs: [m7-manifest]
     steps:
       - do: "Add the token to its tier, following tokens/AGENTS.md: semantic and shared tokens for components to bind, brand slots only in tokens/brand/. Add it to every context of its axis in the same change (brand/a.json and brand/b.json)."
       - do: A foreground color declares its contrast against each surface it sits on; a new shared-tier group starts provisional.
@@ -385,14 +404,12 @@ scenarios:
       - do: Update the Figma variables.
         run: npm run sync
       - do: Commit with the outputs and open a pull request, as for an edit.
-      - do: The manifest lists the new token.
-        needs: m7-manifest
+      - do: Check the manifest lists it among the bindable tokens (packages/manifest/manifest.json, or Agents / Manifest in Storybook).
   - id: add-component
     title: Add a component
-    description: A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; templates for React and Figma are written in generators/, then ds sync generates its React, stories, docs, and Figma chunk. The manifest comes with m7-manifest.
+    description: A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; templates for React and Figma are written in generators/, then ds sync generates its React, stories, docs, manifest entry, and Figma chunk.
     paths: [specs/]
     bump: Minor
-    needs: [m7-manifest]
     steps:
       - do: "Write specs/<name>/<name>.spec.yaml, starting from the closest spec, with status: draft and a category from specs/categories.yaml. Follow specs/AGENTS.md; the samples in cli/test/fixtures/specs/ use every section."
       - do: Save. ds sync validates the spec and writes its resolved table; contrast is checked on every row.
@@ -411,8 +428,7 @@ scenarios:
       - do: Put the component in the Figma file.
         run: npm run sync
       - do: Commit, then open a pull request with both reviewers' verdicts. Add the update screenshots label for its new reference images.
-      - do: The manifest lists the new component.
-        needs: m7-manifest
+      - do: Check the manifest and llms.txt list the new component; ds generate writes both.
   - id: add-variant
     title: Add a variant or state
     description: Edit the spec; ds sync validates it, expands its resolved table with the new rows, and regenerates its React, stories, docs, and Figma variants. The stories show every combination, so the tests cover the new one.

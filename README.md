@@ -13,9 +13,9 @@ Working today:
 - **Quality:** every pull request runs accessibility, visual regression, and generator snapshot tests.
 - **Pipeline:** one command, `npm run sync`, carries a change to every output, Figma included. Storybook draws the pipeline from the same file the CLI runs.
 
-Storybook's Architecture section also shows each component's dependencies, how components use the tokens, and the blast radius of a change.
+Storybook's Architecture section also shows each component's dependencies, how components use the tokens, and the blast radius of a change, and the steps for each kind of change. Agents get the same system as [llms.txt](llms.txt) and a compact manifest, `packages/manifest/manifest.json`, shown on Storybook's Agents / Manifest page.
 
-Still to come in milestone 7: change playbooks, a manifest, `llms.txt`, `DESIGN.md`, and published skills for agents, versioning, deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
+Still to come in milestone 7: `DESIGN.md` and published skills for agents, versioning, deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
 
 ## Getting started
 
@@ -56,7 +56,7 @@ Edit the sources; never edit generated files by hand.
 
 - Generated packages are committed, and CI fails when they differ from their sources. A pre-commit hook catches the same thing earlier and names the fix.
 - Before editing tokens or specs, read [tokens/AGENTS.md](tokens/AGENTS.md) or [specs/AGENTS.md](specs/AGENTS.md).
-- Agents start at [AGENTS.md](AGENTS.md).
+- Agents start at [AGENTS.md](AGENTS.md); agents using the system, not changing it, start at [llms.txt](llms.txt).
 
 ## Decisions
 

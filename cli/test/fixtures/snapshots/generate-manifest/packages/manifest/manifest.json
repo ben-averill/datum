@@ -1,0 +1,1587 @@
+{
+  "version": 1,
+  "name": "Datum",
+  "description": "A small, unbranded design system. YAML specs and DTCG tokens are the only sources; React, Storybook, Figma, and docs are generated from them by the ds CLI. Color and type values are placeholders.",
+  "links": {
+    "llms": "llms.txt",
+    "tokens": "packages/tokens/explorer.json",
+    "icons": "packages/icons/icons.json",
+    "playbooks": "packages/docs/playbooks.md",
+    "agents": "AGENTS.md",
+    "decisions": "docs/decisions/"
+  },
+  "axes": [
+    {
+      "name": "brand",
+      "contexts": [
+        "a",
+        "b"
+      ],
+      "default": "a"
+    },
+    {
+      "name": "theme",
+      "contexts": [
+        "light",
+        "dark"
+      ],
+      "default": "light"
+    },
+    {
+      "name": "density",
+      "contexts": [
+        "comfortable",
+        "compact"
+      ],
+      "default": "comfortable"
+    }
+  ],
+  "components": [
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Starts an action, such as saving a form or opening a dialog.",
+      "status": "draft",
+      "category": "actions",
+      "component": "Button",
+      "import": "import { Button } from '@datum/react';",
+      "example": "<Button label=\"Save\" />",
+      "props": [
+        {
+          "name": "emphasis",
+          "type": "'primary' | 'secondary'",
+          "default": "primary",
+          "required": false,
+          "description": "How much attention the button draws. Use one primary button per view; secondary for the actions beside it."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false,
+          "description": "Height, padding, gap, corner radius, and text size, from the shared control tier. Match the size of the controls around it."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The text naming the action, a verb such as Save. It is also the accessible name."
+        },
+        {
+          "name": "iconLeading",
+          "type": "IconName",
+          "required": false,
+          "description": "A glyph to show before the label, reinforcing what the action does."
+        },
+        {
+          "name": "iconTrailing",
+          "type": "IconName",
+          "required": false,
+          "description": "A glyph to show after the label, such as a chevron for an action that opens something."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "state": "disabled",
+          "description": "Prevents the action and shows the disabled state. A disabled button leaves the tab order, as a native disabled button does; say nearby what would enable it."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "state": "loading",
+          "description": "Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile."
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "requiredWith": "loading",
+          "description": "What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends."
+        },
+        {
+          "name": "type",
+          "type": "'button' | 'submit'",
+          "default": "button",
+          "required": false,
+          "description": "What pressing it does inside a form."
+        }
+      ],
+      "parts": [
+        {
+          "name": "container",
+          "description": "The pressable surface that holds the other parts. The icons and label sit in a row in reading order; the spinner sits over them."
+        },
+        {
+          "name": "icon-leading",
+          "description": "An optional icon before the label.",
+          "component": "Icon",
+          "when": "iconLeading"
+        },
+        {
+          "name": "label",
+          "description": "The visible text naming the action, on one line."
+        },
+        {
+          "name": "icon-trailing",
+          "description": "An optional icon after the label.",
+          "component": "Icon",
+          "when": "iconTrailing"
+        },
+        {
+          "name": "spinner",
+          "description": "Shows that the action is in progress, centered over the icons and label, which stay in place but hidden so the button keeps its width. With a loading label, the spinner is named by it and the hidden content leaves the accessible name, so the button is announced by what is happening (Saving); without one, the spinner is decorative and the name stays the label. Animated by each platform; it reduces to a still glyph when the reader asks for reduced motion.",
+          "component": "Icon",
+          "when": "loading"
+        }
+      ],
+      "states": [
+        "hover",
+        "pressed",
+        "focus-visible",
+        "loading",
+        "disabled"
+      ],
+      "events": [
+        {
+          "name": "onPress",
+          "description": "The user activated the button, by pointer, touch, Enter, or Space.",
+          "blockedBy": [
+            "disabled",
+            "loading"
+          ]
+        }
+      ],
+      "accessibility": {
+        "pattern": "button",
+        "role": "button",
+        "name": "label",
+        "keyboard": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "fires": "onPress"
+          }
+        ],
+        "focus": {
+          "tabStop": true,
+          "disabled": "skipped"
+        },
+        "announced": [
+          {
+            "state": "disabled",
+            "attribute": "aria-disabled"
+          },
+          {
+            "state": "loading",
+            "attribute": "aria-disabled"
+          }
+        ]
+      },
+      "usage": {
+        "do": [
+          "Name the action with a verb, such as Save or Delete, in a word or two.",
+          "Use one primary button per view, for the action most people take next; make the others secondary.",
+          "Show loading while the action runs, rather than disabling the button.",
+          "Give a button that can load a loading label saying what is happening, such as Saving."
+        ],
+        "dont": [
+          "Use a button to go to another page; use a link.",
+          "Disable a button without saying nearby what would enable it.",
+          "Put an icon on every button in a group; save icons for the ones they make easier to tell apart."
+        ]
+      },
+      "bindings": [
+        {
+          "target": "container.background",
+          "layers": [
+            {
+              "from": "base",
+              "token": "color.action.{emphasis}.background"
+            },
+            {
+              "from": "states.hover",
+              "token": "color.action.{emphasis}.background-hover"
+            },
+            {
+              "from": "states.pressed",
+              "token": "color.action.{emphasis}.background-active"
+            },
+            {
+              "from": "states.disabled",
+              "token": "color.action.disabled.background"
+            }
+          ]
+        },
+        {
+          "target": "container.foreground",
+          "layers": [
+            {
+              "from": "base",
+              "token": "color.action.{emphasis}.foreground"
+            },
+            {
+              "from": "states.disabled",
+              "token": "color.action.disabled.foreground"
+            }
+          ]
+        },
+        {
+          "target": "container.height",
+          "layers": [
+            {
+              "from": "base",
+              "token": "control.{size}.height"
+            }
+          ]
+        },
+        {
+          "target": "container.padding-inline",
+          "layers": [
+            {
+              "from": "base",
+              "token": "control.{size}.padding-inline"
+            }
+          ]
+        },
+        {
+          "target": "container.gap",
+          "layers": [
+            {
+              "from": "base",
+              "token": "control.{size}.gap"
+            }
+          ]
+        },
+        {
+          "target": "container.radius",
+          "layers": [
+            {
+              "from": "base",
+              "token": "control.{size}.radius"
+            }
+          ]
+        },
+        {
+          "target": "label.typography",
+          "layers": [
+            {
+              "from": "base",
+              "token": "typography.label.{size}"
+            }
+          ]
+        },
+        {
+          "target": "container.border-color",
+          "layers": [
+            {
+              "from": "variants.emphasis.secondary",
+              "token": "color.action.secondary.border"
+            },
+            {
+              "from": "states.disabled",
+              "token": "color.action.disabled.border"
+            }
+          ]
+        },
+        {
+          "target": "container.border-width",
+          "layers": [
+            {
+              "from": "variants.emphasis.secondary",
+              "token": "border.width.default"
+            }
+          ]
+        },
+        {
+          "target": "container.focus-ring-color",
+          "layers": [
+            {
+              "from": "states.focus-visible",
+              "token": "color.focus.ring"
+            }
+          ]
+        },
+        {
+          "target": "container.focus-ring-width",
+          "layers": [
+            {
+              "from": "states.focus-visible",
+              "token": "focus.ring.width"
+            }
+          ]
+        },
+        {
+          "target": "container.focus-ring-offset",
+          "layers": [
+            {
+              "from": "states.focus-visible",
+              "token": "focus.ring.offset"
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        "border.width.default",
+        "color.action.disabled.background",
+        "color.action.disabled.border",
+        "color.action.disabled.foreground",
+        "color.action.primary.background",
+        "color.action.primary.background-active",
+        "color.action.primary.background-hover",
+        "color.action.primary.foreground",
+        "color.action.secondary.background",
+        "color.action.secondary.background-active",
+        "color.action.secondary.background-hover",
+        "color.action.secondary.border",
+        "color.action.secondary.foreground",
+        "color.focus.ring",
+        "control.lg.gap",
+        "control.lg.height",
+        "control.lg.padding-inline",
+        "control.lg.radius",
+        "control.md.gap",
+        "control.md.height",
+        "control.md.padding-inline",
+        "control.md.radius",
+        "control.sm.gap",
+        "control.sm.height",
+        "control.sm.padding-inline",
+        "control.sm.radius",
+        "focus.ring.offset",
+        "focus.ring.width",
+        "typography.label.lg",
+        "typography.label.md",
+        "typography.label.sm"
+      ],
+      "links": {
+        "docs": "packages/docs/button.md",
+        "data": "packages/docs/button.json",
+        "table": "packages/specs/button.json",
+        "storybook": "Components/Actions/Button"
+      }
+    },
+    {
+      "name": "icon",
+      "title": "Icon",
+      "description": "A symbol from the icon set, sized to sit beside text at the same size. It follows the text color around it unless a tone is set.",
+      "status": "draft",
+      "category": "media",
+      "component": "Icon",
+      "import": "import { Icon } from '@datum/react';",
+      "example": "<Icon name=\"settings\" />",
+      "props": [
+        {
+          "name": "name",
+          "type": "IconName",
+          "required": true,
+          "description": "Which glyph to draw, by its name in icons/icons.yaml."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "What the icon means, for an icon that stands alone. Without it the icon is decorative and hidden from assistive technology."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false,
+          "description": "Matches the line height of text at the same size, so an icon beside a label lines up with it."
+        },
+        {
+          "name": "tone",
+          "type": "'inherit' | 'default' | 'muted'",
+          "default": "inherit",
+          "required": false,
+          "description": "The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own."
+        }
+      ],
+      "parts": [
+        {
+          "name": "glyph",
+          "description": "The symbol, drawn as strokes in the foreground color. A glyph that points along the reading direction mirrors in right-to-left layouts; its entry in icons/icons.yaml says whether it does, so no prop sets it."
+        }
+      ],
+      "states": [],
+      "events": [],
+      "accessibility": {
+        "pattern": "none",
+        "role": "img",
+        "name": "label",
+        "keyboard": [],
+        "announced": []
+      },
+      "usage": {
+        "do": [
+          "Give an icon that stands alone, with no text beside it, a label saying what it means.",
+          "Set the size to the size of the text it sits beside."
+        ],
+        "dont": [
+          "Label an icon that repeats the text next to it; leave it decorative.",
+          "Rely on an icon's color alone to carry meaning."
+        ]
+      },
+      "bindings": [
+        {
+          "target": "glyph.size",
+          "layers": [
+            {
+              "from": "base",
+              "token": "icon.size.{size}"
+            }
+          ]
+        },
+        {
+          "target": "glyph.stroke-width",
+          "layers": [
+            {
+              "from": "base",
+              "token": "icon.stroke-width"
+            }
+          ]
+        },
+        {
+          "target": "glyph.foreground",
+          "layers": [
+            {
+              "from": "variants.tone.default",
+              "token": "color.icon.default"
+            },
+            {
+              "from": "variants.tone.muted",
+              "token": "color.icon.muted"
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        "color.icon.default",
+        "color.icon.muted",
+        "icon.size.lg",
+        "icon.size.md",
+        "icon.size.sm",
+        "icon.stroke-width"
+      ],
+      "links": {
+        "docs": "packages/docs/icon.md",
+        "data": "packages/docs/icon.json",
+        "table": "packages/specs/icon.json",
+        "storybook": "Components/Media/Icon"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "path": "border.width.default",
+      "cssVar": "--border-width-default",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "border.width.strong",
+      "cssVar": "--border-width-strong",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "radius.sm",
+      "cssVar": "--radius-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "radius.md",
+      "cssVar": "--radius-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "radius.lg",
+      "cssVar": "--radius-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "radius.full",
+      "cssVar": "--radius-full",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "focus.ring.width",
+      "cssVar": "--focus-ring-width",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "focus.ring.offset",
+      "cssVar": "--focus-ring-offset",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "icon.size.sm",
+      "cssVar": "--icon-size-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "icon"
+      ]
+    },
+    {
+      "path": "icon.size.md",
+      "cssVar": "--icon-size-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "icon"
+      ]
+    },
+    {
+      "path": "icon.size.lg",
+      "cssVar": "--icon-size-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "icon"
+      ]
+    },
+    {
+      "path": "icon.stroke-width",
+      "cssVar": "--icon-stroke-width",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": [
+        "icon"
+      ]
+    },
+    {
+      "path": "typography.body.sm",
+      "cssVar": "--typography-body-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "typography.body.md",
+      "cssVar": "--typography-body-md",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "typography.body.lg",
+      "cssVar": "--typography-body-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "typography.label.sm",
+      "cssVar": "--typography-label-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "typography.label.md",
+      "cssVar": "--typography-label-md",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "typography.label.lg",
+      "cssVar": "--typography-label-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "typography.heading.sm",
+      "cssVar": "--typography-heading-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "typography.heading.md",
+      "cssVar": "--typography-heading-md",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "typography.heading.lg",
+      "cssVar": "--typography-heading-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "typography.code.sm",
+      "cssVar": "--typography-code-sm",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "typography.code.md",
+      "cssVar": "--typography-code-md",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "typography.code.lg",
+      "cssVar": "--typography-code-lg",
+      "type": "typography",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "container.sm",
+      "cssVar": "--container-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "container.md",
+      "cssVar": "--container-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "container.lg",
+      "cssVar": "--container-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "color.surface.default",
+      "cssVar": "--color-surface-default",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.surface.raised",
+      "cssVar": "--color-surface-raised",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.surface.sunken",
+      "cssVar": "--color-surface-sunken",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.surface.inverse",
+      "cssVar": "--color-surface-inverse",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.text.default",
+      "cssVar": "--color-text-default",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5
+        },
+        {
+          "against": "color.surface.sunken",
+          "min": 4.5
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.text.muted",
+      "cssVar": "--color-text-muted",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.text.inverse",
+      "cssVar": "--color-text-inverse",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.inverse",
+          "min": 4.5
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.text.link",
+      "cssVar": "--color-text-link",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.text.disabled",
+      "cssVar": "--color-text-disabled",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.text.success",
+      "cssVar": "--color-text-success",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.text.danger",
+      "cssVar": "--color-text-danger",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.text.warning",
+      "cssVar": "--color-text-warning",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 4.5
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 4.5
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.icon.default",
+      "cssVar": "--color-icon-default",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 3
+        }
+      ],
+      "boundBy": [
+        "icon"
+      ]
+    },
+    {
+      "path": "color.icon.muted",
+      "cssVar": "--color-icon-muted",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3
+        }
+      ],
+      "boundBy": [
+        "icon"
+      ]
+    },
+    {
+      "path": "color.border.default",
+      "cssVar": "--color-border-default",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.border.strong",
+      "cssVar": "--color-border-strong",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.action.primary.background",
+      "cssVar": "--color-action-primary-background",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.primary.background-hover",
+      "cssVar": "--color-action-primary-background-hover",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.primary.background-active",
+      "cssVar": "--color-action-primary-background-active",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.primary.foreground",
+      "cssVar": "--color-action-primary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.action.primary.background",
+          "min": 4.5
+        },
+        {
+          "against": "color.action.primary.background-hover",
+          "min": 4.5
+        },
+        {
+          "against": "color.action.primary.background-active",
+          "min": 4.5
+        }
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.secondary.background",
+      "cssVar": "--color-action-secondary-background",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.secondary.background-hover",
+      "cssVar": "--color-action-secondary-background-hover",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.secondary.background-active",
+      "cssVar": "--color-action-secondary-background-active",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.secondary.border",
+      "cssVar": "--color-action-secondary-border",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3
+        }
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.secondary.foreground",
+      "cssVar": "--color-action-secondary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.action.secondary.background",
+          "min": 4.5
+        },
+        {
+          "against": "color.action.secondary.background-hover",
+          "min": 4.5
+        },
+        {
+          "against": "color.action.secondary.background-active",
+          "min": 4.5
+        }
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.disabled.background",
+      "cssVar": "--color-action-disabled-background",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.disabled.foreground",
+      "cssVar": "--color-action-disabled-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.action.disabled.border",
+      "cssVar": "--color-action-disabled-border",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "color.focus.ring",
+      "cssVar": "--color-focus-ring",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "brand",
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 3
+        }
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "space.2xs",
+      "cssVar": "--space-2xs",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "space.xs",
+      "cssVar": "--space-xs",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "space.sm",
+      "cssVar": "--space-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "space.md",
+      "cssVar": "--space-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "space.lg",
+      "cssVar": "--space-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "space.xl",
+      "cssVar": "--space-xl",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "space.2xl",
+      "cssVar": "--space-2xl",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.sm.font-size",
+      "cssVar": "--type-sm-font-size",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.sm.line-height",
+      "cssVar": "--type-sm-line-height",
+      "type": "number",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.sm.leading",
+      "cssVar": "--type-sm-leading",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.md.font-size",
+      "cssVar": "--type-md-font-size",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.md.line-height",
+      "cssVar": "--type-md-line-height",
+      "type": "number",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.md.leading",
+      "cssVar": "--type-md-leading",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.lg.font-size",
+      "cssVar": "--type-lg-font-size",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.lg.line-height",
+      "cssVar": "--type-lg-line-height",
+      "type": "number",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "type.lg.leading",
+      "cssVar": "--type-lg-leading",
+      "type": "dimension",
+      "tier": "semantic",
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "control.sm.height",
+      "cssVar": "--control-sm-height",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.sm.padding-inline",
+      "cssVar": "--control-sm-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.sm.gap",
+      "cssVar": "--control-sm-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.sm.font-size",
+      "cssVar": "--control-sm-font-size",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "control.sm.radius",
+      "cssVar": "--control-sm-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "brand"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.md.height",
+      "cssVar": "--control-md-height",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.md.padding-inline",
+      "cssVar": "--control-md-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.md.gap",
+      "cssVar": "--control-md-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.md.font-size",
+      "cssVar": "--control-md-font-size",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "control.md.radius",
+      "cssVar": "--control-md-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "brand"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.lg.height",
+      "cssVar": "--control-lg-height",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.lg.padding-inline",
+      "cssVar": "--control-lg-padding-inline",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.lg.gap",
+      "cssVar": "--control-lg-gap",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [],
+      "boundBy": [
+        "button"
+      ]
+    },
+    {
+      "path": "control.lg.font-size",
+      "cssVar": "--control-lg-font-size",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "density"
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "control.lg.radius",
+      "cssVar": "--control-lg-radius",
+      "type": "dimension",
+      "tier": "shared",
+      "provisional": true,
+      "dependsOn": [
+        "brand"
+      ],
+      "boundBy": [
+        "button"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "name": "arrow-left",
+      "mirror": true
+    },
+    {
+      "name": "check",
+      "mirror": false
+    },
+    {
+      "name": "loader-circle",
+      "mirror": false
+    },
+    {
+      "name": "settings",
+      "mirror": false
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "edit-progress",
+      "title": "Edit progress.yaml",
+      "bump": "None",
+      "needs": [
+        "m2-figma"
+      ],
+      "link": "packages/docs/playbooks.md#edit-progress"
+    }
+  ]
+}
