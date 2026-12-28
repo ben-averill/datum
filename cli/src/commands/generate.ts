@@ -16,6 +16,8 @@ import { STORIES_DIR } from '../../../generators/stories/index.ts';
 import { FIGMA_PACKAGE, buildFigmaChunks, checkFigma, writeFigma } from '../stages/generate-figma.ts';
 import { DOCS_PACKAGE, buildDocs, checkDocs, docsOf, writeDocs } from '../stages/generate-docs.ts';
 import { LLMS_FILE, MANIFEST_PACKAGE, buildManifestFiles, checkManifest, writeManifest } from '../stages/generate-manifest.ts';
+import { validateSkills } from '../stages/validate-skills.ts';
+import { buildSkillFiles, checkSkills, writeSkills } from '../stages/generate-skills.ts';
 import { DESIGN_PACKAGE, ROOT_DESIGN_FILE, buildDesignMdFiles, checkDesignMd, lintDesignMd, writeDesignMd } from '../stages/generate-design-md.ts';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
@@ -25,7 +27,8 @@ export async function runGenerate(root: string, component: string | undefined, o
   const icons = validateIcons(root);
   const specTokens = tokensFor(root, tokens);
   const specs = validateSpecs(root, specTokens, glyphsOf(icons));
-  const issues: Issue[] = [...tokens.issues, ...icons.issues, ...specs.issues];
+  const skills = validateSkills(root, specs.specs.map((s) => s.data), specTokens, glyphsOf(icons));
+  const issues: Issue[] = [...tokens.issues, ...icons.issues, ...specs.issues, ...skills.issues];
   let generated: string[] = [];
   let skipped: string[] = [];
   let files: string[] = [];
@@ -43,6 +46,7 @@ export async function runGenerate(root: string, component: string | undefined, o
     const manifest = buildManifestFiles(root, tokens, docs, iconFiles);
     const design = buildDesignMdFiles(root, tokens, docs, manifest);
     if (!component) issues.push(...lintDesignMd(root, design));
+    const skillFiles = buildSkillFiles(root, skills.skills, new Map([...docs, ...manifest, ...design]));
     let react = out.files;
     let story = stories;
     let doc = docs;
@@ -63,11 +67,11 @@ export async function runGenerate(root: string, component: string | undefined, o
           issues.push(...checkPackage(root, REACT_PACKAGE, react, 'the specs', 'npm run generate').filter((i) => selected.has(i.file)));
           issues.push(...checkPackage(root, STORIES_DIR, story, 'the specs', 'npm run generate').filter((i) => selected.has(i.file)));
           issues.push(...checkDocs(root, doc).filter((i) => selected.has(i.file)));
-        } else issues.push(...checkReact(root, react), ...checkStories(root, story), ...checkDocs(root, doc), ...checkFigma(root, figma.files), ...checkManifest(root, manifest), ...checkDesignMd(root, design));
+        } else issues.push(...checkReact(root, react), ...checkStories(root, story), ...checkDocs(root, doc), ...checkFigma(root, figma.files), ...checkManifest(root, manifest), ...checkDesignMd(root, design), ...checkSkills(root, skillFiles));
       } else if (component) {
         for (const [rel, content] of [...react, ...story, ...doc]) writeOutput(join(root, rel), content);
         files = [...react.keys(), ...story.keys(), ...doc.keys()];
-      } else files = [...writeReact(root, react), ...writeStories(root, story), ...writeDocs(root, doc), ...writeFigma(root, figma.files), ...writeManifest(root, manifest), ...writeDesignMd(root, design)];
+      } else files = [...writeReact(root, react), ...writeStories(root, story), ...writeDocs(root, doc), ...writeFigma(root, figma.files), ...writeManifest(root, manifest), ...writeDesignMd(root, design), ...writeSkills(root, skillFiles)];
     }
   } else if (!icons.set) {
     issues.push({ severity: 'error', file: 'icons/icons.yaml', field: '', expected: 'the icon set, which the Icon component draws from', fix: 'restore icons/icons.yaml, then run npm run validate' });
@@ -83,7 +87,7 @@ export async function runGenerate(root: string, component: string | undefined, o
     if (ok) for (const f of touched) console.log(`  ${f}`);
     const count = opts.check ? '' : `; ${touched.length || 'no'} file${touched.length === 1 ? '' : 's'} changed`;
     const skip = skipped.length ? `; no React template yet for ${skipped.join(', ')}` : '';
-    console.log(ok ? `ds generate: ${verb} ${(component ? [REACT_PACKAGE, STORIES_DIR, DOCS_PACKAGE] : [REACT_PACKAGE, STORIES_DIR, DOCS_PACKAGE, FIGMA_PACKAGE, MANIFEST_PACKAGE, DESIGN_PACKAGE]).map((p) => `${p}/`).join(', ')}${component ? '' : `, ${LLMS_FILE}, ${ROOT_DESIGN_FILE}`} (${(component ? [component] : generated).join(', ') || 'no components'})${component ? '' : skip}${count} (${summarize(issues)})` : `ds generate: failed (${summarize(issues)})`);
+    console.log(ok ? `ds generate: ${verb} ${(component ? [REACT_PACKAGE, STORIES_DIR, DOCS_PACKAGE] : [REACT_PACKAGE, STORIES_DIR, DOCS_PACKAGE, FIGMA_PACKAGE, MANIFEST_PACKAGE, DESIGN_PACKAGE]).map((p) => `${p}/`).join(', ')}${component ? '' : `, ${LLMS_FILE}, ${ROOT_DESIGN_FILE}, skills/*/references/`} (${(component ? [component] : generated).join(', ') || 'no components'})${component ? '' : skip}${count} (${summarize(issues)})` : `ds generate: failed (${summarize(issues)})`);
   }
   return ok ? 0 : 1;
 }

@@ -1584,5 +1584,12 @@
       ],
       "link": "packages/docs/playbooks.md#edit-progress"
     }
+  ],
+  "skills": [
+    {
+      "name": "sample-buttons",
+      "description": "Choose a sample button. Use when the snapshot test builds the sample project's skill references.",
+      "link": "skills/sample-buttons/SKILL.md"
+    }
   ]
 }

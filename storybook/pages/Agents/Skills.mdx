@@ -1,0 +1,16 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Skills, SkillsSummary } from '../../blocks/skills.tsx';
+
+<Meta title="Agents/Skills" />
+
+# Skills
+
+Agent Skills for people building with Datum, in the open Agent Skills format, so any agent that reads skills can use them. Each is a `SKILL.md` written by hand in `skills/`: the procedure and the judgment, which look facts up rather than restate them. `ds generate` copies the generated files a skill links (component pages, DESIGN.md, the manifest) into its `references/`, and `ds validate` fails when a skill names a component, prop, value, glyph, token, or link the system does not have (ADR 040). Install them in a project with:
+
+```sh
+npx skills add ben-averill/datum
+```
+
+<SkillsSummary />
+
+<Skills />

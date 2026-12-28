@@ -4971,6 +4971,12 @@
   },
   "decisions": [
     {
+      "number": "040",
+      "title": "Agent skills are hand-written, with generated references, and every name they use is checked",
+      "status": "Accepted",
+      "href": "https://github.com/ben-averill/datum/blob/main/docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md"
+    },
+    {
       "number": "029",
       "title": "A prop can be required with a boolean prop",
       "status": "Accepted",

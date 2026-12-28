@@ -1,7 +1,7 @@
 # Proposal: published agent skills
 
 - Date: 2026-12-28
-- Status: Proposed
+- Status: Accepted as written (ADR 040), 2026-12-28
 - Covers: which format Datum's skills follow, where their sources and outputs live, which skills ship first, how they are kept true to the system, and how people install and see them
 
 The brief asks for "Published agent skills: packaged instructions for building with the system, such as composing a form or choosing the right button emphasis, distributed alongside the package." These are skills for people building with Datum, not for the people building Datum. The contributor skill (`.claude/skills/write-adr`) and the two reviewer subagents (ADR 027) stay where they are.
