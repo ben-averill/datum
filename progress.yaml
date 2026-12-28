@@ -632,7 +632,8 @@ milestones:
         notes: ADR 041. ds release, releases/<version>.json snapshots, CHANGELOG.md, the Release workflow, Architecture / Releases. The first release (0.1.0) is cut on its own branch for the owner to merge.
       - id: m7-deprecation
         title: Deprecation flow and generated migration guides
-        status: todo
+        status: in_progress
+        notes: Proposal in docs/proposals/m7-deprecation.md, awaiting the owner's six decisions.
       - id: m7-versioned-docs
         title: Versioned docs per release
         status: todo
@@ -2079,3 +2080,17 @@ sessions:
       manifest's release field. On merge, the Release workflow tags v0.1.0 and creates the GitHub Release. Next:
       m7-deprecation.
     files: [package.json, package-lock.json, packages/, skills/, releases/0.1.0.json, CHANGELOG.md, cli/src/lib/release.ts, cli/src/lib/git.ts, cli/src/commands/release.ts, cli/test/release.test.ts, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-deprecation]
+    summary: >-
+      PR 77 merged and the Release workflow published v0.1.0 as a GitHub Release with the three package tarballs;
+      installing @datum/tokens from its release URL worked. Started m7-deprecation with a proposal: deprecate bindable
+      tokens (DTCG $deprecated plus an org.datum.replaced-by extension; a rename keeps the old name as an alias),
+      components, props, enum values, and icons (a deprecated block in specs and icons.yaml), with the release read from
+      the snapshots. Each output marks them (CSS comment, @deprecated in TypeScript and React, a development-only React
+      warning, Figma variables hidden from publishing, docs banners, the manifest; DESIGN.md leaves them out). Removal
+      is allowed only after a released deprecation, with draft components exempt. packages/docs/migration.md is
+      generated per release with before and after examples. Next: the owner's six decisions, then build it.
+    files: [docs/proposals/m7-deprecation.md, progress.yaml]

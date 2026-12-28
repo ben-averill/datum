@@ -135,7 +135,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-design-md` Generated DESIGN.md (2026-12-28, claude-code)
 - [x] `m7-skills` Published agent skills (2026-12-28, claude-code)
 - [x] `m7-versioning` Semantic versioning and generated changelog (2026-12-28, claude-code)
-- [ ] `m7-deprecation` Deprecation flow and generated migration guides
+- [ ] `m7-deprecation` Deprecation flow and generated migration guides (in progress)
 - [ ] `m7-versioned-docs` Versioned docs per release
 - [ ] `m7-governance` Governance and contribution docs
 - [ ] `m7-review` Owner review of milestone 7 (assigned to Ben Averill)
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+PR 77 merged and the Release workflow published v0.1.0 as a GitHub Release with the three package tarballs; installing @datum/tokens from its release URL worked. Started m7-deprecation with a proposal: deprecate bindable tokens (DTCG $deprecated plus an org.datum.replaced-by extension; a rename keeps the old name as an alias), components, props, enum values, and icons (a deprecated block in specs and icons.yaml), with the release read from the snapshots. Each output marks them (CSS comment, @deprecated in TypeScript and React, a development-only React warning, Figma variables hidden from publishing, docs banners, the manifest; DESIGN.md leaves them out). Removal is allowed only after a released deprecation, with draft components exempt. packages/docs/migration.md is generated per release with before and after examples. Next: the owner's six decisions, then build it.
+
+- Tasks: `m7-deprecation`
+- Files: `docs/proposals/m7-deprecation.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 
