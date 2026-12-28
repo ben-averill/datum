@@ -70,6 +70,12 @@
     {"at":"2026-12-28T17:36:41.353Z","kind":"read","category":"code","path":"generators/design-md/index.ts"},
     {"at":"2026-12-28T17:36:41.353Z","kind":"read","category":"references","path":"docs/decisions"},
     {"at":"2026-12-28T17:36:41.353Z","kind":"write","category":"project","path":"progress.yaml"},
-    {"at":"2026-12-28T17:36:41.353Z","kind":"write","category":"references","path":"docs/proposals/m7-design-md.md"}
+    {"at":"2026-12-28T17:36:41.353Z","kind":"write","category":"references","path":"docs/proposals/m7-design-md.md"},
+    {"at":"2026-12-28T17:40:57.288Z","kind":"owner"},
+    {"at":"2026-12-28T17:41:00.609Z","kind":"read","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-28T17:41:06.338Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T17:41:06.338Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T17:41:06.338Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-28T17:41:06.338Z","kind":"write","category":"references","path":"docs/product-brief.md"}
   ]
 }

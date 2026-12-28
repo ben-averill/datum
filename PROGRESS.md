@@ -133,7 +133,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-playbooks` Change lifecycle playbooks (2026-12-28, claude-code)
 - [x] `m7-manifest` manifest.json and llms.txt (2026-12-28, claude-code)
 - [x] `m7-design-md` Generated DESIGN.md (2026-12-28, claude-code)
-- [ ] `m7-skills` Published agent skills
+- [ ] `m7-skills` Published agent skills (in progress)
 - [ ] `m7-versioning` Semantic versioning and generated changelog
 - [ ] `m7-deprecation` Deprecation flow and generated migration guides
 - [ ] `m7-versioned-docs` Versioned docs per release
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+PR 74 (m7-design-md) merged. Started m7-skills with a proposal: skills for people building with Datum, in the Agent Skills open standard (as 18 of the 21 systems in Kaelig's survey ship), checked by ds validate rather than the standard's Python validator; hand-written skills/<name>/SKILL.md with references generated from the docs, DESIGN.md, and the manifest; every component, prop, token, link, and ds command a skill names checked against the system; three to start (datum-setup, datum-buttons, datum-review), with forms waiting for an input component; installed with npx skills add and shown on an Agents / Skills page. Also commits the m7-design-md authoring log's last update. Next: m7-skills, once the owner decides.
+
+- Tasks: `m7-skills`
+- Files: `docs/proposals/m7-skills.md`, `logs/authoring/m7-design-md.json`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

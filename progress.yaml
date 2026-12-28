@@ -620,7 +620,8 @@ milestones:
         notes: ADR 039. packages/design/<brand>/DESIGN.md and DESIGN.md at the root, in Google Labs' design.md format, linted with @google/design.md 0.5.0; Agents / DESIGN.md in Storybook.
       - id: m7-skills
         title: Published agent skills
-        status: todo
+        status: in_progress
+        notes: Proposal in docs/proposals/m7-skills.md, awaiting the owner's five decisions.
       - id: m7-versioning
         title: Semantic versioning and generated changelog
         status: todo
@@ -1987,3 +1988,16 @@ sessions:
       The brief's Purpose now names a third goal, at the owner's request: Datum as a testbed and template to fork
       for trying other pipelines and architectures. Next: m7-skills.
     files: [generators/design-md/, cli/src/stages/generate-design-md.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, generators/manifest/, schema/manifest.schema.json, packages/design/, DESIGN.md, packages/manifest/, llms.txt, pipeline.yaml, package.json, package-lock.json, storybook/blocks/design-md.tsx, storybook/blocks/manifest.css, storybook/blocks/env.d.ts, storybook/pages/Agents/DesignMd.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-design-md.md, docs/decisions/039-design-md-follows-google-labs-format-one-file-per-brand-linted-by-its-own-tool.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-skills]
+    summary: >-
+      PR 74 (m7-design-md) merged. Started m7-skills with a proposal: skills for people building with Datum, in the
+      Agent Skills open standard (as 18 of the 21 systems in Kaelig's survey ship), checked by ds validate rather than
+      the standard's Python validator; hand-written skills/<name>/SKILL.md with references generated from the docs,
+      DESIGN.md, and the manifest; every component, prop, token, link, and ds command a skill names checked against
+      the system; three to start (datum-setup, datum-buttons, datum-review), with forms waiting for an input
+      component; installed with npx skills add and shown on an Agents / Skills page. Also commits the m7-design-md
+      authoring log's last update. Next: m7-skills, once the owner decides.
+    files: [docs/proposals/m7-skills.md, logs/authoring/m7-design-md.json, progress.yaml]
