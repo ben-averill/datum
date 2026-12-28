@@ -1,7 +1,7 @@
 // Stage validate-project: schema and cross-reference checks for progress.yaml and pipeline.yaml, and the CI
 // workflow's gate against the pipeline (ADR 026).
 
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Issue } from '../lib/issues.ts';
 import { loadYaml } from '../lib/yaml.ts';
@@ -13,6 +13,7 @@ import { topoOrder, isDsStage } from '../lib/pipeline.ts';
 import { affectedStages } from '../lib/affected.ts';
 import { IMPLEMENTED_STAGES } from './registry.ts';
 import { checkCi } from '../lib/ci.ts';
+import { commandProblem } from '../lib/commands.ts';
 
 export interface ProjectFiles {
   progress?: Progress;
@@ -120,16 +121,24 @@ function checkPipeline(root: string, y: LoadedYaml<Pipeline>, progress: Progress
     }
   });
   const tasks = new Map((progress?.milestones ?? []).flatMap((m) => m.tasks.map((t) => [t.id, t] as const)));
+  const pkg = join(root, 'package.json');
+  const scripts: Record<string, string> = existsSync(pkg) ? (JSON.parse(readFileSync(pkg, 'utf8')).scripts ?? {}) : {};
   for (const d of dupes((p.scenarios ?? []).map((s) => s.id))) err(['scenarios'], 'scenarios', `unique scenario ids, but "${d}" repeats`, `rename one "${d}"`);
   (p.scenarios ?? []).forEach((s, i) => {
     const at = ['scenarios', i];
     if (!cycle.length && !affectedStages(p, s.paths).stages.length) {
       err([...at, 'paths'], `${s.id}.paths`, 'paths that a source stage holds, or the code under cli/src/, generators/, or schema/', 'name a file or folder a source stage lists in its paths');
     }
-    (s.needs ?? []).forEach((id, j) => {
+    const needTask = (id: string, path: Array<string | number>, field: string) => {
       const task = tasks.get(id);
-      if (progress && !task) err([...at, 'needs', j], `${s.id}.needs`, `a task in progress.yaml, but "${id}" is unknown`, 'name an existing task id');
-      else if (task?.status === 'done') err([...at, 'needs', j], `${s.id}.needs`, `only tasks that are not done, but ${id} is done`, `remove ${id} from needs, since the tools it builds exist now`);
+      if (progress && !task) err(path, field, `a task in progress.yaml, but "${id}" is unknown`, 'name an existing task id');
+      else if (task?.status === 'done') err(path, field, `only tasks that are not done, but ${id} is done`, `remove ${id} from needs, since the tools it builds exist now`);
+    };
+    (s.needs ?? []).forEach((id, j) => needTask(id, [...at, 'needs', j], `${s.id}.needs`));
+    (s.steps ?? []).forEach((step, j) => {
+      const problem = step.run ? commandProblem(step.run, scripts) : null;
+      if (problem) err([...at, 'steps', j, 'run'], `${s.id}.steps[${j}].run`, problem, 'name a command that runs today, or drop run and say what to do in do');
+      if (step.needs) needTask(step.needs, [...at, 'steps', j, 'needs'], `${s.id}.steps[${j}].needs`);
     });
   });
   for (const id of IMPLEMENTED_STAGES) {

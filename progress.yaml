@@ -11,8 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-playbooks
-
+next: m7-manifest
 blockers: []
 
 phases:
@@ -603,8 +602,10 @@ milestones:
           only the files a change rewrites. Props waits for more components.
       - id: m7-playbooks
         title: Change lifecycle playbooks
-        status: in_progress
-        notes: Proposal in docs/proposals/m7-playbooks.md, awaiting the owner's three decisions.
+        status: done
+        completed: 2026-12-28
+        by: claude-code
+        notes: Proposal accepted as written (docs/proposals/m7-playbooks.md); ADR 037. Steps per scenario in pipeline.yaml, checked by ds validate, shown on Architecture / Pipeline and in packages/docs/playbooks.md. ds new component deferred.
       - id: m7-manifest
         title: manifest.json and llms.txt
         status: todo
@@ -1910,3 +1911,16 @@ sessions:
       packages/docs/playbooks.md; replaces the nested After an edit sections with links; and leaves ds new component
       out until components are added often enough to need it. Next: m7-playbooks, once the owner decides.
     files: [docs/proposals/m7-playbooks.md, logs/authoring/m7-analysis.json, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-playbooks]
+    summary: >-
+      Built m7-playbooks as the owner approved it (ADR 037). Each of the eight scenarios in pipeline.yaml now carries
+      its steps, each with an optional command, note, and task it waits for. ds validate checks every command against
+      package.json's scripts and ds help (which moved to cli/src/lib/commands.ts), and every task against
+      progress.yaml. Architecture / Pipeline lists a scenario's steps, and ds generate writes them to
+      packages/docs/playbooks.md, with a new src-pipeline to generate-docs edge. AGENTS.md points to the playbooks; the
+      nested After an edit sections link to theirs, and the stale line expecting Input in M3 is fixed. ds new component
+      is deferred. Next: m7-manifest, which can list playbooks.md in llms.txt.
+    files: [pipeline.yaml, schema/pipeline.schema.json, cli/src/lib/commands.ts, cli/src/lib/pipeline.ts, cli/src/main.ts, cli/src/stages/validate-project.ts, cli/src/stages/generate-docs.ts, generators/docs/playbooks.ts, generators/docs/index.ts, storybook/blocks/pipeline.tsx, storybook/blocks/pipeline.css, packages/docs/, AGENTS.md, tokens/AGENTS.md, specs/AGENTS.md, docs/decisions/037-change-playbooks-are-steps-in-pipeline-yaml-checked-by-ds-validate.md, docs/product-brief.md, docs/proposals/m7-playbooks.md, cli/test/, progress.yaml]

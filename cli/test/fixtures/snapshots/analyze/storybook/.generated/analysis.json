@@ -5344,6 +5344,7 @@
     "packages/docs/button.md",
     "packages/docs/icon.json",
     "packages/docs/icon.md",
+    "packages/docs/playbooks.md",
     "packages/figma/01-preflight.js",
     "packages/figma/02-variables.js",
     "packages/figma/03-text-styles.js",

@@ -7,6 +7,7 @@ Datum is a small, unbranded design system where YAML specs and DTCG tokens are t
 1. Read [PROGRESS.md](PROGRESS.md), or run `npm run status`. In Claude Code the SessionStart hook prints it for you.
 2. Work on the task named as `next` in `progress.yaml`, inside the current milestone. Work one milestone at a time; each ends with a stop for owner review.
 3. Before changing a past decision, read its ADR in [docs/decisions](docs/decisions).
+4. Before a change to tokens, specs, or the pipeline, read its playbook in [packages/docs/playbooks.md](packages/docs/playbooks.md): the steps for each kind of change, in order, generated from `pipeline.yaml` (ADR 037).
 
 ## Source of truth
 
@@ -15,7 +16,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | Path | Kind | What it holds |
 | --- | --- | --- |
 | `progress.yaml` | source | Phases, milestones, tasks, blockers, session log |
-| `pipeline.yaml` | source | Every pipeline stage, its command, and its status, and the change scenarios the pipeline diagram offers (ADR 035) |
+| `pipeline.yaml` | source | Every pipeline stage, its command, and its status, and the change scenarios, each with its playbook steps (ADRs 035, 037) |
 | `tokens/` | source | DTCG token files and `resolver.json`; read `tokens/AGENTS.md` before editing |
 | `schema/` | source | JSON Schemas for the YAML sources, including `spec.schema.json` for component specs |
 | `icons/` | source | `icons.yaml`: the curated Lucide glyphs and whether each mirrors in right-to-left layouts; grow it with `ds icon add` |
@@ -33,7 +34,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `packages/icons/` | generated | From `icons/` and the pinned Lucide release by `ds build`: `icons.json` and Lucide's `LICENSE` (committed; see its `GENERATED.md`) |
 | `packages/react/` | generated | From `specs/`, the icon set, and `generators/react/` by `ds generate`: TypeScript source, `src/<component>/` per component and `src/styles.css` (committed; see its `GENERATED.md`) |
 | `packages/figma/` | generated | From the Figma variable payload, `packages/specs/`, the icon set, and `generators/figma/` by `ds generate`: Plugin API chunks run in the Figma file by `ds figma sync`, in `manifest.json` order, and `code-connect/`, the Code Connect templates (committed; see its `GENERATED.md`, ADRs 030 to 032) |
-| `packages/docs/` | generated | From the specs, `packages/specs/`, the token values, the ADRs' Components lines, and `generators/docs/` by `ds generate`: `<name>.json`, each component's Storybook Docs page (`storybook/blocks/docs.tsx`), and `<name>.md`, the same page for agents (committed; see its `GENERATED.md`, ADR 033) |
+| `packages/docs/` | generated | From the specs, `packages/specs/`, the token values, the ADRs' Components lines, `pipeline.yaml`'s scenarios, and `generators/docs/` by `ds generate`: `<name>.json`, each component's Storybook Docs page (`storybook/blocks/docs.tsx`), `<name>.md`, the same page for agents; and `playbooks.md`, the change lifecycle playbooks (committed; see its `GENERATED.md`, ADRs 033 and 037) |
 | `figma.config.json` | written by `ds figma sync` | The Code Connect settings, with each template's placeholder mapped to its node's URL in the Figma file. Not from the sources: commit it after a sync that changes it (ADR 032) |
 | `packages/specs/` | generated | From `specs/` by `ds build`: each spec's resolved table, every combination with each part property resolved to a token (committed; see its `GENERATED.md`) |
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |

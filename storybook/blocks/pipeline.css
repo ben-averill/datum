@@ -61,6 +61,10 @@
 .ds-status .ds-pl-needs { color: var(--color-text-warning); }
 
 .ds-pl-table { margin-top: var(--space-xl); }
+.ds-pl-playbook { margin-block: var(--space-md); }
+.ds-pl-playbook summary { font: var(--typography-label-md); cursor: pointer; }
+.ds-pl-playbook summary:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.ds-pl-playbook .ds-pl-needs { color: var(--color-text-warning); }
 .ds-pl-table summary { font: var(--typography-label-md); cursor: pointer; }
 .ds-pl-table summary:focus-visible, .ds-pl-scroll:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
 .ds-pl-scroll { overflow-x: auto; margin-top: var(--space-sm); }

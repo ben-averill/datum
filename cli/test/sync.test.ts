@@ -22,7 +22,7 @@ test('a source runs the steps downstream of it, and nothing else', () => {
   assert.deepEqual(steps('tokens/primitives/color.json'), ['build', 'generate', 'figma', 'progress', 'analyze']);
   assert.deepEqual(steps('specs\\button\\button.spec.yaml'), ['build', 'generate', 'figma', 'progress', 'analyze'], 'Windows separators');
   assert.deepEqual(steps('progress.yaml'), ['progress', 'analyze']);
-  assert.deepEqual(steps('pipeline.yaml'), ['progress', 'analyze']);
+  assert.deepEqual(steps('pipeline.yaml'), ['generate', 'progress', 'analyze']);
   assert.deepEqual(steps('logs/authoring/m7-docs.json'), ['progress']);
   assert.deepEqual(steps('progress.yaml', 'icons/icons.yaml'), ['build', 'generate', 'figma', 'progress', 'analyze']);
   assert.deepEqual(affectedSteps(pipeline, ['progress.yaml', 'specs/icon/icon.spec.yaml']).because, {

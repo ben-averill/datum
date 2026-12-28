@@ -16,42 +16,8 @@ import { runSync } from './commands/sync.ts';
 import { installHooks, postEdit, preCommit } from './commands/auto.ts';
 import { runDev } from './commands/dev.ts';
 import { runAnalyze } from './commands/analyze.ts';
+import { HELP } from './lib/commands.ts';
 
-const HELP = `ds: the Datum pipeline CLI
-
-Usage
-  ds status [--since YYYY-MM-DD] [--json]   Phase, milestone, next task, blockers, checks, recent work
-  ds validate [--base <git-ref>] [--json]   Validate progress.yaml, pipeline.yaml, tokens, specs, and icons; with --base,
-                                            also require progress.yaml to change when work files changed
-  ds build [--check] [--json]               Validate tokens and icons, write packages/tokens/ and packages/icons/;
-                                            --check fails on drift instead
-  ds generate [component] [--check] [--json]
-                                            Validate, then write packages/react/ (one component's folder when named),
-                                            stories/, and packages/figma/; --check fails on drift instead
-  ds figma sync [component] [--check] [--prune] [--force] [--wait <s>] [--timeout <s>] [--json]
-                                            Run packages/figma/ in the Figma file through the Desktop Bridge plugin,
-                                            all chunks or the preflight and one component's; --check stops before
-                                            Figma; --prune removes what the data no longer lists; --force rewrites
-                                            what is already current, to repair an edit made in Figma
-  ds sync [path...] [--check] [--skip-figma] [--prune] [--force] [--json]
-                                            Every output from the sources, the Figma file included: ds build, ds
-                                            generate, ds figma sync, ds progress, and ds analyze, in pipeline.yaml's
-                                            order; given changed paths, only the steps they affect; --check runs each
-                                            step's check. Records each step's result for the pipeline diagram
-  ds dev [--watch-only]                     Storybook, and ds sync for each saved source; Figma too while the plugin
-                                            is open in the file
-  ds icon add <name...> [--mirror|--no-mirror] [--json]
-                                            Add Lucide glyphs to icons/icons.yaml and rebuild packages/icons/;
-                                            mirror is judged from the name unless a flag says otherwise
-  ds progress [--check] [--json]            Regenerate PROGRESS.md and Storybook data; --check reports drift
-  ds analyze [--check] [--json]             The Architecture pages' data: the pipeline diagram's layout, stage states,
-                                            and change scenarios; --check builds it without writing
-  ds log import [transcript...] [--json]    Read Claude Code transcripts into logs/authoring/, one file per task;
-                                            with none named, every transcript kept for this repository
-  ds hook session-start|stop|post-edit      Claude Code hooks (reads hook JSON on stdin)
-  ds hook pre-commit|install                The git pre-commit check, and pointing git at .githooks/ (npm install)
-
-Later milestones add: new, manifest.`;
 
 async function main(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;

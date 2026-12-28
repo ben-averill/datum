@@ -158,7 +158,7 @@ stages:
   - id: generate-docs
     kind: generator
     title: Generate component docs
-    description: Writes packages/docs/ from each spec that has a React component (ADR 033). <name>.json is the data of the component's Storybook Docs page (usage, anatomy, props, states, tokens with every row and permutation, accessibility and what the tests check, decisions, source); <name>.md is the same page as Markdown for agents. The decisions are the ADRs whose Components line names the component. ds generate --check fails on drift.
+    description: Writes packages/docs/ from each spec that has a React component (ADR 033). <name>.json is the data of the component's Storybook Docs page (usage, anatomy, props, states, tokens with every row and permutation, accessibility and what the tests check, decisions, source); <name>.md is the same page as Markdown for agents. playbooks.md is the change scenarios below as steps, for agents (ADR 037). The decisions are the ADRs whose Components line names the component. ds generate --check fails on drift.
     milestone: m7
     status: implemented
     command: ds generate
@@ -337,6 +337,7 @@ edges:
   - { from: figma-sync, to: out-figma-links }
   - { from: out-specs, to: generate-docs }
   - { from: src-adrs, to: generate-docs }
+  - { from: src-pipeline, to: generate-docs }
   - { from: out-tokens, to: generate-docs }
   - { from: generate-docs, to: out-docs }
   - { from: out-docs, to: build-storybook }
@@ -355,46 +356,138 @@ edges:
 scenarios:
   - id: edit-token
     title: Edit a token value
-    description: Validate, rebuild tokens, regenerate affected components, Figma variables update, visual regression flags diffs.
+    description: ds sync validates and rebuilds the tokens, then regenerates the docs, Figma variables, and Architecture pages that read them. Component code reads tokens through CSS variables, so it does not change; CI's visual tests flag what looks different.
     paths: [tokens/semantic/base.json]
     bump: Patch or minor
+    steps:
+      - do: "Change the value in tokens/, following tokens/AGENTS.md. A palette color or a type size changes in its scale definition, never in the generated steps."
+      - do: Save. ds sync validates, rebuilds packages/tokens/, regenerates the docs that show the value, and refreshes the Architecture pages.
+        run: npm run sync -- --skip-figma
+        note: Runs on its own in npm run dev and after an agent edit; run it yourself after an edit made with a shell command.
+      - do: "Check what the change reaches: Architecture / Dependencies, with the token picked in Blast radius."
+      - do: Update the Figma variables, with the Datum file open and the Desktop Bridge plugin running.
+        run: npm run sync
+      - do: Commit the source change with its outputs. The pre-commit check blocks a commit whose outputs are stale or unstaged, and names the fix.
+      - do: Open a pull request. CI runs every story in each brand, theme, and density with axe and compares screenshots; to accept an intended visual change, add the update screenshots label and review the image diffs it commits.
   - id: add-token
     title: Add a token
-    description: Validate naming and that every brand and theme has a value, rebuild, manifest updates.
+    description: ds validate checks the name, that every brand and theme defines it, its contrast, and its tier; ds sync rebuilds and regenerates as for an edit. The manifest that lists it comes with m7-manifest.
     paths: [tokens/semantic/base.json]
     bump: Minor
     needs: [m7-manifest]
+    steps:
+      - do: "Add the token to its tier, following tokens/AGENTS.md: semantic and shared tokens for components to bind, brand slots only in tokens/brand/. Add it to every context of its axis in the same change (brand/a.json and brand/b.json)."
+      - do: A foreground color declares its contrast against each surface it sits on; a new shared-tier group starts provisional.
+      - do: Save. ds sync validates and rebuilds; an error names the file, token, expected value, and fix.
+        run: npm run sync -- --skip-figma
+        note: Runs on its own in npm run dev and after an agent edit.
+      - do: "Bind it from a spec, or check Architecture / Styling: a token nothing binds or references shows there as unused."
+      - do: Update the Figma variables.
+        run: npm run sync
+      - do: Commit with the outputs and open a pull request, as for an edit.
+      - do: The manifest lists the new token.
+        needs: m7-manifest
   - id: add-component
     title: Add a component
-    description: ds new component scaffolds the spec, validate, generate React, Storybook, Figma, docs, manifest. No task builds ds new yet, so today a spec folder is written by hand.
+    description: A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; templates for React and Figma are written in generators/, then ds sync generates its React, stories, docs, and Figma chunk. The manifest comes with m7-manifest.
     paths: [specs/]
     bump: Minor
     needs: [m7-manifest]
+    steps:
+      - do: "Write specs/<name>/<name>.spec.yaml, starting from the closest spec, with status: draft and a category from specs/categories.yaml. Follow specs/AGENTS.md; the samples in cli/test/fixtures/specs/ use every section."
+      - do: Save. ds sync validates the spec and writes its resolved table; contrast is checked on every row.
+        run: npm run sync -- --skip-figma
+      - do: Add a glyph the spec names that the icon set lacks.
+        run: npm run ds -- icon add <name>
+      - do: "Write the React template, generators/react/<name>.ts, and register it in generators/react/index.ts. It writes only mechanics: every color, length, and font comes from the spec's bindings."
+      - do: Write the Figma template, generators/figma/<name>.ts, and register it in generators/figma/index.ts.
+      - do: Generate the component, its stories, its docs, and its Figma chunk.
+        run: npm run generate
+      - do: Typecheck the generated component and its stories.
+        run: npm run typecheck
+      - do: Run the stories as tests, with axe and the spec's accessibility contract.
+        run: npm run test-storybook
+      - do: Run the spec-reviewer and accessibility-checker agents in .claude/agents/ and fix their must findings.
+      - do: Put the component in the Figma file.
+        run: npm run sync
+      - do: Commit, then open a pull request with both reviewers' verdicts. Add the update screenshots label for its new reference images.
+      - do: The manifest lists the new component.
+        needs: m7-manifest
   - id: add-variant
     title: Add a variant or state
-    description: Edit the spec, expanded table regenerates, all outputs update, tests cover the new state.
+    description: Edit the spec; ds sync validates it, expands its resolved table with the new rows, and regenerates its React, stories, docs, and Figma variants. The stories show every combination, so the tests cover the new one.
     paths: [specs/button/button.spec.yaml]
     bump: Minor
+    steps:
+      - do: "Add the enum value or boolean prop, or the state, to the spec, with its token bindings in the right layer (specs/AGENTS.md). One variant prop per part property."
+      - do: Save. ds sync validates, writes the new resolved rows, and regenerates the component's outputs.
+        run: npm run sync -- --skip-figma
+        note: Runs on its own in npm run dev and after an agent edit.
+      - do: A new state or prop the template handles by hand (a new event, a new part) needs a change to the component's template in generators/react/ and generators/figma/.
+      - do: Run the stories as tests; the new combinations are in the story grid.
+        run: npm run test-storybook
+      - do: Run the spec-reviewer and accessibility-checker agents on the component.
+      - do: Update the Figma component's variants.
+        run: npm run sync
+      - do: Commit, then open a pull request with the reviewers' verdicts; accept the new screenshots with the update screenshots label.
   - id: deprecate
     title: Deprecate a token or component
-    description: Mark deprecated with a replacement, build warnings, alias kept, changelog and docs flag it.
+    description: Mark it deprecated with a replacement; builds warn, the alias is kept, and the changelog and docs flag it. The marker, warnings, and changelog come with m7-deprecation and m7-versioning.
     paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
     bump: Minor
     needs: [m7-deprecation, m7-versioning]
+    steps:
+      - do: Check what still uses it on Architecture / Dependencies (Blast radius) before choosing a replacement.
+      - do: Mark it deprecated in its source and name the replacement.
+        needs: m7-deprecation
+      - do: Save. ds sync builds with a warning at each use, and the docs flag it.
+        run: npm run sync
+      - do: The changelog and a migration guide name it and its replacement.
+        needs: m7-versioning
+      - do: Commit and open a pull request; it stays available for at least one minor release.
   - id: rename
     title: Rename
-    description: Treated as deprecate plus add, old name aliased to new until the next major.
+    description: A deprecation plus an add; the old name aliases the new one until the next major. Comes with m7-deprecation and m7-versioning.
     paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
     bump: Minor, then major on removal
     needs: [m7-deprecation, m7-versioning]
+    steps:
+      - do: Add the new name, following the add a token or add a component playbook.
+      - do: Deprecate the old name with the new one as its replacement, so it aliases the new name.
+        needs: m7-deprecation
+      - do: Move the specs and templates in this repo to the new name; Architecture / Dependencies lists what uses the old one.
+      - do: Save, then commit with the outputs.
+        run: npm run sync
+      - do: Remove the old name in the next major, following the remove playbook.
+        needs: m7-versioning
   - id: remove
     title: Remove
-    description: Only after a deprecation period; build fails for any remaining references.
+    description: Only something already deprecated for at least one minor release; the build fails for any remaining reference. Comes with m7-deprecation and m7-versioning.
     paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
     bump: Major
     needs: [m7-deprecation, m7-versioning]
+    steps:
+      - do: Confirm it has been deprecated for at least one minor release; validation refuses to remove anything that was not.
+        needs: m7-deprecation
+      - do: Delete it from its source.
+      - do: Save. ds sync fails at each remaining reference and names it.
+        run: npm run sync
+      - do: Commit and open a pull request; it ships in the next major, with a migration guide.
+        needs: m7-versioning
   - id: change-pipeline
     title: Change the pipeline itself
-    description: Edit pipeline.yaml and the stage code, write an ADR, diagram updates automatically.
+    description: Edit pipeline.yaml and the stage code, record an ADR; ds validate checks the two agree and the CI gate, and the diagram redraws from pipeline.yaml.
     paths: [pipeline.yaml, cli/src/stages/]
     bump: Depends on output impact
+    steps:
+      - do: Write the ADR first, with the write-adr skill, for a new stage, a changed command, or a changed output.
+      - do: "Change the stage code in cli/src/stages/ and its entry in pipeline.yaml: a new stage needs both, a ds stage in cli/src/stages/registry.ts, and edges to what it reads and writes."
+      - do: Add a step to .github/workflows/ci.yml that runs the stage with --check; a new CI job goes in the checks job's needs.
+      - do: Validate; it fails when pipeline.yaml, the stage code, or the CI gate disagree.
+        run: npm run validate
+      - do: Update the snapshots for any output the change meant to alter, and review the diff.
+        run: npm test
+        note: Run it with UPDATE_SNAPSHOTS=1 set to rewrite them.
+      - do: Typecheck, and run every generator's check.
+        run: npm run sync -- --check
+      - do: Update AGENTS.md's command list and the brief if what the repo does changed, then commit and open a pull request.

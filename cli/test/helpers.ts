@@ -8,7 +8,7 @@ export const REPO = resolve(import.meta.dirname, '../..');
 // A throwaway copy of the project files the CLI reads, so tests can break them freely.
 export function fixture(): string {
   const dir = mkdtempSync(join(tmpdir(), 'datum-test-'));
-  for (const f of ['progress.yaml', 'pipeline.yaml']) cpSync(join(REPO, f), join(dir, f));
+  for (const f of ['progress.yaml', 'pipeline.yaml', 'package.json']) cpSync(join(REPO, f), join(dir, f));
   cpSync(join(REPO, 'schema'), join(dir, 'schema'), { recursive: true });
   cpSync(join(REPO, 'tokens'), join(dir, 'tokens'), { recursive: true });
   cpSync(join(REPO, '.github'), join(dir, '.github'), { recursive: true });
