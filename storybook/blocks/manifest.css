@@ -12,3 +12,10 @@
 .ds-status .ds-mf-links li { padding-block: var(--space-xs); }
 .ds-mf-icons { line-height: var(--type-md-line-height); }
 .ds-an p code, .ds-mf-links code { overflow-wrap: anywhere; }
+.ds-dm-body { margin-block: var(--space-lg); }
+.ds-status .ds-dm-body h2 { font: var(--typography-heading-sm); letter-spacing: var(--typography-heading-sm-letter-spacing); margin: var(--space-xl) 0 var(--space-sm); }
+.ds-status .ds-dm-body h3, .ds-status .ds-dm-body h4 { font: var(--typography-label-md); letter-spacing: var(--typography-label-md-letter-spacing); margin: var(--space-lg) 0 var(--space-xs); }
+.ds-dm-body ul { margin: 0 0 var(--space-sm); padding-inline-start: var(--space-lg); }
+.ds-dm-body li, .ds-dm-body p { font: var(--typography-body-sm); }
+.ds-dm-body code { overflow-wrap: anywhere; }
+.ds-dm-body p span, .ds-dm-body li span { font: inherit; }

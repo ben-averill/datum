@@ -179,8 +179,9 @@ stages:
   - id: generate-design-md
     kind: generator
     title: Generate DESIGN.md
+    description: Writes packages/design/<brand>/DESIGN.md for each brand and DESIGN.md at the repo root, the default brand's (ADR 039), in Google Labs' design.md format (version alpha). Front matter holds the brand's colors (light and dark), typography, rounded, spacing, and a recipe per component variant and state from the resolved rows; the body follows the format's sections, then Accessibility, Icons, and Axes, and calls brand, style, and voice template defaults. Each file is linted with @google/design.md, accepting only contrast warnings on disabled recipes and colors no recipe references. Runs under ds generate; ds generate --check fails on drift.
     milestone: m7
-    status: planned
+    status: implemented
     command: ds generate
   - id: test-a11y
     kind: validator
@@ -289,9 +290,10 @@ stages:
   - id: out-design-md
     kind: output
     title: DESIGN.md
+    description: Committed. packages/design/<brand>/DESIGN.md, with GENERATED.md, and DESIGN.md at the repo root; shown on Storybook's Agents / DESIGN.md page.
     milestone: m7
-    status: planned
-    paths: [DESIGN.md]
+    status: implemented
+    paths: [packages/design/, DESIGN.md]
   - id: out-storybook
     kind: output
     title: Storybook site
@@ -361,9 +363,11 @@ edges:
   - { from: src-pipeline, to: generate-manifest }
   - { from: generate-manifest, to: out-manifest }
   - { from: out-manifest, to: build-storybook }
-  - { from: out-specs, to: generate-design-md }
+  - { from: out-docs, to: generate-design-md }
   - { from: out-tokens, to: generate-design-md }
+  - { from: out-manifest, to: generate-design-md }
   - { from: generate-design-md, to: out-design-md }
+  - { from: out-design-md, to: build-storybook }
   - { from: validate-project, to: analyze }
   - { from: out-tokens, to: analyze }
   - { from: out-specs, to: analyze }

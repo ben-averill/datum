@@ -55,8 +55,8 @@ test('a done task needs completed and by', () => {
 
 test('a stage marked implemented without code fails, and so does code without a stage', () => {
   const dir = fixture();
-  edit(dir, 'pipeline.yaml', /(id: generate-design-md[\s\S]*?status:) planned/, '$1 implemented');
-  assert.ok(errors(dir).some((i) => i.field === 'generate-design-md.status' && /registry/.test(i.fix)));
+  edit(dir, 'pipeline.yaml', /^stages:\n/m, 'stages:\n  - { id: generate-example, kind: generator, title: Example, milestone: m7, status: implemented, command: ds generate }\n');
+  assert.ok(errors(dir).some((i) => i.field === 'generate-example.status' && /registry/.test(i.fix)));
 
   const dir2 = fixture();
   edit(dir2, 'pipeline.yaml', /(id: generate-progress[\s\S]*?status:) implemented/, '$1 planned');

@@ -1,0 +1,10 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DesignMd } from '../../blocks/design-md.tsx';
+
+<Meta title="Agents/DESIGN.md" />
+
+# DESIGN.md
+
+Datum's design context for agents, one file per brand in Google Labs' design.md format: the brand's values and a recipe per component variant and state as YAML front matter, then the format's sections and Datum's own (Accessibility, Icons, Axes). Drop one into a project that uses that brand. `ds generate` writes them from the tokens, the docs data, and the manifest, and lints each with `@google/design.md` (ADR 039); the default brand's is also `DESIGN.md` at the repository root. Brand, style, and voice are template defaults, since Datum is built to be forked.
+
+<DesignMd />

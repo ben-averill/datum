@@ -5341,7 +5341,10 @@
     ]
   },
   "outputs": [
+    "DESIGN.md",
     "llms.txt",
+    "packages/design/a/DESIGN.md",
+    "packages/design/b/DESIGN.md",
     "packages/docs/button.json",
     "packages/docs/button.md",
     "packages/docs/icon.json",

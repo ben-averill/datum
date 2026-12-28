@@ -112,6 +112,16 @@
     {"at":"2026-12-28T17:11:18.769Z","kind":"check","check":"progress","ok":true},
     {"at":"2026-12-28T17:11:18.769Z","kind":"check","check":"test","ok":true},
     {"at":"2026-12-28T17:11:18.769Z","kind":"check","check":"typecheck","ok":true},
-    {"at":"2026-12-28T17:11:18.769Z","kind":"check","check":"validate","ok":true}
+    {"at":"2026-12-28T17:11:18.769Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T17:20:14.429Z","kind":"owner"},
+    {"at":"2026-12-28T17:20:39.733Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T17:20:39.733Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-28T17:20:39.733Z","kind":"check","check":"typecheck","ok":true},
+    {"at":"2026-12-28T17:20:39.733Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T17:20:54.337Z","kind":"read","category":"web"},
+    {"at":"2026-12-28T17:20:55.783Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-28T17:20:55.783Z","kind":"read","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-28T17:20:55.783Z","kind":"read","category":"rules","path":"specs/AGENTS.md"},
+    {"at":"2026-12-28T17:20:55.783Z","kind":"read","category":"rules","path":"tokens/AGENTS.md"}
   ]
 }

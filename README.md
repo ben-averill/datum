@@ -13,9 +13,9 @@ Working today:
 - **Quality:** every pull request runs accessibility, visual regression, and generator snapshot tests.
 - **Pipeline:** one command, `npm run sync`, carries a change to every output, Figma included. Storybook draws the pipeline from the same file the CLI runs.
 
-Storybook's Architecture section also shows each component's dependencies, how components use the tokens, and the blast radius of a change, and the steps for each kind of change. Agents get the same system as [llms.txt](llms.txt) and a compact manifest, `packages/manifest/manifest.json`, shown on Storybook's Agents / Manifest page.
+Storybook's Architecture section also shows each component's dependencies, how components use the tokens, and the blast radius of a change, and the steps for each kind of change. Agents get the same system as [llms.txt](llms.txt), a compact manifest (`packages/manifest/manifest.json`), and [DESIGN.md](DESIGN.md), each brand's values and component recipes in Google Labs' design.md format, all shown in Storybook's Agents section.
 
-Still to come in milestone 7: `DESIGN.md` and published skills for agents, versioning, deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
+Still to come in milestone 7: published skills for agents, versioning, deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
 
 ## Getting started
 
