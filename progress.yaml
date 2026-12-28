@@ -2055,3 +2055,13 @@ sessions:
       amended. A trial 0.1.0 in the working tree packed all three packages and was then discarded; the real one goes
       on its own branch. 306 tests pass. Next: m7-deprecation.
     files: [cli/src/lib/release.ts, cli/src/commands/release.ts, cli/src/lib/git.ts, cli/src/lib/affected.ts, cli/src/lib/analysis.ts, cli/src/lib/commands.ts, cli/src/main.ts, cli/src/commands/, cli/src/stages/, generators/manifest/, generators/docs/playbooks.ts, schema/manifest.schema.json, package.json, packages/, skills/, pipeline.yaml, .github/workflows/ci.yml, .github/workflows/release.yml, storybook/blocks/releases.tsx, storybook/blocks/pipeline.tsx, storybook/pages/Architecture/Releases.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-versioning.md, docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md, docs/decisions/041-one-version-computed-from-api-snapshots-released-on-github.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-versioning]
+    summary: >-
+      PR 76 failed CI on one stale snapshot: the playbooks header changed (ds release computes the bump) after the
+      snapshots were last refreshed, so cli/test/fixtures/snapshots/generate-docs/packages/docs/playbooks.md still had
+      the old paragraph. Refreshed it; the snapshot tests pass locally, and CI is re-running. Next: once PR 76 merges,
+      cut 0.1.0 on release/v0.1.0, then m7-deprecation.
+    files: [cli/test/fixtures/snapshots/generate-docs/packages/docs/playbooks.md, progress.yaml]

@@ -146,6 +146,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-28, claude-code, M7
 
+PR 76 failed CI on one stale snapshot: the playbooks header changed (ds release computes the bump) after the snapshots were last refreshed, so cli/test/fixtures/snapshots/generate-docs/packages/docs/playbooks.md still had the old paragraph. Refreshed it; the snapshot tests pass locally, and CI is re-running. Next: once PR 76 merges, cut 0.1.0 on release/v0.1.0, then m7-deprecation.
+
+- Tasks: `m7-versioning`
+- Files: `cli/test/fixtures/snapshots/generate-docs/packages/docs/playbooks.md`, `progress.yaml`
+
+### 2026-12-28, claude-code, M7
+
 Built m7-versioning as the owner approved it (ADR 041). Datum has one version, in the root package.json (0.0.0 until the first release), written into the new @datum/tokens and @datum/icons package.json files, @datum/react, and the manifest's release field. ds release compares the API (components, props, events, states, bindable tokens and values, icons, skills) with the newest snapshot in releases/, computes the bump (major for removed or incompatible, minor for added, patch otherwise; one step lower before 1.0; --bump with --reason raises it, never lowers it), rebuilds every package at the new version, and writes the snapshot and a CHANGELOG.md section with the merged pull requests. ds release --check, in CI and ds validate, fails on a version set by hand. The Release workflow tags each new version on main and creates a GitHub Release with the packed tarballs (npm stays out of scope). ds analyze writes the Unreleased data for a new Architecture / Releases page (axe clean); the change report gains an owner list for stages run by hand. ADR 040's status is amended. A trial 0.1.0 in the working tree packed all three packages and was then discarded; the real one goes on its own branch. 306 tests pass. Next: m7-deprecation.
 
 - Tasks: `m7-versioning`
