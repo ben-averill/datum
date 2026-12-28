@@ -146,6 +146,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-28, claude-code, M7
 
+PR 76 merged. Cut Datum's first release, 0.1.0, with ds release on release/v0.1.0: package.json, every package, and the manifest at 0.1.0, releases/0.1.0.json, and CHANGELOG.md listing the 71 merged pull requests. The first run showed two gaps in ds release, fixed here with tests: it now writes the version into package-lock.json (and ds validate fails when the lockfile is behind package.json), and a merge commit with an empty body takes its title from the merged branch's last commit, skipping merges, instead of "Merge pull request #N from". The datum-setup skill gains an install step from the GitHub Release tarballs, with the version read from the manifest's release field. On merge, the Release workflow tags v0.1.0 and creates the GitHub Release. Next: m7-deprecation.
+
+- Tasks: `m7-versioning`
+- Files: `package.json`, `package-lock.json`, `packages/`, `skills/`, `releases/0.1.0.json`, `CHANGELOG.md`, `cli/src/lib/release.ts`, `cli/src/lib/git.ts`, `cli/src/commands/release.ts`, `cli/test/release.test.ts`, `progress.yaml`
+
+### 2026-12-28, claude-code, M7
+
 PR 76 failed CI on one stale snapshot: the playbooks header changed (ds release computes the bump) after the snapshots were last refreshed, so cli/test/fixtures/snapshots/generate-docs/packages/docs/playbooks.md still had the old paragraph. Refreshed it; the snapshot tests pass locally, and CI is re-running. Next: once PR 76 merges, cut 0.1.0 on release/v0.1.0, then m7-deprecation.
 
 - Tasks: `m7-versioning`
