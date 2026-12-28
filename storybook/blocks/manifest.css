@@ -1,0 +1,14 @@
+/* Agents / Manifest (blocks/manifest.tsx), on Datum tokens; it reuses status.css and analysis.css for cards,
+   tables, and controls. The only literal is layout: the raw JSON's maximum height. */
+
+.ds-mf-title { display: flex; gap: var(--space-sm); align-items: center; margin-block: var(--space-md) var(--space-xs); }
+.ds-status .ds-mf-title { font: var(--typography-heading-sm); letter-spacing: var(--typography-heading-sm-letter-spacing); }
+.ds-mf-caption { text-align: start; font: var(--typography-label-md); letter-spacing: var(--typography-label-md-letter-spacing); padding-block: var(--space-sm); }
+.ds-mf-layers { margin: 0; padding-inline-start: var(--space-lg); }
+.ds-an-controls input { font: var(--typography-body-sm); color: var(--color-text-default); background: var(--color-surface-raised); border: var(--border-width-default) solid var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-xs) var(--space-sm); }
+.ds-an-controls input:focus-visible, .ds-mf-raw pre:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.ds-mf-raw { margin-block: var(--space-md); }
+.ds-mf-raw pre { margin: 0; max-height: 480px; overflow: auto; font: var(--typography-code-sm); letter-spacing: var(--typography-code-sm-letter-spacing); background: var(--color-surface-sunken); border-radius: var(--radius-md); padding: var(--space-md); }
+.ds-status .ds-mf-links li { padding-block: var(--space-xs); }
+.ds-mf-icons { line-height: var(--type-md-line-height); }
+.ds-an p code, .ds-mf-links code { overflow-wrap: anywhere; }

@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-manifest
+next: m7-design-md
 blockers: []
 
 phases:
@@ -608,7 +608,10 @@ milestones:
         notes: Proposal accepted as written (docs/proposals/m7-playbooks.md); ADR 037. Steps per scenario in pipeline.yaml, checked by ds validate, shown on Architecture / Pipeline and in packages/docs/playbooks.md. ds new component deferred.
       - id: m7-manifest
         title: manifest.json and llms.txt
-        status: todo
+        status: done
+        completed: 2026-12-28
+        by: claude-code
+        notes: Proposal accepted with the viewer added (docs/proposals/m7-manifest.md); ADR 038. packages/manifest/manifest.json and llms.txt from ds generate, and Storybook's Agents / Manifest page.
       - id: m7-design-md
         title: Generated DESIGN.md
         status: todo
@@ -1924,3 +1927,30 @@ sessions:
       nested After an edit sections link to theirs, and the stale line expecting Input in M3 is fixed. ds new component
       is deferred. Next: m7-manifest, which can list playbooks.md in llms.txt.
     files: [pipeline.yaml, schema/pipeline.schema.json, cli/src/lib/commands.ts, cli/src/lib/pipeline.ts, cli/src/main.ts, cli/src/stages/validate-project.ts, cli/src/stages/generate-docs.ts, generators/docs/playbooks.ts, generators/docs/index.ts, storybook/blocks/pipeline.tsx, storybook/blocks/pipeline.css, packages/docs/, AGENTS.md, tokens/AGENTS.md, specs/AGENTS.md, docs/decisions/037-change-playbooks-are-steps-in-pipeline-yaml-checked-by-ds-validate.md, docs/product-brief.md, docs/proposals/m7-playbooks.md, cli/test/, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-playbooks, m7-manifest]
+    summary: >-
+      PR 70 merged at its proposal commit, before the playbooks build was pushed, so the build is re-landed unchanged
+      in PR 71. Started m7-manifest with a proposal: a compact packages/manifest/manifest.json (components with props,
+      parts, states, accessibility, usage, and bindings by part property; the bindable tokens with what binds them;
+      icons; playbooks) linking to the large generated files, llms.txt at the repo root, both written by ds generate
+      rather than a new ds manifest command, and the manifest viewer left for the Agents section. It notes that no
+      token has a description. Next: m7-manifest, once the owner decides and PR 71 merges.
+    files: [docs/proposals/m7-manifest.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-manifest]
+    summary: >-
+      Built m7-manifest as the owner approved it, with the viewer added (ADR 038). ds generate now writes
+      packages/manifest/manifest.json (version 1, schema/manifest.schema.json), a 42 KB index built from the docs
+      data: each component's props, parts, states, events, accessibility, usage, and bindings by part property; the 90
+      bindable tokens with what binds them; the icons; and the playbooks, linking to the files that hold every row and
+      value. It also writes llms.txt at the repo root in the llmstxt.org format. The generate-manifest stage is
+      implemented under ds generate (no ds manifest command); DESIGN.md got its own planned stage; the add-token and
+      add-component playbooks no longer wait on m7-manifest. Storybook's Agents / Manifest page shows both files, with
+      each component's entry, a searchable token table, and the raw JSON; axe is clean. Tests check the schema, that
+      every linked path exists, and a snapshot from the sample project. Stacked on PR 71. Next: m7-design-md.
+    files: [generators/manifest/, cli/src/stages/generate-manifest.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, schema/manifest.schema.json, packages/manifest/, llms.txt, pipeline.yaml, storybook/blocks/manifest.tsx, storybook/blocks/manifest.css, storybook/blocks/env.d.ts, storybook/pages/Agents/Manifest.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-manifest.md, docs/decisions/038-the-manifest-is-a-compact-index-written-by-ds-generate-with-llms-txt-and-a-viewer.md, progress.yaml]

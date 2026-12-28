@@ -7,8 +7,8 @@ What to do for each kind of change, in order. The same steps show on Storybook's
 | Change | Version bump | Waits for |
 | --- | --- | --- |
 | [Edit a token value](#edit-token) | Patch or minor | Nothing |
-| [Add a token](#add-token) | Minor | m7-manifest |
-| [Add a component](#add-component) | Minor | m7-manifest |
+| [Add a token](#add-token) | Minor | Nothing |
+| [Add a component](#add-component) | Minor | Nothing |
 | [Add a variant or state](#add-variant) | Minor | Nothing |
 | [Deprecate a token or component](#deprecate) | Minor | m7-deprecation, m7-versioning |
 | [Rename](#rename) | Minor, then major on removal | m7-deprecation, m7-versioning |
@@ -37,10 +37,9 @@ ds sync validates and rebuilds the tokens, then regenerates the docs, Figma vari
 
 ## Add a token
 
-ds validate checks the name, that every brand and theme defines it, its contrast, and its tier; ds sync rebuilds and regenerates as for an edit. The manifest that lists it comes with m7-manifest.
+ds validate checks the name, that every brand and theme defines it, its contrast, and its tier; ds sync rebuilds and regenerates as for an edit, the manifest included.
 
 - Version bump: Minor
-- Waits for: m7-manifest
 - Example paths: `tokens/semantic/base.json`
 
 1. Add the token to its tier, following tokens/AGENTS.md: semantic and shared tokens for components to bind, brand slots only in tokens/brand/. Add it to every context of its axis in the same change (brand/a.json and brand/b.json).
@@ -51,17 +50,15 @@ ds validate checks the name, that every brand and theme defines it, its contrast
 5. Update the Figma variables.
    `npm run sync`
 6. Commit with the outputs and open a pull request, as for an edit.
-7. The manifest lists the new token.
-   Waits for m7-manifest.
+7. Check the manifest lists it among the bindable tokens (packages/manifest/manifest.json, or Agents / Manifest in Storybook).
 
 <a id="add-component"></a>
 
 ## Add a component
 
-A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; templates for React and Figma are written in generators/, then ds sync generates its React, stories, docs, and Figma chunk. The manifest comes with m7-manifest.
+A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; templates for React and Figma are written in generators/, then ds sync generates its React, stories, docs, manifest entry, and Figma chunk.
 
 - Version bump: Minor
-- Waits for: m7-manifest
 - Example paths: `specs/`
 
 1. Write specs/<name>/<name>.spec.yaml, starting from the closest spec, with status: draft and a category from specs/categories.yaml. Follow specs/AGENTS.md; the samples in cli/test/fixtures/specs/ use every section.
@@ -81,8 +78,7 @@ A spec is written by hand (no task builds ds new; ADR 037), validated and expand
 10. Put the component in the Figma file.
    `npm run sync`
 11. Commit, then open a pull request with both reviewers' verdicts. Add the update screenshots label for its new reference images.
-12. The manifest lists the new component.
-   Waits for m7-manifest.
+12. Check the manifest and llms.txt list the new component; ds generate writes both.
 
 <a id="add-variant"></a>
 

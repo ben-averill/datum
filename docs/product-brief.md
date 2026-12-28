@@ -122,7 +122,7 @@ Storybook contains:
 6. Components: generated docs, stories, resolved token tables, and accessibility test results.
 7. Patterns: documented combinations.
 8. Releases: changelog, migration guides, and deprecations.
-9. Agents: manifest viewer, DESIGN.md, skills, AGENTS.md rules, the agent activity log, and the authoring log: a timeline per task of what the agent read, wrote, and checked.
+9. Agents: manifest viewer (Agents / Manifest, ADR 038), DESIGN.md, skills, AGENTS.md rules, the agent activity log, and the authoring log: a timeline per task of what the agent read, wrote, and checked.
 10. Governance: contribution process, naming rules, and repo map showing where every file type lives.
 
 ### Information Architecture
@@ -323,7 +323,7 @@ The pipeline must work for two kinds of agents: agents that author the system, a
 
 ### Consuming agents
 
-- A generated manifest (manifest.json) listing every component with its props, variants, states, token bindings, accessibility notes, and usage guidance.
+- A generated manifest (manifest.json) listing every component with its props, variants, states, token bindings, accessibility notes, and usage guidance. Built (ADR 038): packages/manifest/manifest.json, a compact index with a JSON Schema and a version, holding each component (bindings by part property, not every resolved row), the bindable tokens and which components bind them, the icons, and the playbooks, linking to the generated files that hold every row and value. llms.txt at the repo root maps the Markdown docs. Storybook shows both on Agents / Manifest. No token has a description yet; they wait until the token set is settled.
 - A small MCP server (later milestone) exposing tools such as list_components, get_component, search_tokens, and get_usage_guidance, backed by the manifest.
 - Usage guidance in specs is written for agents as well as humans: when to use, when not to use, and the preferred alternative.
 
@@ -343,7 +343,7 @@ A lightweight CLI wraps the pipeline so humans and agents use the same commands.
 4. ds figma sync [component]: push generated components and variables to Figma through the Figma Desktop Bridge plugin, the one the Figma Console MCP uses (ADR 031).
    ds sync [path...]: every output from the sources, Figma included, with one command (ADR 031). Decided. Its steps (ds build, ds generate, ds figma sync, ds progress) and their order come from pipeline.yaml, and given changed paths it runs only the steps they affect. It runs on each save under npm run dev (ds dev, with Storybook, and Figma while the plugin is open), after each agent edit (a Claude Code PostToolUse hook, without Figma), and as a check before each commit (a git pre-commit hook that blocks a source staged without its outputs). ds sync --check with paths covers what ds check was planned for (ADR 034).
 5. ds new component <name>: scaffold a new YAML spec from a template.
-6. ds manifest: regenerate manifest.json for agents.
+6. ds manifest: decided as part of ds generate, not a command of its own: it writes packages/manifest/manifest.json and llms.txt with the docs, so ds sync and ds generate --check cover them (ADR 038).
 7. ds check: run validate, build, and generate in dry-run mode and report what would change.
 8. ds status [--since date]: print the phase, milestone, next task, blockers, and checks, or what changed since a date (see Resuming Work).
 9. ds progress: regenerate PROGRESS.md and the Storybook status and navigation data from progress.yaml and the specs.
