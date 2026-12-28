@@ -12,7 +12,12 @@ import { changeReport, stageStep } from '../src/lib/affected.ts';
 import { layoutPipeline, wrap } from '../src/lib/layout.ts';
 import { readPipeline } from '../src/lib/pipeline-file.ts';
 import { readRunState, recordRuns } from '../src/lib/run-state.ts';
-import { buildAnalysis } from '../src/stages/analyze.ts';
+import { buildAnalysis, dependencyInputs, tokenReferences } from '../src/stages/analyze.ts';
+import { blastOfPaths, blastRadius, buildDependencies, componentOutputs } from '../src/lib/dependencies.ts';
+import type { DependencyInputs } from '../src/lib/dependencies.ts';
+import type { Spec } from '../src/lib/specs.ts';
+import type { ResolvedTable } from '../src/lib/expand.ts';
+import type { ExplorerToken } from '../src/lib/tokens/explorer-types.ts';
 import { validateProject } from '../src/stages/validate-project.ts';
 
 const pipeline = readPipeline(REPO);
@@ -57,7 +62,7 @@ test('a change report splits what runs locally from what runs in CI, and lists o
   assert.deepEqual(adr.files, ['packages/docs/'], 'ds generate runs, but only the docs change');
   assert.deepEqual(adr.ci, ['build-storybook', 'out-storybook']);
   const token = changeReport(pipeline, ['tokens/semantic/base.json']);
-  assert.deepEqual(token.local.map((l) => l.step), ['build', 'generate', 'figma', 'progress']);
+  assert.deepEqual(token.local.map((l) => l.step), ['build', 'generate', 'figma', 'progress', 'analyze'], 'analyze reads the tokens and resolved tables');
   assert.ok(token.ci.includes('test-a11y') && token.ci.includes('test-visual'));
   assert.deepEqual(token.planned, ['generate-manifest', 'out-manifest']);
   assert.ok(token.files.includes('packages/tokens/') && token.files.includes('figma.config.json') && !token.files.includes('PROGRESS.md'));
@@ -69,12 +74,14 @@ test('a change report splits what runs locally from what runs in CI, and lists o
 
 test('each scenario in pipeline.yaml is analyzed with the tasks it waits for', () => {
   const progress = validateProject(REPO).progress;
-  const data = buildAnalysis(pipeline, progress, []);
+  const data = buildAnalysis(pipeline, progress, [], dependencyInputs(REPO));
   assert.equal(data.scenarios.length, pipeline.scenarios!.length);
   const deprecate = data.scenarios.find((s) => s.id === 'deprecate')!;
   assert.ok(deprecate.needs.every((n) => n.status !== 'done' && n.status !== 'missing'));
   assert.equal(data.pipeline.milestone, progress!.current.milestone);
   assert.deepEqual(data.pipeline.stages.find((s) => s.id === 'build-tokens')!.sources, ['src-tokens']);
+  assert.deepEqual(data.scenarios.find((s) => s.id === 'add-variant')!.blast!.components.map((c) => c.name), ['button'], 'a spec edit reaches its component');
+  assert.equal(data.scenarios.find((s) => s.id === 'change-pipeline')!.blast, null, 'pipeline.yaml names no token or spec');
 });
 
 test('a scenario must reach a stage, and wait only for tasks that exist and are not done', () => {
@@ -109,4 +116,80 @@ test('ds sync keeps each step\'s last run and the newest change under each sourc
   const state = JSON.parse(readFileSync(join(dir, 'storybook/.generated/state.json'), 'utf8'));
   assert.deepEqual(state.steps, { build: { ok: true, at: '2026-02-01T00:00:00.000Z' }, progress: { ok: false, at: '2026-02-02T00:00:00.000Z' } }, 'a later run keeps the steps it did not run');
   assert.equal(state.sources['src-tokens'], old.toISOString());
+});
+
+// m7-analysis: the Dependencies and Styling data and the blast radius (ADR 036), on a small hand-made project:
+// a primitive, a brand slot, two semantic tokens (one a composite), and Button placing Icon.
+const tok = (path: string, tier: ExplorerToken['tier'], type = 'color'): ExplorerToken => ({ path, cssVar: '', type, tier, layer: '', dependsOn: [], values: [] });
+const row = (parts: ResolvedTable['rows'][number]['parts']) => ({ props: {}, state: 'rest' as const, parts });
+const sample: DependencyInputs = {
+  specs: [
+    { name: 'button', title: 'Button', category: 'actions', status: 'draft', props: { 'icon-leading': { type: 'icon', description: '' } }, anatomy: { container: { description: '' }, icon: { description: '', component: 'icon', props: { name: '{icon-leading}' } }, spinner: { description: '', component: 'icon', props: { name: 'loader-circle' } } } } as unknown as Spec,
+    { name: 'icon', title: 'Icon', category: 'media', status: 'draft', anatomy: { glyph: { description: '' } } } as unknown as Spec,
+  ],
+  tables: [
+    { component: 'button', rows: [
+      row({ container: { bindings: { background: { token: 'color.action.background', from: 'base' } } }, label: { bindings: { typography: { token: 'typography.label', from: 'base' } } } }),
+      row({ container: { bindings: { background: { token: 'color.action.hover', from: 'states.hover' } } }, label: { bindings: { typography: { token: 'typography.label', from: 'base' } } } }),
+    ] } as unknown as ResolvedTable,
+    { component: 'icon', rows: [row({ glyph: { bindings: { foreground: { token: 'color.icon', from: 'base' } } } })] } as unknown as ResolvedTable,
+  ],
+  tokens: [tok('palette.blue.600', 'primitive'), tok('brand.accent', 'brand'), tok('color.action.background', 'semantic'), tok('color.action.hover', 'semantic'), tok('color.icon', 'semantic'), tok('font.size.md', 'primitive', 'dimension'), tok('typography.label', 'semantic', 'typography'), tok('color.unused', 'semantic')],
+  refs: {
+    'brand.accent': { refs: ['palette.blue.600'], files: ['tokens/brand/a.json'] },
+    'color.action.background': { refs: ['brand.accent'], files: ['tokens/theme/light.json'] },
+    'typography.label': { refs: ['font.size.md'], files: ['tokens/semantic/base.json'] },
+    'font.size.md': { refs: [], files: ['tokens/primitives/font.json'] },
+  },
+  outputs: ['packages/tokens/css/datum.css', 'packages/figma/02-variables.js', 'packages/figma/manifest.json', 'packages/docs/button.md', 'packages/figma/05-icon.js', 'packages/figma/06-button.js', 'packages/react/src/button/Button.tsx', 'packages/react/src/icon/Icon.tsx', 'stories/button.stories.tsx', 'packages/specs/button.json', 'packages/docs/icon.md'],
+};
+const deps = buildDependencies(sample);
+
+test('a component lists what it places, the glyphs it passes, what it binds, and its generated files', () => {
+  const button = deps.components.find((c) => c.name === 'button')!;
+  assert.deepEqual(button.places, [{ component: 'icon', parts: ['icon', 'spinner'] }]);
+  assert.deepEqual(button.glyphs, ['loader-circle'], 'a literal glyph, not the {icon-leading} placeholder');
+  assert.deepEqual(button.iconProps, ['icon-leading']);
+  assert.deepEqual(deps.components.find((c) => c.name === 'icon')!.placedBy, [{ component: 'button', parts: ['icon', 'spinner'] }]);
+  const background = button.bindings.find((b) => b.part === 'container' && b.property === 'background')!;
+  assert.deepEqual(background.tokens.map((t) => [t.token, t.rows, t.layers]), [['color.action.background', 1, ['base']], ['color.action.hover', 1, ['states.hover']]]);
+  assert.deepEqual(button.outputs, ['packages/docs/button.md', 'packages/figma/06-button.js', 'packages/react/src/button/Button.tsx', 'packages/specs/button.json', 'stories/button.stories.tsx']);
+  assert.deepEqual(componentOutputs('icon', sample.outputs), ['packages/docs/icon.md', 'packages/figma/05-icon.js', 'packages/react/src/icon/Icon.tsx']);
+});
+
+test('a token lists what it references, what references it, and the parts that bind it', () => {
+  const t = (p: string) => deps.tokens.find((x) => x.path === p)!;
+  assert.deepEqual(t('brand.accent').referencedBy, ['color.action.background']);
+  assert.deepEqual(t('typography.label').usedBy, [{ component: 'button', part: 'label', property: 'typography', rows: 2 }]);
+  assert.deepEqual(t('color.unused').usedBy, []);
+});
+
+test('a token value change reaches the tokens that reference it, the rows that bind them, the token outputs, and those components\' docs', () => {
+  const b = blastRadius(deps, { token: 'palette.blue.600' }, sample.outputs);
+  assert.deepEqual(b.tokens, ['brand.accent', 'color.action.background', 'palette.blue.600']);
+  assert.deepEqual(b.components.map((c) => [c.name, c.rows, c.total, c.via]), [['button', 1, 2, 'binds']], 'one of two rows: the hover row binds another token');
+  assert.deepEqual(b.outputs, ['packages/docs/button.md', 'packages/figma/02-variables.js', 'packages/figma/manifest.json', 'packages/tokens/css/datum.css'], 'CSS, React, stories, and the resolved table name tokens, not values');
+  const icon = blastRadius(deps, { token: 'color.icon' }, sample.outputs);
+  assert.deepEqual(icon.components.map((c) => [c.name, c.via, c.through]), [['button', 'places', 'icon'], ['icon', 'binds', undefined]]);
+  assert.ok(!icon.outputs.includes('packages/docs/button.md'), 'a placer shows the change through its instances; its files stay');
+  assert.deepEqual(blastRadius(deps, { token: 'color.unused' }).components, []);
+});
+
+test('a component change can rewrite its own files, and reaches every component that places it', () => {
+  const b = blastRadius(deps, { component: 'icon' }, sample.outputs);
+  assert.deepEqual(b.components.map((c) => [c.name, c.via]), [['button', 'places'], ['icon', 'picked']]);
+  assert.deepEqual(b.outputs, ['packages/docs/icon.md', 'packages/figma/05-icon.js', 'packages/figma/manifest.json', 'packages/react/src/icon/Icon.tsx']);
+});
+
+test('a source path reaches the tokens its file defines or the component its spec describes, counted as one change', () => {
+  assert.deepEqual(blastOfPaths(deps, ['specs/icon/icon.spec.yaml'])!.components.map((c) => c.name), ['button', 'icon']);
+  const both = blastRadius(deps, [{ token: 'color.action.background' }, { token: 'color.action.hover' }]);
+  assert.equal(both.components[0]!.rows, 2, 'rows binding either token, counted once');
+  assert.equal(blastOfPaths(deps, ['AGENTS.md']), null);
+});
+
+test('token references are read from the source, a composite\'s fields included', () => {
+  const refs = tokenReferences(REPO);
+  assert.ok(refs['typography.label.sm']!.refs.includes('type.sm.font-size'), 'the explorer data drops a composite\'s references');
+  assert.ok(refs['color.action.primary.background']!.files.length > 1, 'defined once per theme');
 });

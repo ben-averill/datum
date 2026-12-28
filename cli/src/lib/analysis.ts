@@ -6,6 +6,7 @@ import type { ChangeReport, SyncStep } from './affected.ts';
 import type { Pipeline, Scenario, Stage } from './pipeline.ts';
 import type { Layout } from './layout.ts';
 import type { Status } from './progress.ts';
+import type { Blast, DependencyData } from './dependencies.ts';
 
 export interface AnalyzedStage extends Stage {
   /** The ds sync step whose last run is this stage's state; none for a source, a planned stage, or a CI-only one. */
@@ -16,6 +17,8 @@ export interface AnalyzedStage extends Stage {
 
 export interface ScenarioResult extends Omit<Scenario, 'needs'>, ChangeReport {
   needs: Array<{ id: string; title: string; status: Status | 'missing' }>;
+  /** The tokens and components its example paths change, when they name a token file or a spec. */
+  blast: Blast | null;
 }
 
 export interface AnalysisData {
@@ -30,6 +33,10 @@ export interface AnalysisData {
   scenarios: ScenarioResult[];
   /** Source files a viewer can pick, grouped by the source stage that holds them, then the tooling. */
   files: Array<{ group: string; paths: string[] }>;
+  /** For Architecture / Dependencies and Styling: each component's and each token's dependencies (m7-analysis). */
+  dependencies: DependencyData;
+  /** Every generated file the blast radius can name. */
+  outputs: string[];
 }
 
 export interface StepRun {

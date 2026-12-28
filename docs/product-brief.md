@@ -158,7 +158,8 @@ The pipeline itself is defined as data, so its visual representation can never d
 - pipeline.yaml declares every stage as a node (sources, validators, generators, outputs) and every dependency as an edge, plus the CLI command that runs each stage.
 - The CLI reads pipeline.yaml to decide what runs and in what order (ds sync, ADR 034). Because the CLI and the diagram share one definition, changing the pipeline changes the diagram automatically.
 - The Architecture section of Storybook renders pipeline.yaml as an interactive flowchart (Architecture / Pipeline). ds analyze lays it out top to bottom into storybook/.generated/analysis.json, and the page draws it as SVG with no layout library (ADR 035).
-- Interactive scenarios: the viewer picks a change type and the diagram highlights affected nodes, shows the commands that run, the files that change, and the resulting version bump. The scenarios are the playbook's rows, kept in pipeline.yaml under scenarios and run through the same code as ds sync; the viewer can also pick any source file (ADR 035).
+- Interactive scenarios: the viewer picks a change type and the diagram highlights affected nodes, shows the commands that run, the files that change, the components it changes, and the resulting version bump. The scenarios are the playbook's rows, kept in pipeline.yaml under scenarios and run through the same code as ds sync; the viewer can also pick any source file (ADRs 035 and 036).
+- Architecture / Dependencies and Architecture / Styling come from the same ds analyze run, built from the resolved tables, the token data, and the references in tokens/. A token or component's blast radius names the components and rows it reaches and only the generated files a change to it rewrites (ADR 036).
 - Validation fails if a stage exists in code but not in pipeline.yaml, or the reverse.
 
 ### Change Lifecycle Playbooks

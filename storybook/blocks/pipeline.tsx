@@ -7,6 +7,8 @@
 import { createElement, useMemo, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { changeReport } from '../../cli/src/lib/affected.ts';
+import { blastOfPaths } from '../../cli/src/lib/dependencies.ts';
+import type { Blast } from '../../cli/src/lib/dependencies.ts';
 import type { ChangeReport } from '../../cli/src/lib/affected.ts';
 import type { Pipeline } from '../../cli/src/lib/pipeline.ts';
 import type { AnalysisData, AnalyzedStage, RunState, ScenarioResult } from '../../cli/src/lib/analysis.ts';
@@ -130,7 +132,24 @@ function Diagram({ lit, selected, onSelect }: { lit: Set<string> | null; selecte
 
 const names = (ids: string[]) => ids.map((id) => byId.get(id)!.title);
 
-function Report({ report, head }: { report: ChangeReport; head: ReactNode }) {
+const componentTitle = new Map(data.dependencies.components.map((c) => [c.name, c.title]));
+
+/** The components and tokens a change reaches (Architecture / Dependencies has the same, per token or component). */
+function Reach({ blast }: { blast: Blast | null }) {
+  if (!blast) return <p className="ds-muted">None: it names no token file or spec.</p>;
+  return (
+    <>
+      {blast.components.length ? (
+        <ul className="ds-list">
+          {blast.components.map((c) => <li key={c.name}>{componentTitle.get(c.name) ?? c.name} <span className="ds-muted">{c.via === 'places' ? `through the ${componentTitle.get(c.through!) ?? c.through} it places` : c.via === 'picked' ? 'its spec' : `${c.rows} of ${c.total} rows`}</span></li>)}
+        </ul>
+      ) : <p className="ds-muted">No component.</p>}
+      {blast.tokens.length > 0 && <p className="ds-muted">{blast.tokens.length} token{blast.tokens.length === 1 ? '' : 's'} defined or reached.</p>}
+    </>
+  );
+}
+
+function Report({ report, head, blast }: { report: ChangeReport; head: ReactNode; blast: Blast | null }) {
   return (
     <section className="ds-card ds-pl-report" aria-live="polite">
       {head}
@@ -157,6 +176,10 @@ function Report({ report, head }: { report: ChangeReport; head: ReactNode }) {
         <div>
           <h3>Files that change</h3>
           {report.files.length ? <ul className="ds-list">{report.files.map((f) => <li key={f}><code>{f}</code></li>)}</ul> : <p className="ds-muted">None.</p>}
+        </div>
+        <div>
+          <h3>Components it changes</h3>
+          <Reach blast={blast} />
         </div>
       </div>
     </section>
@@ -244,6 +267,7 @@ export function PipelineDiagram() {
   const scenario = pick.kind === 'scenario' ? data.scenarios.find((s) => s.id === pick.id) ?? null : null;
   const fileReport = useMemo(() => (pick.kind === 'file' && pick.path ? changeReport(pipeline, [pick.path]) : null), [pick]);
   const report: ChangeReport | null = scenario ?? fileReport;
+  const fileBlast = useMemo(() => (pick.kind === 'file' && pick.path ? blastOfPaths(data.dependencies, [pick.path], data.outputs) : null), [pick]);
   const lit = report ? new Set(report.stages) : null;
   const lastRun = Object.values(run.steps).map((r) => r!.at).sort().at(-1);
   const counts = stages.reduce<Record<string, number>>((m, s) => ({ ...m, [stateById.get(s.id)!]: (m[stateById.get(s.id)!] ?? 0) + 1 }), {});
@@ -287,8 +311,8 @@ export function PipelineDiagram() {
         <Diagram lit={lit} selected={selected} onSelect={(id) => setSelected((cur) => (cur === id ? null : id))} />
       </div>
       {selected && <StagePanel s={byId.get(selected)!} />}
-      {scenario && <Report report={scenario} head={<ScenarioHead s={scenario} />} />}
-      {fileReport && pick.kind === 'file' && <Report report={fileReport} head={<h2>A change to <code>{pick.path}</code></h2>} />}
+      {scenario && <Report report={scenario} blast={scenario.blast} head={<ScenarioHead s={scenario} />} />}
+      {fileReport && pick.kind === 'file' && <Report report={fileReport} blast={fileBlast} head={<h2>A change to <code>{pick.path}</code></h2>} />}
       <StageTable />
       <p className="ds-footnote">Drawn from pipeline.yaml by ds analyze, with each stage’s state from the last ds sync run on this machine. To change the diagram, edit pipeline.yaml; it redraws on the next ds sync.</p>
     </div>

@@ -1,0 +1,33 @@
+/* Architecture / Dependencies and Styling (blocks/analysis.tsx), on Datum tokens like the other blocks; it reuses
+   status.css for cards, lists, pills, and type. Every color, font, space, border, radius, and focus ring is a
+   semantic token. The only literals are layout: the column minimum and the reference tree's indent. */
+
+.ds-an-controls { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-lg); align-items: end; margin-block: var(--space-lg) var(--space-md); }
+.ds-an-controls label { display: grid; gap: var(--space-2xs); font: var(--typography-label-sm); letter-spacing: var(--typography-label-sm-letter-spacing); }
+.ds-an-controls select { font: var(--typography-body-sm); color: var(--color-text-default); background: var(--color-surface-raised); border: var(--border-width-default) solid var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-xs) var(--space-sm); max-width: 100%; }
+.ds-an-controls select:focus-visible, .ds-an-scroll:focus-visible, .ds-an summary:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+
+/* The component in the middle, what it depends on to one side, and what depends on it to the other. */
+.ds-an-map { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: stretch; }
+.ds-an-center { display: flex; flex-direction: column; justify-content: center; border-color: var(--color-border-strong); border-width: var(--border-width-strong); }
+.ds-an-side .ds-list li { padding-block: var(--space-xs); }
+
+.ds-an-scroll { overflow-x: auto; }
+.ds-an-table { border-collapse: collapse; width: 100%; font: var(--typography-body-sm); }
+.ds-an-table th, .ds-an-table td { text-align: start; vertical-align: top; padding: var(--space-xs) var(--space-sm); border-bottom: var(--ds-border); }
+.ds-an-table thead th { font: var(--typography-label-sm); color: var(--ds-muted); }
+.ds-an-table tbody th { font: var(--typography-label-md); }
+.ds-an-table summary { cursor: pointer; }
+.ds-an-table .ds-an-num { white-space: nowrap; }
+
+.ds-an-tree { list-style: none; margin: var(--space-2xs) 0 0; padding-inline-start: var(--space-md); border-inline-start: var(--ds-border); }
+.ds-status .ds-an-tree li { padding: var(--space-2xs) 0; }
+
+.ds-status .ds-an-compact li { padding: var(--space-2xs) 0; border: 0; }
+.ds-an-blast { margin-top: var(--space-md); }
+.ds-an-cols { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: var(--space-md); }
+.ds-status .ds-an-cols h4 { font: var(--typography-label-md); letter-spacing: var(--typography-label-md-letter-spacing); margin: 0 0 var(--space-xs); }
+.ds-an-cols summary { cursor: pointer; }
+
+.ds-an-stats { margin-block: var(--space-lg); }
+.ds-status .ds-an .ds-details { margin-block: var(--space-sm); }

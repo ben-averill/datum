@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-analysis
+next: m7-playbooks
 
 blockers: []
 
@@ -594,8 +594,13 @@ milestones:
           steps in storybook/.generated/state.json; the playbook's eight scenarios live in pipeline.yaml.
       - id: m7-analysis
         title: Dependencies and Styling analysis pages, built with the pipeline diagram
-        status: todo
-        notes: Approved on 2026-12-12 (docs/proposals/m6-analysis-and-authoring-log.md). ds analyze writes storybook/.generated/analysis.json; Props waits for more components.
+        status: done
+        completed: 2026-12-28
+        by: claude-code
+        notes: >-
+          Approved on 2026-12-12 (docs/proposals/m6-analysis-and-authoring-log.md); built as ADR 036. ds analyze adds
+          each component's and token's dependencies to storybook/.generated/analysis.json, and the blast radius names
+          only the files a change rewrites. Props waits for more components.
       - id: m7-playbooks
         title: Change lifecycle playbooks
         status: todo
@@ -1873,3 +1878,21 @@ sessions:
       a short list of ADRs to start with. It leaves task counts to PROGRESS.md so it goes stale less often. No code
       changed. Next is still m7-analysis.
     files: [README.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-analysis]
+    summary: >-
+      Built m7-analysis (ADR 036, Proposed) from the approved proposal. ds analyze now also reads the specs, the resolved
+      tables, the token data, and each token's references from tokens/ (composite fields included, which the explorer
+      data drops), and cli/src/lib/dependencies.ts turns them into what each component places, passes, binds, and
+      generates, and what each token references and is bound by. Architecture / Dependencies shows a component between
+      what it depends on and what depends on it, every token it binds traced to a literal, and a blast radius for any
+      token or component; Architecture / Styling shows bindings by component and by token, and the 41 of 90 bindable
+      tokens nothing binds or references. The pipeline page's change report gains the components a change reaches.
+      Two experiments set the blast radius rules: a palette change rewrote the token outputs, the Figma variables chunk
+      and manifest, and Button's docs, but not its CSS, React, or stories; an Icon description edit rewrote only Icon's
+      files. pipeline.yaml gains edges from the token package and resolved tables to analyze, so token and spec edits
+      rerun it, and ds analyze --json now prints the data. Checked in Storybook, with axe clean in the docs pages' light
+      theme. Also: a README line saying Storybook's TypeScript 7 warning is expected (ADR 021). Next: m7-playbooks.
+    files: [docs/decisions/036-dependencies-and-styling-are-built-by-ds-analyze-from-the-resolved-tables-and-token-references.md, cli/src/lib/dependencies.ts, cli/src/lib/analysis.ts, cli/src/stages/analyze.ts, cli/src/commands/analyze.ts, storybook/blocks/analysis.tsx, storybook/blocks/analysis.css, storybook/blocks/pipeline.tsx, storybook/pages/Architecture/Dependencies.mdx, storybook/pages/Architecture/Styling.mdx, pipeline.yaml, cli/test/analyze.test.ts, cli/test/sync.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/snapshots/analyze/, AGENTS.md, docs/product-brief.md, README.md, progress.yaml]

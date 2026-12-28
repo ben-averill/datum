@@ -165,7 +165,7 @@ stages:
   - id: analyze
     kind: generator
     title: Analyze for the Architecture pages
-    description: storybook/.generated/analysis.json (ADR 035). Each stage with the ds sync step whose last run is its state, the pipeline diagram's layout, and every change scenario below run through the same code as ds sync. m7-analysis adds the Dependencies and Styling data. It is gitignored, so ds analyze --check only builds it.
+    description: storybook/.generated/analysis.json (ADRs 035 and 036). Each stage with the ds sync step whose last run is its state, the pipeline diagram's layout, and every change scenario below run through the same code as ds sync; and for Dependencies and Styling, what each component places and binds and what each token references, from the resolved tables, the token data, and the references in tokens/. It is gitignored, so ds analyze --check only builds it.
     milestone: m7
     status: implemented
     command: ds analyze
@@ -344,6 +344,8 @@ edges:
   - { from: build-tokens, to: generate-manifest }
   - { from: generate-manifest, to: out-manifest }
   - { from: validate-project, to: analyze }
+  - { from: out-tokens, to: analyze }
+  - { from: out-specs, to: analyze }
   - { from: analyze, to: out-storybook-data }
 
 # Change scenarios for the pipeline diagram (ADR 035): one per row of the brief's change lifecycle playbook.
