@@ -1,7 +1,7 @@
 # Proposal: manifest.json and llms.txt
 
 - Date: 2026-12-28
-- Status: Proposed
+- Status: Accepted (2026-12-28, by Ben Averill: decisions 1 to 3 as written; decision 4 changed, so the manifest viewer is built in this task). Built in m7-manifest; ADR 038.
 - Covers: what the manifest holds and leaves out, where it and `llms.txt` live, which command writes them, and whether the Agents section's manifest viewer comes with them
 
 The brief asks for "a generated manifest (manifest.json) listing every component with its props, variants, states, token bindings, accessibility notes, and usage guidance". It also asks for "an llms.txt file mapping the docs". The manifest is what a later MCP server reads (`list_components`, `get_component`, `search_tokens`, `get_usage_guidance`). The CLI plan names a `ds manifest` command, and the Storybook plan lists a "manifest viewer" under Agents.

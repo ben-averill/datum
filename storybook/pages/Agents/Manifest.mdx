@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ManifestSummary, ManifestComponents, ManifestTokens, ManifestRest } from '../../blocks/manifest.tsx';
+
+<Meta title="Agents/Manifest" />
+
+# Manifest
+
+What an agent reads to work with Datum: `packages/manifest/manifest.json`, a compact index of every component, the tokens a spec may bind, the icons, and the change playbooks, and `llms.txt` at the repository root, which maps the Markdown docs. Both are written by `ds generate` from the docs data, the tokens, the icon set, and `pipeline.yaml` (ADR 038); this page only shows them.
+
+<ManifestSummary />
+
+## Components
+
+Each component's props, parts, states, events, accessibility, and usage, and its token bindings by part property, without the resolved rows (those are in its docs data and resolved table).
+
+<ManifestComponents />
+
+## Tokens
+
+The semantic and shared tokens, the only ones a spec may bind, with what follows each and which components bind it.
+
+<ManifestTokens />
+
+<ManifestRest />

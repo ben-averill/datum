@@ -1,0 +1,29 @@
+{
+  "branch": "m7/manifest",
+  "task": "m7-manifest",
+  "milestone": "m7",
+  "events": [
+    {"at":"2026-12-28T16:57:26.179Z","kind":"owner"},
+    {"at":"2026-12-28T16:57:31.890Z","kind":"read","category":"project","path":"pipeline.yaml"},
+    {"at":"2026-12-28T16:57:31.890Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-28T16:57:31.890Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-28T16:57:31.890Z","kind":"read","category":"references","path":"docs/proposals"},
+    {"at":"2026-12-28T16:57:36.902Z","kind":"read","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-28T16:57:36.902Z","kind":"read","category":"references","path":"docs/proposals/m7-component-docs.md"},
+    {"at":"2026-12-28T16:57:51.984Z","kind":"read","category":"web"},
+    {"at":"2026-12-28T16:57:53.835Z","kind":"read","category":"code","path":"packages/docs"},
+    {"at":"2026-12-28T16:57:53.835Z","kind":"read","category":"code","path":"packages/react/package.json"},
+    {"at":"2026-12-28T16:57:53.835Z","kind":"read","category":"code","path":"packages"},
+    {"at":"2026-12-28T16:57:53.835Z","kind":"read","category":"specs","path":"packages/specs"},
+    {"at":"2026-12-28T16:57:53.835Z","kind":"read","category":"tokens","path":"packages/tokens/explorer.json"},
+    {"at":"2026-12-28T16:59:00.626Z","kind":"check","check":"ci","ok":true},
+    {"at":"2026-12-28T17:00:18.797Z","kind":"read","category":"code","path":"packages/docs/button.md"},
+    {"at":"2026-12-28T17:00:18.797Z","kind":"read","category":"tokens","path":"tokens"},
+    {"at":"2026-12-28T17:00:52.434Z","kind":"write","category":"references","path":"docs/proposals/m7-manifest.md"},
+    {"at":"2026-12-28T17:01:02.200Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T17:01:02.200Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T17:01:02.200Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-28T17:01:16.668Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T17:01:16.668Z","kind":"check","check":"validate","ok":true}
+  ]
+}

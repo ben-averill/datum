@@ -198,6 +198,7 @@
       "paths": [
         "schema/categories.schema.json",
         "schema/icons.schema.json",
+        "schema/manifest.schema.json",
         "schema/pipeline.schema.json",
         "schema/progress.schema.json",
         "schema/scale.schema.json",
@@ -5340,6 +5341,7 @@
     ]
   },
   "outputs": [
+    "llms.txt",
     "packages/docs/button.json",
     "packages/docs/button.md",
     "packages/docs/icon.json",
@@ -5358,6 +5360,7 @@
     "packages/figma/manifest.json",
     "packages/icons/LICENSE",
     "packages/icons/icons.json",
+    "packages/manifest/manifest.json",
     "packages/react/package.json",
     "packages/react/src/button/Button.tsx",
     "packages/react/src/button/button.css",

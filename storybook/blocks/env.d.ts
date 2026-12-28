@@ -7,3 +7,6 @@ interface ImportMeta {
   // Vite's import.meta.glob, as the pipeline page uses it: eager, default exports, keyed by path.
   glob<T>(pattern: string, options: { eager: true; import: 'default' }): Record<string, T>;
 }
+
+// Vite's ?raw import: a file's text, as the manifest page reads llms.txt.
+declare module '*?raw' { const text: string; export default text; }

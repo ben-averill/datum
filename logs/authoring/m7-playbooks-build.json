@@ -1,0 +1,15 @@
+{
+  "branch": "m7/playbooks-build",
+  "task": null,
+  "milestone": "m7",
+  "events": [
+    {"at":"2026-12-28T16:59:25.148Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-28T16:59:45.640Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T16:59:45.640Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-28T16:59:45.640Z","kind":"check","check":"typecheck","ok":true},
+    {"at":"2026-12-28T16:59:45.640Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T17:00:10.820Z","kind":"read","category":"code","path":"storybook/pages"},
+    {"at":"2026-12-28T17:00:10.820Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-28T17:00:10.820Z","kind":"read","category":"references","path":"docs/product-brief.md"}
+  ]
+}
