@@ -12,15 +12,27 @@ Datum is a small, spec-driven design system for React. Its components and tokens
 - [references/DESIGN.md](references/DESIGN.md): the default brand's values, component recipes, and rules.
 - [references/button.md](references/button.md) and [references/icon.md](references/icon.md): each component's full page.
 
-## 1. Load the styles, tokens first
+## 1. Install the packages
+
+Datum ships each release as a GitHub Release, not on npm: install its packages from their tarballs. Use the version in the manifest's `release` field (the version these references describe) for `<version>`:
+
+```sh
+npm install \
+  https://github.com/ben-averill/datum/releases/download/v<version>/datum-tokens-<version>.tgz \
+  https://github.com/ben-averill/datum/releases/download/v<version>/datum-react-<version>.tgz
+```
+
+Add `datum-icons-<version>.tgz` only to read the glyph data itself; the React package already draws its icons. React 19 is a peer dependency. Every release, with its changes, is listed at https://github.com/ben-averill/datum/releases.
+
+## 2. Load the styles, tokens first
 
 Datum's CSS comes in two files, imported once at the app's entry, in this order:
 
-1. The tokens: `datum.css`, from Datum's token package (`css/datum.css`). It declares every token as a CSS variable, in the `datum.tokens` layer.
+1. The tokens: `@datum/tokens/css/datum.css`. It declares every token as a CSS variable, in the `datum.tokens` layer.
 2. The components: `@datum/react/styles.css`, in the `datum.components` layer.
 
 ```tsx
-import '<tokens package>/css/datum.css';
+import '@datum/tokens/css/datum.css';
 import '@datum/react/styles.css';
 import { Button } from '@datum/react';
 
@@ -29,7 +41,7 @@ import { Button } from '@datum/react';
 
 The two cascade layers keep Datum below the app's own unlayered CSS, so an app style wins without `!important`. If components render unstyled, one of the two files is missing or the order is reversed.
 
-## 2. Choose a brand, theme, and density
+## 3. Choose a brand, theme, and density
 
 Three attributes choose the values, on `html` or on any element:
 
@@ -45,7 +57,7 @@ Three attributes choose the values, on `html` or on any element:
 
 Follow the user's system theme by setting `data-theme` from `prefers-color-scheme`, and keep their choice if the app lets them pick.
 
-## 3. Style the app's own UI with Datum's tokens
+## 4. Style the app's own UI with Datum's tokens
 
 For layout and the app's own elements, use the CSS variables of the tokens a component may bind: the semantic and shared tiers, listed under `tokens` in the manifest, each with its `cssVar`. They change with the brand, theme, and density.
 
@@ -64,7 +76,7 @@ For layout and the app's own elements, use the CSS variables of the tokens a com
 - Never use a primitive (such as a raw palette step or `--dimension-size-8`): those do not follow the axes, and Datum's tiers keep them out of components.
 - A typography token is a `font` shorthand; set its letter spacing from the matching `-letter-spacing` variable.
 
-## 4. Give the agent the design context
+## 5. Give the agent the design context
 
 Copy [references/DESIGN.md](references/DESIGN.md) to the project's root as `DESIGN.md` when the project uses the default brand, so agents writing UI read its values and rules. For brand b, use Datum's `packages/design/b/DESIGN.md` instead.
 

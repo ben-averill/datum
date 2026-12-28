@@ -160,6 +160,9 @@
     {"at":"2026-12-28T21:44:16.629Z","kind":"check","check":"ci"},
     {"at":"2026-12-28T21:44:21.236Z","kind":"check","check":"ci"},
     {"at":"2026-12-28T21:44:26.348Z","kind":"check","check":"ci"},
-    {"at":"2026-12-28T21:44:32.608Z","kind":"check","check":"test","ok":true}
+    {"at":"2026-12-28T21:44:32.608Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-28T21:45:04.233Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T21:45:04.233Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T21:45:04.233Z","kind":"write","category":"project","path":"progress.yaml"}
   ]
 }

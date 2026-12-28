@@ -4,7 +4,7 @@
 // comparing the current API, read from the generated packages, with the newest snapshot: anything removed or made
 // incompatible is major, anything added is minor, anything else patch. Before 1.0 each level steps down one.
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Issue } from './issues.ts';
 
@@ -178,6 +178,24 @@ export function unreleased(root: string, defaultKey?: string): { released?: stri
   return { released, changes, level: highest(changes.map((c) => c.level)) };
 }
 
+const LOCKFILE = 'package-lock.json';
+
+/** The root version package-lock.json records, or undefined without a lockfile. */
+function lockVersion(root: string): string | undefined {
+  try { return (JSON.parse(readFileSync(join(root, LOCKFILE), 'utf8')) as { version?: string }).version ?? ''; } catch { return undefined; }
+}
+
+/** Writes the version into package-lock.json's two root entries, as npm install would, so a release leaves it current. */
+export function writeLockVersion(root: string, version: string): void {
+  const file = join(root, LOCKFILE);
+  let lock: { name?: string; version?: string; packages?: Record<string, { version?: string }> };
+  try { lock = JSON.parse(readFileSync(file, 'utf8')); } catch { return; }
+  const { name, version: _old, ...rest } = lock;
+  lock = { name, version, ...rest };
+  if (lock.packages?.['']) lock.packages[''] = { ...lock.packages[''], version };
+  writeFileSync(file, JSON.stringify(lock, null, 2) + '\n');
+}
+
 /** What Architecture / Releases shows: the version, the newest release, and the API changes since, with their bump. */
 export function releaseData(root: string): { version: string; released?: string; changes: Change[]; bump?: Level; next?: string } {
   const version = packageVersion(root);
@@ -228,6 +246,8 @@ export function releaseIssues(root: string): Issue[] {
   const version = packageVersion(root);
   const err = (file: string, field: string, expected: string, fix: string) => issues.push({ severity: 'error', file, field, expected, fix });
   if (!SEMVER.test(version)) err('package.json', 'version', `a version such as 0.1.0, but it is "${version}"`, 'set it with npm run ds -- release, never by hand');
+  const locked = lockVersion(root);
+  if (locked !== undefined && locked !== version) err(LOCKFILE, 'version', `package.json's version, ${version}, but it is "${locked}"`, 'run npm install, then commit package-lock.json');
   for (const v of versions) {
     let snap: Api;
     try { snap = readSnapshot(root, v); } catch { err(releaseFile(v), '', 'JSON', 'restore the file from git; snapshots are never edited'); continue; }

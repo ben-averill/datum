@@ -1,0 +1,1222 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-28",
+  "components": {
+    "button": {
+      "props": {
+        "emphasis": {
+          "type": "'primary' | 'secondary'",
+          "default": "primary",
+          "required": false
+        },
+        "size": {
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "iconLeading": {
+          "type": "IconName",
+          "required": false
+        },
+        "iconTrailing": {
+          "type": "IconName",
+          "required": false
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "required": false
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "required": false
+        },
+        "loadingLabel": {
+          "type": "string",
+          "required": false
+        },
+        "type": {
+          "type": "'button' | 'submit'",
+          "default": "button",
+          "required": false
+        }
+      },
+      "events": [
+        "onPress"
+      ],
+      "states": [
+        "hover",
+        "pressed",
+        "focus-visible",
+        "loading",
+        "disabled"
+      ]
+    },
+    "icon": {
+      "props": {
+        "name": {
+          "type": "IconName",
+          "required": true
+        },
+        "label": {
+          "type": "string",
+          "required": false
+        },
+        "size": {
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false
+        },
+        "tone": {
+          "type": "'inherit' | 'default' | 'muted'",
+          "default": "inherit",
+          "required": false
+        }
+      },
+      "events": [],
+      "states": []
+    }
+  },
+  "tokens": {
+    "border.width.default": {
+      "type": "dimension",
+      "value": "1px"
+    },
+    "border.width.strong": {
+      "type": "dimension",
+      "value": "2px"
+    },
+    "color.action.disabled.background": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#e6e8ea",
+        "brand-a.theme-light.density-compact": "#e6e8ea",
+        "brand-a.theme-dark.density-comfortable": "#35383d",
+        "brand-a.theme-dark.density-compact": "#35383d",
+        "brand-b.theme-light.density-comfortable": "#e6e8ea",
+        "brand-b.theme-light.density-compact": "#e6e8ea",
+        "brand-b.theme-dark.density-comfortable": "#35383d",
+        "brand-b.theme-dark.density-compact": "#35383d"
+      }
+    },
+    "color.action.disabled.border": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#d2d4d9",
+        "brand-a.theme-light.density-compact": "#d2d4d9",
+        "brand-a.theme-dark.density-comfortable": "#35383d",
+        "brand-a.theme-dark.density-compact": "#35383d",
+        "brand-b.theme-light.density-comfortable": "#d2d4d9",
+        "brand-b.theme-light.density-compact": "#d2d4d9",
+        "brand-b.theme-dark.density-comfortable": "#35383d",
+        "brand-b.theme-dark.density-compact": "#35383d"
+      }
+    },
+    "color.action.disabled.foreground": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#9a9fa5",
+        "brand-a.theme-light.density-compact": "#9a9fa5",
+        "brand-a.theme-dark.density-comfortable": "#656970",
+        "brand-a.theme-dark.density-compact": "#656970",
+        "brand-b.theme-light.density-comfortable": "#9a9fa5",
+        "brand-b.theme-light.density-compact": "#9a9fa5",
+        "brand-b.theme-dark.density-comfortable": "#656970",
+        "brand-b.theme-dark.density-compact": "#656970"
+      }
+    },
+    "color.action.primary.background": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#0e66c8",
+        "brand-a.theme-light.density-compact": "#0e66c8",
+        "brand-a.theme-dark.density-comfortable": "#92c1ff",
+        "brand-a.theme-dark.density-compact": "#92c1ff",
+        "brand-b.theme-light.density-comfortable": "#7a42ca",
+        "brand-b.theme-light.density-compact": "#7a42ca",
+        "brand-b.theme-dark.density-comfortable": "#c7adff",
+        "brand-b.theme-dark.density-compact": "#c7adff"
+      }
+    },
+    "color.action.primary.background-active": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#003672",
+        "brand-a.theme-light.density-compact": "#003672",
+        "brand-a.theme-dark.density-comfortable": "#b9d7ff",
+        "brand-a.theme-dark.density-compact": "#b9d7ff",
+        "brand-b.theme-light.density-comfortable": "#45147d",
+        "brand-b.theme-light.density-compact": "#45147d",
+        "brand-b.theme-dark.density-comfortable": "#dacbff",
+        "brand-b.theme-dark.density-compact": "#dacbff"
+      }
+    },
+    "color.action.primary.background-hover": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#0050a3",
+        "brand-a.theme-light.density-compact": "#0050a3",
+        "brand-a.theme-dark.density-comfortable": "#5a9ffb",
+        "brand-a.theme-dark.density-compact": "#5a9ffb",
+        "brand-b.theme-light.density-comfortable": "#622da8",
+        "brand-b.theme-light.density-compact": "#622da8",
+        "brand-b.theme-dark.density-comfortable": "#ad81fe",
+        "brand-b.theme-dark.density-compact": "#ad81fe"
+      }
+    },
+    "color.action.primary.foreground": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#fff",
+        "brand-a.theme-light.density-compact": "#fff",
+        "brand-a.theme-dark.density-comfortable": "#0e0f12",
+        "brand-a.theme-dark.density-compact": "#0e0f12",
+        "brand-b.theme-light.density-comfortable": "#fff",
+        "brand-b.theme-light.density-compact": "#fff",
+        "brand-b.theme-dark.density-comfortable": "#0e0f12",
+        "brand-b.theme-dark.density-compact": "#0e0f12"
+      }
+    },
+    "color.action.secondary.background": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#fff",
+        "brand-a.theme-light.density-compact": "#fff",
+        "brand-a.theme-dark.density-comfortable": "#0e0f12",
+        "brand-a.theme-dark.density-compact": "#0e0f12",
+        "brand-b.theme-light.density-comfortable": "#fff",
+        "brand-b.theme-light.density-compact": "#fff",
+        "brand-b.theme-dark.density-comfortable": "#0e0f12",
+        "brand-b.theme-dark.density-compact": "#0e0f12"
+      }
+    },
+    "color.action.secondary.background-active": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#e6e8ea",
+        "brand-a.theme-light.density-compact": "#e6e8ea",
+        "brand-a.theme-dark.density-comfortable": "#35383d",
+        "brand-a.theme-dark.density-compact": "#35383d",
+        "brand-b.theme-light.density-comfortable": "#e6e8ea",
+        "brand-b.theme-light.density-compact": "#e6e8ea",
+        "brand-b.theme-dark.density-comfortable": "#35383d",
+        "brand-b.theme-dark.density-compact": "#35383d"
+      }
+    },
+    "color.action.secondary.background-hover": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#f4f5f6",
+        "brand-a.theme-light.density-compact": "#f4f5f6",
+        "brand-a.theme-dark.density-comfortable": "#1d1f23",
+        "brand-a.theme-dark.density-compact": "#1d1f23",
+        "brand-b.theme-light.density-comfortable": "#f4f5f6",
+        "brand-b.theme-light.density-compact": "#f4f5f6",
+        "brand-b.theme-dark.density-comfortable": "#1d1f23",
+        "brand-b.theme-dark.density-compact": "#1d1f23"
+      }
+    },
+    "color.action.secondary.border": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#0e66c8",
+        "brand-a.theme-light.density-compact": "#0e66c8",
+        "brand-a.theme-dark.density-comfortable": "#92c1ff",
+        "brand-a.theme-dark.density-compact": "#92c1ff",
+        "brand-b.theme-light.density-comfortable": "#7a42ca",
+        "brand-b.theme-light.density-compact": "#7a42ca",
+        "brand-b.theme-dark.density-comfortable": "#c7adff",
+        "brand-b.theme-dark.density-compact": "#c7adff"
+      }
+    },
+    "color.action.secondary.foreground": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#0050a3",
+        "brand-a.theme-light.density-compact": "#0050a3",
+        "brand-a.theme-dark.density-comfortable": "#92c1ff",
+        "brand-a.theme-dark.density-compact": "#92c1ff",
+        "brand-b.theme-light.density-comfortable": "#622da8",
+        "brand-b.theme-light.density-compact": "#622da8",
+        "brand-b.theme-dark.density-comfortable": "#c7adff",
+        "brand-b.theme-dark.density-compact": "#c7adff"
+      }
+    },
+    "color.border.default": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#d2d4d9",
+        "brand-a.theme-light.density-compact": "#d2d4d9",
+        "brand-a.theme-dark.density-comfortable": "#35383d",
+        "brand-a.theme-dark.density-compact": "#35383d",
+        "brand-b.theme-light.density-comfortable": "#d2d4d9",
+        "brand-b.theme-light.density-compact": "#d2d4d9",
+        "brand-b.theme-dark.density-comfortable": "#35383d",
+        "brand-b.theme-dark.density-compact": "#35383d"
+      }
+    },
+    "color.border.strong": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#7f838b",
+        "brand-a.theme-light.density-compact": "#7f838b",
+        "brand-a.theme-dark.density-comfortable": "#9a9fa5",
+        "brand-a.theme-dark.density-compact": "#9a9fa5",
+        "brand-b.theme-light.density-comfortable": "#7f838b",
+        "brand-b.theme-light.density-compact": "#7f838b",
+        "brand-b.theme-dark.density-comfortable": "#9a9fa5",
+        "brand-b.theme-dark.density-compact": "#9a9fa5"
+      }
+    },
+    "color.focus.ring": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#0e66c8",
+        "brand-a.theme-light.density-compact": "#0e66c8",
+        "brand-a.theme-dark.density-comfortable": "#92c1ff",
+        "brand-a.theme-dark.density-compact": "#92c1ff",
+        "brand-b.theme-light.density-comfortable": "#7a42ca",
+        "brand-b.theme-light.density-compact": "#7a42ca",
+        "brand-b.theme-dark.density-comfortable": "#c7adff",
+        "brand-b.theme-dark.density-compact": "#c7adff"
+      }
+    },
+    "color.icon.default": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#4f5359",
+        "brand-a.theme-light.density-compact": "#4f5359",
+        "brand-a.theme-dark.density-comfortable": "#d2d4d9",
+        "brand-a.theme-dark.density-compact": "#d2d4d9",
+        "brand-b.theme-light.density-comfortable": "#4f5359",
+        "brand-b.theme-light.density-compact": "#4f5359",
+        "brand-b.theme-dark.density-comfortable": "#d2d4d9",
+        "brand-b.theme-dark.density-compact": "#d2d4d9"
+      }
+    },
+    "color.icon.muted": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#7f838b",
+        "brand-a.theme-light.density-compact": "#7f838b",
+        "brand-a.theme-dark.density-comfortable": "#9a9fa5",
+        "brand-a.theme-dark.density-compact": "#9a9fa5",
+        "brand-b.theme-light.density-comfortable": "#7f838b",
+        "brand-b.theme-light.density-compact": "#7f838b",
+        "brand-b.theme-dark.density-comfortable": "#9a9fa5",
+        "brand-b.theme-dark.density-compact": "#9a9fa5"
+      }
+    },
+    "color.surface.default": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#fff",
+        "brand-a.theme-light.density-compact": "#fff",
+        "brand-a.theme-dark.density-comfortable": "#0e0f12",
+        "brand-a.theme-dark.density-compact": "#0e0f12",
+        "brand-b.theme-light.density-comfortable": "#fff",
+        "brand-b.theme-light.density-compact": "#fff",
+        "brand-b.theme-dark.density-comfortable": "#0e0f12",
+        "brand-b.theme-dark.density-compact": "#0e0f12"
+      }
+    },
+    "color.surface.inverse": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#1d1f23",
+        "brand-a.theme-light.density-compact": "#1d1f23",
+        "brand-a.theme-dark.density-comfortable": "#f4f5f6",
+        "brand-a.theme-dark.density-compact": "#f4f5f6",
+        "brand-b.theme-light.density-comfortable": "#1d1f23",
+        "brand-b.theme-light.density-compact": "#1d1f23",
+        "brand-b.theme-dark.density-comfortable": "#f4f5f6",
+        "brand-b.theme-dark.density-compact": "#f4f5f6"
+      }
+    },
+    "color.surface.raised": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#f4f5f6",
+        "brand-a.theme-light.density-compact": "#f4f5f6",
+        "brand-a.theme-dark.density-comfortable": "#1d1f23",
+        "brand-a.theme-dark.density-compact": "#1d1f23",
+        "brand-b.theme-light.density-comfortable": "#f4f5f6",
+        "brand-b.theme-light.density-compact": "#f4f5f6",
+        "brand-b.theme-dark.density-comfortable": "#1d1f23",
+        "brand-b.theme-dark.density-compact": "#1d1f23"
+      }
+    },
+    "color.surface.sunken": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#e6e8ea",
+        "brand-a.theme-light.density-compact": "#e6e8ea",
+        "brand-a.theme-dark.density-comfortable": "#000",
+        "brand-a.theme-dark.density-compact": "#000",
+        "brand-b.theme-light.density-comfortable": "#e6e8ea",
+        "brand-b.theme-light.density-compact": "#e6e8ea",
+        "brand-b.theme-dark.density-comfortable": "#000",
+        "brand-b.theme-dark.density-compact": "#000"
+      }
+    },
+    "color.text.danger": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#9e000e",
+        "brand-a.theme-light.density-compact": "#9e000e",
+        "brand-a.theme-dark.density-comfortable": "#ffa196",
+        "brand-a.theme-dark.density-compact": "#ffa196",
+        "brand-b.theme-light.density-comfortable": "#9e000e",
+        "brand-b.theme-light.density-compact": "#9e000e",
+        "brand-b.theme-dark.density-comfortable": "#ffa196",
+        "brand-b.theme-dark.density-compact": "#ffa196"
+      }
+    },
+    "color.text.default": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#1d1f23",
+        "brand-a.theme-light.density-compact": "#1d1f23",
+        "brand-a.theme-dark.density-comfortable": "#f4f5f6",
+        "brand-a.theme-dark.density-compact": "#f4f5f6",
+        "brand-b.theme-light.density-comfortable": "#1d1f23",
+        "brand-b.theme-light.density-compact": "#1d1f23",
+        "brand-b.theme-dark.density-comfortable": "#f4f5f6",
+        "brand-b.theme-dark.density-compact": "#f4f5f6"
+      }
+    },
+    "color.text.disabled": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#9a9fa5",
+        "brand-a.theme-light.density-compact": "#9a9fa5",
+        "brand-a.theme-dark.density-comfortable": "#656970",
+        "brand-a.theme-dark.density-compact": "#656970",
+        "brand-b.theme-light.density-comfortable": "#9a9fa5",
+        "brand-b.theme-light.density-compact": "#9a9fa5",
+        "brand-b.theme-dark.density-comfortable": "#656970",
+        "brand-b.theme-dark.density-compact": "#656970"
+      }
+    },
+    "color.text.inverse": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#f4f5f6",
+        "brand-a.theme-light.density-compact": "#f4f5f6",
+        "brand-a.theme-dark.density-comfortable": "#1d1f23",
+        "brand-a.theme-dark.density-compact": "#1d1f23",
+        "brand-b.theme-light.density-comfortable": "#f4f5f6",
+        "brand-b.theme-light.density-compact": "#f4f5f6",
+        "brand-b.theme-dark.density-comfortable": "#1d1f23",
+        "brand-b.theme-dark.density-compact": "#1d1f23"
+      }
+    },
+    "color.text.link": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#0e66c8",
+        "brand-a.theme-light.density-compact": "#0e66c8",
+        "brand-a.theme-dark.density-comfortable": "#92c1ff",
+        "brand-a.theme-dark.density-compact": "#92c1ff",
+        "brand-b.theme-light.density-comfortable": "#7a42ca",
+        "brand-b.theme-light.density-compact": "#7a42ca",
+        "brand-b.theme-dark.density-comfortable": "#c7adff",
+        "brand-b.theme-dark.density-compact": "#c7adff"
+      }
+    },
+    "color.text.muted": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#656970",
+        "brand-a.theme-light.density-compact": "#656970",
+        "brand-a.theme-dark.density-comfortable": "#9a9fa5",
+        "brand-a.theme-dark.density-compact": "#9a9fa5",
+        "brand-b.theme-light.density-comfortable": "#656970",
+        "brand-b.theme-light.density-compact": "#656970",
+        "brand-b.theme-dark.density-comfortable": "#9a9fa5",
+        "brand-b.theme-dark.density-compact": "#9a9fa5"
+      }
+    },
+    "color.text.success": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#00642b",
+        "brand-a.theme-light.density-compact": "#00642b",
+        "brand-a.theme-dark.density-comfortable": "#83d494",
+        "brand-a.theme-dark.density-compact": "#83d494",
+        "brand-b.theme-light.density-comfortable": "#00642b",
+        "brand-b.theme-light.density-compact": "#00642b",
+        "brand-b.theme-dark.density-comfortable": "#83d494",
+        "brand-b.theme-dark.density-compact": "#83d494"
+      }
+    },
+    "color.text.warning": {
+      "type": "color",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "#704a00",
+        "brand-a.theme-light.density-compact": "#704a00",
+        "brand-a.theme-dark.density-comfortable": "#ebb25f",
+        "brand-a.theme-dark.density-compact": "#ebb25f",
+        "brand-b.theme-light.density-comfortable": "#704a00",
+        "brand-b.theme-light.density-compact": "#704a00",
+        "brand-b.theme-dark.density-comfortable": "#ebb25f",
+        "brand-b.theme-dark.density-compact": "#ebb25f"
+      }
+    },
+    "container.lg": {
+      "type": "dimension",
+      "value": "768px"
+    },
+    "container.md": {
+      "type": "dimension",
+      "value": "512px"
+    },
+    "container.sm": {
+      "type": "dimension",
+      "value": "320px"
+    },
+    "control.lg.font-size": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "18px",
+        "brand-a.theme-light.density-compact": "16px",
+        "brand-a.theme-dark.density-comfortable": "18px",
+        "brand-a.theme-dark.density-compact": "16px",
+        "brand-b.theme-light.density-comfortable": "18px",
+        "brand-b.theme-light.density-compact": "16px",
+        "brand-b.theme-dark.density-comfortable": "18px",
+        "brand-b.theme-dark.density-compact": "16px"
+      }
+    },
+    "control.lg.gap": {
+      "type": "dimension",
+      "value": "8px"
+    },
+    "control.lg.height": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "48px",
+        "brand-a.theme-light.density-compact": "40px",
+        "brand-a.theme-dark.density-comfortable": "48px",
+        "brand-a.theme-dark.density-compact": "40px",
+        "brand-b.theme-light.density-comfortable": "48px",
+        "brand-b.theme-light.density-compact": "40px",
+        "brand-b.theme-dark.density-comfortable": "48px",
+        "brand-b.theme-dark.density-compact": "40px"
+      }
+    },
+    "control.lg.padding-block": {
+      "type": "dimension",
+      "value": "8px"
+    },
+    "control.lg.padding-inline": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "20px",
+        "brand-a.theme-light.density-compact": "16px",
+        "brand-a.theme-dark.density-comfortable": "20px",
+        "brand-a.theme-dark.density-compact": "16px",
+        "brand-b.theme-light.density-comfortable": "20px",
+        "brand-b.theme-light.density-compact": "16px",
+        "brand-b.theme-dark.density-comfortable": "20px",
+        "brand-b.theme-dark.density-compact": "16px"
+      }
+    },
+    "control.lg.radius": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "6px",
+        "brand-a.theme-light.density-compact": "6px",
+        "brand-a.theme-dark.density-comfortable": "6px",
+        "brand-a.theme-dark.density-compact": "6px",
+        "brand-b.theme-light.density-comfortable": "999px",
+        "brand-b.theme-light.density-compact": "999px",
+        "brand-b.theme-dark.density-comfortable": "999px",
+        "brand-b.theme-dark.density-compact": "999px"
+      }
+    },
+    "control.md.font-size": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "16px",
+        "brand-a.theme-light.density-compact": "14px",
+        "brand-a.theme-dark.density-comfortable": "16px",
+        "brand-a.theme-dark.density-compact": "14px",
+        "brand-b.theme-light.density-comfortable": "16px",
+        "brand-b.theme-light.density-compact": "14px",
+        "brand-b.theme-dark.density-comfortable": "16px",
+        "brand-b.theme-dark.density-compact": "14px"
+      }
+    },
+    "control.md.gap": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "8px",
+        "brand-a.theme-light.density-compact": "6px",
+        "brand-a.theme-dark.density-comfortable": "8px",
+        "brand-a.theme-dark.density-compact": "6px",
+        "brand-b.theme-light.density-comfortable": "8px",
+        "brand-b.theme-light.density-compact": "6px",
+        "brand-b.theme-dark.density-comfortable": "8px",
+        "brand-b.theme-dark.density-compact": "6px"
+      }
+    },
+    "control.md.height": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "40px",
+        "brand-a.theme-light.density-compact": "32px",
+        "brand-a.theme-dark.density-comfortable": "40px",
+        "brand-a.theme-dark.density-compact": "32px",
+        "brand-b.theme-light.density-comfortable": "40px",
+        "brand-b.theme-light.density-compact": "32px",
+        "brand-b.theme-dark.density-comfortable": "40px",
+        "brand-b.theme-dark.density-compact": "32px"
+      }
+    },
+    "control.md.padding-block": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "8px",
+        "brand-a.theme-light.density-compact": "6px",
+        "brand-a.theme-dark.density-comfortable": "8px",
+        "brand-a.theme-dark.density-compact": "6px",
+        "brand-b.theme-light.density-comfortable": "8px",
+        "brand-b.theme-light.density-compact": "6px",
+        "brand-b.theme-dark.density-comfortable": "8px",
+        "brand-b.theme-dark.density-compact": "6px"
+      }
+    },
+    "control.md.padding-inline": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "16px",
+        "brand-a.theme-light.density-compact": "12px",
+        "brand-a.theme-dark.density-comfortable": "16px",
+        "brand-a.theme-dark.density-compact": "12px",
+        "brand-b.theme-light.density-comfortable": "16px",
+        "brand-b.theme-light.density-compact": "12px",
+        "brand-b.theme-dark.density-comfortable": "16px",
+        "brand-b.theme-dark.density-compact": "12px"
+      }
+    },
+    "control.md.radius": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "6px",
+        "brand-a.theme-light.density-compact": "6px",
+        "brand-a.theme-dark.density-comfortable": "6px",
+        "brand-a.theme-dark.density-compact": "6px",
+        "brand-b.theme-light.density-comfortable": "999px",
+        "brand-b.theme-light.density-compact": "999px",
+        "brand-b.theme-dark.density-comfortable": "999px",
+        "brand-b.theme-dark.density-compact": "999px"
+      }
+    },
+    "control.sm.font-size": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "14px",
+        "brand-a.theme-light.density-compact": "12px",
+        "brand-a.theme-dark.density-comfortable": "14px",
+        "brand-a.theme-dark.density-compact": "12px",
+        "brand-b.theme-light.density-comfortable": "14px",
+        "brand-b.theme-light.density-compact": "12px",
+        "brand-b.theme-dark.density-comfortable": "14px",
+        "brand-b.theme-dark.density-compact": "12px"
+      }
+    },
+    "control.sm.gap": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "6px",
+        "brand-a.theme-light.density-compact": "4px",
+        "brand-a.theme-dark.density-comfortable": "6px",
+        "brand-a.theme-dark.density-compact": "4px",
+        "brand-b.theme-light.density-comfortable": "6px",
+        "brand-b.theme-light.density-compact": "4px",
+        "brand-b.theme-dark.density-comfortable": "6px",
+        "brand-b.theme-dark.density-compact": "4px"
+      }
+    },
+    "control.sm.height": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "32px",
+        "brand-a.theme-light.density-compact": "24px",
+        "brand-a.theme-dark.density-comfortable": "32px",
+        "brand-a.theme-dark.density-compact": "24px",
+        "brand-b.theme-light.density-comfortable": "32px",
+        "brand-b.theme-light.density-compact": "24px",
+        "brand-b.theme-dark.density-comfortable": "32px",
+        "brand-b.theme-dark.density-compact": "24px"
+      }
+    },
+    "control.sm.padding-block": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "6px",
+        "brand-a.theme-light.density-compact": "4px",
+        "brand-a.theme-dark.density-comfortable": "6px",
+        "brand-a.theme-dark.density-compact": "4px",
+        "brand-b.theme-light.density-comfortable": "6px",
+        "brand-b.theme-light.density-compact": "4px",
+        "brand-b.theme-dark.density-comfortable": "6px",
+        "brand-b.theme-dark.density-compact": "4px"
+      }
+    },
+    "control.sm.padding-inline": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "12px",
+        "brand-a.theme-light.density-compact": "8px",
+        "brand-a.theme-dark.density-comfortable": "12px",
+        "brand-a.theme-dark.density-compact": "8px",
+        "brand-b.theme-light.density-comfortable": "12px",
+        "brand-b.theme-light.density-compact": "8px",
+        "brand-b.theme-dark.density-comfortable": "12px",
+        "brand-b.theme-dark.density-compact": "8px"
+      }
+    },
+    "control.sm.radius": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "6px",
+        "brand-a.theme-light.density-compact": "6px",
+        "brand-a.theme-dark.density-comfortable": "6px",
+        "brand-a.theme-dark.density-compact": "6px",
+        "brand-b.theme-light.density-comfortable": "999px",
+        "brand-b.theme-light.density-compact": "999px",
+        "brand-b.theme-dark.density-comfortable": "999px",
+        "brand-b.theme-dark.density-compact": "999px"
+      }
+    },
+    "focus.ring.offset": {
+      "type": "dimension",
+      "value": "2px"
+    },
+    "focus.ring.width": {
+      "type": "dimension",
+      "value": "2px"
+    },
+    "icon.size.lg": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "28px",
+        "brand-a.theme-light.density-compact": "24px",
+        "brand-a.theme-dark.density-comfortable": "28px",
+        "brand-a.theme-dark.density-compact": "24px",
+        "brand-b.theme-light.density-comfortable": "28px",
+        "brand-b.theme-light.density-compact": "24px",
+        "brand-b.theme-dark.density-comfortable": "28px",
+        "brand-b.theme-dark.density-compact": "24px"
+      }
+    },
+    "icon.size.md": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "24px",
+        "brand-a.theme-light.density-compact": "20px",
+        "brand-a.theme-dark.density-comfortable": "24px",
+        "brand-a.theme-dark.density-compact": "20px",
+        "brand-b.theme-light.density-comfortable": "24px",
+        "brand-b.theme-light.density-compact": "20px",
+        "brand-b.theme-dark.density-comfortable": "24px",
+        "brand-b.theme-dark.density-compact": "20px"
+      }
+    },
+    "icon.size.sm": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "20px",
+        "brand-a.theme-light.density-compact": "16px",
+        "brand-a.theme-dark.density-comfortable": "20px",
+        "brand-a.theme-dark.density-compact": "16px",
+        "brand-b.theme-light.density-comfortable": "20px",
+        "brand-b.theme-light.density-compact": "16px",
+        "brand-b.theme-dark.density-comfortable": "20px",
+        "brand-b.theme-dark.density-compact": "16px"
+      }
+    },
+    "icon.stroke-width": {
+      "type": "dimension",
+      "value": "2px"
+    },
+    "radius.full": {
+      "type": "dimension",
+      "value": "999px"
+    },
+    "radius.lg": {
+      "type": "dimension",
+      "value": "12px"
+    },
+    "radius.md": {
+      "type": "dimension",
+      "value": "6px"
+    },
+    "radius.sm": {
+      "type": "dimension",
+      "value": "4px"
+    },
+    "space.2xl": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "32px",
+        "brand-a.theme-light.density-compact": "24px",
+        "brand-a.theme-dark.density-comfortable": "32px",
+        "brand-a.theme-dark.density-compact": "24px",
+        "brand-b.theme-light.density-comfortable": "32px",
+        "brand-b.theme-light.density-compact": "24px",
+        "brand-b.theme-dark.density-comfortable": "32px",
+        "brand-b.theme-dark.density-compact": "24px"
+      }
+    },
+    "space.2xs": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "2px",
+        "brand-a.theme-light.density-compact": "1px",
+        "brand-a.theme-dark.density-comfortable": "2px",
+        "brand-a.theme-dark.density-compact": "1px",
+        "brand-b.theme-light.density-comfortable": "2px",
+        "brand-b.theme-light.density-compact": "1px",
+        "brand-b.theme-dark.density-comfortable": "2px",
+        "brand-b.theme-dark.density-compact": "1px"
+      }
+    },
+    "space.lg": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "16px",
+        "brand-a.theme-light.density-compact": "12px",
+        "brand-a.theme-dark.density-comfortable": "16px",
+        "brand-a.theme-dark.density-compact": "12px",
+        "brand-b.theme-light.density-comfortable": "16px",
+        "brand-b.theme-light.density-compact": "12px",
+        "brand-b.theme-dark.density-comfortable": "16px",
+        "brand-b.theme-dark.density-compact": "12px"
+      }
+    },
+    "space.md": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "12px",
+        "brand-a.theme-light.density-compact": "8px",
+        "brand-a.theme-dark.density-comfortable": "12px",
+        "brand-a.theme-dark.density-compact": "8px",
+        "brand-b.theme-light.density-comfortable": "12px",
+        "brand-b.theme-light.density-compact": "8px",
+        "brand-b.theme-dark.density-comfortable": "12px",
+        "brand-b.theme-dark.density-compact": "8px"
+      }
+    },
+    "space.sm": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "8px",
+        "brand-a.theme-light.density-compact": "4px",
+        "brand-a.theme-dark.density-comfortable": "8px",
+        "brand-a.theme-dark.density-compact": "4px",
+        "brand-b.theme-light.density-comfortable": "8px",
+        "brand-b.theme-light.density-compact": "4px",
+        "brand-b.theme-dark.density-comfortable": "8px",
+        "brand-b.theme-dark.density-compact": "4px"
+      }
+    },
+    "space.xl": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "24px",
+        "brand-a.theme-light.density-compact": "16px",
+        "brand-a.theme-dark.density-comfortable": "24px",
+        "brand-a.theme-dark.density-compact": "16px",
+        "brand-b.theme-light.density-comfortable": "24px",
+        "brand-b.theme-light.density-compact": "16px",
+        "brand-b.theme-dark.density-comfortable": "24px",
+        "brand-b.theme-dark.density-compact": "16px"
+      }
+    },
+    "space.xs": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "4px",
+        "brand-a.theme-light.density-compact": "2px",
+        "brand-a.theme-dark.density-comfortable": "4px",
+        "brand-a.theme-dark.density-compact": "2px",
+        "brand-b.theme-light.density-comfortable": "4px",
+        "brand-b.theme-light.density-compact": "2px",
+        "brand-b.theme-dark.density-comfortable": "4px",
+        "brand-b.theme-dark.density-compact": "2px"
+      }
+    },
+    "type.lg.font-size": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "18px",
+        "brand-a.theme-light.density-compact": "16px",
+        "brand-a.theme-dark.density-comfortable": "18px",
+        "brand-a.theme-dark.density-compact": "16px",
+        "brand-b.theme-light.density-comfortable": "18px",
+        "brand-b.theme-light.density-compact": "16px",
+        "brand-b.theme-dark.density-comfortable": "18px",
+        "brand-b.theme-dark.density-compact": "16px"
+      }
+    },
+    "type.lg.leading": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "28px",
+        "brand-a.theme-light.density-compact": "24px",
+        "brand-a.theme-dark.density-comfortable": "28px",
+        "brand-a.theme-dark.density-compact": "24px",
+        "brand-b.theme-light.density-comfortable": "28px",
+        "brand-b.theme-light.density-compact": "24px",
+        "brand-b.theme-dark.density-comfortable": "28px",
+        "brand-b.theme-dark.density-compact": "24px"
+      }
+    },
+    "type.lg.line-height": {
+      "type": "number",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "1.5556",
+        "brand-a.theme-light.density-compact": "1.5",
+        "brand-a.theme-dark.density-comfortable": "1.5556",
+        "brand-a.theme-dark.density-compact": "1.5",
+        "brand-b.theme-light.density-comfortable": "1.5556",
+        "brand-b.theme-light.density-compact": "1.5",
+        "brand-b.theme-dark.density-comfortable": "1.5556",
+        "brand-b.theme-dark.density-compact": "1.5"
+      }
+    },
+    "type.md.font-size": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "16px",
+        "brand-a.theme-light.density-compact": "14px",
+        "brand-a.theme-dark.density-comfortable": "16px",
+        "brand-a.theme-dark.density-compact": "14px",
+        "brand-b.theme-light.density-comfortable": "16px",
+        "brand-b.theme-light.density-compact": "14px",
+        "brand-b.theme-dark.density-comfortable": "16px",
+        "brand-b.theme-dark.density-compact": "14px"
+      }
+    },
+    "type.md.leading": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "24px",
+        "brand-a.theme-light.density-compact": "20px",
+        "brand-a.theme-dark.density-comfortable": "24px",
+        "brand-a.theme-dark.density-compact": "20px",
+        "brand-b.theme-light.density-comfortable": "24px",
+        "brand-b.theme-light.density-compact": "20px",
+        "brand-b.theme-dark.density-comfortable": "24px",
+        "brand-b.theme-dark.density-compact": "20px"
+      }
+    },
+    "type.md.line-height": {
+      "type": "number",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "1.5",
+        "brand-a.theme-light.density-compact": "1.4286",
+        "brand-a.theme-dark.density-comfortable": "1.5",
+        "brand-a.theme-dark.density-compact": "1.4286",
+        "brand-b.theme-light.density-comfortable": "1.5",
+        "brand-b.theme-light.density-compact": "1.4286",
+        "brand-b.theme-dark.density-comfortable": "1.5",
+        "brand-b.theme-dark.density-compact": "1.4286"
+      }
+    },
+    "type.sm.font-size": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "14px",
+        "brand-a.theme-light.density-compact": "12px",
+        "brand-a.theme-dark.density-comfortable": "14px",
+        "brand-a.theme-dark.density-compact": "12px",
+        "brand-b.theme-light.density-comfortable": "14px",
+        "brand-b.theme-light.density-compact": "12px",
+        "brand-b.theme-dark.density-comfortable": "14px",
+        "brand-b.theme-dark.density-compact": "12px"
+      }
+    },
+    "type.sm.leading": {
+      "type": "dimension",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "20px",
+        "brand-a.theme-light.density-compact": "16px",
+        "brand-a.theme-dark.density-comfortable": "20px",
+        "brand-a.theme-dark.density-compact": "16px",
+        "brand-b.theme-light.density-comfortable": "20px",
+        "brand-b.theme-light.density-compact": "16px",
+        "brand-b.theme-dark.density-comfortable": "20px",
+        "brand-b.theme-dark.density-compact": "16px"
+      }
+    },
+    "type.sm.line-height": {
+      "type": "number",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "1.4286",
+        "brand-a.theme-light.density-compact": "1.3334",
+        "brand-a.theme-dark.density-comfortable": "1.4286",
+        "brand-a.theme-dark.density-compact": "1.3334",
+        "brand-b.theme-light.density-comfortable": "1.4286",
+        "brand-b.theme-light.density-compact": "1.3334",
+        "brand-b.theme-dark.density-comfortable": "1.4286",
+        "brand-b.theme-dark.density-compact": "1.3334"
+      }
+    },
+    "typography.body.lg": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "400 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "400 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "400 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "400 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+      }
+    },
+    "typography.body.md": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "400 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+      }
+    },
+    "typography.body.sm": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "400 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "400 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "400 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "400 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "400 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+      }
+    },
+    "typography.code.lg": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "400 18px/1.5556 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "400 16px/1.5 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "400 18px/1.5556 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "400 16px/1.5 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "400 18px/1.5556 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "400 16px/1.5 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "400 18px/1.5556 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "400 16px/1.5 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px"
+      }
+    },
+    "typography.code.md": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "400 16px/1.5 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "400 14px/1.4286 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "400 16px/1.5 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "400 14px/1.4286 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "400 16px/1.5 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "400 14px/1.4286 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "400 16px/1.5 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "400 14px/1.4286 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px"
+      }
+    },
+    "typography.code.sm": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "400 14px/1.4286 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "400 12px/1.3334 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "400 14px/1.4286 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "400 12px/1.3334 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "400 14px/1.4286 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "400 12px/1.3334 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "400 14px/1.4286 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "400 12px/1.3334 ui-monospace, Roboto Mono, SFMono-Regular, Menlo, Consolas, Cascadia Code, monospace; letter-spacing 0px"
+      }
+    },
+    "typography.heading.lg": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "600 30px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-light.density-compact": "600 30px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-dark.density-comfortable": "600 30px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-dark.density-compact": "600 30px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-b.theme-light.density-comfortable": "600 30px/1.2 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-light.density-compact": "600 30px/1.2 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-dark.density-comfortable": "600 30px/1.2 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-dark.density-compact": "600 30px/1.2 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px"
+      }
+    },
+    "typography.heading.md": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "600 24px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-light.density-compact": "600 24px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-dark.density-comfortable": "600 24px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-dark.density-compact": "600 24px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-b.theme-light.density-comfortable": "600 24px/1.3334 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-light.density-compact": "600 24px/1.3334 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-dark.density-comfortable": "600 24px/1.3334 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-dark.density-compact": "600 24px/1.3334 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px"
+      }
+    },
+    "typography.heading.sm": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "600 20px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-light.density-compact": "600 20px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-dark.density-comfortable": "600 20px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-a.theme-dark.density-compact": "600 20px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing -0.25px",
+        "brand-b.theme-light.density-comfortable": "600 20px/1.4 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-light.density-compact": "600 20px/1.4 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-dark.density-comfortable": "600 20px/1.4 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px",
+        "brand-b.theme-dark.density-compact": "600 20px/1.4 ui-serif, Georgia, Cambria, Times New Roman, serif; letter-spacing -0.25px"
+      }
+    },
+    "typography.label.lg": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+      }
+    },
+    "typography.label.md": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+      }
+    },
+    "typography.label.sm": {
+      "type": "typography",
+      "value": {
+        "brand-a.theme-light.density-comfortable": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-light.density-compact": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-comfortable": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-a.theme-dark.density-compact": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-comfortable": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-light.density-compact": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-comfortable": "500 14px/1.4286 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px",
+        "brand-b.theme-dark.density-compact": "500 12px/1.3334 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px"
+      }
+    }
+  },
+  "icons": {
+    "arrow-left": {
+      "mirror": true
+    },
+    "arrow-right": {
+      "mirror": true
+    },
+    "check": {
+      "mirror": false
+    },
+    "chevron-down": {
+      "mirror": false
+    },
+    "chevron-left": {
+      "mirror": true
+    },
+    "chevron-right": {
+      "mirror": true
+    },
+    "chevron-up": {
+      "mirror": false
+    },
+    "circle-check": {
+      "mirror": false
+    },
+    "circle-exclamation-point": {
+      "mirror": false
+    },
+    "copy": {
+      "mirror": false
+    },
+    "external-link": {
+      "mirror": false
+    },
+    "eye": {
+      "mirror": false
+    },
+    "eye-off": {
+      "mirror": false
+    },
+    "house": {
+      "mirror": false
+    },
+    "info": {
+      "mirror": false
+    },
+    "loader-circle": {
+      "mirror": false
+    },
+    "log-out": {
+      "mirror": true
+    },
+    "menu": {
+      "mirror": false
+    },
+    "minus": {
+      "mirror": false
+    },
+    "plus": {
+      "mirror": false
+    },
+    "redo-2": {
+      "mirror": true
+    },
+    "search": {
+      "mirror": false
+    },
+    "settings": {
+      "mirror": false
+    },
+    "trash": {
+      "mirror": false
+    },
+    "triangle-exclamation-point": {
+      "mirror": false
+    },
+    "undo-2": {
+      "mirror": true
+    },
+    "user": {
+      "mirror": false
+    },
+    "x": {
+      "mirror": false
+    }
+  },
+  "skills": [
+    "datum-buttons",
+    "datum-review",
+    "datum-setup"
+  ]
+}

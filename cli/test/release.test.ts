@@ -3,10 +3,10 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Api } from '../src/lib/release.ts';
-import { bumpFor, changelogSection, compareApis, currentApi, highest, nextVersion, releaseIssues, sectionOf } from '../src/lib/release.ts';
+import { bumpFor, changelogSection, compareApis, currentApi, highest, nextVersion, releaseIssues, sectionOf, writeLockVersion } from '../src/lib/release.ts';
 import { REPO, fixture } from './helpers.ts';
 
 const base = (): Api => ({
@@ -95,4 +95,17 @@ test("the repository's API reads from its generated packages", () => {
   assert.ok(api.components.button?.props.label?.required);
   assert.ok(Object.keys(api.tokens).length > 50 && Object.keys(api.tokens).every((p) => !p.startsWith('palette.')), 'bindable tokens only');
   assert.deepEqual(api.skills, ['datum-buttons', 'datum-review', 'datum-setup']);
+});
+
+test('a release writes the version into package-lock.json, and a lockfile behind package.json is an error', () => {
+  const dir = fixture();
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'x', version: '0.0.0' }));
+  writeFileSync(join(dir, 'package-lock.json'), JSON.stringify({ name: 'x', lockfileVersion: 3, packages: { '': { name: 'x', dependencies: {} }, 'node_modules/y': { version: '9.9.9' } } }));
+  assert.ok(releaseIssues(dir).some((i) => i.file === 'package-lock.json'), 'a lockfile with no version');
+  writeLockVersion(dir, '0.0.0');
+  const lock = JSON.parse(readFileSync(join(dir, 'package-lock.json'), 'utf8'));
+  assert.deepEqual(Object.keys(lock).slice(0, 2), ['name', 'version'], 'in the order npm writes');
+  assert.equal(lock.packages[''].version, '0.0.0');
+  assert.equal(lock.packages['node_modules/y'].version, '9.9.9', 'dependencies untouched');
+  assert.deepEqual(releaseIssues(dir), []);
 });

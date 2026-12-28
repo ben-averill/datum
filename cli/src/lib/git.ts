@@ -73,11 +73,15 @@ export function changedSince(root: string, commit: string, paths: string[]): str
 /** Pull requests merged since a commit (or ever, with null), oldest first, from GitHub's merge commits. */
 export function mergedPullsSince(root: string, commit: string | null): Array<{ number: number; title: string }> {
   try {
-    const log = git(root, ['log', '--merges', '--reverse', '--format=%s%x1f%b%x1e', ...(commit ? [`${commit}..HEAD`] : [])]);
+    const log = git(root, ['log', '--merges', '--reverse', '--format=%s%x1f%b%x1f%P%x1e', ...(commit ? [`${commit}..HEAD`] : [])]);
     return log.split('\x1e').map((e) => e.trim()).filter(Boolean).flatMap((e) => {
-      const [subject = '', body = ''] = e.split('\x1f');
+      const [subject = '', body = '', parents = ''] = e.split('\x1f');
       const m = /^Merge pull request #(\d+) /.exec(subject);
-      return m ? [{ number: Number(m[1]), title: body.trim().split('\n')[0] || subject }] : [];
+      if (!m) return [];
+      // GitHub puts the pull request's title in the body; an empty one falls back to the merged branch's last commit.
+      const branch = parents.trim().split(' ')[1];
+      const title = body.trim().split('\n')[0] || (branch ? git(root, ['log', '-1', '--no-merges', '--format=%s', branch]).trim() : '') || subject;
+      return [{ number: Number(m[1]), title }];
     });
   } catch {
     return [];

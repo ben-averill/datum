@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 import type { Level } from '../lib/release.ts';
-import { CHANGELOG, CHANGELOG_HEADER, bumpFor, changelogSection, compareApis, currentApi, defaultPermutation, highest, nextVersion, packageVersion, readSnapshot, releaseFile, releaseIssues, releasedVersions, sectionOf } from '../lib/release.ts';
+import { CHANGELOG, CHANGELOG_HEADER, bumpFor, changelogSection, compareApis, currentApi, defaultPermutation, highest, nextVersion, packageVersion, readSnapshot, releaseFile, releaseIssues, releasedVersions, sectionOf, writeLockVersion } from '../lib/release.ts';
 import { changedSince, isGitRepo, lastCommitTouching, mergedPullsSince } from '../lib/git.ts';
 import { readPipeline } from '../lib/pipeline-file.ts';
 import { repoUrlOf } from '../lib/skills.ts';
@@ -89,6 +89,7 @@ export async function runRelease(root: string, opts: ReleaseOptions): Promise<nu
 
   const pkgFile = join(root, 'package.json');
   writeFileSync(pkgFile, readFileSync(pkgFile, 'utf8').replace(/"version": "[^"]*"/, `"version": "${version}"`));
+  writeLockVersion(root, version);
   if (await runBuild(root, { json: false }) !== 0 || await runGenerate(root, undefined, { json: false }) !== 0) {
     return report(opts, [{ severity: 'error', file: 'package.json', field: 'version', expected: `the packages to rebuild at ${version}`, fix: 'fix what ds build or ds generate reports' }], '');
   }
