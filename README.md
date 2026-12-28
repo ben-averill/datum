@@ -15,7 +15,9 @@ Working today:
 
 Storybook's Architecture section also shows each component's dependencies, how components use the tokens, and the blast radius of a change, and the steps for each kind of change. Agents get the same system as [llms.txt](llms.txt), a compact manifest (`packages/manifest/manifest.json`), [DESIGN.md](DESIGN.md), each brand's values and component recipes in Google Labs' design.md format, and three Agent Skills in [skills/](skills/) (setup, buttons, review), installed with `npx skills add ben-averill/datum`; all are shown in Storybook's Agents section.
 
-Still to come in milestone 7: versioning, deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
+Datum releases as one version, computed by `ds release` from what changed in the API since the last release, with a generated [CHANGELOG.md](CHANGELOG.md) once the first release is cut; each release is a GitHub Release with the packed packages (Storybook's Architecture / Releases).
+
+Still to come in milestone 7: deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
 
 ## Getting started
 

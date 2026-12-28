@@ -7,6 +7,7 @@ import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 import { changedSinceBase, isGitRepo } from '../lib/git.ts';
 import { countsAsWork, isProgressFile } from '../lib/changes.ts';
+import { releaseIssues } from '../lib/release.ts';
 
 // CI backstop for handoffs: a branch that changed work files must also change progress.yaml.
 export function progressUpdatedIssues(root: string, base: string): Issue[] {
@@ -39,6 +40,7 @@ export async function runValidate(root: string, opts: { json: boolean; base?: st
   issues.push(...specs.issues);
   issues.push(...validateSkills(root, specs.specs.map((s) => s.data), specTokens, glyphsOf(icons)).issues);
   issues.push(...icons.issues);
+  issues.push(...releaseIssues(root));
   if (opts.base) issues.push(...progressUpdatedIssues(root, opts.base));
   const ok = !hasErrors(issues);
   if (opts.json) console.log(JSON.stringify({ ok, summary: summarize(issues), issues }, null, 2));

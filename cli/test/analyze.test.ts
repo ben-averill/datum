@@ -62,9 +62,10 @@ test('a stage takes its state from its own step, the first step it feeds, or the
 
 test('a change report splits what runs locally from what runs in CI, and lists only the outputs it reaches', () => {
   const adr = changeReport(pipeline, ['docs/decisions/033-component-docs.md']);
-  assert.deepEqual(adr.local.map((l) => l.command), ['ds generate']);
-  assert.deepEqual(adr.files, ['packages/docs/', 'packages/manifest/', 'llms.txt', 'packages/design/', 'DESIGN.md', 'skills/datum-setup/references/', 'skills/datum-buttons/references/', 'skills/datum-review/references/'], 'ds generate runs, and only the docs and what reads them change');
+  assert.deepEqual(adr.local.map((l) => l.command), ['ds generate', 'ds analyze'], 'and ds analyze, whose Releases data reads the manifest');
+  assert.deepEqual(adr.files, ['storybook/.generated/', 'packages/docs/', 'packages/manifest/', 'llms.txt', 'packages/design/', 'DESIGN.md', 'skills/datum-setup/references/', 'skills/datum-buttons/references/', 'skills/datum-review/references/'], 'ds generate runs, and only the docs and what reads them change');
   assert.deepEqual(adr.ci, ['build-storybook', 'out-storybook']);
+  assert.deepEqual(adr.owner, ['release', 'out-releases'], 'the next release reaches it, cut by the owner');
   const token = changeReport(pipeline, ['tokens/semantic/base.json']);
   assert.deepEqual(token.local.map((l) => l.step), ['build', 'generate', 'figma', 'progress', 'analyze'], 'analyze reads the tokens and resolved tables');
   assert.ok(token.ci.includes('test-a11y') && token.ci.includes('test-visual'));

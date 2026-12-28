@@ -31,6 +31,7 @@ export interface ManifestInputs {
   icons: Array<{ name: string; mirror: boolean }>;
   scenarios: Scenario[];
   skills: Array<{ name: string; description: string }>;
+  release: string;
 }
 
 
@@ -95,6 +96,7 @@ export function buildManifest(inputs: ManifestInputs): Manifest {
     }));
   return {
     version: 1,
+    release: inputs.release,
     name: NAME,
     description: DESCRIPTION,
     links: LINKS,

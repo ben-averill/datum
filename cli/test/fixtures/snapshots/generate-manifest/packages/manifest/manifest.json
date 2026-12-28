@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "release": "0.0.0",
   "name": "Datum",
   "description": "A small, unbranded design system. YAML specs and DTCG tokens are the only sources; React, Storybook, Figma, and docs are generated from them by the ds CLI. Color and type values are placeholders.",
   "links": {

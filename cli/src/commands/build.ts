@@ -15,6 +15,7 @@ import { buildSpecTables, checkSpecTables, writeSpecTables } from '../stages/exp
 import { SPECS_DIR } from '../lib/specs.ts';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
+import { packageVersion } from '../lib/release.ts';
 
 interface Package {
   files: Map<string, string>;
@@ -39,7 +40,7 @@ export async function runBuild(root: string, opts: { json: boolean; check?: bool
   }
   const glyphs = Object.keys(icons.set?.icons ?? {}).length;
   if (icons.set && !hasErrors(icons.issues)) {
-    packages.push({ files: buildIcons(icons.set), write: writeIcons, check: checkIcons, summary: `${verb} packages/icons/ (${glyphs} glyph${glyphs === 1 ? '' : 's'})` });
+    packages.push({ files: buildIcons(icons.set, packageVersion(root)), write: writeIcons, check: checkIcons, summary: `${verb} packages/icons/ (${glyphs} glyph${glyphs === 1 ? '' : 's'})` });
   }
   const tables = specs?.tables.size ?? 0;
   if (specs && !hasErrors(specs.issues)) {

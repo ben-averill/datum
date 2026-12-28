@@ -177,6 +177,9 @@
         }
       ],
       "ci": [],
+      "owner": [
+        "validate-project"
+      ],
       "planned": [
         "figma-sync"
       ],
@@ -5363,6 +5366,7 @@
     "packages/figma/manifest.json",
     "packages/icons/LICENSE",
     "packages/icons/icons.json",
+    "packages/icons/package.json",
     "packages/manifest/manifest.json",
     "packages/react/package.json",
     "packages/react/src/button/Button.tsx",
@@ -5380,6 +5384,7 @@
     "packages/tokens/css/datum.css",
     "packages/tokens/explorer.json",
     "packages/tokens/figma/variables.json",
+    "packages/tokens/package.json",
     "packages/tokens/swift/DatumTokens.swift",
     "packages/tokens/ts/tokens.ts",
     "skills/sample-buttons/references/DESIGN.md",
@@ -5388,5 +5393,10 @@
     "stories/icon.stories.tsx",
     "storybook/.generated/authoring.json",
     "storybook/.generated/navigation.json"
-  ]
+  ],
+  "release": {
+    "version": "0.0.0",
+    "changes": [],
+    "next": "0.1.0"
+  }
 }

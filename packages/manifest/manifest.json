@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "release": "0.0.0",
   "name": "Datum",
   "description": "A small, unbranded design system. YAML specs and DTCG tokens are the only sources; React, Storybook, Figma, and docs are generated from them by the ds CLI. Color and type values are placeholders.",
   "links": {
@@ -1755,8 +1756,7 @@
       "title": "Deprecate a token or component",
       "bump": "Minor",
       "needs": [
-        "m7-deprecation",
-        "m7-versioning"
+        "m7-deprecation"
       ],
       "link": "packages/docs/playbooks.md#deprecate"
     },
@@ -1765,8 +1765,7 @@
       "title": "Rename",
       "bump": "Minor, then major on removal",
       "needs": [
-        "m7-deprecation",
-        "m7-versioning"
+        "m7-deprecation"
       ],
       "link": "packages/docs/playbooks.md#rename"
     },
@@ -1775,8 +1774,7 @@
       "title": "Remove",
       "bump": "Major",
       "needs": [
-        "m7-deprecation",
-        "m7-versioning"
+        "m7-deprecation"
       ],
       "link": "packages/docs/playbooks.md#remove"
     },

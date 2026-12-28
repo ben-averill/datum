@@ -1,0 +1,70 @@
+# Release (ADR 041): after a merge to main that changes the version in package.json, tags v<version> and creates a
+# GitHub Release, with that version's CHANGELOG.md section as its notes and the packed @datum/tokens, @datum/icons,
+# and @datum/react attached. ds release writes the version, the snapshot, and the changelog on a release branch;
+# this only publishes what was merged. A version already tagged is skipped. Start it by hand to retry.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$version" = "0.0.0" ] || git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "v$version is unreleased or already tagged; nothing to publish."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: The release is what ds release wrote
+        if: steps.version.outputs.publish == 'true'
+        run: npm run ds -- release --check
+
+      - name: Pack the packages
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          mkdir -p dist
+          for pkg in packages/tokens packages/icons packages/react; do
+            npm pack "./$pkg" --pack-destination dist
+          done
+
+      - name: Tag and create the GitHub Release
+        if: steps.version.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          npm run --silent ds -- release --notes "$VERSION" > notes.md
+          gh release create "v$VERSION" dist/*.tgz --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md

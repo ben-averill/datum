@@ -21,6 +21,7 @@ import { buildSkillFiles, checkSkills, writeSkills } from '../stages/generate-sk
 import { DESIGN_PACKAGE, ROOT_DESIGN_FILE, buildDesignMdFiles, checkDesignMd, lintDesignMd, writeDesignMd } from '../stages/generate-design-md.ts';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
+import { packageVersion } from '../lib/release.ts';
 
 export async function runGenerate(root: string, component: string | undefined, opts: { json: boolean; check?: boolean }): Promise<number> {
   const tokens = await validateTokens(root);
@@ -35,8 +36,8 @@ export async function runGenerate(root: string, component: string | undefined, o
 
   if (!hasErrors(issues) && icons.set) {
     const steps = specTokens?.steps ?? new Map<string, string>();
-    const iconFiles = buildIcons(icons.set);
-    const out = buildReact(specs.specs.map((s) => s.data), iconFiles, steps, tokenValues(specTokens));
+    const iconFiles = buildIcons(icons.set, packageVersion(root));
+    const out = buildReact(specs.specs.map((s) => s.data), iconFiles, steps, tokenValues(specTokens), packageVersion(root));
     const figma = buildFigmaChunks(root, tokens, specs.tables, specs.specs.map((s) => s.data), specs.categories ?? [], iconFiles);
     issues.push(...figma.issues);
     generated = out.generated;

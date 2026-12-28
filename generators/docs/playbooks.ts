@@ -12,7 +12,7 @@ export function playbooksMarkdown(scenarios: Scenario[]): string {
     '',
     '# Change lifecycle playbooks',
     '',
-    'What to do for each kind of change, in order. The same steps show on Storybook\'s Architecture / Pipeline page, beside the stages each change reaches. `ds sync` runs on its own after each save in `npm run dev`, after each agent edit, and as the pre-commit check; run it yourself after an edit made with a shell command.',
+    'What to do for each kind of change, in order. The same steps show on Storybook\'s Architecture / Pipeline page, beside the stages each change reaches. `ds sync` runs on its own after each save in `npm run dev`, after each agent edit, and as the pre-commit check; run it yourself after an edit made with a shell command. Each version bump is a guide for that kind of change; `ds release` computes the bump for the changes actually made, from the API (ADR 041).',
     '',
     '| Change | Version bump | Waits for |',
     '| --- | --- | --- |',

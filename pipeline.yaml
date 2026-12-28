@@ -183,6 +183,13 @@ stages:
     milestone: m7
     status: implemented
     command: ds analyze
+  - id: release
+    kind: generator
+    title: Cut a release
+    description: ds release (ADR 041), run by the owner on a release branch. Compares the API (components, props, events, states, bindable tokens and their values, icons, skills) with the newest snapshot in releases/, computes the version (removed or incompatible is major, added is minor, anything else patch; one step lower before 1.0; raisable with --bump and --reason, never lowered), writes it to package.json, rebuilds every package at it, and writes releases/<version>.json and a CHANGELOG.md section. ds release --check holds the version, the snapshots, and the changelog together; on merge, the Release workflow tags the version and creates a GitHub Release with the packed packages.
+    milestone: m7
+    status: implemented
+    command: ds release
   - id: generate-manifest
     kind: generator
     title: Generate manifest and llms.txt
@@ -322,6 +329,13 @@ stages:
     milestone: m7
     status: implemented
     paths: [skills/datum-setup/references/, skills/datum-buttons/references/, skills/datum-review/references/]
+  - id: out-releases
+    kind: output
+    title: Releases and changelog
+    description: Committed. releases/<version>.json, each release's API, never edited; CHANGELOG.md; and each GitHub Release, with the packed @datum/tokens, @datum/icons, and @datum/react. Shown on Storybook's Architecture / Releases page.
+    milestone: m7
+    status: implemented
+    paths: [releases/, CHANGELOG.md, https://github.com/ben-averill/datum/releases]
   - id: out-storybook
     kind: output
     title: Storybook site
@@ -405,6 +419,11 @@ edges:
   - { from: out-design-md, to: generate-skills }
   - { from: generate-skills, to: out-skills }
   - { from: out-skills, to: build-storybook }
+  - { from: out-manifest, to: release }
+  - { from: out-tokens, to: release }
+  - { from: release, to: out-releases }
+  - { from: out-releases, to: analyze }
+  - { from: out-releases, to: build-storybook }
   - { from: out-design-md, to: build-storybook }
   - { from: validate-project, to: analyze }
   - { from: out-tokens, to: analyze }
@@ -492,25 +511,25 @@ scenarios:
       - do: Commit, then open a pull request with the reviewers' verdicts; accept the new screenshots with the update screenshots label.
   - id: deprecate
     title: Deprecate a token or component
-    description: Mark it deprecated with a replacement; builds warn, the alias is kept, and the changelog and docs flag it. The marker, warnings, and changelog come with m7-deprecation and m7-versioning.
+    description: Mark it deprecated with a replacement; builds warn, the alias is kept, and the changelog and docs flag it. The marker and warnings come with m7-deprecation; ds release lists deprecations in the changelog once they exist.
     paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
     bump: Minor
-    needs: [m7-deprecation, m7-versioning]
+    needs: [m7-deprecation]
     steps:
       - do: Check what still uses it on Architecture / Dependencies (Blast radius) before choosing a replacement.
       - do: Mark it deprecated in its source and name the replacement.
         needs: m7-deprecation
       - do: Save. ds sync builds with a warning at each use, and the docs flag it.
         run: npm run sync
-      - do: The changelog and a migration guide name it and its replacement.
-        needs: m7-versioning
+      - do: The changelog and a migration guide name it and its replacement; ds release writes the changelog.
+        needs: m7-deprecation
       - do: Commit and open a pull request; it stays available for at least one minor release.
   - id: rename
     title: Rename
-    description: A deprecation plus an add; the old name aliases the new one until the next major. Comes with m7-deprecation and m7-versioning.
+    description: A deprecation plus an add; the old name aliases the new one until the next major. Comes with m7-deprecation.
     paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
     bump: Minor, then major on removal
-    needs: [m7-deprecation, m7-versioning]
+    needs: [m7-deprecation]
     steps:
       - do: Add the new name, following the add a token or add a component playbook.
       - do: Deprecate the old name with the new one as its replacement, so it aliases the new name.
@@ -519,21 +538,21 @@ scenarios:
       - do: Save, then commit with the outputs.
         run: npm run sync
       - do: Remove the old name in the next major, following the remove playbook.
-        needs: m7-versioning
+        needs: m7-deprecation
   - id: remove
     title: Remove
-    description: Only something already deprecated for at least one minor release; the build fails for any remaining reference. Comes with m7-deprecation and m7-versioning.
+    description: Only something already deprecated for at least one minor release; the build fails for any remaining reference. Comes with m7-deprecation.
     paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
     bump: Major
-    needs: [m7-deprecation, m7-versioning]
+    needs: [m7-deprecation]
     steps:
       - do: Confirm it has been deprecated for at least one minor release; validation refuses to remove anything that was not.
         needs: m7-deprecation
       - do: Delete it from its source.
       - do: Save. ds sync fails at each remaining reference and names it.
         run: npm run sync
-      - do: Commit and open a pull request; it ships in the next major, with a migration guide.
-        needs: m7-versioning
+      - do: Commit and open a pull request; ds release computes the next major (a minor before 1.0), and the migration guide comes with m7-deprecation.
+        needs: m7-deprecation
   - id: change-pipeline
     title: Change the pipeline itself
     description: Edit pipeline.yaml and the stage code, record an ADR; ds validate checks the two agree and the CI gate, and the diagram redraws from pipeline.yaml.

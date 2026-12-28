@@ -39,6 +39,8 @@ const ELSEWHERE: Record<string, string> = {
   'build-tokens': 'cli/test/fixtures/outputs/expected.*',
   // Writes to the Figma file, not the repo; it runs generate-figma's chunks, whose snapshot is above.
   'figma-sync': 'cli/test/figma-sync.test.ts',
+  // Run by the owner to cut a release, not by ds sync; its snapshot, changelog, and bump rules are tested there.
+  release: 'cli/test/release.test.ts',
 };
 
 /** A fixed time for the Storybook status data, which otherwise stamps the time it was generated. */

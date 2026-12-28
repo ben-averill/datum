@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Changelog, Unreleased } from '../../blocks/releases.tsx';
+
+<Meta title="Architecture/Releases" />
+
+# Releases
+
+Datum releases as one version: the tokens, icons, React components, Figma library, docs, manifest, and skills all carry it (ADR 041). `ds release` compares the API with a snapshot of the last release in `releases/` and computes the bump:
+
+- **Major:** anything removed or made incompatible.
+- **Minor:** anything added.
+- **Patch:** anything else.
+
+Before 1.0, each level steps down one. The owner can raise the bump with a reason, never lower it. Each release writes the version, its snapshot, and its changelog section on a release branch. On merge, the Release workflow tags it and creates a GitHub Release with the packed packages.
+
+## Unreleased
+
+<Unreleased />
+
+## Changelog
+
+<Changelog />
