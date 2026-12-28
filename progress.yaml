@@ -614,7 +614,8 @@ milestones:
         notes: Proposal accepted with the viewer added (docs/proposals/m7-manifest.md); ADR 038. packages/manifest/manifest.json and llms.txt from ds generate, and Storybook's Agents / Manifest page.
       - id: m7-design-md
         title: Generated DESIGN.md
-        status: todo
+        status: in_progress
+        notes: Proposal in docs/proposals/m7-design-md.md, awaiting the owner's five decisions (one is a new dev dependency, @google/design.md).
       - id: m7-skills
         title: Published agent skills
         status: todo
@@ -1954,3 +1955,16 @@ sessions:
       each component's entry, a searchable token table, and the raw JSON; axe is clean. Tests check the schema, that
       every linked path exists, and a snapshot from the sample project. Stacked on PR 71. Next: m7-design-md.
     files: [generators/manifest/, cli/src/stages/generate-manifest.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, schema/manifest.schema.json, packages/manifest/, llms.txt, pipeline.yaml, storybook/blocks/manifest.tsx, storybook/blocks/manifest.css, storybook/blocks/env.d.ts, storybook/pages/Agents/Manifest.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-manifest.md, docs/decisions/038-the-manifest-is-a-compact-index-written-by-ds-generate-with-llms-txt-and-a-viewer.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-manifest, m7-design-md]
+    summary: >-
+      PR 72 was merged into its stacked base (m7/playbooks-build) instead of main, so the manifest work is re-opened
+      against main as PR 73, unchanged. Started m7-design-md with a proposal: follow Google Labs' design.md format (as
+      Atlassian and Ant Design do), with front matter and component recipes generated from the tokens and resolved
+      tables; one file per brand under packages/design/, with the default brand at the repo root; judgment sections
+      (overview, brand and style, voice) saying plainly they are undecided until branding is; lint with
+      @google/design.md if the owner approves the dependency; and an Agents / DESIGN.md page. This PR targets main
+      directly so it cannot be stranded on a side branch. Next: m7-design-md, once the owner decides and PR 73 merges.
+    files: [docs/proposals/m7-design-md.md, progress.yaml]

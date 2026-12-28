@@ -132,7 +132,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram (2026-12-28, claude-code)
 - [x] `m7-playbooks` Change lifecycle playbooks (2026-12-28, claude-code)
 - [x] `m7-manifest` manifest.json and llms.txt (2026-12-28, claude-code)
-- [ ] `m7-design-md` Generated DESIGN.md
+- [ ] `m7-design-md` Generated DESIGN.md (in progress)
 - [ ] `m7-skills` Published agent skills
 - [ ] `m7-versioning` Semantic versioning and generated changelog
 - [ ] `m7-deprecation` Deprecation flow and generated migration guides
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+PR 72 was merged into its stacked base (m7/playbooks-build) instead of main, so the manifest work is re-opened against main as PR 73, unchanged. Started m7-design-md with a proposal: follow Google Labs' design.md format (as Atlassian and Ant Design do), with front matter and component recipes generated from the tokens and resolved tables; one file per brand under packages/design/, with the default brand at the repo root; judgment sections (overview, brand and style, voice) saying plainly they are undecided until branding is; lint with @google/design.md if the owner approves the dependency; and an Agents / DESIGN.md page. This PR targets main directly so it cannot be stranded on a side branch. Next: m7-design-md, once the owner decides and PR 73 merges.
+
+- Tasks: `m7-manifest`, `m7-design-md`
+- Files: `docs/proposals/m7-design-md.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 
