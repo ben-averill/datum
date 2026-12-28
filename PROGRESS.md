@@ -136,13 +136,20 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-skills` Published agent skills (2026-12-28, claude-code)
 - [x] `m7-versioning` Semantic versioning and generated changelog (2026-12-28, claude-code)
 - [x] `m7-deprecation` Deprecation flow and generated migration guides (2026-12-28, claude-code)
-- [ ] `m7-versioned-docs` Versioned docs per release
+- [ ] `m7-versioned-docs` Versioned docs per release (in progress)
 - [ ] `m7-governance` Governance and contribution docs
 - [ ] `m7-review` Owner review of milestone 7 (assigned to Ben Averill)
 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+PR 78 merged (m7-deprecation). Started m7-versioned-docs with a proposal: publish Storybook to GitHub Pages at ben-averill.github.io/datum from a gh-pages branch, one write-once folder per release (v<version>/) written by the Release workflow, next/ for main, a root redirect to the newest release, and versions.json. A version menu and an "old version" notice use Storybook's addon API with no dependency. Each release folder carries llms.txt, the manifest, DESIGN.md, and the Markdown docs; the root llms.txt is the newest release's. package.json gains homepage, which the changelog and manifest link. Assembly is a tested ds site command; no new pipeline stage. A Storybook build is 8.9 MB, so every release is kept. Next: the owner's five decisions, then build it.
+
+- Tasks: `m7-versioned-docs`
+- Files: `docs/proposals/m7-versioned-docs.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

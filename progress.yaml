@@ -638,7 +638,8 @@ milestones:
         notes: Proposal approved as written; ADR 042.
       - id: m7-versioned-docs
         title: Versioned docs per release
-        status: todo
+        status: in_progress
+        notes: Proposal in docs/proposals/m7-versioned-docs.md, awaiting the owner's five decisions.
       - id: m7-governance
         title: Governance and contribution docs
         status: todo
@@ -2114,3 +2115,16 @@ sessions:
       sample project carries one deprecation of each kind; cli/test/deprecation.test.ts covers the checks, the removal
       rule, the release dating, and the guide. Next: m7-versioned-docs.
     files: [cli/src/lib/tokens/deprecation.ts, cli/src/lib/deprecation.ts, cli/src/lib/release.ts, cli/src/lib/skills.ts, cli/src/stages/, cli/src/lib/tokens/, generators/docs/migration.ts, generators/docs/, generators/react/, generators/manifest/, generators/figma/, generators/design-md/index.ts, schema/, storybook/blocks/, storybook/pages/Architecture/Migration.mdx, pipeline.yaml, packages/, llms.txt, cli/test/, docs/decisions/042-deprecation-marked-in-sources-removal-after-a-released-deprecation.md, docs/proposals/m7-deprecation.md, docs/product-brief.md, tokens/AGENTS.md, specs/AGENTS.md, AGENTS.md, README.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-versioned-docs]
+    summary: >-
+      PR 78 merged (m7-deprecation). Started m7-versioned-docs with a proposal: publish Storybook to GitHub Pages at
+      ben-averill.github.io/datum from a gh-pages branch, one write-once folder per release (v<version>/) written by
+      the Release workflow, next/ for main, a root redirect to the newest release, and versions.json. A version menu
+      and an "old version" notice use Storybook's addon API with no dependency. Each release folder carries llms.txt,
+      the manifest, DESIGN.md, and the Markdown docs; the root llms.txt is the newest release's. package.json gains
+      homepage, which the changelog and manifest link. Assembly is a tested ds site command; no new pipeline stage.
+      A Storybook build is 8.9 MB, so every release is kept. Next: the owner's five decisions, then build it.
+    files: [docs/proposals/m7-versioned-docs.md, progress.yaml]
