@@ -23,6 +23,17 @@ export interface Scenario {
   bump: string;
   /** Tasks in progress.yaml that build the tools this change needs, while they are not done. */
   needs?: string[];
+  /** The playbook: what to do for this change, in order (ADR 037). */
+  steps?: Step[];
+}
+
+export interface Step {
+  do: string;
+  /** npm run <script>, npm test, or npm install; ds validate checks it. */
+  run?: string;
+  note?: string;
+  /** A task that builds the tool this step needs, while it is not done. */
+  needs?: string;
 }
 
 export interface Pipeline {

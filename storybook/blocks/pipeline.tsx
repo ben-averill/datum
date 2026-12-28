@@ -196,6 +196,25 @@ function ScenarioHead({ s }: { s: ScenarioResult }) {
       {s.needs.length > 0 && (
         <p className="ds-pl-needs">Not built yet: {s.needs.map((n, i) => <span key={n.id}>{i ? '; ' : ''}{n.title} <span className="ds-muted">({n.id}, {n.status.replace('_', ' ')})</span></span>)}. Until then, the diagram shows what this change runs today.</p>
       )}
+      {s.steps && s.steps.length > 0 && (
+        <details className="ds-pl-playbook" open>
+          <summary>Playbook: {s.steps.length} steps</summary>
+          <ol className="ds-pl-steps">
+            {s.steps.map((step, i) => {
+              const task = step.needs ? s.needs.find((n) => n.id === step.needs) : undefined;
+              return (
+                <li key={i}>
+                  {step.do}
+                  {step.run && <> <code>{step.run}</code></>}
+                  {step.note && <span className="ds-muted"> {step.note}</span>}
+                  {step.needs && <span className="ds-pl-needs"> Not built yet: waits for {task?.title ?? step.needs} ({step.needs}).</span>}
+                </li>
+              );
+            })}
+          </ol>
+          <p className="ds-muted">The same steps, for agents: <code>packages/docs/playbooks.md</code>.</p>
+        </details>
+      )}
     </>
   );
 }

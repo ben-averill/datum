@@ -164,7 +164,7 @@ The pipeline itself is defined as data, so its visual representation can never d
 
 ### Change Lifecycle Playbooks
 
-Each change type has a documented playbook, a matching CLI path, and a scenario in the interactive diagram.
+Each change type has a documented playbook, a matching CLI path, and a scenario in the interactive diagram. The playbooks are steps on each scenario in pipeline.yaml, checked by ds validate (each command must exist, each task it waits for must be open), shown on Architecture / Pipeline and generated into packages/docs/playbooks.md for agents (ADR 037). The CLI path for most changes is ds sync; ds new component waits until components are added often enough to need it.
 
 | Change | What happens | Version bump |
 | --- | --- | --- |

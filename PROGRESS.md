@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 4 of 13 tasks done (31%)
-- **Next task:** `m7-playbooks` Change lifecycle playbooks
+- **Milestone:** M7 Docs, agents, and release, 5 of 13 tasks done (38%)
+- **Next task:** `m7-manifest` manifest.json and llms.txt
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 88% |
+| Build | in progress | 90% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,13 +124,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 4 of 13)
+### M7 Docs, agents, and release (in progress, 5 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
 - [x] `m7-diagram` Living pipeline diagram with state overlay and change scenarios (2026-12-19, claude-code)
 - [x] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram (2026-12-28, claude-code)
-- [ ] `m7-playbooks` Change lifecycle playbooks (in progress)
+- [x] `m7-playbooks` Change lifecycle playbooks (2026-12-28, claude-code)
 - [ ] `m7-manifest` manifest.json and llms.txt
 - [ ] `m7-design-md` Generated DESIGN.md
 - [ ] `m7-skills` Published agent skills
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+Built m7-playbooks as the owner approved it (ADR 037). Each of the eight scenarios in pipeline.yaml now carries its steps, each with an optional command, note, and task it waits for. ds validate checks every command against package.json's scripts and ds help (which moved to cli/src/lib/commands.ts), and every task against progress.yaml. Architecture / Pipeline lists a scenario's steps, and ds generate writes them to packages/docs/playbooks.md, with a new src-pipeline to generate-docs edge. AGENTS.md points to the playbooks; the nested After an edit sections link to theirs, and the stale line expecting Input in M3 is fixed. ds new component is deferred. Next: m7-manifest, which can list playbooks.md in llms.txt.
+
+- Tasks: `m7-playbooks`
+- Files: `pipeline.yaml`, `schema/pipeline.schema.json`, `cli/src/lib/commands.ts`, `cli/src/lib/pipeline.ts`, `cli/src/main.ts`, `cli/src/stages/validate-project.ts`, `cli/src/stages/generate-docs.ts`, `generators/docs/playbooks.ts`, `generators/docs/index.ts`, `storybook/blocks/pipeline.tsx`, `storybook/blocks/pipeline.css`, `packages/docs/`, `AGENTS.md`, `tokens/AGENTS.md`, `specs/AGENTS.md`, `docs/decisions/037-change-playbooks-are-steps-in-pipeline-yaml-checked-by-ds-validate.md`, `docs/product-brief.md`, `docs/proposals/m7-playbooks.md`, `cli/test/`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

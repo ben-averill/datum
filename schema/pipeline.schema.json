@@ -47,7 +47,19 @@
         "description": { "type": "string", "minLength": 1, "description": "What happens, in the playbook's words." },
         "paths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Example repo paths the change touches. A path ending in / stands for a new file in that folder." },
         "bump": { "type": "string", "minLength": 1, "description": "The version bump, from the playbook, until m7-versioning computes it." },
-        "needs": { "type": "array", "items": { "type": "string", "pattern": "^m[0-9]+-[a-z0-9-]+$" }, "description": "Tasks in progress.yaml that build the tools this change needs." }
+        "needs": { "type": "array", "items": { "type": "string", "pattern": "^m[0-9]+-[a-z0-9-]+$" }, "description": "Tasks in progress.yaml that build the tools this change needs." },
+        "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" }, "description": "The playbook: what a person or agent does for this change, in order (ADR 037)." }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["do"],
+      "properties": {
+        "do": { "type": "string", "minLength": 1, "description": "What to do, as one sentence or two." },
+        "run": { "type": "string", "minLength": 1, "description": "The command that does it: npm run <script>, npm test, or npm install. ds validate checks the script, and for npm run ds, the ds command." },
+        "note": { "type": "string", "minLength": 1, "description": "When or why, if the step needs it." },
+        "needs": { "type": "string", "pattern": "^m[0-9]+-[a-z0-9-]+$", "description": "A task in progress.yaml that builds the tool this step needs, while it is not done." }
       }
     },
     "edge": {

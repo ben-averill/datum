@@ -1,0 +1,33 @@
+{
+  "branch": "m7/playbooks",
+  "task": "m7-playbooks",
+  "milestone": "m7",
+  "events": [
+    {"at":"2026-12-28T16:19:29.399Z","kind":"owner"},
+    {"at":"2026-12-28T16:19:52.073Z","kind":"read","category":"project","path":"pipeline.yaml"},
+    {"at":"2026-12-28T16:19:52.073Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-28T16:19:52.073Z","kind":"read","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-28T16:19:52.073Z","kind":"read","category":"references","path":"docs/proposals"},
+    {"at":"2026-12-28T16:19:52.073Z","kind":"read","category":"rules","path":"AGENTS.md"},
+    {"at":"2026-12-28T16:20:03.086Z","kind":"read","category":"references","path":"docs/proposals/m7-pipeline-diagram.md"},
+    {"at":"2026-12-28T16:20:03.086Z","kind":"read","category":"rules","path":".claude/agents"},
+    {"at":"2026-12-28T16:20:03.086Z","kind":"read","category":"rules","path":".claude/commands"},
+    {"at":"2026-12-28T16:20:03.086Z","kind":"read","category":"rules","path":".claude/skills"},
+    {"at":"2026-12-28T16:20:03.086Z","kind":"read","category":"rules","path":"specs/AGENTS.md"},
+    {"at":"2026-12-28T16:20:03.086Z","kind":"read","category":"rules","path":"tokens/AGENTS.md"},
+    {"at":"2026-12-28T16:20:52.915Z","kind":"read","category":"code","path":"cli/src/main.ts"},
+    {"at":"2026-12-28T16:20:52.915Z","kind":"read","category":"rules","path":"specs/AGENTS.md"},
+    {"at":"2026-12-28T16:20:52.915Z","kind":"read","category":"rules","path":"tokens/AGENTS.md"},
+    {"at":"2026-12-28T16:20:52.915Z","kind":"read","category":"schema","path":"schema/pipeline.schema.json"},
+    {"at":"2026-12-28T16:21:32.694Z","kind":"write","category":"references","path":"docs/proposals/m7-playbooks.md"},
+    {"at":"2026-12-28T16:21:39.084Z","kind":"write","category":"references","path":"docs/proposals/m7-playbooks.md"},
+    {"at":"2026-12-28T16:21:45.187Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T16:21:45.187Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T16:21:45.187Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-28T16:21:45.187Z","kind":"write","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-28T16:22:10.417Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T16:22:10.417Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-28T16:22:10.417Z","kind":"check","check":"typecheck","ok":true},
+    {"at":"2026-12-28T16:22:10.417Z","kind":"check","check":"validate","ok":true}
+  ]
+}
