@@ -603,7 +603,8 @@ milestones:
           only the files a change rewrites. Props waits for more components.
       - id: m7-playbooks
         title: Change lifecycle playbooks
-        status: todo
+        status: in_progress
+        notes: Proposal in docs/proposals/m7-playbooks.md, awaiting the owner's three decisions.
       - id: m7-manifest
         title: manifest.json and llms.txt
         status: todo
@@ -1896,3 +1897,16 @@ sessions:
       rerun it, and ds analyze --json now prints the data. Checked in Storybook, with axe clean in the docs pages' light
       theme. Also: a README line saying Storybook's TypeScript 7 warning is expected (ADR 021). Next: m7-playbooks.
     files: [docs/decisions/036-dependencies-and-styling-are-built-by-ds-analyze-from-the-resolved-tables-and-token-references.md, cli/src/lib/dependencies.ts, cli/src/lib/analysis.ts, cli/src/stages/analyze.ts, cli/src/commands/analyze.ts, storybook/blocks/analysis.tsx, storybook/blocks/analysis.css, storybook/blocks/pipeline.tsx, storybook/pages/Architecture/Dependencies.mdx, storybook/pages/Architecture/Styling.mdx, pipeline.yaml, cli/test/analyze.test.ts, cli/test/sync.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/snapshots/analyze/, AGENTS.md, docs/product-brief.md, README.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-playbooks]
+    summary: >-
+      PR 69 (m7-analysis) merged, so ADR 036 is accepted, and its authoring log is committed here. Started m7-playbooks
+      with a proposal, as m7-docs and m7-diagram started. The scenarios and most CLI paths already exist (ds sync), so
+      what is missing is the steps themselves, now scattered over AGENTS.md and the nested AGENTS.md files and partly
+      stale (their After an edit steps predate ds sync; tokens/AGENTS.md still expects Input in M3). The proposal keeps
+      each scenario's steps in pipeline.yaml, checked by ds validate, shown on the Pipeline page and generated into
+      packages/docs/playbooks.md; replaces the nested After an edit sections with links; and leaves ds new component
+      out until components are added often enough to need it. Next: m7-playbooks, once the owner decides.
+    files: [docs/proposals/m7-playbooks.md, logs/authoring/m7-analysis.json, progress.yaml]
