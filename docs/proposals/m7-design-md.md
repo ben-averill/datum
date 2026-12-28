@@ -1,7 +1,7 @@
 # Proposal: a generated DESIGN.md
 
 - Date: 2026-12-28
-- Status: Proposed
+- Status: Accepted (ADR 039), 2026-12-28. Decision 3 as built: the judgment sections call themselves template defaults, since the owner may fork Datum to try other pipelines and architectures.
 - Covers: which DESIGN.md format Datum follows, how three brand-and-theme axes fit a single-identity format, where the judgment sections come from while branding is undecided, how it is checked, and where people see it
 
 The brief asks for "DESIGN.md: a portable, generated file giving agents the system's design context (principles, token overview, component inventory, key rules), so it can be dropped into any project that uses the system. Modeled on Atlassian's public DESIGN.md." `pipeline.yaml` has a planned `generate-design-md` stage and output (`DESIGN.md`), split off in m7-manifest (ADR 038).

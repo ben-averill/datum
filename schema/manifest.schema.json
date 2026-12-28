@@ -13,9 +13,10 @@
     "links": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["llms", "tokens", "icons", "playbooks", "agents", "decisions"],
+      "required": ["llms", "design", "tokens", "icons", "playbooks", "agents", "decisions"],
       "properties": {
         "llms": { "type": "string" },
+        "design": { "type": "string", "description": "The default brand's DESIGN.md (ADR 039)." },
         "tokens": { "type": "string", "description": "Every token's value in each permutation." },
         "icons": { "type": "string" },
         "playbooks": { "type": "string" },

@@ -122,7 +122,7 @@ Storybook contains:
 6. Components: generated docs, stories, resolved token tables, and accessibility test results.
 7. Patterns: documented combinations.
 8. Releases: changelog, migration guides, and deprecations.
-9. Agents: manifest viewer (Agents / Manifest, ADR 038), DESIGN.md, skills, AGENTS.md rules, the agent activity log, and the authoring log: a timeline per task of what the agent read, wrote, and checked.
+9. Agents: manifest viewer (Agents / Manifest, ADR 038), DESIGN.md (Agents / DESIGN.md, ADR 039), skills, AGENTS.md rules, the agent activity log, and the authoring log: a timeline per task of what the agent read, wrote, and checked.
 10. Governance: contribution process, naming rules, and repo map showing where every file type lives.
 
 ### Information Architecture
@@ -329,7 +329,7 @@ The pipeline must work for two kinds of agents: agents that author the system, a
 
 ### Portable Context and Skills
 
-- DESIGN.md: a portable, generated file giving agents the system's design context (principles, token overview, component inventory, key rules), so it can be dropped into any project that uses the system. Modeled on Atlassian's public DESIGN.md.
+- DESIGN.md: a portable, generated file giving agents the system's design context (principles, token overview, component inventory, key rules), so it can be dropped into any project that uses the system. Modeled on Atlassian's public DESIGN.md. Built (ADR 039) in Google Labs' design.md format, which Atlassian and Ant Design also follow: one file per brand in packages/design/<brand>/DESIGN.md and the default brand's at the repo root, written by ds generate and linted with @google/design.md (a dev dependency the owner approved). Brand, style, and voice are written as template defaults, since the owner may fork Datum to try other pipelines and architectures. Storybook shows it on Agents / DESIGN.md.
 - Published agent skills: packaged instructions for building with the system, such as composing a form or choosing the right button emphasis, distributed alongside the package.
 - Reference: Kaelig's State of AI in Design Systems survey (July 2026), covering how around 20 open-source systems ship MCP servers, agent skills, and llms.txt: https://github.com/kaelig/state-of-ai-in-design-systems
 

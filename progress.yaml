@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-design-md
+next: m7-skills
 blockers: []
 
 phases:
@@ -614,8 +614,10 @@ milestones:
         notes: Proposal accepted with the viewer added (docs/proposals/m7-manifest.md); ADR 038. packages/manifest/manifest.json and llms.txt from ds generate, and Storybook's Agents / Manifest page.
       - id: m7-design-md
         title: Generated DESIGN.md
-        status: in_progress
-        notes: Proposal in docs/proposals/m7-design-md.md, awaiting the owner's five decisions (one is a new dev dependency, @google/design.md).
+        status: done
+        completed: 2026-12-28
+        by: claude-code
+        notes: ADR 039. packages/design/<brand>/DESIGN.md and DESIGN.md at the root, in Google Labs' design.md format, linted with @google/design.md 0.5.0; Agents / DESIGN.md in Storybook.
       - id: m7-skills
         title: Published agent skills
         status: todo
@@ -1968,3 +1970,19 @@ sessions:
       @google/design.md if the owner approves the dependency; and an Agents / DESIGN.md page. This PR targets main
       directly so it cannot be stranded on a side branch. Next: m7-design-md, once the owner decides and PR 73 merges.
     files: [docs/proposals/m7-design-md.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-design-md]
+    summary: >-
+      Built m7-design-md as the owner approved it (ADR 039). ds generate now writes packages/design/<brand>/DESIGN.md
+      for brands a and b, and DESIGN.md at the repo root (the default brand), in Google Labs' design.md format: front
+      matter with the semantic colors in light and dark groups, typography, rounded, spacing, and 17 component recipes
+      (per variant, state, and size) that reference those values, then the format's sections plus Accessibility,
+      Icons, and Axes. Brand, style, and voice are written as template defaults, following the owner's note that
+      Datum may become a template for trying pipelines and architectures. Each file is linted with @google/design.md
+      0.5.0 (new dev dependency, approved); any error fails, as does any warning except contrast on disabled recipes
+      and colors no recipe references. llms.txt and the manifest link it; Storybook's Agents / DESIGN.md page shows
+      each brand's front matter, rendered body, and raw file, axe clean. No planned stage remains in pipeline.yaml.
+      Next: m7-skills.
+    files: [generators/design-md/, cli/src/stages/generate-design-md.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, generators/manifest/, schema/manifest.schema.json, packages/design/, DESIGN.md, packages/manifest/, llms.txt, pipeline.yaml, package.json, package-lock.json, storybook/blocks/design-md.tsx, storybook/blocks/manifest.css, storybook/blocks/env.d.ts, storybook/pages/Agents/DesignMd.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-design-md.md, docs/decisions/039-design-md-follows-google-labs-format-one-file-per-brand-linted-by-its-own-tool.md, progress.yaml]

@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 6 of 13 tasks done (46%)
-- **Next task:** `m7-design-md` Generated DESIGN.md
+- **Milestone:** M7 Docs, agents, and release, 7 of 13 tasks done (54%)
+- **Next task:** `m7-skills` Published agent skills
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 91% |
+| Build | in progress | 92% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,7 +124,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 6 of 13)
+### M7 Docs, agents, and release (in progress, 7 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
@@ -132,7 +132,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram (2026-12-28, claude-code)
 - [x] `m7-playbooks` Change lifecycle playbooks (2026-12-28, claude-code)
 - [x] `m7-manifest` manifest.json and llms.txt (2026-12-28, claude-code)
-- [ ] `m7-design-md` Generated DESIGN.md (in progress)
+- [x] `m7-design-md` Generated DESIGN.md (2026-12-28, claude-code)
 - [ ] `m7-skills` Published agent skills
 - [ ] `m7-versioning` Semantic versioning and generated changelog
 - [ ] `m7-deprecation` Deprecation flow and generated migration guides
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+Built m7-design-md as the owner approved it (ADR 039). ds generate now writes packages/design/<brand>/DESIGN.md for brands a and b, and DESIGN.md at the repo root (the default brand), in Google Labs' design.md format: front matter with the semantic colors in light and dark groups, typography, rounded, spacing, and 17 component recipes (per variant, state, and size) that reference those values, then the format's sections plus Accessibility, Icons, and Axes. Brand, style, and voice are written as template defaults, following the owner's note that Datum may become a template for trying pipelines and architectures. Each file is linted with @google/design.md 0.5.0 (new dev dependency, approved); any error fails, as does any warning except contrast on disabled recipes and colors no recipe references. llms.txt and the manifest link it; Storybook's Agents / DESIGN.md page shows each brand's front matter, rendered body, and raw file, axe clean. No planned stage remains in pipeline.yaml. Next: m7-skills.
+
+- Tasks: `m7-design-md`
+- Files: `generators/design-md/`, `cli/src/stages/generate-design-md.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/generate.ts`, `generators/manifest/`, `schema/manifest.schema.json`, `packages/design/`, `DESIGN.md`, `packages/manifest/`, `llms.txt`, `pipeline.yaml`, `package.json`, `package-lock.json`, `storybook/blocks/design-md.tsx`, `storybook/blocks/manifest.css`, `storybook/blocks/env.d.ts`, `storybook/pages/Agents/DesignMd.mdx`, `cli/test/`, `AGENTS.md`, `README.md`, `docs/product-brief.md`, `docs/proposals/m7-design-md.md`, `docs/decisions/039-design-md-follows-google-labs-format-one-file-per-brand-linted-by-its-own-tool.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

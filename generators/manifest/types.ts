@@ -72,7 +72,7 @@ export interface Manifest {
   name: string;
   description: string;
   /** Where the full detail lives, as paths from the repo root. */
-  links: { llms: string; tokens: string; icons: string; playbooks: string; agents: string; decisions: string };
+  links: { llms: string; design: string; tokens: string; icons: string; playbooks: string; agents: string; decisions: string };
   axes: Array<{ name: string; contexts: string[]; default: string }>;
   components: ManifestComponent[];
   /** The tokens a spec may bind: the semantic and shared tiers. Values are in links.tokens. */

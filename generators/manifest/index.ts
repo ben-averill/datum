@@ -17,6 +17,7 @@ const DESCRIPTION = 'A small, unbranded design system. YAML specs and DTCG token
 
 const LINKS = {
   llms: LLMS_FILE,
+  design: 'DESIGN.md',
   tokens: 'packages/tokens/explorer.json',
   icons: 'packages/icons/icons.json',
   playbooks: 'packages/docs/playbooks.md',
@@ -123,6 +124,10 @@ export function llmsTxt(m: Manifest): string {
     `- [Token values](${m.links.tokens}): every token in each brand, theme, and density (${m.axes.map((x) => x.name).join(', ')}), with its tier, references, and contrast.`,
     `- [Token rules](tokens/AGENTS.md): the tiers and how to add or change a token. Specs bind the semantic and shared tiers only: ${m.tokens.length} tokens, ${bound} bound by a component today.`,
     `- [Icon set](${m.links.icons}): ${m.icons.length} Lucide glyphs, each with whether it mirrors in right-to-left layouts.`,
+    '',
+    '## Design context',
+    '',
+    `- [DESIGN.md](${m.links.design}): the default brand's values, component recipes, and rules in Google Labs' design.md format; one per brand in packages/design/<brand>/DESIGN.md.`,
     '',
     '## Changing the system',
     '',

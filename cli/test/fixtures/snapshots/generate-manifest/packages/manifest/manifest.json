@@ -4,6 +4,7 @@
   "description": "A small, unbranded design system. YAML specs and DTCG tokens are the only sources; React, Storybook, Figma, and docs are generated from them by the ds CLI. Color and type values are placeholders.",
   "links": {
     "llms": "llms.txt",
+    "design": "DESIGN.md",
     "tokens": "packages/tokens/explorer.json",
     "icons": "packages/icons/icons.json",
     "playbooks": "packages/docs/playbooks.md",

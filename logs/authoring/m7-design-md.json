@@ -1,0 +1,11 @@
+{
+  "branch": "m7/design-md",
+  "task": "m7-design-md",
+  "milestone": "m7",
+  "events": [
+    {"at":"2026-12-28T17:22:16.561Z","kind":"write","category":"references","path":"docs/proposals/m7-design-md.md"},
+    {"at":"2026-12-28T17:22:29.843Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T17:22:29.843Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T17:22:29.843Z","kind":"write","category":"project","path":"progress.yaml"}
+  ]
+}

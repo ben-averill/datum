@@ -56,18 +56,20 @@ test('a stage takes its state from its own step, the first step it feeds, or the
   assert.equal(stageStep(pipeline, stage('out-figma-links')), 'figma', 'an output: the step that writes it');
   assert.equal(stageStep(pipeline, stage('analyze')), 'analyze');
   assert.equal(stageStep(pipeline, stage('generate-manifest')), 'generate', 'the manifest runs under ds generate');
-  for (const id of ['src-tokens', 'test-a11y', 'build-storybook', 'out-storybook', 'generate-design-md']) assert.equal(stageStep(pipeline, stage(id)), undefined, id);
+  assert.equal(stageStep(pipeline, stage('generate-design-md')), 'generate', 'and so does DESIGN.md');
+  for (const id of ['src-tokens', 'test-a11y', 'build-storybook', 'out-storybook']) assert.equal(stageStep(pipeline, stage(id)), undefined, id);
 });
 
 test('a change report splits what runs locally from what runs in CI, and lists only the outputs it reaches', () => {
   const adr = changeReport(pipeline, ['docs/decisions/033-component-docs.md']);
   assert.deepEqual(adr.local.map((l) => l.command), ['ds generate']);
-  assert.deepEqual(adr.files, ['packages/docs/', 'packages/manifest/', 'llms.txt'], 'ds generate runs, and only the docs and what reads them change');
+  assert.deepEqual(adr.files, ['packages/docs/', 'packages/manifest/', 'llms.txt', 'packages/design/', 'DESIGN.md'], 'ds generate runs, and only the docs and what reads them change');
   assert.deepEqual(adr.ci, ['build-storybook', 'out-storybook']);
   const token = changeReport(pipeline, ['tokens/semantic/base.json']);
   assert.deepEqual(token.local.map((l) => l.step), ['build', 'generate', 'figma', 'progress', 'analyze'], 'analyze reads the tokens and resolved tables');
   assert.ok(token.ci.includes('test-a11y') && token.ci.includes('test-visual'));
-  assert.deepEqual(token.planned, ['generate-design-md', 'out-design-md']);
+  assert.deepEqual(token.planned, [], 'every stage is built');
+  assert.ok(token.files.includes('DESIGN.md') && token.files.includes('packages/design/'), 'DESIGN.md holds the token values');
   assert.ok(token.files.includes('packages/manifest/') && token.files.includes('llms.txt'), 'the manifest lists the tokens');
   assert.ok(token.files.includes('packages/tokens/') && token.files.includes('figma.config.json') && !token.files.includes('PROGRESS.md'));
   const code = changeReport(pipeline, ['cli/src/lib/outputs.ts']);
