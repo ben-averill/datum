@@ -37,6 +37,17 @@ export interface AnalysisData {
   dependencies: DependencyData;
   /** Every generated file the blast radius can name. */
   outputs: string[];
+  /** For Architecture / Releases (ADR 041): the version, the newest release, and what changed since. */
+  release: ReleaseData;
+}
+
+export interface ReleaseData {
+  version: string;
+  released?: string;
+  changes: Array<{ level: 'major' | 'minor' | 'patch'; kind: 'breaking' | 'added' | 'changed'; text: string }>;
+  /** The bump the API changes need at the released version, and the version it gives; patch is also decided by output changes at release time. */
+  bump?: 'major' | 'minor' | 'patch';
+  next?: string;
 }
 
 export interface StepRun {

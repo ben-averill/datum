@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-versioning
+next: m7-deprecation
 blockers: []
 
 phases:
@@ -626,8 +626,10 @@ milestones:
         notes: ADR 040. skills/datum-setup, datum-buttons, datum-review, with generated references/; validate-skills checks every name; Agents / Skills in Storybook.
       - id: m7-versioning
         title: Semantic versioning and generated changelog
-        status: in_progress
-        notes: Proposal in docs/proposals/m7-versioning.md, awaiting the owner's six decisions.
+        status: done
+        completed: 2026-12-28
+        by: claude-code
+        notes: ADR 041. ds release, releases/<version>.json snapshots, CHANGELOG.md, the Release workflow, Architecture / Releases. The first release (0.1.0) is cut on its own branch for the owner to merge.
       - id: m7-deprecation
         title: Deprecation flow and generated migration guides
         status: todo
@@ -2035,3 +2037,21 @@ sessions:
       "published package" wording. Also commits the m7-skills authoring log's last update. Next: m7-versioning, once
       the owner decides.
     files: [docs/proposals/m7-versioning.md, logs/authoring/m7-skills.json, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-versioning]
+    summary: >-
+      Built m7-versioning as the owner approved it (ADR 041). Datum has one version, in the root package.json
+      (0.0.0 until the first release), written into the new @datum/tokens and @datum/icons package.json files,
+      @datum/react, and the manifest's release field. ds release compares the API (components, props, events,
+      states, bindable tokens and values, icons, skills) with the newest snapshot in releases/, computes the bump
+      (major for removed or incompatible, minor for added, patch otherwise; one step lower before 1.0; --bump with
+      --reason raises it, never lowers it), rebuilds every package at the new version, and writes the snapshot and a
+      CHANGELOG.md section with the merged pull requests. ds release --check, in CI and ds validate, fails on a
+      version set by hand. The Release workflow tags each new version on main and creates a GitHub Release with the
+      packed tarballs (npm stays out of scope). ds analyze writes the Unreleased data for a new Architecture /
+      Releases page (axe clean); the change report gains an owner list for stages run by hand. ADR 040's status is
+      amended. A trial 0.1.0 in the working tree packed all three packages and was then discarded; the real one goes
+      on its own branch. 306 tests pass. Next: m7-deprecation.
+    files: [cli/src/lib/release.ts, cli/src/commands/release.ts, cli/src/lib/git.ts, cli/src/lib/affected.ts, cli/src/lib/analysis.ts, cli/src/lib/commands.ts, cli/src/main.ts, cli/src/commands/, cli/src/stages/, generators/manifest/, generators/docs/playbooks.ts, schema/manifest.schema.json, package.json, packages/, skills/, pipeline.yaml, .github/workflows/ci.yml, .github/workflows/release.yml, storybook/blocks/releases.tsx, storybook/blocks/pipeline.tsx, storybook/pages/Architecture/Releases.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-versioning.md, docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md, docs/decisions/041-one-version-computed-from-api-snapshots-released-on-github.md, progress.yaml]

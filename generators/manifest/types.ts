@@ -69,6 +69,8 @@ export interface ManifestToken {
 
 export interface Manifest {
   version: 1;
+  /** Datum's version, from the root package.json (ADR 041); 0.0.0 before the first release. */
+  release: string;
   name: string;
   description: string;
   /** Where the full detail lives, as paths from the repo root. */

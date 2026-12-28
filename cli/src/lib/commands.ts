@@ -32,10 +32,15 @@ Usage
                                             and change scenarios; --check builds it without writing
   ds log import [transcript...] [--json]    Read Claude Code transcripts into logs/authoring/, one file per task;
                                             with none named, every transcript kept for this repository
+  ds release [--bump <level> --reason <text>] [--check] [--notes <version>] [--json]
+                                            Cut a release: compare the API with the newest snapshot in releases/,
+                                            set the version, rebuild every package, and write the snapshot and
+                                            CHANGELOG.md; --bump raises the computed bump, never lowers it; --check
+                                            holds the releases to what ds release writes; --notes prints a section
   ds hook session-start|stop|post-edit      Claude Code hooks (reads hook JSON on stdin)
   ds hook pre-commit|install                The git pre-commit check, and pointing git at .githooks/ (npm install)
 
-Later milestones add: new, manifest.`;
+Later milestones add: new.`;
 
 /** Each command and subcommand ds help lists, such as "build", "figma sync", and "icon add". */
 export function dsCommands(): string[] {

@@ -191,7 +191,7 @@ function ScenarioHead({ s }: { s: ScenarioResult }) {
     <>
       <h2>{s.title}</h2>
       <p>{s.description}</p>
-      <p><strong>Version bump:</strong> {s.bump} <span className="ds-muted">(from the playbook; m7-versioning will compute it)</span></p>
+      <p><strong>Version bump:</strong> {s.bump} <span className="ds-muted">(a guide for this kind of change; ds release computes it for the changes made, ADR 041)</span></p>
       <p className="ds-muted">Example paths: {s.paths.map((p, i) => <span key={p}>{i ? ', ' : ''}<code>{p}</code></span>)}</p>
       {s.needs.length > 0 && (
         <p className="ds-pl-needs">Not built yet: {s.needs.map((n, i) => <span key={n.id}>{i ? '; ' : ''}{n.title} <span className="ds-muted">({n.id}, {n.status.replace('_', ' ')})</span></span>)}. Until then, the diagram shows what this change runs today.</p>

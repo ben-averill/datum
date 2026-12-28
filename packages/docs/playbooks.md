@@ -2,7 +2,7 @@
 
 # Change lifecycle playbooks
 
-What to do for each kind of change, in order. The same steps show on Storybook's Architecture / Pipeline page, beside the stages each change reaches. `ds sync` runs on its own after each save in `npm run dev`, after each agent edit, and as the pre-commit check; run it yourself after an edit made with a shell command.
+What to do for each kind of change, in order. The same steps show on Storybook's Architecture / Pipeline page, beside the stages each change reaches. `ds sync` runs on its own after each save in `npm run dev`, after each agent edit, and as the pre-commit check; run it yourself after an edit made with a shell command. Each version bump is a guide for that kind of change; `ds release` computes the bump for the changes actually made, from the API (ADR 041).
 
 | Change | Version bump | Waits for |
 | --- | --- | --- |
@@ -10,9 +10,9 @@ What to do for each kind of change, in order. The same steps show on Storybook's
 | [Add a token](#add-token) | Minor | Nothing |
 | [Add a component](#add-component) | Minor | Nothing |
 | [Add a variant or state](#add-variant) | Minor | Nothing |
-| [Deprecate a token or component](#deprecate) | Minor | m7-deprecation, m7-versioning |
-| [Rename](#rename) | Minor, then major on removal | m7-deprecation, m7-versioning |
-| [Remove](#remove) | Major | m7-deprecation, m7-versioning |
+| [Deprecate a token or component](#deprecate) | Minor | m7-deprecation |
+| [Rename](#rename) | Minor, then major on removal | m7-deprecation |
+| [Remove](#remove) | Major | m7-deprecation |
 | [Change the pipeline itself](#change-pipeline) | Depends on output impact | Nothing |
 
 <a id="edit-token"></a>
@@ -106,10 +106,10 @@ Edit the spec; ds sync validates it, expands its resolved table with the new row
 
 ## Deprecate a token or component
 
-Mark it deprecated with a replacement; builds warn, the alias is kept, and the changelog and docs flag it. The marker, warnings, and changelog come with m7-deprecation and m7-versioning.
+Mark it deprecated with a replacement; builds warn, the alias is kept, and the changelog and docs flag it. The marker and warnings come with m7-deprecation; ds release lists deprecations in the changelog once they exist.
 
 - Version bump: Minor
-- Waits for: m7-deprecation, m7-versioning
+- Waits for: m7-deprecation
 - Example paths: `tokens/semantic/base.json`, `specs/button/button.spec.yaml`
 
 1. Check what still uses it on Architecture / Dependencies (Blast radius) before choosing a replacement.
@@ -117,18 +117,18 @@ Mark it deprecated with a replacement; builds warn, the alias is kept, and the c
    Waits for m7-deprecation.
 3. Save. ds sync builds with a warning at each use, and the docs flag it.
    `npm run sync`
-4. The changelog and a migration guide name it and its replacement.
-   Waits for m7-versioning.
+4. The changelog and a migration guide name it and its replacement; ds release writes the changelog.
+   Waits for m7-deprecation.
 5. Commit and open a pull request; it stays available for at least one minor release.
 
 <a id="rename"></a>
 
 ## Rename
 
-A deprecation plus an add; the old name aliases the new one until the next major. Comes with m7-deprecation and m7-versioning.
+A deprecation plus an add; the old name aliases the new one until the next major. Comes with m7-deprecation.
 
 - Version bump: Minor, then major on removal
-- Waits for: m7-deprecation, m7-versioning
+- Waits for: m7-deprecation
 - Example paths: `tokens/semantic/base.json`, `specs/button/button.spec.yaml`
 
 1. Add the new name, following the add a token or add a component playbook.
@@ -138,16 +138,16 @@ A deprecation plus an add; the old name aliases the new one until the next major
 4. Save, then commit with the outputs.
    `npm run sync`
 5. Remove the old name in the next major, following the remove playbook.
-   Waits for m7-versioning.
+   Waits for m7-deprecation.
 
 <a id="remove"></a>
 
 ## Remove
 
-Only something already deprecated for at least one minor release; the build fails for any remaining reference. Comes with m7-deprecation and m7-versioning.
+Only something already deprecated for at least one minor release; the build fails for any remaining reference. Comes with m7-deprecation.
 
 - Version bump: Major
-- Waits for: m7-deprecation, m7-versioning
+- Waits for: m7-deprecation
 - Example paths: `tokens/semantic/base.json`, `specs/button/button.spec.yaml`
 
 1. Confirm it has been deprecated for at least one minor release; validation refuses to remove anything that was not.
@@ -155,8 +155,8 @@ Only something already deprecated for at least one minor release; the build fail
 2. Delete it from its source.
 3. Save. ds sync fails at each remaining reference and names it.
    `npm run sync`
-4. Commit and open a pull request; it ships in the next major, with a migration guide.
-   Waits for m7-versioning.
+4. Commit and open a pull request; ds release computes the next major (a minor before 1.0), and the migration guide comes with m7-deprecation.
+   Waits for m7-deprecation.
 
 <a id="change-pipeline"></a>
 

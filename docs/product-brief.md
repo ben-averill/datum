@@ -57,7 +57,7 @@ The token system supports multiple brands from the start, demonstrated on the Bu
 
 These show the system can handle change at scale, which is what large organizations evaluate most.
 
-- Versioning and deprecation: semantic versioning for the token package, an auto-generated changelog, and deprecated tokens kept as aliases with $deprecated metadata and build warnings, so consumers migrate without breaking.
+- Versioning and deprecation: semantic versioning for the token package, an auto-generated changelog, and deprecated tokens kept as aliases with $deprecated metadata and build warnings, so consumers migrate without breaking. Versioning built (ADR 041): one version for the whole system (tokens, icons, React, Figma, docs, manifest, skills), in the root package.json and written into each package; ds release computes the bump by comparing the API with a snapshot committed at each release (releases/<version>.json): removed or incompatible is major, added minor, anything else patch, one step lower before 1.0, raisable with a reason but never lowered. It writes CHANGELOG.md from the same comparison and the merged pull requests, and the Release workflow tags each release and creates a GitHub Release with the packed @datum/tokens, @datum/icons, and @datum/react. Storybook shows what is unreleased on Architecture / Releases.
 - Enforcement: a lint rule that blocks raw hex values and hardcoded spacing in component code and points to the correct token. Component code is generated, so the rule runs inside `ds generate`: a template that writes a raw color, length, or font fails generation, naming the token with that value (ADR 025). A Stylelint plugin for apps built with Datum is a later option over the same check.
 - Multi-platform output: generate at least one native format (iOS Swift or Android) alongside web, to prove the pipeline is platform-agnostic.
 - Governance: a short contribution doc covering who can propose a token, the review process, naming rules, and when a new semantic token is justified versus reusing an existing one.
@@ -121,7 +121,7 @@ Storybook contains:
 5. Foundations: token explorer showing every token across brand, theme, and density, with tier and references; and Iconography, showing the icon set with its size tokens and usage rules.
 6. Components: generated docs, stories, resolved token tables, and accessibility test results.
 7. Patterns: documented combinations.
-8. Releases: changelog, migration guides, and deprecations.
+8. Releases: changelog (Architecture / Releases, with what is unreleased, ADR 041), migration guides, and deprecations.
 9. Agents: manifest viewer (Agents / Manifest, ADR 038), DESIGN.md (Agents / DESIGN.md, ADR 039), skills (Agents / Skills, ADR 040), AGENTS.md rules, the agent activity log, and the authoring log: a timeline per task of what the agent read, wrote, and checked.
 10. Governance: contribution process, naming rules, and repo map showing where every file type lives.
 
@@ -177,6 +177,8 @@ Each change type has a documented playbook, a matching CLI path, and a scenario 
 | Remove | Only after a deprecation period; build fails for any remaining references | Major |
 | Change the pipeline itself | Edit pipeline.yaml and the stage code, write an ADR, diagram updates automatically | Depends on output impact |
 
+The version bump column is a guide for each kind of change. ds release computes the bump for the changes actually made, from the API (ADR 041).
+
 Deprecate and remove are two separate steps. Deprecation is the warning: the item still works, builds warn, docs flag it, and the replacement is named. Removal is the deletion: any remaining reference fails the build. Nothing can be removed without first being deprecated, and the deprecation lasts at least one minor release so consumers have time to migrate. Validation enforces this by refusing to remove anything not already marked deprecated.
 
 ## Repo Structure
@@ -224,7 +226,7 @@ In scope:
 Out of scope for v1:
 
 - Sync from Figma back to source
-- Publishing to npm
+- Publishing to npm (releases ship as GitHub Releases with packed tarballs instead, ADR 041)
 - Components beyond Button and Icon
 
 ## Milestones
@@ -330,7 +332,7 @@ The pipeline must work for two kinds of agents: agents that author the system, a
 ### Portable Context and Skills
 
 - DESIGN.md: a portable, generated file giving agents the system's design context (principles, token overview, component inventory, key rules), so it can be dropped into any project that uses the system. Modeled on Atlassian's public DESIGN.md. Built (ADR 039) in Google Labs' design.md format, which Atlassian and Ant Design also follow: one file per brand in packages/design/<brand>/DESIGN.md and the default brand's at the repo root, written by ds generate and linted with @google/design.md (a dev dependency the owner approved). Brand, style, and voice are written as template defaults, since the owner may fork Datum to try other pipelines and architectures. Storybook shows it on Agents / DESIGN.md.
-- Published agent skills: packaged instructions for building with the system, such as composing a form or choosing the right button emphasis, distributed alongside the package. Built (ADR 040) in the Agent Skills open standard, as 18 of the 21 systems in Kaelig's survey ship them: hand-written skills/<name>/SKILL.md (datum-setup, datum-buttons, datum-review), each with references/ copied by ds generate from the docs, DESIGN.md, and the manifest it links. ds validate checks the front matter and every component, prop, value, glyph, token, link, and command a skill names. Installed with npx skills add ben-averill/datum; m7-versioning adds them to the published package. Composing a form waits for an input component. Storybook shows them on Agents / Skills.
+- Published agent skills: packaged instructions for building with the system, such as composing a form or choosing the right button emphasis, distributed alongside the package. Built (ADR 040) in the Agent Skills open standard, as 18 of the 21 systems in Kaelig's survey ship them: hand-written skills/<name>/SKILL.md (datum-setup, datum-buttons, datum-review), each with references/ copied by ds generate from the docs, DESIGN.md, and the manifest it links. ds validate checks the front matter and every component, prop, value, glyph, token, link, and command a skill names. Installed with npx skills add ben-averill/datum, from the repository at a release (ADR 041; npm is out of scope for v1). Composing a form waits for an input component. Storybook shows them on Agents / Skills.
 - Reference: Kaelig's State of AI in Design Systems survey (July 2026), covering how around 20 open-source systems ship MCP servers, agent skills, and llms.txt: https://github.com/kaelig/state-of-ai-in-design-systems
 
 ## CLI

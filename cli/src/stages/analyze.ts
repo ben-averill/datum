@@ -12,7 +12,7 @@ import { STEP_COMMANDS, TOOLING, changeReport, downstream, stageStep, stepOrder 
 import { layoutPipeline } from '../lib/layout.ts';
 import type { Pipeline, Scenario } from '../lib/pipeline.ts';
 import type { Progress } from '../lib/progress.ts';
-import type { AnalysisData, ScenarioResult } from '../lib/analysis.ts';
+import type { ReleaseData, AnalysisData, ScenarioResult } from '../lib/analysis.ts';
 import { blastOfPaths, buildDependencies } from '../lib/dependencies.ts';
 import type { DependencyData, DependencyInputs } from '../lib/dependencies.ts';
 import { SPECS_DIR, specFile } from '../lib/specs.ts';
@@ -21,6 +21,7 @@ import type { ResolvedTable } from '../lib/expand.ts';
 import type { ExplorerData } from '../lib/tokens/explorer-types.ts';
 import { loadResolver } from '../lib/tokens/resolver.ts';
 import { expandSource } from '../lib/tokens/definitions.ts';
+import { releaseData } from '../lib/release.ts';
 
 export const ANALYSIS_DATA = 'storybook/.generated/analysis.json';
 
@@ -105,7 +106,7 @@ export function scenarioResult(p: Pipeline, s: Scenario, progress: Progress | un
   };
 }
 
-export function buildAnalysis(p: Pipeline, progress: Progress | undefined, files: AnalysisData['files'], inputs: DependencyInputs): AnalysisData {
+export function buildAnalysis(p: Pipeline, progress: Progress | undefined, files: AnalysisData['files'], inputs: DependencyInputs, release: ReleaseData = { version: '0.0.0', changes: [], next: '0.1.0' }): AnalysisData {
   const sources = p.stages.filter((s) => s.kind === 'source');
   const upstream = new Map(p.stages.map((s) => [s.id, [] as string[]]));
   for (const src of sources) for (const id of downstream(p, [src.id])) upstream.get(id)!.push(src.id);
@@ -122,12 +123,13 @@ export function buildAnalysis(p: Pipeline, progress: Progress | undefined, files
     files,
     dependencies,
     outputs: inputs.outputs,
+    release,
   };
 }
 
 /** The file this stage writes. The snapshot test passes its own inputs, built from the other stages' outputs. */
 export function analysisFiles(root: string, p: Pipeline, progress: Progress | undefined, inputs: DependencyInputs = dependencyInputs(root)): Map<string, string> {
-  return new Map([[ANALYSIS_DATA, JSON.stringify(buildAnalysis(p, progress, sourceFiles(root, p), inputs), null, 2) + '\n']]);
+  return new Map([[ANALYSIS_DATA, JSON.stringify(buildAnalysis(p, progress, sourceFiles(root, p), inputs, releaseData(root)), null, 2) + '\n']]);
 }
 
 export function generateAnalysis(root: string, p: Pipeline, progress: Progress | undefined, opts: { check: boolean }): { written: string[]; data: Map<string, string> } {

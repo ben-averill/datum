@@ -17,6 +17,7 @@ import { installHooks, postEdit, preCommit } from './commands/auto.ts';
 import { runDev } from './commands/dev.ts';
 import { runAnalyze } from './commands/analyze.ts';
 import { HELP } from './lib/commands.ts';
+import { runRelease } from './commands/release.ts';
 
 
 async function main(argv: string[]): Promise<number> {
@@ -33,6 +34,9 @@ async function main(argv: string[]): Promise<number> {
       json: { type: 'boolean', default: false },
       check: { type: 'boolean', default: false },
       base: { type: 'string' },
+      bump: { type: 'string' },
+      reason: { type: 'string' },
+      notes: { type: 'string' },
       since: { type: 'string' },
       mirror: { type: 'boolean' },
       prune: { type: 'boolean', default: false },
@@ -77,6 +81,8 @@ async function main(argv: string[]): Promise<number> {
       if (positionals[0] === 'import') return runLogImport(root, positionals.slice(1), { json: values.json });
       console.error('ds log: expected import [transcript...]');
       return 2;
+    case 'release':
+      return runRelease(root, { json: values.json, check: values.check, bump: values.bump, reason: values.reason, notes: values.notes });
     case 'hook':
       if (positionals[0] === 'session-start') return sessionStart(root);
       if (positionals[0] === 'stop') return stop(root);

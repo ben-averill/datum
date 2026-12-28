@@ -2,7 +2,7 @@
 
 - Date: 2026-12-28
 - Author: claude-code, for Ben Averill
-- Status: Accepted (2026-12-28, Ben Averill)
+- Status: Accepted (2026-12-28, Ben Averill); amended by ADR 041: skills install from the repository at a release, since npm is out of scope for v1
 - Components: button, icon
 
 ## Context

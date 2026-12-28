@@ -122,6 +122,15 @@ export function stageStep(p: Pipeline, stage: Stage): SyncStep | undefined {
   return near.filter((s): s is SyncStep => !!s).sort((a, b) => order.indexOf(a) - order.indexOf(b))[0];
 }
 
+/** A stage the owner runs by hand: a ds command outside ds sync (ds release), or an output only such a stage writes. */
+export function ownerRun(p: Pipeline, stage: Stage): boolean {
+  if (stage.kind === 'output') {
+    const from = p.edges.filter((e) => e.to === stage.id).map((e) => p.stages.find((s) => s.id === e.from)!);
+    return from.length > 0 && from.every((s) => ownerRun(p, s));
+  }
+  return stage.status === 'implemented' && !!stage.command?.startsWith('ds ') && !stepOf(stage);
+}
+
 export interface ChangeReport {
   /** Every stage the change reaches, sources included, in pipeline.yaml's order. */
   stages: string[];
@@ -129,6 +138,8 @@ export interface ChangeReport {
   local: Array<{ step: SyncStep; command: string; because: string }>;
   /** Implemented stages the change reaches that run outside ds sync: the tests and Storybook's build, in CI. */
   ci: string[];
+  /** Implemented stages the change reaches that the owner runs by hand, such as ds release (ADR 041). */
+  owner: string[];
   /** Planned stages the change will reach once they are built. */
   planned: string[];
   /** The files and folders the change rewrites: the outputs it reaches that a local step writes. */
@@ -143,7 +154,8 @@ export function changeReport(p: Pipeline, paths: string[]): ChangeReport {
   return {
     stages,
     local: steps.map((step) => ({ step, command: STEP_COMMANDS[step], because: because[step]! })),
-    ci: reached.filter((s) => s.kind !== 'source' && s.status === 'implemented' && !stageStep(p, s)).map((s) => s.id),
+    ci: reached.filter((s) => s.kind !== 'source' && s.status === 'implemented' && !stageStep(p, s) && !ownerRun(p, s)).map((s) => s.id),
+    owner: reached.filter((s) => s.kind !== 'source' && ownerRun(p, s)).map((s) => s.id),
     planned: reached.filter((s) => s.status === 'planned').map((s) => s.id),
     // Only the outputs this change reaches: an ADR edit runs ds generate, but only packages/docs/ changes.
     files: outputsOf(p, steps).filter((path) => reached.some((s) => s.kind === 'output' && (s.paths ?? []).includes(path))),

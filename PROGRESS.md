@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 8 of 13 tasks done (62%)
-- **Next task:** `m7-versioning` Semantic versioning and generated changelog
+- **Milestone:** M7 Docs, agents, and release, 9 of 13 tasks done (69%)
+- **Next task:** `m7-deprecation` Deprecation flow and generated migration guides
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 94% |
+| Build | in progress | 95% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,7 +124,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 8 of 13)
+### M7 Docs, agents, and release (in progress, 9 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
@@ -134,7 +134,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-manifest` manifest.json and llms.txt (2026-12-28, claude-code)
 - [x] `m7-design-md` Generated DESIGN.md (2026-12-28, claude-code)
 - [x] `m7-skills` Published agent skills (2026-12-28, claude-code)
-- [ ] `m7-versioning` Semantic versioning and generated changelog (in progress)
+- [x] `m7-versioning` Semantic versioning and generated changelog (2026-12-28, claude-code)
 - [ ] `m7-deprecation` Deprecation flow and generated migration guides
 - [ ] `m7-versioned-docs` Versioned docs per release
 - [ ] `m7-governance` Governance and contribution docs
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+Built m7-versioning as the owner approved it (ADR 041). Datum has one version, in the root package.json (0.0.0 until the first release), written into the new @datum/tokens and @datum/icons package.json files, @datum/react, and the manifest's release field. ds release compares the API (components, props, events, states, bindable tokens and values, icons, skills) with the newest snapshot in releases/, computes the bump (major for removed or incompatible, minor for added, patch otherwise; one step lower before 1.0; --bump with --reason raises it, never lowers it), rebuilds every package at the new version, and writes the snapshot and a CHANGELOG.md section with the merged pull requests. ds release --check, in CI and ds validate, fails on a version set by hand. The Release workflow tags each new version on main and creates a GitHub Release with the packed tarballs (npm stays out of scope). ds analyze writes the Unreleased data for a new Architecture / Releases page (axe clean); the change report gains an owner list for stages run by hand. ADR 040's status is amended. A trial 0.1.0 in the working tree packed all three packages and was then discarded; the real one goes on its own branch. 306 tests pass. Next: m7-deprecation.
+
+- Tasks: `m7-versioning`
+- Files: `cli/src/lib/release.ts`, `cli/src/commands/release.ts`, `cli/src/lib/git.ts`, `cli/src/lib/affected.ts`, `cli/src/lib/analysis.ts`, `cli/src/lib/commands.ts`, `cli/src/main.ts`, `cli/src/commands/`, `cli/src/stages/`, `generators/manifest/`, `generators/docs/playbooks.ts`, `schema/manifest.schema.json`, `package.json`, `packages/`, `skills/`, `pipeline.yaml`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `storybook/blocks/releases.tsx`, `storybook/blocks/pipeline.tsx`, `storybook/pages/Architecture/Releases.mdx`, `cli/test/`, `AGENTS.md`, `README.md`, `docs/product-brief.md`, `docs/proposals/m7-versioning.md`, `docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md`, `docs/decisions/041-one-version-computed-from-api-snapshots-released-on-github.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

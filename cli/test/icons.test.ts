@@ -8,6 +8,7 @@ import { runIconAdd } from '../src/commands/icon.ts';
 import { ICONS_FILE, ICONS_PACKAGE, lucide, suggestMirror } from '../src/lib/icons.ts';
 import type { IconPackage } from '../src/lib/icon-package-types.ts';
 import { REPO, fixture, edit } from './helpers.ts';
+import { packageVersion } from '../src/lib/release.ts';
 
 const errors = (dir: string) => validateIcons(dir).issues.filter((i) => i.severity === 'error');
 
@@ -37,7 +38,7 @@ test('the real icon set names only current Lucide glyphs', () => {
 
 test('the committed icon package matches the icon set', () => {
   const set = validateIcons(REPO).set!;
-  assert.deepEqual(checkIcons(REPO, buildIcons(set)), []);
+  assert.deepEqual(checkIcons(REPO, buildIcons(set, packageVersion(REPO))), []);
 });
 
 test('a glyph mirrors when its name points along the line of text', () => {

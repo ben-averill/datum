@@ -51,3 +51,35 @@ export function commitsSince(root: string, since: string): Commit[] {
     return [];
   }
 }
+
+/** The newest commit that changed a path, or null. */
+export function lastCommitTouching(root: string, path: string): string | null {
+  try {
+    return git(root, ['log', '-1', '--format=%H', '--', path]) || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Files under these paths that changed since a commit, in commits and in the working tree. */
+export function changedSince(root: string, commit: string, paths: string[]): string[] {
+  try {
+    return lines(git(root, ['diff', '--name-only', commit, '--', ...paths]));
+  } catch {
+    return [];
+  }
+}
+
+/** Pull requests merged since a commit (or ever, with null), oldest first, from GitHub's merge commits. */
+export function mergedPullsSince(root: string, commit: string | null): Array<{ number: number; title: string }> {
+  try {
+    const log = git(root, ['log', '--merges', '--reverse', '--format=%s%x1f%b%x1e', ...(commit ? [`${commit}..HEAD`] : [])]);
+    return log.split('\x1e').map((e) => e.trim()).filter(Boolean).flatMap((e) => {
+      const [subject = '', body = ''] = e.split('\x1f');
+      const m = /^Merge pull request #(\d+) /.exec(subject);
+      return m ? [{ number: Number(m[1]), title: body.trim().split('\n')[0] || subject }] : [];
+    });
+  } catch {
+    return [];
+  }
+}

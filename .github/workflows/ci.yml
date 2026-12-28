@@ -54,6 +54,10 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run ds -- generate --check
 
+      - name: The version, the release snapshots, and the changelog agree
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run ds -- release --check
+
       # The Architecture pages' data is gitignored, so this only builds it: the layout and every change scenario.
       - name: The pipeline diagram's data builds
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

@@ -1,7 +1,7 @@
 # Proposal: semantic versioning and a generated changelog
 
 - Date: 2026-12-28
-- Status: Proposed
+- Status: Accepted as written (ADR 041), 2026-12-28
 - Covers: what carries a version, how the next version is decided, how the changelog is written, how a release is cut, how it is distributed while npm is out of scope, and where people see it
 
 The brief asks for "semantic versioning for the token package, an auto-generated changelog", with a version bump for each kind of change in the playbook table. ADR 035 adds: "m7-versioning replaces the playbook's version bump with a computed one." m7-deprecation, next, builds on this, because the rule that nothing is removed before it has been deprecated for a minor release needs a record of what each release contained.

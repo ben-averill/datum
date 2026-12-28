@@ -11,6 +11,7 @@ import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 import { ICONS_FILE, suggestMirror } from '../lib/icons.ts';
 import { glyphIssue, validateIcons } from '../stages/validate-icons.ts';
 import { buildIcons, writeIcons } from '../stages/build-icons.ts';
+import { packageVersion } from '../lib/release.ts';
 
 interface Added {
   name: string;
@@ -45,7 +46,7 @@ export function runIconAdd(root: string, names: string[], opts: { json: boolean;
       writeFileSync(join(root, ICONS_FILE), insert(readFileSync(join(root, ICONS_FILE), 'utf8'), added));
       const after = validateIcons(root);
       issues.push(...after.issues);
-      if (after.set && !hasErrors(after.issues)) files = writeIcons(root, buildIcons(after.set));
+      if (after.set && !hasErrors(after.issues)) files = writeIcons(root, buildIcons(after.set, packageVersion(root)));
     }
   }
   const ok = !hasErrors(issues);
