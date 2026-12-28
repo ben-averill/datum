@@ -131,7 +131,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-diagram` Living pipeline diagram with state overlay and change scenarios (2026-12-19, claude-code)
 - [x] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram (2026-12-28, claude-code)
 - [x] `m7-playbooks` Change lifecycle playbooks (2026-12-28, claude-code)
-- [ ] `m7-manifest` manifest.json and llms.txt
+- [ ] `m7-manifest` manifest.json and llms.txt (in progress)
 - [ ] `m7-design-md` Generated DESIGN.md
 - [ ] `m7-skills` Published agent skills
 - [ ] `m7-versioning` Semantic versioning and generated changelog
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+PR 70 merged at its proposal commit, before the playbooks build was pushed, so the build is re-landed unchanged in PR 71. Started m7-manifest with a proposal: a compact packages/manifest/manifest.json (components with props, parts, states, accessibility, usage, and bindings by part property; the bindable tokens with what binds them; icons; playbooks) linking to the large generated files, llms.txt at the repo root, both written by ds generate rather than a new ds manifest command, and the manifest viewer left for the Agents section. It notes that no token has a description. Next: m7-manifest, once the owner decides and PR 71 merges.
+
+- Tasks: `m7-playbooks`, `m7-manifest`
+- Files: `docs/proposals/m7-manifest.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

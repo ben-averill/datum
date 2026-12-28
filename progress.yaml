@@ -608,7 +608,8 @@ milestones:
         notes: Proposal accepted as written (docs/proposals/m7-playbooks.md); ADR 037. Steps per scenario in pipeline.yaml, checked by ds validate, shown on Architecture / Pipeline and in packages/docs/playbooks.md. ds new component deferred.
       - id: m7-manifest
         title: manifest.json and llms.txt
-        status: todo
+        status: in_progress
+        notes: Proposal in docs/proposals/m7-manifest.md, awaiting the owner's four decisions.
       - id: m7-design-md
         title: Generated DESIGN.md
         status: todo
@@ -1924,3 +1925,15 @@ sessions:
       nested After an edit sections link to theirs, and the stale line expecting Input in M3 is fixed. ds new component
       is deferred. Next: m7-manifest, which can list playbooks.md in llms.txt.
     files: [pipeline.yaml, schema/pipeline.schema.json, cli/src/lib/commands.ts, cli/src/lib/pipeline.ts, cli/src/main.ts, cli/src/stages/validate-project.ts, cli/src/stages/generate-docs.ts, generators/docs/playbooks.ts, generators/docs/index.ts, storybook/blocks/pipeline.tsx, storybook/blocks/pipeline.css, packages/docs/, AGENTS.md, tokens/AGENTS.md, specs/AGENTS.md, docs/decisions/037-change-playbooks-are-steps-in-pipeline-yaml-checked-by-ds-validate.md, docs/product-brief.md, docs/proposals/m7-playbooks.md, cli/test/, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-playbooks, m7-manifest]
+    summary: >-
+      PR 70 merged at its proposal commit, before the playbooks build was pushed, so the build is re-landed unchanged
+      in PR 71. Started m7-manifest with a proposal: a compact packages/manifest/manifest.json (components with props,
+      parts, states, accessibility, usage, and bindings by part property; the bindable tokens with what binds them;
+      icons; playbooks) linking to the large generated files, llms.txt at the repo root, both written by ds generate
+      rather than a new ds manifest command, and the manifest viewer left for the Agents section. It notes that no
+      token has a description. Next: m7-manifest, once the owner decides and PR 71 merges.
+    files: [docs/proposals/m7-manifest.md, progress.yaml]
