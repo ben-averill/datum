@@ -130,7 +130,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
 - [x] `m7-diagram` Living pipeline diagram with state overlay and change scenarios (2026-12-19, claude-code)
 - [x] `m7-analysis` Dependencies and Styling analysis pages, built with the pipeline diagram (2026-12-28, claude-code)
-- [ ] `m7-playbooks` Change lifecycle playbooks
+- [ ] `m7-playbooks` Change lifecycle playbooks (in progress)
 - [ ] `m7-manifest` manifest.json and llms.txt
 - [ ] `m7-design-md` Generated DESIGN.md
 - [ ] `m7-skills` Published agent skills
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+PR 69 (m7-analysis) merged, so ADR 036 is accepted, and its authoring log is committed here. Started m7-playbooks with a proposal, as m7-docs and m7-diagram started. The scenarios and most CLI paths already exist (ds sync), so what is missing is the steps themselves, now scattered over AGENTS.md and the nested AGENTS.md files and partly stale (their After an edit steps predate ds sync; tokens/AGENTS.md still expects Input in M3). The proposal keeps each scenario's steps in pipeline.yaml, checked by ds validate, shown on the Pipeline page and generated into packages/docs/playbooks.md; replaces the nested After an edit sections with links; and leaves ds new component out until components are added often enough to need it. Next: m7-playbooks, once the owner decides.
+
+- Tasks: `m7-playbooks`
+- Files: `docs/proposals/m7-playbooks.md`, `logs/authoring/m7-analysis.json`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 
