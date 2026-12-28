@@ -12,6 +12,8 @@ import type { Adr } from '../../cli/src/lib/adrs.ts';
 import { decisionsOf } from '../../cli/src/lib/adrs.ts';
 import { camel, pascal, propType } from '../react/props.ts';
 import type { DocsData, DocsLink, DocsRowBinding, DocsToken } from './types.ts';
+import type { Scenario } from '../../cli/src/lib/pipeline.ts';
+import { PLAYBOOKS_FILE, playbooksMarkdown } from './playbooks.ts';
 
 export const DOCS_PACKAGE = 'packages/docs';
 export const REACT_IMPORT = '@datum/react';
@@ -24,6 +26,8 @@ export interface DocsInputs {
   adrs: Adr[];
   /** The repository's web address, for links; without one, links are paths from the repo root. */
   repository?: string;
+  /** The change scenarios in pipeline.yaml, written as playbooks.md (ADR 037). */
+  scenarios?: Scenario[];
 }
 
 const literal = (value: string | number | boolean | null | undefined) => (value === undefined || value === null ? undefined : String(value));
@@ -252,6 +256,10 @@ Each component has two files:
 - \`<name>.json\`: the data of its Storybook Docs page (Components / <category> / <Title> / Docs), shown by
   \`storybook/blocks/docs.tsx\`. Its shape is \`generators/docs/types.ts\`.
 - \`<name>.md\`: the same page as Markdown, without the live parts, for agents and for reading here.
+
+And one more, from the change scenarios in \`pipeline.yaml\` (ADR 037):
+
+- \`playbooks.md\`: what to do for each kind of change, in order, with the command for each step.
 `;
 
 /** The files of packages/docs/, keyed by their path from the repo root. */
@@ -264,5 +272,6 @@ export function generateDocs(inputs: DocsInputs): Map<string, string> {
     files.set(`${DOCS_PACKAGE}/${spec.name}.json`, `${JSON.stringify(data, null, 2)}\n`);
     files.set(`${DOCS_PACKAGE}/${spec.name}.md`, markdownOf(data));
   }
+  if (inputs.scenarios?.length) files.set(`${DOCS_PACKAGE}/${PLAYBOOKS_FILE}`, playbooksMarkdown(inputs.scenarios));
   return files;
 }

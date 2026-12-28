@@ -10,3 +10,7 @@ Each component has two files:
 - `<name>.json`: the data of its Storybook Docs page (Components / <category> / <Title> / Docs), shown by
   `storybook/blocks/docs.tsx`. Its shape is `generators/docs/types.ts`.
 - `<name>.md`: the same page as Markdown, without the live parts, for agents and for reading here.
+
+And one more, from the change scenarios in `pipeline.yaml` (ADR 037):
+
+- `playbooks.md`: what to do for each kind of change, in order, with the command for each step.

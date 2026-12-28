@@ -1,7 +1,7 @@
 # Proposal: change lifecycle playbooks
 
 - Date: 2026-12-28
-- Status: Proposed
+- Status: Accepted (2026-12-28, by Ben Averill, all three decisions as written). Built in m7-playbooks; ADR 037.
 - Covers: where each change type's playbook is written, how it stays true to what the tools do, where people and agents read it, and whether `ds new component` is built now
 
 The brief asks for this: "Each change type has a documented playbook, a matching CLI path, and a scenario in the interactive diagram." It lists eight change types, each with what happens and its version bump.

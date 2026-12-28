@@ -11,6 +11,8 @@ import { REPO, edit, fixture } from './helpers.ts';
 import { changeReport, stageStep } from '../src/lib/affected.ts';
 import { layoutPipeline, wrap } from '../src/lib/layout.ts';
 import { readPipeline } from '../src/lib/pipeline-file.ts';
+import { commandProblem, dsCommands } from '../src/lib/commands.ts';
+import { playbooksMarkdown } from '../../generators/docs/playbooks.ts';
 import { readRunState, recordRuns } from '../src/lib/run-state.ts';
 import { buildAnalysis, dependencyInputs, tokenReferences } from '../src/stages/analyze.ts';
 import { blastOfPaths, blastRadius, buildDependencies, componentOutputs } from '../src/lib/dependencies.ts';
@@ -93,6 +95,45 @@ test('a scenario must reach a stage, and wait only for tasks that exist and are 
   assert.ok(issues.some((i) => i.field === 'waits.needs' && /"m9-nope" is unknown/.test(i.expected)));
   assert.ok(issues.some((i) => i.field === 'waits.needs' && new RegExp(`${done} is done`).test(i.expected)));
   assert.ok(issues.some((i) => i.field === 'scenarios' && /"waits" repeats/.test(i.expected)));
+});
+
+test('a playbook step must name a command that runs today, and wait only for open tasks (ADR 037)', () => {
+  const dir = fixture();
+  const done = validateProject(REPO).progress!.milestones.flatMap((m) => m.tasks).find((t) => t.status === 'done')!.id;
+  edit(dir, 'pipeline.yaml', /^scenarios:\n/m, `scenarios:
+  - id: steps
+    title: Steps
+    description: Steps.
+    paths: [progress.yaml]
+    bump: None
+    steps:
+      - { do: Fine., run: npm run sync -- --skip-figma }
+      - { do: Fine too., run: npm run ds -- icon add star }
+      - { do: No such script., run: npm run nope }
+      - { do: No such ds command., run: npm run ds -- new component card }
+      - { do: Not npm., run: git push }
+      - { do: Done already., needs: ${done} }
+`);
+  const issues = validateProject(dir).issues.filter((i) => i.severity === 'error' && i.field.startsWith('steps.'));
+  assert.deepEqual(issues.map((i) => i.field), ['steps.steps[2].run', 'steps.steps[3].run', 'steps.steps[4].run', 'steps.steps[5].needs']);
+  assert.match(issues[0]!.expected, /"nope" is not one/);
+  assert.match(issues[1]!.expected, /"new component" is not one/);
+});
+
+test('every ds command ds help lists is known to the playbook check', () => {
+  assert.deepEqual(dsCommands().filter((c) => ['sync', 'figma sync', 'icon add', 'log import', 'analyze'].includes(c)).length, 5);
+  assert.equal(commandProblem('npm test', {}), null);
+  assert.equal(commandProblem('npm run status', { status: 'ds status' }), null);
+});
+
+test('the playbooks are written as Markdown with each step, its command, and what it waits for', () => {
+  const md = playbooksMarkdown(readPipeline(REPO).scenarios!);
+  for (const s of readPipeline(REPO).scenarios!) {
+    assert.ok(md.includes(`## ${s.title}`), s.id);
+    assert.ok(s.steps && s.steps.length > 0, `${s.id} has steps`);
+  }
+  assert.match(md, /`npm run sync -- --skip-figma`/);
+  assert.match(md, /Waits for m7-deprecation\./);
 });
 
 test('next must be a task in the current milestone', () => {
