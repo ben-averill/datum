@@ -5,19 +5,53 @@
   "description": "Schema for icons/icons.yaml, the curated list of Lucide glyphs the system ships, each with whether it mirrors in right-to-left layouts. Version 1.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "icons"],
+  "required": [
+    "version",
+    "icons"
+  ],
   "properties": {
-    "version": { "const": 1, "description": "Schema version of this file." },
+    "version": {
+      "const": 1,
+      "description": "Schema version of this file."
+    },
     "icons": {
       "type": "object",
       "description": "Glyphs by their Lucide name. ds icon add keeps them in alphabetical order.",
-      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "a Lucide name: lowercase words and numbers joined by hyphens, such as arrow-right or trash-2" },
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "a Lucide name: lowercase words and numbers joined by hyphens, such as arrow-right or trash-2"
+      },
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["mirror"],
+        "required": [
+          "mirror"
+        ],
         "properties": {
-          "mirror": { "type": "boolean", "description": "true when the glyph points along the reading direction and flips in right-to-left layouts, such as arrow-right." }
+          "mirror": {
+            "type": "boolean",
+            "description": "true when the glyph points along the reading direction and flips in right-to-left layouts, such as arrow-right."
+          },
+          "deprecated": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reason"
+            ],
+            "description": "Marks the glyph deprecated (ADR 042): it still ships, its docs and the manifest flag it, and it can be removed in a release after one that shipped the deprecation.",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why, written for the people migrating."
+              },
+              "replacement": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "description": "The glyph to use instead, in this set and not deprecated."
+              }
+            }
+          }
         }
       }
     }

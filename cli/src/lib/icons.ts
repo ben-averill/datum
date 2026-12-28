@@ -13,6 +13,8 @@ export const ICONS_PACKAGE = 'packages/icons';
 
 export interface IconEntry {
   mirror: boolean;
+  /** ADR 042. */
+  deprecated?: { reason: string; replacement?: string };
 }
 
 export interface IconSet {

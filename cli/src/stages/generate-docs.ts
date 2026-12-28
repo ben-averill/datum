@@ -13,14 +13,19 @@ import { readPipeline } from '../lib/pipeline-file.ts';
 import type { TokenResult } from './validate-tokens.ts';
 import { repositoryOf } from './generate-figma.ts';
 import { DOCS_PACKAGE, generateDocs } from '../../../generators/docs/index.ts';
+import { deprecationReleases, readSnapshot, releasedVersions } from '../lib/release.ts';
 
 export { DOCS_PACKAGE };
 const COMMAND = 'npm run generate';
 
 /** The files of packages/docs/ for the specs that have a React component, keyed by their path from the repo root. */
-export function buildDocs(root: string, tokens: TokenResult, tables: Map<string, ResolvedTable>, specs: Spec[], categories: Category[]): Map<string, string> {
+export function buildDocs(root: string, tokens: TokenResult, tables: Map<string, ResolvedTable>, specs: Spec[], categories: Category[], icons?: Array<{ name: string; deprecated?: { reason: string; replacement?: string } }>): Map<string, string> {
   const explorer = buildExplorer(root, tokens.resolver!, tokens.permutations);
-  return generateDocs({ specs, tables, categories, explorer, adrs: readAdrs(root), repository: repositoryOf(root), scenarios: readPipeline(root).scenarios });
+  return generateDocs({
+    specs, tables, categories, explorer, adrs: readAdrs(root), repository: repositoryOf(root), scenarios: readPipeline(root).scenarios,
+    // ADR 042: the release each deprecation shipped in, the icon set, and the snapshots, for the migration guide.
+    since: deprecationReleases(root), icons: icons ?? [], releases: releasedVersions(root).map((version) => ({ version, api: readSnapshot(root, version) })),
+  });
 }
 
 /** One component's files of packages/docs/. */

@@ -9,6 +9,7 @@
     "tokens": "packages/tokens/explorer.json",
     "icons": "packages/icons/icons.json",
     "playbooks": "packages/docs/playbooks.md",
+    "migration": "packages/docs/migration.md",
     "agents": "AGENTS.md",
     "decisions": "docs/decisions/"
   },
@@ -1753,29 +1754,23 @@
     },
     {
       "id": "deprecate",
-      "title": "Deprecate a token or component",
+      "title": "Deprecate a token, component, prop, value, or icon",
       "bump": "Minor",
-      "needs": [
-        "m7-deprecation"
-      ],
+      "needs": [],
       "link": "packages/docs/playbooks.md#deprecate"
     },
     {
       "id": "rename",
       "title": "Rename",
       "bump": "Minor, then major on removal",
-      "needs": [
-        "m7-deprecation"
-      ],
+      "needs": [],
       "link": "packages/docs/playbooks.md#rename"
     },
     {
       "id": "remove",
       "title": "Remove",
       "bump": "Major",
-      "needs": [
-        "m7-deprecation"
-      ],
+      "needs": [],
       "link": "packages/docs/playbooks.md#remove"
     },
     {

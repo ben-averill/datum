@@ -8,6 +8,8 @@ import { loadYaml } from '../lib/yaml.ts';
 import { validateAgainstSchema } from '../lib/schema.ts';
 import { ICONS_FILE, ICONS_SCHEMA, aliasOf, closestNames, lucide } from '../lib/icons.ts';
 import type { IconSet } from '../lib/icons.ts';
+import { checkIconDeprecations } from '../lib/deprecation.ts';
+import type { Deprecation } from '../lib/tokens/deprecation.ts';
 
 export interface IconResult {
   /** False when the project has no icons/icons.yaml, so there is nothing to build. */
@@ -27,6 +29,9 @@ export function glyphIssue(name: string, line?: number): Issue | undefined {
 
 /** The glyph names specs may use: those in a set that loaded, or none to check against. */
 export const glyphsOf = (r: IconResult): string[] | undefined => (r.set ? Object.keys(r.set.icons) : undefined);
+/** The deprecated glyphs, with their markers (ADR 042). */
+export const deprecatedGlyphsOf = (r: IconResult): Map<string, Deprecation> =>
+  new Map(Object.entries(r.set?.icons ?? {}).flatMap(([name, i]) => (i.deprecated ? [[name, i.deprecated] as const] : [])));
 
 export function validateIcons(root: string): IconResult {
   if (!existsSync(join(root, ICONS_FILE))) return { present: false, issues: [] };
@@ -38,5 +43,6 @@ export function validateIcons(root: string): IconResult {
     const issue = glyphIssue(name, loaded.lineOf(['icons', name]));
     if (issue) issues.push(issue);
   }
+  issues.push(...checkIconDeprecations(loaded.data, ICONS_FILE, loaded.lineOf));
   return { present: true, set: loaded.data, issues };
 }

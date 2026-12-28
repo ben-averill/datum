@@ -1,7 +1,7 @@
 # Proposal: deprecation and generated migration guides
 
 - Date: 2026-12-28
-- Status: Proposed
+- Status: Accepted (2026-12-28, Ben Averill), as ADR 042
 - Covers: what can be deprecated, how it is marked, what each output does with a deprecated item, the rule for removing one, and the migration guide generated from it
 
 The brief asks for "deprecated tokens kept as aliases with $deprecated metadata and build warnings, so consumers migrate without breaking". It also asks that "every deprecation automatically generates a migration entry with what changed, the replacement, and a before and after example", grouped per release. Its playbook table, and the deprecate, rename, and remove steps in `pipeline.yaml`, all wait on this task. The rule it must enforce: "Nothing can be removed without first being deprecated, and the deprecation lasts at least one minor release."

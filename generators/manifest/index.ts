@@ -21,6 +21,7 @@ const LINKS = {
   tokens: 'packages/tokens/explorer.json',
   icons: 'packages/icons/icons.json',
   playbooks: 'packages/docs/playbooks.md',
+  migration: 'packages/docs/migration.md',
   agents: 'AGENTS.md',
   decisions: 'docs/decisions/',
 };
@@ -28,8 +29,10 @@ const LINKS = {
 export interface ManifestInputs {
   docs: DocsData[];
   explorer: ExplorerData;
-  icons: Array<{ name: string; mirror: boolean }>;
+  icons: Array<{ name: string; mirror: boolean; deprecated?: { reason: string; replacement?: string } }>;
   scenarios: Scenario[];
+  /** ADR 042: the release a deprecation first shipped in, by key (token:<path>, icon:<name>); unreleased when none. */
+  since?: (key: string) => string;
   skills: Array<{ name: string; description: string }>;
   release: string;
 }
@@ -50,6 +53,7 @@ function componentOf(d: DocsData): ManifestComponent {
     title: d.title,
     description: d.description,
     status: d.status,
+    ...(d.deprecated ? { deprecated: d.deprecated } : {}),
     category: d.category.id,
     component: d.component,
     import: d.import,
@@ -79,6 +83,7 @@ function componentOf(d: DocsData): ManifestComponent {
 }
 
 export function buildManifest(inputs: ManifestInputs): Manifest {
+  const since = inputs.since ?? (() => 'unreleased');
   const components = [...inputs.docs].sort((a, b) => a.name.localeCompare(b.name)).map(componentOf);
   const boundBy = new Map<string, string[]>();
   for (const c of components) for (const t of c.tokens) boundBy.set(t, [...(boundBy.get(t) ?? []), c.name]);
@@ -90,6 +95,7 @@ export function buildManifest(inputs: ManifestInputs): Manifest {
       type: t.type,
       tier: t.tier as ManifestToken['tier'],
       ...(t.provisional ? { provisional: true as const } : {}),
+      ...(t.deprecated ? { deprecated: { ...t.deprecated, since: since(`token:${t.path}`) } } : {}),
       dependsOn: t.dependsOn,
       ...(t.contrast?.length ? { contrast: t.contrast.map((c) => ({ against: c.against, min: c.min })) } : {}),
       boundBy: boundBy.get(t.path) ?? [],
@@ -103,7 +109,7 @@ export function buildManifest(inputs: ManifestInputs): Manifest {
     axes: inputs.explorer.axes,
     components,
     tokens,
-    icons: inputs.icons.map((i) => ({ name: i.name, mirror: i.mirror })),
+    icons: inputs.icons.map((i) => ({ name: i.name, mirror: i.mirror, ...(i.deprecated ? { deprecated: { ...i.deprecated, since: since(`icon:${i.name}`) } } : {}) })),
     playbooks: inputs.scenarios.map((s) => ({ id: s.id, title: s.title, bump: s.bump, needs: s.needs ?? [], link: `${LINKS.playbooks}#${s.id}` })),
     skills: inputs.skills.map((s) => ({ name: s.name, description: s.description, link: `skills/${s.name}/SKILL.md` })),
   };
@@ -142,6 +148,7 @@ export function llmsTxt(m: Manifest): string {
     '## Changing the system',
     '',
     `- [Change playbooks](${m.links.playbooks}): the steps for each kind of change, in order.`,
+    `- [Migration guide](${m.links.migration}): what was deprecated or removed in each release, and what to use instead.`,
     `- [Agent rules](${m.links.agents}): the source of truth, the commands, and the working rules.`,
     '- [Spec rules](specs/AGENTS.md): how a component spec is written.',
     `- [Decision log](${m.links.decisions}): every architecture decision, numbered.`,

@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 import { validateTokens } from '../stages/validate-tokens.ts';
-import { glyphsOf, validateIcons } from '../stages/validate-icons.ts';
+import { deprecatedGlyphsOf, glyphsOf, validateIcons } from '../stages/validate-icons.ts';
 import { buildIcons } from '../stages/build-icons.ts';
 import { tokensFor, validateSpecs } from '../stages/validate-specs.ts';
 import { buildReact, checkReact, filesOf, tokenValues, writeReact } from '../stages/generate-react.ts';
@@ -22,13 +22,14 @@ import { DESIGN_PACKAGE, ROOT_DESIGN_FILE, buildDesignMdFiles, checkDesignMd, li
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 import { packageVersion } from '../lib/release.ts';
+import { removalIssuesFor } from '../lib/release.ts';
 
 export async function runGenerate(root: string, component: string | undefined, opts: { json: boolean; check?: boolean }): Promise<number> {
   const tokens = await validateTokens(root);
   const icons = validateIcons(root);
   const specTokens = tokensFor(root, tokens);
   const specs = validateSpecs(root, specTokens, glyphsOf(icons));
-  const skills = validateSkills(root, specs.specs.map((s) => s.data), specTokens, glyphsOf(icons));
+  const skills = validateSkills(root, specs.specs.map((s) => s.data), specTokens, glyphsOf(icons), deprecatedGlyphsOf(icons));
   const issues: Issue[] = [...tokens.issues, ...icons.issues, ...specs.issues, ...skills.issues];
   let generated: string[] = [];
   let skipped: string[] = [];
@@ -43,8 +44,10 @@ export async function runGenerate(root: string, component: string | undefined, o
     generated = out.generated;
     skipped = out.skipped;
     const stories = buildStories(specs.specs.map((s) => s.data).filter((s) => generated.includes(s.name)), specs.categories ?? [], steps);
-    const docs = buildDocs(root, tokens, specs.tables, specs.specs.map((s) => s.data).filter((s) => generated.includes(s.name)), specs.categories ?? []);
+    const docs = buildDocs(root, tokens, specs.tables, specs.specs.map((s) => s.data).filter((s) => generated.includes(s.name)), specs.categories ?? [], JSON.parse(iconFiles.get('packages/icons/icons.json') ?? '{"icons":[]}').icons);
     const manifest = buildManifestFiles(root, tokens, docs, iconFiles);
+    // The removal rule (ADR 042), on the API just built, so deleting something live fails here.
+    issues.push(...removalIssuesFor(root, manifest.get(`${MANIFEST_PACKAGE}/manifest.json`)!));
     const design = buildDesignMdFiles(root, tokens, docs, manifest);
     if (!component) issues.push(...lintDesignMd(root, design));
     const skillFiles = buildSkillFiles(root, skills.skills, new Map([...docs, ...manifest, ...design]));

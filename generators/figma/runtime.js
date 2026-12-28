@@ -203,11 +203,15 @@ async function main() {
       report.stale.push(`${col.name}: ${name}`);
       if (PRUNE) v.remove();
     }
-    for (const [name, type, values, css] of col.variables) {
+    for (const [name, type, values, css, deprecated] of col.variables) {
       let v = inCollection.get(name);
       if (v && v.resolvedType !== type) { fail(`variable ${name} to be ${type}, as in the tokens, but it is ${v.resolvedType} in Figma`, 'a type change breaks every binding, so delete the variable in Figma by hand, then run again'); continue; }
       if (!v) { v = figma.variables.createVariable(name, c, type); report.created++; }
       if (v.codeSyntax.WEB !== css) v.setVariableCodeSyntax('WEB', css);
+      // A deprecated variable is hidden from publishing, with a description naming its replacement (ADR 042).
+      const description = deprecated || (v.description.startsWith('Deprecated: ') ? '' : v.description);
+      if (v.description !== description) v.description = description;
+      if (v.hiddenFromPublishing !== Boolean(deprecated)) v.hiddenFromPublishing = Boolean(deprecated);
       placed.push({ v, modeIds, values });
     }
   }

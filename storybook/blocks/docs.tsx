@@ -5,7 +5,7 @@
 
 import { useMemo, useState } from 'react';
 import { Controls, Primary, Stories } from '@storybook/addon-docs/blocks';
-import type { DocsData, DocsToken } from '../../generators/docs/types.ts';
+import type { DocsData, DocsToken, DocsDeprecation } from '../../generators/docs/types.ts';
 import figmaConfig from '../../figma.config.json';
 import './status.css';
 import './tokens.css';
@@ -110,6 +110,9 @@ function ResolvedTokens({ data }: { data: DocsData }) {
   );
 }
 
+/** When a deprecation shipped (ADR 042). */
+const since = (d: DocsDeprecation) => (d.since === 'unreleased' ? '(not yet released)' : `since ${d.since}`);
+
 export function ComponentDocs({ data }: { data: DocsData }) {
   const a = data.accessibility;
   const figma = links[`<figma:component/${data.name}>`];
@@ -119,6 +122,12 @@ export function ComponentDocs({ data }: { data: DocsData }) {
         <p className="ds-kicker">Components / {data.category.title}</p>
         <h1>{data.title} <span className="ds-pill" data-status={PILL[data.status] ?? 'todo'}>{data.status}</span></h1>
         <p>{data.description}</p>
+        {data.deprecated && (
+          <p className="ds-doc-deprecated" role="note">
+            <strong>Deprecated</strong> {since(data.deprecated)}: {data.deprecated.reason}
+            {data.deprecated.replacement ? <> Use <Code>{data.deprecated.replacement}</Code> instead.</> : ''} See the migration guide (Architecture / Migration).
+          </p>
+        )}
         <pre className="ds-doc-code"><code>{`${data.import}\n\n${data.example}`}</code></pre>
       </header>
 
@@ -136,8 +145,16 @@ export function ComponentDocs({ data }: { data: DocsData }) {
       <Section id="props" title="Props">
         <Table
           label="Props" head={['Prop', 'Type', 'Default', 'Required', 'Description']}
-          rows={data.props.map((p) => [<Code>{p.name}</Code>, <Code>{p.type}</Code>, p.default !== undefined ? <Code>{p.default}</Code> : '', p.required ? 'yes' : p.requiredWith ? <>with <Code>{p.requiredWith}</Code></> : '', p.description])}
+          rows={data.props.map((p) => [<Code>{p.name}</Code>, <Code>{p.type}</Code>, p.default !== undefined ? <Code>{p.default}</Code> : '', p.required ? 'yes' : p.requiredWith ? <>with <Code>{p.requiredWith}</Code></> : '', <>{p.deprecated && <><strong>Deprecated</strong> {since(p.deprecated)}{p.deprecated.replacement ? <>, use <Code>{p.deprecated.replacement}</Code></> : ''}: {p.deprecated.reason} </>}{p.description}</>])}
         />
+        {data.props.some((p) => p.deprecatedValues) && (
+          <>
+            <h3>Deprecated values</h3>
+            <ul>{data.props.flatMap((p) => Object.entries(p.deprecatedValues ?? {}).map(([v, d]) => (
+              <li key={`${p.name}.${v}`}><Code>{`${p.name}="${v}"`}</Code> {since(d)}{d.replacement ? <>, use <Code>{`${p.name}="${d.replacement}"`}</Code></> : ''}: {d.reason}</li>
+            )))}</ul>
+          </>
+        )}
         {data.events.length > 0 && (
           <>
             <h3>Events</h3>

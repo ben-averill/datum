@@ -5,29 +5,77 @@
   "description": "Schema for specs/<name>/<name>.spec.yaml, the source of truth for one component. Token bindings are layered: base, then variants, then sizes, then containers, then states, each layer overriding only what changes. Version 1.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "name", "title", "description", "status", "category", "anatomy", "tokens", "behavior", "accessibility"],
+  "required": [
+    "schema",
+    "name",
+    "title",
+    "description",
+    "status",
+    "category",
+    "anatomy",
+    "tokens",
+    "behavior",
+    "accessibility"
+  ],
   "properties": {
-    "schema": { "const": 1, "description": "Version of this schema the spec is written against." },
-    "name": { "$ref": "#/$defs/name", "description": "The component name, matching its folder and file name (button for specs/button/button.spec.yaml)." },
-    "title": { "type": "string", "minLength": 1, "description": "Display name, such as Button." },
-    "description": { "type": "string", "minLength": 1, "description": "What the component is for, in a sentence or two." },
-    "status": { "enum": ["draft", "beta", "stable"] },
-    "category": { "$ref": "#/$defs/name", "description": "The id of a category in specs/categories.yaml, such as actions. Storybook lists the component under it." },
+    "schema": {
+      "const": 1,
+      "description": "Version of this schema the spec is written against."
+    },
+    "name": {
+      "$ref": "#/$defs/name",
+      "description": "The component name, matching its folder and file name (button for specs/button/button.spec.yaml)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name, such as Button."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the component is for, in a sentence or two."
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "beta",
+        "stable"
+      ]
+    },
+    "deprecated": {
+      "$ref": "#/$defs/deprecation"
+    },
+    "category": {
+      "$ref": "#/$defs/name",
+      "description": "The id of a category in specs/categories.yaml, such as actions. Storybook lists the component under it."
+    },
     "anatomy": {
       "type": "object",
       "minProperties": 1,
       "description": "Named parts. Every other section refers to parts by these names. List the root part first.",
-      "propertyNames": { "$ref": "#/$defs/name" },
-      "additionalProperties": { "$ref": "#/$defs/part" }
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/part"
+      }
     },
     "props": {
       "type": "object",
       "description": "The component API, in platform-neutral terms. Interaction states (hover, pressed, focus-visible) are not props.",
-      "propertyNames": { "$ref": "#/$defs/name" },
-      "additionalProperties": { "$ref": "#/$defs/prop" }
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/prop"
+      }
     },
     "width": {
-      "enum": ["hug", "fill"],
+      "enum": [
+        "hug",
+        "fill"
+      ],
       "default": "hug",
       "description": "How wide the component is: hug, sized by its content (the default), or fill, taking its parent's width. Only a fill component may have tokens.containers, and only it becomes a container (ADR 020)."
     },
@@ -35,18 +83,38 @@
       "type": "array",
       "uniqueItems": true,
       "description": "The visual states this component has. Precedence is fixed by the schema, not by this list: hover, pressed, focus-visible, loading, disabled (later wins).",
-      "items": { "$ref": "#/$defs/state" }
+      "items": {
+        "$ref": "#/$defs/state"
+      }
     },
-    "tokens": { "$ref": "#/$defs/tokens" },
-    "behavior": { "$ref": "#/$defs/behavior" },
-    "accessibility": { "$ref": "#/$defs/accessibility" },
+    "tokens": {
+      "$ref": "#/$defs/tokens"
+    },
+    "behavior": {
+      "$ref": "#/$defs/behavior"
+    },
+    "accessibility": {
+      "$ref": "#/$defs/accessibility"
+    },
     "usage": {
       "type": "object",
       "additionalProperties": false,
       "description": "Short guidance for people and agents choosing this component.",
       "properties": {
-        "do": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-        "dont": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        "do": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dont": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     }
   },
@@ -54,31 +122,60 @@
     "behavior": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["pattern"],
+      "required": [
+        "pattern"
+      ],
       "description": "What the component does, in platform-neutral terms. Generators map the pattern to a headless primitive on each platform (for React, the choice recorded in M4).",
       "properties": {
         "pattern": {
-          "enum": ["none", "button", "link", "checkbox", "switch", "radio-group", "toggle-button", "tabs", "dialog", "disclosure", "menu", "listbox", "combobox", "tooltip", "slider"],
+          "enum": [
+            "none",
+            "button",
+            "link",
+            "checkbox",
+            "switch",
+            "radio-group",
+            "toggle-button",
+            "tabs",
+            "dialog",
+            "disclosure",
+            "menu",
+            "listbox",
+            "combobox",
+            "tooltip",
+            "slider"
+          ],
           "description": "The WAI-ARIA Authoring Practices pattern the component follows, or none for a component with no interaction of its own."
         },
         "events": {
           "type": "object",
           "description": "What the component reports to its user, such as press. Each platform names the handler its own way (onPress in React).",
-          "propertyNames": { "$ref": "#/$defs/name" },
-          "additionalProperties": { "$ref": "#/$defs/event" }
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/event"
+          }
         }
       }
     },
     "event": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["description"],
+      "required": [
+        "description"
+      ],
       "properties": {
-        "description": { "type": "string", "minLength": 1 },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
         "blocked-by": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/state" },
+          "items": {
+            "$ref": "#/$defs/state"
+          },
           "description": "States during which the event never fires, such as disabled and loading."
         }
       }
@@ -86,11 +183,37 @@
     "accessibility": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["role"],
+      "required": [
+        "role"
+      ],
       "description": "How the component reaches assistive technology and the keyboard. Every rule here is one the generated tests verify.",
       "properties": {
         "role": {
-          "enum": ["none", "button", "link", "img", "checkbox", "switch", "radio", "radiogroup", "tab", "tablist", "tabpanel", "dialog", "menu", "menuitem", "listbox", "option", "combobox", "tooltip", "slider", "progressbar", "status", "group", "heading"],
+          "enum": [
+            "none",
+            "button",
+            "link",
+            "img",
+            "checkbox",
+            "switch",
+            "radio",
+            "radiogroup",
+            "tab",
+            "tablist",
+            "tabpanel",
+            "dialog",
+            "menu",
+            "menuitem",
+            "listbox",
+            "option",
+            "combobox",
+            "tooltip",
+            "slider",
+            "progressbar",
+            "status",
+            "group",
+            "heading"
+          ],
           "description": "The ARIA role of the root part. none means the component adds no semantics of its own."
         },
         "name": {
@@ -100,20 +223,27 @@
         "keyboard": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/keyRule" },
+          "items": {
+            "$ref": "#/$defs/keyRule"
+          },
           "description": "Keys and the event each fires while the component has focus."
         },
         "focus": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["tab-stop"],
+          "required": [
+            "tab-stop"
+          ],
           "properties": {
             "tab-stop": {
               "type": "boolean",
               "description": "True when Tab reaches the component. It then needs the focus-visible state, with a focus ring bound."
             },
             "disabled": {
-              "enum": ["focusable", "skipped"],
+              "enum": [
+                "focusable",
+                "skipped"
+              ],
               "description": "Whether a disabled component stays in the tab order (focusable, announced as disabled) or leaves it (skipped)."
             }
           }
@@ -121,9 +251,19 @@
         "states": {
           "type": "object",
           "description": "The ARIA attribute that announces each state a prop turns on, such as disabled: aria-disabled.",
-          "propertyNames": { "$ref": "#/$defs/state" },
+          "propertyNames": {
+            "$ref": "#/$defs/state"
+          },
           "additionalProperties": {
-            "enum": ["aria-disabled", "aria-busy", "aria-pressed", "aria-checked", "aria-selected", "aria-expanded", "aria-invalid"]
+            "enum": [
+              "aria-disabled",
+              "aria-busy",
+              "aria-pressed",
+              "aria-checked",
+              "aria-selected",
+              "aria-expanded",
+              "aria-invalid"
+            ]
           }
         },
         "contrast": {
@@ -131,8 +271,16 @@
           "additionalProperties": false,
           "description": "Minimum contrast between each part's foreground and the background behind it, in every combination except disabled. WCAG 2.2 AA (4.5 and 3) applies when this is left out.",
           "properties": {
-            "text": { "type": "number", "minimum": 4.5, "description": "For text, at least 4.5." },
-            "non-text": { "type": "number", "minimum": 3, "description": "For icons, borders, and focus rings, at least 3." }
+            "text": {
+              "type": "number",
+              "minimum": 4.5,
+              "description": "For text, at least 4.5."
+            },
+            "non-text": {
+              "type": "number",
+              "minimum": 3,
+              "description": "For icons, borders, and focus rings, at least 3."
+            }
           }
         }
       }
@@ -140,18 +288,37 @@
     "keyRule": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["keys", "fires"],
+      "required": [
+        "keys",
+        "fires"
+      ],
       "properties": {
         "keys": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
           "items": {
-            "enum": ["Enter", "Space", "Escape", "Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"]
+            "enum": [
+              "Enter",
+              "Space",
+              "Escape",
+              "Tab",
+              "ArrowUp",
+              "ArrowDown",
+              "ArrowLeft",
+              "ArrowRight",
+              "Home",
+              "End",
+              "PageUp",
+              "PageDown"
+            ]
           },
           "description": "The keys, named as in a left-to-right layout. In a right-to-left layout ArrowLeft and ArrowRight swap, as React Aria does from its locale; the WAI-ARIA Authoring Practices name keys this way but do not yet cover right-to-left (ADR 019)."
         },
-        "fires": { "$ref": "#/$defs/name", "description": "The event the keys fire, declared in behavior.events." }
+        "fires": {
+          "$ref": "#/$defs/name",
+          "description": "The event the keys fire, declared in behavior.events."
+        }
       }
     },
     "name": {
@@ -162,122 +329,376 @@
     "part": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["description"],
-      "dependentRequired": { "props": ["component"] },
+      "required": [
+        "description"
+      ],
+      "dependentRequired": {
+        "props": [
+          "component"
+        ]
+      },
       "properties": {
-        "description": { "type": "string", "minLength": 1 },
-        "component": { "$ref": "#/$defs/name", "description": "The spec name of another component this part is, such as icon. Across that boundary the parent passes props and never binds the child's tokens, so a component part appears in no token layer." },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "component": {
+          "$ref": "#/$defs/name",
+          "description": "The spec name of another component this part is, such as icon. Across that boundary the parent passes props and never binds the child's tokens, so a component part appears in no token layer."
+        },
         "props": {
           "type": "object",
           "minProperties": 1,
           "description": "Props passed to the component. A value is a literal of the child prop's type, or {prop} to pass one of this component's props, as in size: '{size}'.",
-          "propertyNames": { "$ref": "#/$defs/name" },
-          "additionalProperties": { "type": ["string", "number", "boolean"] }
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
         },
-        "when": { "$ref": "#/$defs/name", "description": "A prop of this component that turns the part on: present when that boolean prop is true, or that optional prop is set (not null)." }
+        "when": {
+          "$ref": "#/$defs/name",
+          "description": "A prop of this component that turns the part on: present when that boolean prop is true, or that optional prop is set (not null)."
+        }
       }
     },
     "state": {
-      "enum": ["hover", "pressed", "focus-visible", "loading", "disabled"],
+      "enum": [
+        "hover",
+        "pressed",
+        "focus-visible",
+        "loading",
+        "disabled"
+      ],
       "description": "A visual state. hover, pressed, and focus-visible come from interaction; loading and disabled are turned on by a boolean prop that names them."
     },
     "prop": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "description"],
+      "required": [
+        "type",
+        "description"
+      ],
       "properties": {
-        "type": { "enum": ["enum", "boolean", "string", "number", "icon"], "description": "icon: the name of a glyph in icons/icons.yaml." },
-        "description": { "type": "string", "minLength": 1 },
+        "type": {
+          "enum": [
+            "enum",
+            "boolean",
+            "string",
+            "number",
+            "icon"
+          ],
+          "description": "icon: the name of a glyph in icons/icons.yaml."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
         "values": {
           "type": "array",
           "minItems": 2,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/name" },
+          "items": {
+            "$ref": "#/$defs/name"
+          },
           "description": "The allowed values of an enum prop."
         },
-        "default": { "description": "The value when the prop is not set. null means unset, for an optional enum, string, number, or icon prop. Required unless the prop is required." },
-        "example": { "type": "string", "minLength": 1, "description": "For a string or icon prop: a sample value that reads like real use (Save, or a glyph name), for generated stories and docs. The component never sees it." },
-        "required": { "type": "boolean", "description": "True when every use must set this prop (and it then has no default)." },
-        "required-with": { "$ref": "#/$defs/name", "description": "A boolean prop of this component: every use that sets it true must also set this prop, as a loading label must come with loading. The prop stays optional otherwise, with a null default." },
-        "state": { "$ref": "#/$defs/state", "description": "For a boolean prop: the state it turns on, such as disabled." }
+        "default": {
+          "description": "The value when the prop is not set. null means unset, for an optional enum, string, number, or icon prop. Required unless the prop is required."
+        },
+        "example": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For a string or icon prop: a sample value that reads like real use (Save, or a glyph name), for generated stories and docs. The component never sees it."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "True when every use must set this prop (and it then has no default)."
+        },
+        "required-with": {
+          "$ref": "#/$defs/name",
+          "description": "A boolean prop of this component: every use that sets it true must also set this prop, as a loading label must come with loading. The prop stays optional otherwise, with a null default."
+        },
+        "state": {
+          "$ref": "#/$defs/state",
+          "description": "For a boolean prop: the state it turns on, such as disabled."
+        },
+        "deprecated": {
+          "$ref": "#/$defs/deprecation"
+        },
+        "deprecated-values": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/deprecation"
+          },
+          "description": "For an enum prop: the values that are deprecated, each with its reason and the value to use instead."
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "type": { "const": "enum" } } },
-          "then": { "required": ["values"], "properties": { "default": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "one of the values, or null" } } },
-          "else": { "description": "no values field, since only an enum prop lists values", "not": { "required": ["values"] } }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "enum"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "values"
+            ],
+            "properties": {
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+                "description": "one of the values, or null"
+              }
+            }
+          },
+          "else": {
+            "description": "no values or deprecated-values, since only an enum prop lists values",
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "values"
+                  ]
+                },
+                {
+                  "required": [
+                    "deprecated-values"
+                  ]
+                }
+              ]
+            }
+          }
         },
         {
-          "if": { "properties": { "type": { "const": "boolean" } } },
-          "then": { "properties": { "default": { "type": "boolean" } } },
-          "else": { "description": "no state field, since only a boolean prop turns on a state", "not": { "required": ["state"] } }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "boolean"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "boolean"
+              }
+            }
+          },
+          "else": {
+            "description": "no state field, since only a boolean prop turns on a state",
+            "not": {
+              "required": [
+                "state"
+              ]
+            }
+          }
         },
         {
-          "if": { "properties": { "type": { "const": "string" } } },
-          "then": { "properties": { "default": { "type": ["string", "null"] } } }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
         },
         {
-          "if": { "properties": { "type": { "const": "number" } } },
-          "then": { "properties": { "default": { "type": ["number", "null"] } } }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
         },
         {
-          "if": { "properties": { "type": { "const": "icon" } } },
-          "then": { "properties": { "default": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "a glyph name, or null" }, "example": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "a glyph name" } } }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "icon"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "description": "a glyph name, or null"
+              },
+              "example": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "description": "a glyph name"
+              }
+            }
+          }
         },
         {
-          "if": { "properties": { "type": { "enum": ["string", "icon"] } } },
-          "else": { "description": "no example, since only a string or icon prop needs a sample value (stories show an enum, boolean, or number prop by its values or default)", "not": { "required": ["example"] } }
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "string",
+                  "icon"
+                ]
+              }
+            }
+          },
+          "else": {
+            "description": "no example, since only a string or icon prop needs a sample value (stories show an enum, boolean, or number prop by its values or default)",
+            "not": {
+              "required": [
+                "example"
+              ]
+            }
+          }
         },
         {
-          "if": { "properties": { "required": { "const": true } }, "required": ["required"] },
-          "then": { "description": "no default and no required-with on a required prop, since every use sets it", "not": { "anyOf": [{ "required": ["default"] }, { "required": ["required-with"] }] } },
-          "else": { "required": ["default"] }
+          "if": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "then": {
+            "description": "no default and no required-with on a required prop, since every use sets it",
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "default"
+                  ]
+                },
+                {
+                  "required": [
+                    "required-with"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "default"
+            ]
+          }
         }
       ]
     },
     "tokens": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["base"],
+      "required": [
+        "base"
+      ],
       "description": "Token bindings in five layers, resolved in this fixed order: base, variants, sizes, containers, states. Each layer names only the part properties it changes.",
       "properties": {
-        "base": { "$ref": "#/$defs/layer", "description": "Bindings for every part when no variant, size, or state changes them." },
+        "base": {
+          "$ref": "#/$defs/layer",
+          "description": "Bindings for every part when no variant, size, or state changes them."
+        },
         "variants": {
           "type": "object",
           "description": "Overrides per value of a visual prop other than size: variants.<prop>.<value>.<part>.<property>.",
-          "propertyNames": { "$ref": "#/$defs/name" },
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
           "additionalProperties": {
             "type": "object",
-            "propertyNames": { "$ref": "#/$defs/name" },
-            "additionalProperties": { "$ref": "#/$defs/layer" }
+            "propertyNames": {
+              "$ref": "#/$defs/name"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/layer"
+            }
           }
         },
         "sizes": {
           "type": "object",
           "description": "Overrides per value of the size prop: sizes.<value>.<part>.<property>.",
-          "propertyNames": { "$ref": "#/$defs/name" },
-          "additionalProperties": { "$ref": "#/$defs/layer" }
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/layer"
+          }
         },
         "containers": {
           "type": "object",
           "minProperties": 1,
           "description": "Overrides when a fill component is at least as wide as a step: containers.<step>.<part>.<property>, where container.<step> is a token, such as md for container.md. List steps from the narrowest up; each applies at its width and wider. Bind only parts inside the root, which is the container (ADR 020).",
-          "propertyNames": { "$ref": "#/$defs/name" },
-          "additionalProperties": { "$ref": "#/$defs/layer" }
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/layer"
+          }
         },
         "states": {
           "type": "object",
           "description": "Overrides per state: states.<state>.<part>.<property>.",
-          "propertyNames": { "$ref": "#/$defs/state" },
-          "additionalProperties": { "$ref": "#/$defs/layer" }
+          "propertyNames": {
+            "$ref": "#/$defs/state"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/layer"
+          }
         }
       }
     },
     "layer": {
       "type": "object",
       "description": "Bindings keyed by anatomy part.",
-      "propertyNames": { "$ref": "#/$defs/name" },
-      "additionalProperties": { "$ref": "#/$defs/bindings" }
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/bindings"
+      }
     },
     "bindings": {
       "type": "object",
@@ -285,29 +706,104 @@
       "additionalProperties": false,
       "description": "Platform-neutral style properties of one part, each bound to a token.",
       "properties": {
-        "background": { "$ref": "#/$defs/ref", "description": "Fill color (a color token)." },
-        "foreground": { "$ref": "#/$defs/ref", "description": "Text or icon color (a color token). It carries into the parts inside this one, child components included, unless they bind their own." },
-        "border-color": { "$ref": "#/$defs/ref", "description": "A color token." },
-        "border-width": { "$ref": "#/$defs/ref", "description": "A dimension token." },
-        "radius": { "$ref": "#/$defs/ref", "description": "Corner radius (a dimension token)." },
-        "height": { "$ref": "#/$defs/ref", "description": "A dimension token." },
-        "min-width": { "$ref": "#/$defs/ref", "description": "A dimension token." },
-        "min-height": { "$ref": "#/$defs/ref", "description": "A dimension token: the least height, so content that wraps or grows makes the part taller." },
-        "size": { "$ref": "#/$defs/ref", "description": "Width and height of a square part, such as an icon (a dimension token)." },
-        "stroke-width": { "$ref": "#/$defs/ref", "description": "Width of the strokes a part is drawn with, such as an icon glyph; it stays the same at every size of the part (a dimension token)." },
-        "padding-inline": { "$ref": "#/$defs/ref", "description": "Padding at the start and end of the line (a dimension token)." },
-        "padding-block": { "$ref": "#/$defs/ref", "description": "Padding above and below (a dimension token)." },
-        "gap": { "$ref": "#/$defs/ref", "description": "Space between child parts (a dimension token)." },
-        "typography": { "$ref": "#/$defs/ref", "description": "A typography token." },
-        "focus-ring-color": { "$ref": "#/$defs/ref", "description": "A color token." },
-        "focus-ring-width": { "$ref": "#/$defs/ref", "description": "A dimension token." },
-        "focus-ring-offset": { "$ref": "#/$defs/ref", "description": "A dimension token." }
+        "background": {
+          "$ref": "#/$defs/ref",
+          "description": "Fill color (a color token)."
+        },
+        "foreground": {
+          "$ref": "#/$defs/ref",
+          "description": "Text or icon color (a color token). It carries into the parts inside this one, child components included, unless they bind their own."
+        },
+        "border-color": {
+          "$ref": "#/$defs/ref",
+          "description": "A color token."
+        },
+        "border-width": {
+          "$ref": "#/$defs/ref",
+          "description": "A dimension token."
+        },
+        "radius": {
+          "$ref": "#/$defs/ref",
+          "description": "Corner radius (a dimension token)."
+        },
+        "height": {
+          "$ref": "#/$defs/ref",
+          "description": "A dimension token."
+        },
+        "min-width": {
+          "$ref": "#/$defs/ref",
+          "description": "A dimension token."
+        },
+        "min-height": {
+          "$ref": "#/$defs/ref",
+          "description": "A dimension token: the least height, so content that wraps or grows makes the part taller."
+        },
+        "size": {
+          "$ref": "#/$defs/ref",
+          "description": "Width and height of a square part, such as an icon (a dimension token)."
+        },
+        "stroke-width": {
+          "$ref": "#/$defs/ref",
+          "description": "Width of the strokes a part is drawn with, such as an icon glyph; it stays the same at every size of the part (a dimension token)."
+        },
+        "padding-inline": {
+          "$ref": "#/$defs/ref",
+          "description": "Padding at the start and end of the line (a dimension token)."
+        },
+        "padding-block": {
+          "$ref": "#/$defs/ref",
+          "description": "Padding above and below (a dimension token)."
+        },
+        "gap": {
+          "$ref": "#/$defs/ref",
+          "description": "Space between child parts (a dimension token)."
+        },
+        "typography": {
+          "$ref": "#/$defs/ref",
+          "description": "A typography token."
+        },
+        "focus-ring-color": {
+          "$ref": "#/$defs/ref",
+          "description": "A color token."
+        },
+        "focus-ring-width": {
+          "$ref": "#/$defs/ref",
+          "description": "A dimension token."
+        },
+        "focus-ring-offset": {
+          "$ref": "#/$defs/ref",
+          "description": "A dimension token."
+        }
       }
     },
     "ref": {
       "type": "string",
       "pattern": "^[a-z0-9-]+(\\.([a-z0-9-]+|\\{[a-z][a-z0-9]*(-[a-z0-9]+)*\\}))+$",
       "description": "a token path such as color.action.primary.background, where a segment after the first may be {prop} to use that prop's value, as in control.{size}.height"
+    },
+    "deprecation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason"
+      ],
+      "description": "Marks it deprecated (ADR 042): it still works, builds warn at each use in this repository, the docs and the manifest flag it, and it can be removed in a release after one that shipped the deprecation.",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why, written for the people migrating."
+        },
+        "replacement": {
+          "$ref": "#/$defs/name",
+          "description": "What to use instead: for a component, another spec; for a prop, a prop of this component; for a value, a value of the same prop. Not deprecated itself."
+        },
+        "migration": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A note for the migration guide, for what cannot be generated, such as props that map differently."
+        }
+      }
     }
   }
 }

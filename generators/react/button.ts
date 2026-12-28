@@ -10,7 +10,7 @@
 
 import type { Spec } from '../../cli/src/lib/specs.ts';
 import { componentCss } from './css.ts';
-import { childElement, eventMembers, propBindings, propMembers, requiredWith, whenOf } from './props.ts';
+import { childElement, componentDeprecation, deprecationImport, deprecationWarnings, eventMembers, propBindings, propMembers, requiredWith, whenOf } from './props.ts';
 import { banner } from './banner.ts';
 
 /** The props and parts the template's render code reads. The generator fails if the spec stops declaring one. */
@@ -27,7 +27,7 @@ import type { AriaAttributes, Ref } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
 import type { PressEvent } from 'react-aria-components';
 import { Icon } from '../icon/Icon.tsx';
-import type { IconName } from '../icon/glyphs.ts';
+import type { IconName } from '../icon/glyphs.ts';${deprecationImport(spec)}
 
 /** The props of ${spec.title}, from its spec, before the props one prop brings with it. */
 interface ButtonBaseProps extends Omit<AriaAttributes, 'aria-label' | 'aria-labelledby'> {
@@ -47,10 +47,10 @@ export type ButtonProps = ButtonBaseProps${requiredWith(spec)};
  *
  * Disabled, it leaves the tab order as a native disabled button does. Loading, it keeps its focus and width,
  * ignores presses, and shows the spinner over its hidden icons and label; its loading label, required with
- * loading, is its accessible name until loading ends. Its type is button unless set to submit or reset a form.
+ * loading, is its accessible name until loading ends. Its type is button unless set to submit or reset a form.${componentDeprecation(spec)}
  */
 export function Button({ ${propBindings(spec).join(', ')}, onPress, ref, ...attributes }: ButtonProps) {
-  return (
+${deprecationWarnings(spec)}  return (
     <AriaButton
       {...attributes}
       ref={ref}

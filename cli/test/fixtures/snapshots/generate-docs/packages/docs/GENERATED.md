@@ -14,3 +14,8 @@ Each component has two files:
 And one more, from the change scenarios in `pipeline.yaml` (ADR 037):
 
 - `playbooks.md`: what to do for each kind of change, in order, with the command for each step.
+
+And from the deprecations in the sources and the release snapshots in `releases/` (ADR 042):
+
+- `migration.md`: what was deprecated or removed in each release, with the replacement and a before and after
+  example.

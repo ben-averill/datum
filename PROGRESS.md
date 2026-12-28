@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 9 of 13 tasks done (69%)
-- **Next task:** `m7-deprecation` Deprecation flow and generated migration guides
+- **Milestone:** M7 Docs, agents, and release, 10 of 13 tasks done (77%)
+- **Next task:** `m7-versioned-docs` Versioned docs per release
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 95% |
+| Build | in progress | 96% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,7 +124,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 9 of 13)
+### M7 Docs, agents, and release (in progress, 10 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
@@ -135,7 +135,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-design-md` Generated DESIGN.md (2026-12-28, claude-code)
 - [x] `m7-skills` Published agent skills (2026-12-28, claude-code)
 - [x] `m7-versioning` Semantic versioning and generated changelog (2026-12-28, claude-code)
-- [ ] `m7-deprecation` Deprecation flow and generated migration guides (in progress)
+- [x] `m7-deprecation` Deprecation flow and generated migration guides (2026-12-28, claude-code)
 - [ ] `m7-versioned-docs` Versioned docs per release
 - [ ] `m7-governance` Governance and contribution docs
 - [ ] `m7-review` Owner review of milestone 7 (assigned to Ben Averill)
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+Built m7-deprecation as approved (ADR 042). Tokens are marked with DTCG $deprecated (a reason) and org.datum.replaced-by; specs with deprecated and deprecated-values blocks; icons with a deprecated block. ds validate checks each marker and replacement, warns at each use in this repository's specs, fails a skill that names a deprecated item, and refuses a removal the newest release snapshot does not record as deprecated (draft components exempt, their breaking changes minor). Every output flags deprecations: a CSS comment, @deprecated JSDoc in TypeScript and React, a development-only React warning (src/deprecated.ts), Figma variables hidden from publishing and "Deprecated:" descriptions, docs banners and markers with the release they shipped in, the manifest, the token explorer; DESIGN.md leaves deprecated tokens out. packages/docs/migration.md is generated per release with before and after examples, shown on Architecture / Migration and in llms.txt; the changelog gains Removed and Deprecated headings linking to it. The deprecate, rename, and remove playbooks have real steps. The sample project carries one deprecation of each kind; cli/test/deprecation.test.ts covers the checks, the removal rule, the release dating, and the guide. Next: m7-versioned-docs.
+
+- Tasks: `m7-deprecation`
+- Files: `cli/src/lib/tokens/deprecation.ts`, `cli/src/lib/deprecation.ts`, `cli/src/lib/release.ts`, `cli/src/lib/skills.ts`, `cli/src/stages/`, `cli/src/lib/tokens/`, `generators/docs/migration.ts`, `generators/docs/`, `generators/react/`, `generators/manifest/`, `generators/figma/`, `generators/design-md/index.ts`, `schema/`, `storybook/blocks/`, `storybook/pages/Architecture/Migration.mdx`, `pipeline.yaml`, `packages/`, `llms.txt`, `cli/test/`, `docs/decisions/042-deprecation-marked-in-sources-removal-after-a-released-deprecation.md`, `docs/proposals/m7-deprecation.md`, `docs/product-brief.md`, `tokens/AGENTS.md`, `specs/AGENTS.md`, `AGENTS.md`, `README.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

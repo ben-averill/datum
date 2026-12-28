@@ -30,6 +30,7 @@ Agent Skills for building with Datum; install them with npx skills add ben-averi
 ## Changing the system
 
 - [Change playbooks](packages/docs/playbooks.md): the steps for each kind of change, in order.
+- [Migration guide](packages/docs/migration.md): what was deprecated or removed in each release, and what to use instead.
 - [Agent rules](AGENTS.md): the source of truth, the commands, and the working rules.
 - [Spec rules](specs/AGENTS.md): how a component spec is written.
 - [Decision log](docs/decisions/): every architecture decision, numbered.

@@ -24,6 +24,8 @@ export interface TokenRecord {
   file: string;
   /** The token's $extensions, if any (for example org.datum.contrast). */
   extensions?: Record<string, unknown>;
+  /** DTCG $deprecated: the reason it is deprecated (ADR 042). */
+  deprecated?: unknown;
 }
 
 // Style Dictionary can report Windows paths with a long-path prefix (//?/C:/...); strip it first.
@@ -63,6 +65,7 @@ function register(): void {
           original: t.original.$value,
           file: t.filePath,
           extensions: t.$extensions,
+          deprecated: t.$deprecated,
         })),
       ),
   });

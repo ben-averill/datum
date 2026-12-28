@@ -17,7 +17,7 @@ Storybook's Architecture section also shows each component's dependencies, how c
 
 Datum releases as one version, computed by `ds release` from what changed in the API since the last release, with a generated [CHANGELOG.md](CHANGELOG.md) once the first release is cut; each release is a GitHub Release with the packed packages (Storybook's Architecture / Releases).
 
-Still to come in milestone 7: deprecation, versioned docs, and governance docs. Color and type values are placeholders for now.
+Still to come in milestone 7: versioned docs and governance docs. Color and type values are placeholders for now.
 
 ## Getting started
 

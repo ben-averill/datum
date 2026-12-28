@@ -84,6 +84,8 @@ public struct DatumTokens: Equatable, Sendable {
     public let iconMd: Double
     /// accent.soft
     public let accentSoft: DatumColor
+    /// accent.subtle
+    public let accentSubtle: DatumColor
     /// typography.body
     public let typographyBody: DatumTypography
     /// typography.fixed
@@ -152,6 +154,7 @@ public struct DatumTokens: Equatable, Sendable {
         borderWidth: 1,
         iconMd: 24,
         accentSoft: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
+        accentSubtle: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
         typographyBody: DatumTypography(fontFamily: ["system-ui", "Segoe UI", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyFixed: DatumTypography(fontFamily: ["Georgia", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.25),
         brandAccent: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
@@ -191,6 +194,7 @@ public struct DatumTokens: Equatable, Sendable {
         borderWidth: 1,
         iconMd: 20,
         accentSoft: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
+        accentSubtle: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
         typographyBody: DatumTypography(fontFamily: ["system-ui", "Segoe UI", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyFixed: DatumTypography(fontFamily: ["Georgia", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.25),
         brandAccent: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
@@ -230,6 +234,7 @@ public struct DatumTokens: Equatable, Sendable {
         borderWidth: 1,
         iconMd: 24,
         accentSoft: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
+        accentSubtle: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
         typographyBody: DatumTypography(fontFamily: ["system-ui", "Segoe UI", "sans-serif"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyFixed: DatumTypography(fontFamily: ["Georgia", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.25),
         brandAccent: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
@@ -269,6 +274,7 @@ public struct DatumTokens: Equatable, Sendable {
         borderWidth: 1,
         iconMd: 20,
         accentSoft: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
+        accentSubtle: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
         typographyBody: DatumTypography(fontFamily: ["system-ui", "Segoe UI", "sans-serif"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyFixed: DatumTypography(fontFamily: ["Georgia", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.25),
         brandAccent: DatumColor(red: 0.10858, green: 0.38261, blue: 0.71422, alpha: 1),
@@ -308,6 +314,7 @@ public struct DatumTokens: Equatable, Sendable {
         borderWidth: 1,
         iconMd: 24,
         accentSoft: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
+        accentSubtle: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
         typographyBody: DatumTypography(fontFamily: ["Times New Roman"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyFixed: DatumTypography(fontFamily: ["Georgia", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.25),
         brandAccent: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
@@ -347,6 +354,7 @@ public struct DatumTokens: Equatable, Sendable {
         borderWidth: 1,
         iconMd: 20,
         accentSoft: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
+        accentSubtle: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
         typographyBody: DatumTypography(fontFamily: ["Times New Roman"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyFixed: DatumTypography(fontFamily: ["Georgia", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.25),
         brandAccent: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
@@ -386,6 +394,7 @@ public struct DatumTokens: Equatable, Sendable {
         borderWidth: 1,
         iconMd: 24,
         accentSoft: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
+        accentSubtle: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
         typographyBody: DatumTypography(fontFamily: ["Times New Roman"], fontSize: 16, fontWeight: 400, letterSpacing: 0, lineHeight: 1.5),
         typographyFixed: DatumTypography(fontFamily: ["Georgia", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.25),
         brandAccent: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
@@ -425,6 +434,7 @@ public struct DatumTokens: Equatable, Sendable {
         borderWidth: 1,
         iconMd: 20,
         accentSoft: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
+        accentSubtle: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),
         typographyBody: DatumTypography(fontFamily: ["Times New Roman"], fontSize: 14, fontWeight: 400, letterSpacing: 0, lineHeight: 1.4286),
         typographyFixed: DatumTypography(fontFamily: ["Georgia", "serif"], fontSize: 24, fontWeight: 600, letterSpacing: -0.25, lineHeight: 1.25),
         brandAccent: DatumColor(red: 0.45665, green: 0.23203, blue: 0.76569, alpha: 1),

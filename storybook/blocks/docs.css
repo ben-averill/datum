@@ -20,3 +20,4 @@
 .ds-docs .ds-doc-chip { width: var(--space-lg); min-width: var(--space-lg); height: var(--space-lg); flex: none; }
 .ds-docs .ds-tk-table code { overflow-wrap: break-word; }
 .ds-docs .ds-tk-scroll:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+.ds-doc-deprecated { margin: var(--space-md) 0; padding: var(--space-sm) var(--space-md); border-inline-start: var(--border-width-strong) solid var(--color-text-warning); background: var(--color-surface-sunken); font: var(--typography-body-md); letter-spacing: var(--typography-body-md-letter-spacing); }

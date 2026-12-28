@@ -5,4 +5,6 @@ icons:
   arrow-left: { mirror: true }
   check: { mirror: false }
   loader-circle: { mirror: false }
-  settings: { mirror: false }
+  settings:
+    mirror: false
+    deprecated: { reason: "A sample deprecation, for the tests.", replacement: check }

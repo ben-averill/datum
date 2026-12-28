@@ -13,6 +13,7 @@ import type { TokenRecord } from './style-dictionary.ts';
 import { dimension, fontFamily } from './css.ts';
 import type { CssUnit } from './units.ts';
 import { cssUnits } from './units.ts';
+import { deprecatedTokens } from './deprecation.ts';
 
 interface PermutationTokens {
   key: string;
@@ -78,6 +79,12 @@ export function buildTypeScript(root: string, resolver: Resolver, perms: Permuta
   });
 
   const first = perms[0]?.tokens ?? [];
+  // A deprecated token gets @deprecated, so editors strike it through (ADR 042).
+  const deprecations = deprecatedTokens(first);
+  const jsdoc = (path: string) => {
+    const d = deprecations.get(path);
+    return d ? `  /** @deprecated ${d.replacement ? `Use ${d.replacement}. ` : ''}${d.reason.replaceAll('*/', '* /')} */\n` : '';
+  };
   const cssVar = first.map((t) => [
     t.path,
     t.type === 'typography' ? `{ font: ${str(`var(--${t.name})`)}, letterSpacing: ${str(`var(--${t.name}-letter-spacing)`)} }` : str(`var(--${t.name})`),
@@ -99,7 +106,7 @@ export function buildTypeScript(root: string, resolver: Resolver, perms: Permuta
     '',
     `export type PermutationKey =\n${perms.map((p) => `  | ${str(p.key)}`).join('\n')};`,
     '',
-    `export const cssVar = {\n${cssVar.map(([k, v]) => `  ${str(k)}: ${v},`).join('\n')}\n} as const;`,
+    `export const cssVar = {\n${cssVar.map(([k, v]) => `${jsdoc(k!)}  ${str(k)}: ${v},`).join('\n')}\n} as const;`,
     '',
     'export type TokenName = keyof typeof cssVar;',
     '',

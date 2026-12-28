@@ -44,7 +44,7 @@ export interface AnalysisData {
 export interface ReleaseData {
   version: string;
   released?: string;
-  changes: Array<{ level: 'major' | 'minor' | 'patch'; kind: 'breaking' | 'added' | 'changed'; text: string }>;
+  changes: Array<{ level: 'major' | 'minor' | 'patch'; kind: 'breaking' | 'removed' | 'deprecated' | 'added' | 'changed'; text: string }>;
   /** The bump the API changes need at the released version, and the version it gives; patch is also decided by output changes at release time. */
   bump?: 'major' | 'minor' | 'patch';
   next?: string;

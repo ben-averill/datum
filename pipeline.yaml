@@ -510,49 +510,41 @@ scenarios:
         run: npm run sync
       - do: Commit, then open a pull request with the reviewers' verdicts; accept the new screenshots with the update screenshots label.
   - id: deprecate
-    title: Deprecate a token or component
-    description: Mark it deprecated with a replacement; builds warn, the alias is kept, and the changelog and docs flag it. The marker and warnings come with m7-deprecation; ds release lists deprecations in the changelog once they exist.
-    paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
+    title: Deprecate a token, component, prop, value, or icon
+    description: Mark it deprecated with a reason and a replacement (ADR 042). It keeps working; builds warn at each use in this repo, every output flags it, and the changelog and migration guide name it and its replacement.
+    paths: [tokens/semantic/base.json, specs/button/button.spec.yaml, icons/icons.yaml]
     bump: Minor
-    needs: [m7-deprecation]
     steps:
       - do: Check what still uses it on Architecture / Dependencies (Blast radius) before choosing a replacement.
-      - do: Mark it deprecated in its source and name the replacement.
-        needs: m7-deprecation
-      - do: Save. ds sync builds with a warning at each use, and the docs flag it.
+      - do: "Mark it in its source: a token gets $deprecated (the reason) and $extensions org.datum.replaced-by; a spec, prop, or icon gets a deprecated block (reason, replacement, migration); an enum value goes under its prop's deprecated-values. tokens/AGENTS.md and specs/AGENTS.md give the shapes."
+      - do: Save. ds sync checks the replacement exists, warns at each use, and regenerates the docs, manifest, and migration guide with the marker.
         run: npm run sync
-      - do: The changelog and a migration guide name it and its replacement; ds release writes the changelog.
-        needs: m7-deprecation
-      - do: Commit and open a pull request; it stays available for at least one minor release.
+      - do: Move this repo's specs off it where you can, so the warnings go; a skill that names it fails validation until it is rewritten.
+        run: npm run validate
+      - do: Commit and open a pull request. ds release lists it under Deprecated with a link to the migration guide; it must ship in a release before it can be removed.
   - id: rename
     title: Rename
-    description: A deprecation plus an add; the old name aliases the new one until the next major. Comes with m7-deprecation.
+    description: A deprecation plus an add; the old name stays, pointing at the new one, until a later major release removes it (ADR 042).
     paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
     bump: Minor, then major on removal
-    needs: [m7-deprecation]
     steps:
       - do: Add the new name, following the add a token or add a component playbook.
-      - do: Deprecate the old name with the new one as its replacement, so it aliases the new name.
-        needs: m7-deprecation
-      - do: Move the specs and templates in this repo to the new name; Architecture / Dependencies lists what uses the old one.
+      - do: "Deprecate the old name with the new one as its replacement, following the deprecate playbook. A token keeps its old path as an alias: $value set to the new path in braces."
+      - do: Move the specs and templates in this repo to the new name; the warnings from ds validate and Architecture / Dependencies list what uses the old one.
       - do: Save, then commit with the outputs.
         run: npm run sync
-      - do: Remove the old name in the next major, following the remove playbook.
-        needs: m7-deprecation
+      - do: Remove the old name in a later major release, following the remove playbook.
   - id: remove
     title: Remove
-    description: Only something already deprecated for at least one minor release; the build fails for any remaining reference. Comes with m7-deprecation.
-    paths: [tokens/semantic/base.json, specs/button/button.spec.yaml]
+    description: Only something a release has already shipped as deprecated (draft components excepted); the build fails for any remaining reference (ADR 042).
+    paths: [tokens/semantic/base.json, specs/button/button.spec.yaml, icons/icons.yaml]
     bump: Major
-    needs: [m7-deprecation]
     steps:
-      - do: Confirm it has been deprecated for at least one minor release; validation refuses to remove anything that was not.
-        needs: m7-deprecation
+      - do: Confirm the newest snapshot in releases/ records it as deprecated; ds validate refuses the removal otherwise and names the file to restore it in.
       - do: Delete it from its source.
       - do: Save. ds sync fails at each remaining reference and names it.
         run: npm run sync
-      - do: Commit and open a pull request; ds release computes the next major (a minor before 1.0), and the migration guide comes with m7-deprecation.
-        needs: m7-deprecation
+      - do: Commit and open a pull request. ds release computes the next major (a minor before 1.0), lists it under Removed, and the migration guide files it under that release.
   - id: change-pipeline
     title: Change the pipeline itself
     description: Edit pipeline.yaml and the stage code, record an ADR; ds validate checks the two agree and the CI gate, and the diagram redraws from pipeline.yaml.

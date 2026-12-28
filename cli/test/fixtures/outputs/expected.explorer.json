@@ -496,6 +496,94 @@
       ]
     },
     {
+      "path": "accent.subtle",
+      "cssVar": "--accent-subtle",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "set:semantic",
+      "dependsOn": [
+        "brand"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5000 0.1500 256.00)",
+          "hex": "#1c62b6",
+          "chain": [
+            "accent.soft",
+            "brand.accent",
+            "palette.blue"
+          ]
+        },
+        {
+          "value": "oklch(0.5000 0.1500 256.00)",
+          "hex": "#1c62b6",
+          "chain": [
+            "accent.soft",
+            "brand.accent",
+            "palette.blue"
+          ]
+        },
+        {
+          "value": "oklch(0.5000 0.1500 256.00)",
+          "hex": "#1c62b6",
+          "chain": [
+            "accent.soft",
+            "brand.accent",
+            "palette.blue"
+          ]
+        },
+        {
+          "value": "oklch(0.5000 0.1500 256.00)",
+          "hex": "#1c62b6",
+          "chain": [
+            "accent.soft",
+            "brand.accent",
+            "palette.blue"
+          ]
+        },
+        {
+          "value": "oklch(0.5000 0.2000 298.00)",
+          "hex": "#743bc3",
+          "chain": [
+            "accent.soft",
+            "brand.accent",
+            "palette.violet"
+          ]
+        },
+        {
+          "value": "oklch(0.5000 0.2000 298.00)",
+          "hex": "#743bc3",
+          "chain": [
+            "accent.soft",
+            "brand.accent",
+            "palette.violet"
+          ]
+        },
+        {
+          "value": "oklch(0.5000 0.2000 298.00)",
+          "hex": "#743bc3",
+          "chain": [
+            "accent.soft",
+            "brand.accent",
+            "palette.violet"
+          ]
+        },
+        {
+          "value": "oklch(0.5000 0.2000 298.00)",
+          "hex": "#743bc3",
+          "chain": [
+            "accent.soft",
+            "brand.accent",
+            "palette.violet"
+          ]
+        }
+      ],
+      "deprecated": {
+        "reason": "Renamed to accent.soft.",
+        "replacement": "accent.soft"
+      }
+    },
+    {
       "path": "typography.body",
       "cssVar": "--typography-body",
       "type": "typography",

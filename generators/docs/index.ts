@@ -11,7 +11,10 @@ import type { ExplorerData } from '../../cli/src/lib/tokens/explorer-types.ts';
 import type { Adr } from '../../cli/src/lib/adrs.ts';
 import { decisionsOf } from '../../cli/src/lib/adrs.ts';
 import { camel, pascal, propType } from '../react/props.ts';
-import type { DocsData, DocsLink, DocsRowBinding, DocsToken } from './types.ts';
+import type { DocsData, DocsDeprecation, DocsLink, DocsRowBinding, DocsToken } from './types.ts';
+import type { Deprecation } from '../../cli/src/lib/tokens/deprecation.ts';
+import type { MigrationRelease } from './migration.ts';
+import { MIGRATION_FILE, migrationMarkdown } from './migration.ts';
 import type { Scenario } from '../../cli/src/lib/pipeline.ts';
 import { PLAYBOOKS_FILE, playbooksMarkdown } from './playbooks.ts';
 
@@ -28,6 +31,12 @@ export interface DocsInputs {
   repository?: string;
   /** The change scenarios in pipeline.yaml, written as playbooks.md (ADR 037). */
   scenarios?: Scenario[];
+  /** ADR 042: the release a deprecation first shipped in, by key (component:<name>, prop:<name>.<prop>, value:<name>.<prop>.<value>, token:<path>, icon:<name>); unreleased when none. */
+  since?: (key: string) => string;
+  /** The icon set, for the migration guide. */
+  icons?: Array<{ name: string; deprecated?: { reason: string; replacement?: string } }>;
+  /** The release snapshots, oldest first, for the migration guide's removals. */
+  releases?: MigrationRelease[];
 }
 
 const literal = (value: string | number | boolean | null | undefined) => (value === undefined || value === null ? undefined : String(value));
@@ -72,6 +81,9 @@ function docsOf(spec: Spec, table: ResolvedTable, inputs: DocsInputs): DocsData 
   const component = pascal(spec.name);
   const link = (label: string, path: string): DocsLink => ({ label, path, href: inputs.repository ? `${inputs.repository}/blob/main/${path}` : path });
   const category = inputs.categories.find((c) => c.id === spec.category);
+  const since = inputs.since ?? (() => 'unreleased');
+  const dep = (d: Deprecation, key: string, name: (s: string) => string = (s) => s): DocsDeprecation =>
+    ({ reason: d.reason, ...(d.replacement ? { replacement: name(d.replacement) } : {}), ...(d.migration ? { migration: d.migration } : {}), since: since(key) });
   const rows = table.rows.map((r) => ({
     props: Object.fromEntries(Object.entries(r.props).map(([k, v]) => [camel(k), v])),
     ...(r.container ? { container: r.container } : {}),
@@ -92,6 +104,7 @@ function docsOf(spec: Spec, table: ResolvedTable, inputs: DocsInputs): DocsData 
       ...(t.provisional ? { provisional: true as const } : {}),
       dependsOn: t.dependsOn,
       values: t.values.map((v) => (v.hex ? { value: v.value, hex: v.hex } : { value: v.value })),
+      ...(t.deprecated ? { deprecated: { ...t.deprecated, since: since(`token:${path}`) } } : {}),
     };
   }
   const a = spec.accessibility;
@@ -102,6 +115,7 @@ function docsOf(spec: Spec, table: ResolvedTable, inputs: DocsInputs): DocsData 
     title: spec.title,
     description: spec.description,
     status: spec.status,
+    ...(spec.deprecated ? { deprecated: dep(spec.deprecated, `component:${spec.name}`) } : {}),
     category: { id: spec.category, title: category?.title ?? spec.category },
     component,
     import: `import { ${component} } from '${REACT_IMPORT}';`,
@@ -121,6 +135,8 @@ function docsOf(spec: Spec, table: ResolvedTable, inputs: DocsInputs): DocsData 
       ...(p['required-with'] ? { requiredWith: camel(p['required-with']) } : {}),
       ...(p.state ? { state: p.state } : {}),
       description: p.description,
+      ...(p.deprecated ? { deprecated: dep(p.deprecated, `prop:${spec.name}.${camel(name)}`, camel) } : {}),
+      ...(p['deprecated-values'] ? { deprecatedValues: Object.fromEntries(Object.entries(p['deprecated-values']).map(([v, d]) => [v, dep(d, `value:${spec.name}.${camel(name)}.${v}`)])) } : {}),
     })),
     events: Object.entries(spec.behavior.events ?? {}).map(([name, e]) => ({ name: `on${pascal(name)}`, description: e.description, blockedBy: e['blocked-by'] ?? [] })),
     states: spec.states ?? [],
@@ -168,6 +184,16 @@ const table = (head: string[], body: string[][]) => [`| ${head.join(' | ')} |`, 
 const code = (s: string) => `\`${s}\``;
 
 /** The page as Markdown: everything but the live parts (the example, the stories, the token picker). */
+/** When a deprecation shipped: since 0.2.0, or not yet released. */
+const sinceText = (d: DocsDeprecation) => (d.since === 'unreleased' ? '(not yet released)' : `since ${d.since}`);
+
+/** The deprecated values of each enum prop, as a list under the props table. */
+function deprecatedValuesText(d: DocsData): string[] {
+  const lines = d.props.flatMap((p) => Object.entries(p.deprecatedValues ?? {}).map(([v, x]) =>
+    `- ${code(`${p.name}="${v}"`)} ${sinceText(x)}${x.replacement ? `, use ${code(`${p.name}="${x.replacement}"`)}` : ''}: ${x.reason}`));
+  return lines.length ? ['Deprecated values:', '', ...lines, ''] : [];
+}
+
 export function markdownOf(d: DocsData): string {
   const defaults = Object.fromEntries(d.axes.map((a) => [a.name, a.default]));
   const at = d.permutations.findIndex((p) => Object.entries(defaults).every(([k, v]) => p[k] === v));
@@ -185,6 +211,7 @@ export function markdownOf(d: DocsData): string {
     '',
     `Status: ${d.status}. Category: ${d.category.title}.`,
     '',
+    ...(d.deprecated ? [`> **Deprecated** ${sinceText(d.deprecated)}: ${d.deprecated.reason}${d.deprecated.replacement ? ` Use ${pascal(d.deprecated.replacement)} instead.` : ''} See the [migration guide](migration.md).`, ''] : []),
     '```tsx',
     d.import,
     '',
@@ -202,8 +229,9 @@ export function markdownOf(d: DocsData): string {
     '',
     '## Props',
     '',
-    table(['Prop', 'Type', 'Default', 'Required', 'Description'], d.props.map((p) => [code(p.name), code(p.type), p.default !== undefined ? code(p.default) : '', p.required ? 'yes' : p.requiredWith ? `with ${code(p.requiredWith)}` : '', p.description])),
+    table(['Prop', 'Type', 'Default', 'Required', 'Description'], d.props.map((p) => [code(p.name), code(p.type), p.default !== undefined ? code(p.default) : '', p.required ? 'yes' : p.requiredWith ? `with ${code(p.requiredWith)}` : '', `${p.deprecated ? `**Deprecated** ${sinceText(p.deprecated)}${p.deprecated.replacement ? `, use ${code(p.deprecated.replacement)}` : ''}: ${p.deprecated.reason} ` : ''}${p.description}`])),
     '',
+    ...deprecatedValuesText(d),
     ...(d.events.length ? ['### Events', '', table(['Event', 'Description', 'Not fired while'], d.events.map((e) => [code(e.name), e.description, e.blockedBy.join(', ')])), ''] : []),
     '## States',
     '',
@@ -217,7 +245,7 @@ export function markdownOf(d: DocsData): string {
     '',
     `Values at the defaults (${Object.entries(defaults).map(([k, v]) => `${k} ${v}`).join(', ')}). Every row and permutation is in the JSON beside this file.`,
     '',
-    table(['Token', 'Tier', 'Value', 'Changes with'], Object.entries(d.tokens).map(([path, t]) => [code(path), t.provisional ? `${t.tier} (provisional)` : t.tier, valueAt(t), t.dependsOn.join(', ')])),
+    table(['Token', 'Tier', 'Value', 'Changes with'], Object.entries(d.tokens).map(([path, t]) => [`${code(path)}${t.deprecated ? ` (deprecated${t.deprecated.replacement ? `, use ${code(t.deprecated.replacement)}` : ''})` : ''}`, t.provisional ? `${t.tier} (provisional)` : t.tier, valueAt(t), t.dependsOn.join(', ')])),
     '',
     '## Accessibility',
     '',
@@ -260,6 +288,11 @@ Each component has two files:
 And one more, from the change scenarios in \`pipeline.yaml\` (ADR 037):
 
 - \`playbooks.md\`: what to do for each kind of change, in order, with the command for each step.
+
+And from the deprecations in the sources and the release snapshots in \`releases/\` (ADR 042):
+
+- \`migration.md\`: what was deprecated or removed in each release, with the replacement and a before and after
+  example.
 `;
 
 /** The files of packages/docs/, keyed by their path from the repo root. */
@@ -273,5 +306,6 @@ export function generateDocs(inputs: DocsInputs): Map<string, string> {
     files.set(`${DOCS_PACKAGE}/${spec.name}.md`, markdownOf(data));
   }
   if (inputs.scenarios?.length) files.set(`${DOCS_PACKAGE}/${PLAYBOOKS_FILE}`, playbooksMarkdown(inputs.scenarios));
+  files.set(`${DOCS_PACKAGE}/${MIGRATION_FILE}`, migrationMarkdown(inputs));
   return files;
 }

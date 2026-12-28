@@ -107,6 +107,10 @@
     {
       "name": "settings",
       "mirror": false,
+      "deprecated": {
+        "reason": "A sample deprecation, for the tests.",
+        "replacement": "check"
+      },
       "tags": [
         "cog",
         "cogwheel",

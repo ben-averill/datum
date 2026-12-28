@@ -28,6 +28,7 @@ Component specs: one YAML file per component, the only place a component is auth
 
   A tab stop needs the focus-visible state with `focus-ring-color` and `focus-ring-width` bound.
 - **Bind semantic and shared-tier tokens** (`color.*`, `typography.*`, `space.*`, `border.*`, `radius.*`, `focus.*`, `icon.*`, `control.*`), never primitives or brand slots (`palette.*`, `dimension.*`, `font.*`, `brand.*`). Write paths bare, without braces.
+- **Deprecate before removing** (ADR 042). A component or prop takes `deprecated: { reason, replacement, migration }` (replacement and migration optional); an enum value goes under its prop's `deprecated-values: { <value>: { reason, replacement } }`. A component's replacement is another spec, a prop's another prop of the same spec, a value's another value of the same prop, none of them deprecated. A deprecated prop must be optional, and a deprecated value cannot be the default. Specs that still use a deprecated component, prop, value, or token build with a warning at each use; a skill that names one fails. Removing a component, prop, or value is allowed only once a release (`releases/`) has shipped it as deprecated, unless the component was `draft` there.
 - **Usage guidance is required once a spec is beta or stable**: `usage.do` and `usage.dont`, a few short items each. A draft may leave it out.
 
 ## After an edit

@@ -6,7 +6,7 @@
 import type { Spec } from '../../cli/src/lib/specs.ts';
 import type { IconPackage } from '../../cli/src/lib/icon-package-types.ts';
 import { componentCss } from './css.ts';
-import { camel, propBindings, propMembers } from './props.ts';
+import { camel, componentDeprecation, deprecationImport, deprecationWarnings, propBindings, propMembers } from './props.ts';
 import { banner } from './banner.ts';
 
 /** The props the template's render code reads. The generator fails if the spec stops declaring one. */
@@ -48,7 +48,7 @@ function iconTsx(spec: Spec): string {
 import { createElement } from 'react';
 import type { AriaAttributes, Ref } from 'react';
 import { glyphs, svgAttributes } from './glyphs.ts';
-import type { IconName } from './glyphs.ts';
+import type { IconName } from './glyphs.ts';${deprecationImport(spec)}
 
 /** The props of ${spec.title}, from its spec. */
 export interface IconProps extends AriaAttributes {
@@ -63,10 +63,10 @@ ${propMembers(spec).join('\n')}
  * ${spec.description}
  *
  * Without a label it is decorative and hidden from assistive technology; with one it is an image named by
- * the label. A glyph flagged to mirror flips in right-to-left layouts (icon.css).
+ * the label. A glyph flagged to mirror flips in right-to-left layouts (icon.css).${componentDeprecation(spec)}
  */
 export function Icon({ ${propBindings(spec).join(', ')}, ref, ...attributes }: IconProps) {
-  const glyph = glyphs[name];
+${deprecationWarnings(spec)}  const glyph = glyphs[name];
   const accessible = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
   return (
     <svg

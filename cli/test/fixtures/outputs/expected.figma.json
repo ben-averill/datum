@@ -186,6 +186,16 @@
               "alias": "brand/accent"
             }
           }
+        },
+        {
+          "name": "accent/subtle",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "alias": "accent/soft"
+            }
+          },
+          "deprecated": "Deprecated: use accent.soft. Renamed to accent.soft."
         }
       ]
     },
