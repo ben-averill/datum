@@ -626,7 +626,8 @@ milestones:
         notes: ADR 040. skills/datum-setup, datum-buttons, datum-review, with generated references/; validate-skills checks every name; Agents / Skills in Storybook.
       - id: m7-versioning
         title: Semantic versioning and generated changelog
-        status: todo
+        status: in_progress
+        notes: Proposal in docs/proposals/m7-versioning.md, awaiting the owner's six decisions.
       - id: m7-deprecation
         title: Deprecation flow and generated migration guides
         status: todo
@@ -2019,3 +2020,18 @@ sessions:
       update the skills, and Storybook an Agents / Skills page (axe clean). 299 tests pass. Next: m7-versioning,
       which also publishes the skills with the package and fixes datum-setup's token stylesheet path.
     files: [skills/, cli/src/lib/skills.ts, cli/src/stages/validate-skills.ts, cli/src/stages/generate-skills.ts, cli/src/stages/generate-manifest.ts, cli/src/stages/registry.ts, cli/src/commands/validate.ts, cli/src/commands/generate.ts, generators/manifest/, schema/manifest.schema.json, packages/manifest/, llms.txt, pipeline.yaml, storybook/blocks/skills.tsx, storybook/blocks/manifest.css, storybook/pages/Agents/Skills.mdx, cli/test/, packages/docs/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-skills.md, docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-versioning]
+    summary: >-
+      PR 75 (m7-skills) merged. Started m7-versioning with a proposal: one version for the whole system, kept in the
+      root package.json and written into every generated package and the manifest; the bump computed by comparing the
+      API (components, props, events, states, bindable tokens and their values, icons, skills) with a snapshot
+      committed at each release (releases/<version>.json), raisable with a reason but never lowered, mapped for 0.x;
+      CHANGELOG.md generated from the same comparison plus the merged pull requests, with no committed Unreleased
+      section; ds release on a release branch, then a workflow that tags and creates a GitHub Release with packed
+      tarballs, since npm stays out of scope for v1; and an Architecture / Releases page. It corrects ADR 040's
+      "published package" wording. Also commits the m7-skills authoring log's last update. Next: m7-versioning, once
+      the owner decides.
+    files: [docs/proposals/m7-versioning.md, logs/authoring/m7-skills.json, progress.yaml]

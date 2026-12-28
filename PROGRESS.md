@@ -134,7 +134,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-manifest` manifest.json and llms.txt (2026-12-28, claude-code)
 - [x] `m7-design-md` Generated DESIGN.md (2026-12-28, claude-code)
 - [x] `m7-skills` Published agent skills (2026-12-28, claude-code)
-- [ ] `m7-versioning` Semantic versioning and generated changelog
+- [ ] `m7-versioning` Semantic versioning and generated changelog (in progress)
 - [ ] `m7-deprecation` Deprecation flow and generated migration guides
 - [ ] `m7-versioned-docs` Versioned docs per release
 - [ ] `m7-governance` Governance and contribution docs
@@ -143,6 +143,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+PR 75 (m7-skills) merged. Started m7-versioning with a proposal: one version for the whole system, kept in the root package.json and written into every generated package and the manifest; the bump computed by comparing the API (components, props, events, states, bindable tokens and their values, icons, skills) with a snapshot committed at each release (releases/<version>.json), raisable with a reason but never lowered, mapped for 0.x; CHANGELOG.md generated from the same comparison plus the merged pull requests, with no committed Unreleased section; ds release on a release branch, then a workflow that tags and creates a GitHub Release with packed tarballs, since npm stays out of scope for v1; and an Architecture / Releases page. It corrects ADR 040's "published package" wording. Also commits the m7-skills authoring log's last update. Next: m7-versioning, once the owner decides.
+
+- Tasks: `m7-versioning`
+- Files: `docs/proposals/m7-versioning.md`, `logs/authoring/m7-skills.json`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 
