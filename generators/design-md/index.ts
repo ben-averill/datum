@@ -20,7 +20,8 @@ export interface DesignInputs {
 
 type Values = Record<string, string>;
 const THEMES = ['light', 'dark'] as const;
-const BINDABLE = (t: ExplorerToken) => t.tier === 'semantic' || t.tier === 'shared';
+// Deprecated tokens are left out, so an agent never picks one up as design context (ADR 042).
+const BINDABLE = (t: ExplorerToken) => (t.tier === 'semantic' || t.tier === 'shared') && !t.deprecated;
 
 /** The format's component properties, from Datum's part properties (root part only). */
 const PROPERTY: Record<string, string> = {

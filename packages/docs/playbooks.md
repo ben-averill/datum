@@ -10,9 +10,9 @@ What to do for each kind of change, in order. The same steps show on Storybook's
 | [Add a token](#add-token) | Minor | Nothing |
 | [Add a component](#add-component) | Minor | Nothing |
 | [Add a variant or state](#add-variant) | Minor | Nothing |
-| [Deprecate a token or component](#deprecate) | Minor | m7-deprecation |
-| [Rename](#rename) | Minor, then major on removal | m7-deprecation |
-| [Remove](#remove) | Major | m7-deprecation |
+| [Deprecate a token, component, prop, value, or icon](#deprecate) | Minor | Nothing |
+| [Rename](#rename) | Minor, then major on removal | Nothing |
+| [Remove](#remove) | Major | Nothing |
 | [Change the pipeline itself](#change-pipeline) | Depends on output impact | Nothing |
 
 <a id="edit-token"></a>
@@ -104,59 +104,51 @@ Edit the spec; ds sync validates it, expands its resolved table with the new row
 
 <a id="deprecate"></a>
 
-## Deprecate a token or component
+## Deprecate a token, component, prop, value, or icon
 
-Mark it deprecated with a replacement; builds warn, the alias is kept, and the changelog and docs flag it. The marker and warnings come with m7-deprecation; ds release lists deprecations in the changelog once they exist.
+Mark it deprecated with a reason and a replacement (ADR 042). It keeps working; builds warn at each use in this repo, every output flags it, and the changelog and migration guide name it and its replacement.
 
 - Version bump: Minor
-- Waits for: m7-deprecation
-- Example paths: `tokens/semantic/base.json`, `specs/button/button.spec.yaml`
+- Example paths: `tokens/semantic/base.json`, `specs/button/button.spec.yaml`, `icons/icons.yaml`
 
 1. Check what still uses it on Architecture / Dependencies (Blast radius) before choosing a replacement.
-2. Mark it deprecated in its source and name the replacement.
-   Waits for m7-deprecation.
-3. Save. ds sync builds with a warning at each use, and the docs flag it.
+2. Mark it in its source: a token gets $deprecated (the reason) and $extensions org.datum.replaced-by; a spec, prop, or icon gets a deprecated block (reason, replacement, migration); an enum value goes under its prop's deprecated-values. tokens/AGENTS.md and specs/AGENTS.md give the shapes.
+3. Save. ds sync checks the replacement exists, warns at each use, and regenerates the docs, manifest, and migration guide with the marker.
    `npm run sync`
-4. The changelog and a migration guide name it and its replacement; ds release writes the changelog.
-   Waits for m7-deprecation.
-5. Commit and open a pull request; it stays available for at least one minor release.
+4. Move this repo's specs off it where you can, so the warnings go; a skill that names it fails validation until it is rewritten.
+   `npm run validate`
+5. Commit and open a pull request. ds release lists it under Deprecated with a link to the migration guide; it must ship in a release before it can be removed.
 
 <a id="rename"></a>
 
 ## Rename
 
-A deprecation plus an add; the old name aliases the new one until the next major. Comes with m7-deprecation.
+A deprecation plus an add; the old name stays, pointing at the new one, until a later major release removes it (ADR 042).
 
 - Version bump: Minor, then major on removal
-- Waits for: m7-deprecation
 - Example paths: `tokens/semantic/base.json`, `specs/button/button.spec.yaml`
 
 1. Add the new name, following the add a token or add a component playbook.
-2. Deprecate the old name with the new one as its replacement, so it aliases the new name.
-   Waits for m7-deprecation.
-3. Move the specs and templates in this repo to the new name; Architecture / Dependencies lists what uses the old one.
+2. Deprecate the old name with the new one as its replacement, following the deprecate playbook. A token keeps its old path as an alias: $value set to the new path in braces.
+3. Move the specs and templates in this repo to the new name; the warnings from ds validate and Architecture / Dependencies list what uses the old one.
 4. Save, then commit with the outputs.
    `npm run sync`
-5. Remove the old name in the next major, following the remove playbook.
-   Waits for m7-deprecation.
+5. Remove the old name in a later major release, following the remove playbook.
 
 <a id="remove"></a>
 
 ## Remove
 
-Only something already deprecated for at least one minor release; the build fails for any remaining reference. Comes with m7-deprecation.
+Only something a release has already shipped as deprecated (draft components excepted); the build fails for any remaining reference (ADR 042).
 
 - Version bump: Major
-- Waits for: m7-deprecation
-- Example paths: `tokens/semantic/base.json`, `specs/button/button.spec.yaml`
+- Example paths: `tokens/semantic/base.json`, `specs/button/button.spec.yaml`, `icons/icons.yaml`
 
-1. Confirm it has been deprecated for at least one minor release; validation refuses to remove anything that was not.
-   Waits for m7-deprecation.
+1. Confirm the newest snapshot in releases/ records it as deprecated; ds validate refuses the removal otherwise and names the file to restore it in.
 2. Delete it from its source.
 3. Save. ds sync fails at each remaining reference and names it.
    `npm run sync`
-4. Commit and open a pull request; ds release computes the next major (a minor before 1.0), and the migration guide comes with m7-deprecation.
-   Waits for m7-deprecation.
+4. Commit and open a pull request. ds release computes the next major (a minor before 1.0), lists it under Removed, and the migration guide files it under that release.
 
 <a id="change-pipeline"></a>
 

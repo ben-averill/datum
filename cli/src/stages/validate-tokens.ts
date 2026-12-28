@@ -21,6 +21,8 @@ import { checkSharedTier } from '../lib/tokens/shared-tier.ts';
 import { checkComposites } from '../lib/tokens/composites.ts';
 import { cssUnits } from '../lib/tokens/units.ts';
 import { checkContainers } from '../lib/tokens/containers.ts';
+import { checkTokenReplacements, checkTokenSources } from '../lib/tokens/deprecation.ts';
+import { tokenInfo } from '../lib/tokens/tiers.ts';
 
 export interface Permutation {
   key: string;
@@ -76,7 +78,7 @@ export async function validateTokens(root: string): Promise<TokenResult> {
   issues.push(...checkNames(root, resolver), ...checkCollisions(root, resolver), ...checkAxes(root, resolver));
   if (hasErrors(issues)) return { present: true, resolver, permutations: [], issues };
   // These read each token as defined once, so they run after the structure checks pass.
-  issues.push(...checkComposites(root, resolver), ...cssUnits(root, resolver).issues, ...checkSharedTier(root, resolver));
+  issues.push(...checkComposites(root, resolver), ...cssUnits(root, resolver).issues, ...checkSharedTier(root, resolver), ...checkTokenSources(root, resolver));
   if (hasErrors(issues)) return { present: true, resolver, permutations: [], issues };
 
   const results: Permutation[] = [];
@@ -96,5 +98,6 @@ export async function validateTokens(root: string): Promise<TokenResult> {
     }
   }
   if (!hasErrors(issues)) issues.push(...checkContrast(results), ...checkContainers(results));
+  if (!hasErrors(issues) && results[0]) issues.push(...checkTokenReplacements(results[0].tokens, tokenInfo(root, resolver, results[0].tokens)));
   return { present: true, resolver, permutations: results, issues };
 }

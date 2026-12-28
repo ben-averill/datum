@@ -13,7 +13,7 @@ import './manifest.css';
 const { release } = raw as unknown as AnalysisData;
 const changelog = Object.values(import.meta.glob<string>('../../CHANGELOG.md', { eager: true, query: '?raw', import: 'default' }))[0];
 
-const KINDS = [['breaking', 'Breaking'], ['added', 'Added'], ['changed', 'Changed']] as const;
+const KINDS = [['breaking', 'Breaking'], ['removed', 'Removed'], ['deprecated', 'Deprecated'], ['added', 'Added'], ['changed', 'Changed']] as const;
 const Code = ({ children }: { children: ReactNode }) => <code>{children}</code>;
 /** Inline code in a change line, written with backticks. */
 const line = (text: string) => text.split(/(`[^`]+`)/).map((part, i) => (part.startsWith('`') ? <Code key={i}>{part.slice(1, -1)}</Code> : part));

@@ -9,6 +9,7 @@
     "tokens": "packages/tokens/explorer.json",
     "icons": "packages/icons/icons.json",
     "playbooks": "packages/docs/playbooks.md",
+    "migration": "packages/docs/migration.md",
     "agents": "AGENTS.md",
     "decisions": "docs/decisions/"
   },
@@ -79,7 +80,12 @@
           "name": "iconTrailing",
           "type": "IconName",
           "required": false,
-          "description": "A glyph to show after the label, such as a chevron for an action that opens something."
+          "description": "A glyph to show after the label, such as a chevron for an action that opens something.",
+          "deprecated": {
+            "reason": "A sample deprecation, for the tests.",
+            "replacement": "iconLeading",
+            "since": "unreleased"
+          }
         },
         {
           "name": "disabled",
@@ -402,7 +408,14 @@
           "type": "'inherit' | 'default' | 'muted'",
           "default": "inherit",
           "required": false,
-          "description": "The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own."
+          "description": "The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own.",
+          "deprecatedValues": {
+            "muted": {
+              "reason": "A sample deprecation, for the tests.",
+              "replacement": "default",
+              "since": "unreleased"
+            }
+          }
         }
       ],
       "parts": [
@@ -527,6 +540,19 @@
       "cssVar": "--radius-full",
       "type": "dimension",
       "tier": "semantic",
+      "dependsOn": [],
+      "boundBy": []
+    },
+    {
+      "path": "radius.round",
+      "cssVar": "--radius-round",
+      "type": "dimension",
+      "tier": "semantic",
+      "deprecated": {
+        "reason": "Renamed to radius.full, the name the other radius steps follow.",
+        "replacement": "radius.full",
+        "since": "unreleased"
+      },
       "dependsOn": [],
       "boundBy": []
     },
@@ -1572,7 +1598,12 @@
     },
     {
       "name": "settings",
-      "mirror": false
+      "mirror": false,
+      "deprecated": {
+        "reason": "A sample deprecation, for the tests.",
+        "replacement": "check",
+        "since": "unreleased"
+      }
     }
   ],
   "playbooks": [

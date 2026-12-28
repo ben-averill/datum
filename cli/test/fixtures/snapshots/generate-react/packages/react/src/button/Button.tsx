@@ -6,6 +6,7 @@ import { Button as AriaButton } from 'react-aria-components';
 import type { PressEvent } from 'react-aria-components';
 import { Icon } from '../icon/Icon.tsx';
 import type { IconName } from '../icon/glyphs.ts';
+import { warnDeprecated } from '../deprecated.ts';
 
 /** The props of Button, from its spec, before the props one prop brings with it. */
 interface ButtonBaseProps extends Omit<AriaAttributes, 'aria-label' | 'aria-labelledby'> {
@@ -29,6 +30,7 @@ interface ButtonBaseProps extends Omit<AriaAttributes, 'aria-label' | 'aria-labe
   iconLeading?: IconName;
   /**
    * A glyph to show after the label, such as a chevron for an action that opens something.
+   * @deprecated Use iconLeading. A sample deprecation, for the tests.
    */
   iconTrailing?: IconName;
   /**
@@ -71,6 +73,7 @@ export type ButtonProps = ButtonBaseProps & ({ loading?: false; loadingLabel?: s
  * loading, is its accessible name until loading ends. Its type is button unless set to submit or reset a form.
  */
 export function Button({ emphasis = 'primary', size = 'md', label, iconLeading, iconTrailing, disabled = false, loading = false, loadingLabel, type = 'button', onPress, ref, ...attributes }: ButtonProps) {
+  if (iconTrailing !== undefined) warnDeprecated("prop:button.iconTrailing", "Button's iconTrailing prop is deprecated: A sample deprecation, for the tests. Use iconLeading instead.");
   return (
     <AriaButton
       {...attributes}

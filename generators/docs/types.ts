@@ -1,6 +1,17 @@
 // Types of packages/docs/<name>.json, the data of a component's docs page (ADR 033). Shared by the docs
 // generator and the Storybook ComponentDocs block, so no imports: Storybook uses them without CLI code.
 
+/** ADR 042: why it is deprecated, what to use instead, and the release that first shipped the deprecation. */
+export interface DocsDeprecation {
+  reason: string;
+  /** A component's spec name, a prop's React name, a value, or a token path. */
+  replacement?: string;
+  /** A note for what the migration guide cannot generate. */
+  migration?: string;
+  /** A version, or unreleased. */
+  since: string;
+}
+
 export interface DocsProp {
   /** The React name, such as iconLeading. */
   name: string;
@@ -13,6 +24,9 @@ export interface DocsProp {
   /** The state a boolean prop turns on. */
   state?: string;
   description: string;
+  deprecated?: DocsDeprecation;
+  /** For an enum prop: its deprecated values. */
+  deprecatedValues?: Record<string, DocsDeprecation>;
 }
 
 export interface DocsBinding {
@@ -42,6 +56,7 @@ export interface DocsToken {
   dependsOn: string[];
   /** One value when it is the same in every permutation; otherwise one per permutation, in DocsData.permutations order. */
   values: DocsTokenValue[];
+  deprecated?: DocsDeprecation;
 }
 
 export interface DocsLink {
@@ -65,6 +80,7 @@ export interface DocsData {
   title: string;
   description: string;
   status: string;
+  deprecated?: DocsDeprecation;
   category: { id: string; title: string };
   /** The React component's name, such as Button. */
   component: string;

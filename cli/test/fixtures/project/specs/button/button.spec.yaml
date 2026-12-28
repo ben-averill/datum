@@ -61,6 +61,9 @@ props:
     type: icon
     description: A glyph to show after the label, such as a chevron for an action that opens something.
     default: null
+    deprecated:
+      reason: A sample deprecation, for the tests.
+      replacement: icon-leading
   disabled:
     type: boolean
     description: Prevents the action and shows the disabled state. A disabled button leaves the tab order, as a native disabled button does; say nearby what would enable it.

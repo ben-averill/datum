@@ -68,7 +68,8 @@ test('the changelog section names each change under its heading, with the pull r
   const section = changelogSection({ version: '0.2.0', date: '2027-01-05', bump: 'minor', changes, pulls: [{ number: 80, title: 'Add Input' }], repoUrl: 'https://github.com/o/r' });
   assert.equal(section, [
     '## 0.2.0 (2027-01-05)', '', 'A minor release, from the API changes below.', '',
-    '### Breaking', '', '- button: prop `label` removed.', '',
+    '### Removed', '', '- button: prop `label` removed.', '',
+    'How to migrate: [the migration guide](https://github.com/o/r/blob/v0.2.0/packages/docs/migration.md#v0.2.0).', '',
     '### Added', '', '- Icon `minus` added.', '',
     '### Pull requests', '', '- Add Input ([#80](https://github.com/o/r/pull/80))', '',
   ].join('\n'));

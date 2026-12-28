@@ -7,6 +7,6 @@ change a mirror flag, edit `icons/icons.yaml` and run `npm run build`. Commit th
 
 | File | What it is |
 | --- | --- |
-| `icons.json` | Every glyph in the set, by name: whether it mirrors in right-to-left layouts, Lucide's search tags, and its SVG elements, with the root `svg` attributes they share. |
+| `icons.json` | Every glyph in the set, by name: whether it mirrors in right-to-left layouts, its deprecation if it has one (ADR 042), Lucide's search tags, and its SVG elements, with the root `svg` attributes they share. |
 | `package.json` | The npm manifest, `@datum/icons`, with Datum's version from the root `package.json` (ADR 041). |
 | `LICENSE` | Lucide's license (ISC, with MIT for the glyphs that came from Feather), which must travel with the glyphs. |

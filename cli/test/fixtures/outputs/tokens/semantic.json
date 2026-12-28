@@ -20,6 +20,13 @@
     "$type": "color",
     "soft": {
       "$value": "{brand.accent}"
+    },
+    "subtle": {
+      "$value": "{accent.soft}",
+      "$deprecated": "Renamed to accent.soft.",
+      "$extensions": {
+        "org.datum.replaced-by": "accent.soft"
+      }
     }
   },
   "typography": {

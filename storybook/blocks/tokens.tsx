@@ -172,7 +172,10 @@ function TierTable({ tier, title, about, open, tokens, choice, at }: { tier: Tie
               const chain = t.values[t.values.length === 1 ? 0 : at]!.chain;
               return (
                 <tr key={t.path}>
-                  <td><div className="ds-mono ds-tk-path">{t.path}</div><div className="ds-muted ds-mono">{t.cssVar}</div></td>
+                  <td>
+                    <div className="ds-mono ds-tk-path">{t.path}</div><div className="ds-muted ds-mono">{t.cssVar}</div>
+                    {t.deprecated && <div className="ds-tk-deprecated"><span className="ds-pill" data-status="blocked">Deprecated</span> {t.deprecated.replacement ? <>use <span className="ds-mono">{t.deprecated.replacement}</span>: </> : ''}{t.deprecated.reason}</div>}
+                  </td>
                   <td className="ds-tk-stage" {...attrs(choice)}><Preview t={t} /></td>
                   <td><Value t={t} at={at} /></td>
                   <td className="ds-mono ds-tk-chain">{chain.length ? chain.map((c) => <div key={c}>{'→'} {c}</div>) : <span className="ds-muted">literal</span>}</td>

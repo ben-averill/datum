@@ -10,6 +10,7 @@ import { parse } from 'yaml';
 import type { Issue } from './issues.ts';
 import type { Spec } from './specs.ts';
 import { commandProblem } from './commands.ts';
+import type { Deprecation } from './tokens/deprecation.ts';
 
 export const SKILLS_DIR = 'skills';
 export const REFERENCES = 'references';
@@ -39,7 +40,12 @@ export interface SkillSystem {
   tokens?: Set<string>;
   glyphs?: string[];
   scripts: Record<string, string>;
+  /** ADR 042: deprecated tokens and glyphs, which a skill may not name (components, props, and values come from the specs). */
+  deprecated?: { tokens: Map<string, Deprecation>; icons: Map<string, Deprecation> };
 }
+
+/** The error's fix for a deprecated item: its replacement, or to write the example without it. */
+const insteadOf = (d: Deprecation, what: string) => (d.replacement ? `use ${what.replace('%', d.replacement)} instead (${d.reason})` : `write the example without it (${d.reason})`);
 
 /** The references ds generate can write: a component's docs page, the default DESIGN.md, and the manifest. */
 export function referenceNames(specs: Array<{ name: string }>): string[] {
@@ -119,6 +125,7 @@ export function checkSkill(root: string, skill: Skill, system: SkillSystem): Iss
         err(line, tag[1]!, `a Datum component (${[...components.keys()].join(', ')})`, `name a component that exists, or write the example without it`);
         continue;
       }
+      if (spec.deprecated) err(line, tag[1]!, 'a component that is not deprecated', insteadOf(spec.deprecated, `<${componentOf({ name: spec.deprecated.replacement ?? '' })} />`));
       const events = Object.keys(spec.behavior.events ?? {}).map((e) => `on${e[0]!.toUpperCase()}${e.slice(1)}`);
       for (const attr of tag[2]!.matchAll(/([A-Za-z][\w-]*)(?:=(?:"([^"]*)"|'([^']*)'|\{[^}]*\}))?/g)) {
         const prop = attr[1]!;
@@ -129,21 +136,31 @@ export function checkSkill(root: string, skill: Skill, system: SkillSystem): Iss
           err(line, `${tag[1]}.${prop}`, `a prop of ${tag[1]} (${[...Object.keys(spec.props ?? {}).map(camel), ...events].join(', ')})`, `use a prop ${specPath(spec)} declares, or change the spec first`);
           continue;
         }
+        if (def.deprecated) err(line, `${tag[1]}.${prop}`, 'a prop that is not deprecated', insteadOf(def.deprecated, `the ${camel(def.deprecated.replacement ?? '')} prop`));
         if (value === undefined) continue;
+        const deprecatedValue = def['deprecated-values']?.[value];
+        if (deprecatedValue) err(line, `${tag[1]}.${prop}`, `a value that is not deprecated, but "${value}" is`, insteadOf(deprecatedValue, `${prop}="%"`));
+        const deprecatedGlyph = def.type === 'icon' ? system.deprecated?.icons.get(value) : undefined;
+        if (deprecatedGlyph) err(line, `${tag[1]}.${prop}`, `a glyph that is not deprecated, but "${value}" is`, insteadOf(deprecatedGlyph, '"%"'));
         if (def.type === 'enum' && !def.values?.includes(value)) err(line, `${tag[1]}.${prop}`, `one of ${def.values?.join(', ')}, but it is "${value}"`, `use a value ${specPath(spec)} lists for ${prop}`);
         if (def.type === 'icon' && system.glyphs && !system.glyphs.includes(value)) err(line, `${tag[1]}.${prop}`, `a glyph in icons/icons.yaml, but "${value}" is not one`, 'use a glyph from the set, or add it with npm run ds -- icon add');
         if (def.type === 'boolean' && value !== undefined) err(line, `${tag[1]}.${prop}`, `a boolean written as ${prop} or ${prop}={false}, not a string`, `write ${prop} on its own`);
       }
     }
+    const deprecatedVars = new Map([...(system.deprecated?.tokens ?? [])].map(([p, d]) => [`--${p.replace(/\./g, '-')}`, d]));
     if (system.tokens) {
       const css = new Set([...system.tokens].flatMap((t) => { const v = `--${t.replace(/\./g, '-')}`; return t.startsWith('typography.') ? [v, `${v}-letter-spacing`] : [v]; }));
       for (const v of code.matchAll(/--((?:color|space|radius|typography|type|control|icon|border|focus|container)-[a-z0-9-]+)/g)) {
         if (!css.has(`--${v[1]}`)) err(line, `--${v[1]}`, 'the CSS variable of a bindable token (semantic or shared tier)', 'use a variable from the manifest\'s tokens, written as -- and the path with dots as hyphens');
+        const old = deprecatedVars.get(`--${v[1]}`);
+        if (old) err(line, `--${v[1]}`, 'the CSS variable of a token that is not deprecated', insteadOf(old, `--${(old.replacement ?? '').replace(/\./g, '-')}`));
       }
     }
     if (!block) {
       const span = code.trim();
       if (TOKEN.test(span) && system.tokens && !system.tokens.has(span)) err(line, span, 'a bindable token (semantic or shared tier) that exists', 'name a token from the manifest, or write the role in words');
+      const old = system.deprecated?.tokens.get(span);
+      if (old) err(line, span, 'a token that is not deprecated', insteadOf(old, '`%`'));
       if (/^npm (run|test|install)\b/.test(span)) {
         const problem = commandProblem(span, system.scripts);
         if (problem) err(line, span, problem, 'write a command that runs in this repository, or leave it out');

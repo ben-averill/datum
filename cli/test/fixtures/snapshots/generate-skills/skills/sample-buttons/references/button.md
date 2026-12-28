@@ -45,7 +45,7 @@ Don't:
 | `size` | `'sm' \| 'md' \| 'lg'` | `md` |  | Height, padding, gap, corner radius, and text size, from the shared control tier. Match the size of the controls around it. |
 | `label` | `string` |  | yes | The text naming the action, a verb such as Save. It is also the accessible name. |
 | `iconLeading` | `IconName` |  |  | A glyph to show before the label, reinforcing what the action does. |
-| `iconTrailing` | `IconName` |  |  | A glyph to show after the label, such as a chevron for an action that opens something. |
+| `iconTrailing` | `IconName` |  |  | **Deprecated** (not yet released), use `iconLeading`: A sample deprecation, for the tests. A glyph to show after the label, such as a chevron for an action that opens something. |
 | `disabled` | `boolean` | `false` |  | Prevents the action and shows the disabled state. A disabled button leaves the tab order, as a native disabled button does; say nearby what would enable it. |
 | `loading` | `boolean` | `false` |  | Shows that the action is in progress, with a spinner over the hidden content. The button keeps its width and focus, and ignores presses meanwhile. |
 | `loadingLabel` | `string` |  | with `loading` | What is happening while loading, such as Saving, in the same language as the label. It becomes the button's accessible name while loading, so a screen reader announces it when loading starts and the label when it ends. |

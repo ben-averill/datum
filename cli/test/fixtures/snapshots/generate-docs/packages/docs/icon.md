@@ -39,6 +39,10 @@ Don't:
 | `size` | `'sm' \| 'md' \| 'lg'` | `md` |  | Matches the line height of text at the same size, so an icon beside a label lines up with it. |
 | `tone` | `'inherit' \| 'default' \| 'muted'` | `inherit` |  | The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own. |
 
+Deprecated values:
+
+- `tone="muted"` (not yet released), use `tone="default"`: A sample deprecation, for the tests.
+
 ## States
 
 Rest only.

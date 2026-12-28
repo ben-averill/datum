@@ -19,6 +19,7 @@ import { references } from './axes.ts';
 import type { TokenRecord } from './style-dictionary.ts';
 import type { CssUnit } from './units.ts';
 import { DEFAULT_UNIT, cssUnits } from './units.ts';
+import { tokenDeprecation } from './deprecation.ts';
 
 export const CSS_LAYER = 'datum.tokens';
 const REM = 16;
@@ -152,7 +153,12 @@ export function buildCss(root: string, resolver: Resolver, perms: PermutationTok
   const block = (comment: string, selector: string, lines: string[]) => {
     if (lines.length) blocks.push(`  /* ${comment} */\n  ${selector} {\n${lines.map((l) => `    ${l}`).join('\n')}\n  }`);
   };
-  const line = ([n, v]: Decl) => `--${n}: ${v};`;
+  // A deprecated token keeps its variable, with a comment naming the replacement (ADR 042); CSS has no marker of its own.
+  const deprecatedNote = new Map([...tokenOf.values()].flatMap((t) => {
+    const d = tokenDeprecation(t);
+    return d ? [[t.name, ` /* deprecated: ${d.replacement && name.get(d.replacement) ? `use --${name.get(d.replacement)}` : d.reason} */`] as const] : [];
+  }));
+  const line = ([n, v]: Decl) => `--${n}: ${v};${deprecatedNote.get(n) ?? ''}`;
 
   for (const layer of resolver.order) {
     if (layer.kind === 'set') {

@@ -70,7 +70,7 @@ test('an enum prop needs values, and only an enum prop has them', () => {
   edit(dir, FILE, '    description: The text naming the action.\n', '    description: The text naming the action.\n    values: [a, b]\n');
   const issues = errors(dir);
   assert.ok(issues.some((i) => i.field === 'props.size.values' && /add "values"/.test(i.fix)), JSON.stringify(issues));
-  assert.ok(issues.some((i) => i.field === 'props.label' && /no values field/.test(i.expected)), JSON.stringify(issues));
+  assert.ok(issues.some((i) => i.field === 'props.label' && /no values or deprecated-values/.test(i.expected)), JSON.stringify(issues));
 });
 
 test('only a boolean prop turns on a state', () => {

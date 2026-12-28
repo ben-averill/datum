@@ -83,6 +83,7 @@
   :root, [data-brand], [data-theme], [data-density] {
     --icon-md: var(--text-md-leading);
     --accent-soft: var(--brand-accent);
+    --accent-subtle: var(--accent-soft); /* deprecated: use --accent-soft */
     --typography-body: var(--font-weight-regular) var(--text-md-size)/var(--text-md-line-height) var(--brand-family);
     --typography-body-letter-spacing: 0rem;
     --color-action: var(--brand-accent);

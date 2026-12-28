@@ -28,6 +28,8 @@ export interface ExplorerToken {
   tier: Tier;
   /** Set on a shared-tier token whose group is still provisional. */
   provisional?: true;
+  /** ADR 042: why it is deprecated, and the token to use instead. */
+  deprecated?: { reason: string; replacement?: string };
   /** The resolver layer that defines it: set:<name> or modifier:<name>. */
   layer: string;
   /** The modifiers whose context changes this token's value or chain. */

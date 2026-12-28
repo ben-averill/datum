@@ -1,7 +1,7 @@
 import { validateProject } from '../stages/validate-project.ts';
 import { validateTokens } from '../stages/validate-tokens.ts';
 import { tokensFor, validateSpecs } from '../stages/validate-specs.ts';
-import { glyphsOf, validateIcons } from '../stages/validate-icons.ts';
+import { deprecatedGlyphsOf, glyphsOf, validateIcons } from '../stages/validate-icons.ts';
 import { validateSkills } from '../stages/validate-skills.ts';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
@@ -38,7 +38,7 @@ export async function runValidate(root: string, opts: { json: boolean; base?: st
   const specTokens = tokensFor(root, tokens);
   const specs = validateSpecs(root, specTokens, glyphsOf(icons));
   issues.push(...specs.issues);
-  issues.push(...validateSkills(root, specs.specs.map((s) => s.data), specTokens, glyphsOf(icons)).issues);
+  issues.push(...validateSkills(root, specs.specs.map((s) => s.data), specTokens, glyphsOf(icons), deprecatedGlyphsOf(icons)).issues);
   issues.push(...icons.issues);
   issues.push(...releaseIssues(root));
   if (opts.base) issues.push(...progressUpdatedIssues(root, opts.base));

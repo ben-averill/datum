@@ -83,7 +83,12 @@
       "name": "iconTrailing",
       "type": "IconName",
       "required": false,
-      "description": "A glyph to show after the label, such as a chevron for an action that opens something."
+      "description": "A glyph to show after the label, such as a chevron for an action that opens something.",
+      "deprecated": {
+        "reason": "A sample deprecation, for the tests.",
+        "replacement": "iconLeading",
+        "since": "unreleased"
+      }
     },
     {
       "name": "disabled",

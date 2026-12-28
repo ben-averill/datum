@@ -20,12 +20,50 @@ export function propType(prop: Prop): string {
 
 const literal = (value: string | number | boolean) => (typeof value === 'string' ? `'${value}'` : String(value));
 
-/** The spec's props as interface members, each with its description and default as a doc comment. */
+/** Text safe inside a doc comment. */
+const doc = (s: string) => s.replaceAll('*/', '* /');
+
+/** The spec's props as interface members, each with its description, default, and deprecation as a doc comment.
+ *  A deprecated prop gets @deprecated, so editors strike it through; TypeScript cannot mark one value of a union,
+ *  so deprecated values are listed in the prop's comment (ADR 042). */
 export function propMembers(spec: Spec): string[] {
   return Object.entries(spec.props ?? {}).map(([name, prop]) => {
     const def = prop.default !== undefined && prop.default !== null ? `\n   * @default ${literal(prop.default)}` : '';
-    return `  /**\n   * ${prop.description}${def}\n   */\n  ${camel(name)}${prop.required ? '' : '?'}: ${propType(prop)};`;
+    const values = Object.entries(prop['deprecated-values'] ?? {}).map(([v, d]) => `\n   * Deprecated value '${v}'${d.replacement ? ` (use '${d.replacement}')` : ''}: ${doc(d.reason)}`).join('');
+    const dep = prop.deprecated ? `\n   * @deprecated ${prop.deprecated.replacement ? `Use ${camel(prop.deprecated.replacement)}. ` : ''}${doc(prop.deprecated.reason)}` : '';
+    return `  /**\n   * ${prop.description}${values}${def}${dep}\n   */\n  ${camel(name)}${prop.required ? '' : '?'}: ${propType(prop)};`;
   });
+}
+
+/** Whether a component, any of its props, or any value is deprecated, so its file imports warnDeprecated. */
+export const hasDeprecations = (spec: Spec) => !!spec.deprecated || Object.values(spec.props ?? {}).some((p) => p.deprecated || p['deprecated-values']);
+
+/** The @deprecated tag for a deprecated component's doc comment, or nothing. */
+export const componentDeprecation = (spec: Spec) =>
+  spec.deprecated ? `\n *\n * @deprecated ${spec.deprecated.replacement ? `Use ${pascal(spec.deprecated.replacement)}. ` : ''}${doc(spec.deprecated.reason)}` : '';
+
+/** The import a template adds when the component warns about deprecations. */
+export const deprecationImport = (spec: Spec) => (hasDeprecations(spec) ? "\nimport { warnDeprecated } from '../deprecated.ts';" : '');
+
+/** The first statements of a component's body: in development, a warning the first time a deprecated component,
+ *  prop, or value is used, naming the replacement (ADR 042). */
+export function deprecationWarnings(spec: Spec): string {
+  const title = pascal(spec.name);
+  const lines: string[] = [];
+  const say = (key: string, message: string, when?: string) => {
+    const call = `warnDeprecated(${JSON.stringify(key)}, ${JSON.stringify(message)});`;
+    lines.push(when ? `  if (${when}) ${call}` : `  ${call}`);
+  };
+  const instead = (r: string | undefined, what: (r: string) => string) => (r ? ` Use ${what(r)} instead.` : '');
+  if (spec.deprecated) say(`component:${spec.name}`, `${title} is deprecated: ${spec.deprecated.reason}${instead(spec.deprecated.replacement, pascal)}`);
+  for (const [name, p] of Object.entries(spec.props ?? {})) {
+    const prop = camel(name);
+    if (p.deprecated) say(`prop:${spec.name}.${prop}`, `${title}'s ${prop} prop is deprecated: ${p.deprecated.reason}${instead(p.deprecated.replacement, camel)}`, `${prop} !== undefined`);
+    for (const [v, d] of Object.entries(p['deprecated-values'] ?? {})) {
+      say(`value:${spec.name}.${prop}.${v}`, `${prop}="${v}" on ${title} is deprecated: ${d.reason}${instead(d.replacement, (r) => `${prop}="${r}"`)}`, `${prop} === '${v}'`);
+    }
+  }
+  return lines.length ? `${lines.join('\n')}\n` : '';
 }
 
 /**

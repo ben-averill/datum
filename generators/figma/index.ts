@@ -121,7 +121,7 @@ function variablesData(p: FigmaPayload) {
         layer: c.layer,
         modes: modes.map(display),
         hidden: c.hiddenFromPublishing,
-        variables: c.variables.map((v) => [v.name, v.type, modes.map((m) => encode(v.valuesByMode[m]!)), `var(--${v.name.replaceAll('/', '-')})`]),
+        variables: c.variables.map((v) => [v.name, v.type, modes.map((m) => encode(v.valuesByMode[m]!)), `var(--${v.name.replaceAll('/', '-')})`, ...(v.deprecated ? [v.deprecated] : [])]),
       };
     }),
   };
@@ -199,7 +199,8 @@ function componentData(spec: Spec, template: FigmaTemplate, ctx: Context, catego
   return {
     id: spec.name,
     name: spec.title ?? title(spec.name),
-    description: `${spec.description}\n\nReact: import { ${pascal(spec.name)} } from '${REACT_IMPORT}'`,
+    // A deprecated component's description starts with its replacement (ADR 042).
+    description: `${spec.deprecated ? `Deprecated: ${spec.deprecated.replacement ? `use ${title(spec.deprecated.replacement)}. ` : ''}${spec.deprecated.reason}\n\n` : ''}${spec.description}\n\nReact: import { ${pascal(spec.name)} } from '${REACT_IMPORT}'`,
     docs: repository ? `${repository}/blob/main/specs/${spec.name}/${spec.name}.spec.yaml` : undefined,
     page: 'Components',
     section: categories[order]?.title ?? title(spec.category ?? 'components'),

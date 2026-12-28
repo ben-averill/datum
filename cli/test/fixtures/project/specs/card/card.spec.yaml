@@ -4,6 +4,9 @@ name: card
 title: Card
 description: A surface that groups related content and fills the width its parent gives it.
 status: draft
+deprecated:
+  reason: A sample deprecation, for the tests.
+  migration: Group the content in a section of the page instead, with its own heading.
 category: data-display
 width: fill
 anatomy:

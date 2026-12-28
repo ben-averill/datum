@@ -33,6 +33,13 @@
     },
     "full": {
       "$value": "{dimension.radius.full}"
+    },
+    "round": {
+      "$value": "{radius.full}",
+      "$deprecated": "Renamed to radius.full, the name the other radius steps follow.",
+      "$extensions": {
+        "org.datum.replaced-by": "radius.full"
+      }
     }
   },
   "focus": {

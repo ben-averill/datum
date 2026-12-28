@@ -1,6 +1,8 @@
 // Component specs: the YAML source in specs/<name>/<name>.spec.yaml, shaped by schema/spec.schema.json.
 // These types mirror the schema; the schema is the authority.
 
+import type { Deprecation } from './tokens/deprecation.ts';
+
 export const SPECS_DIR = 'specs';
 export const SPEC_SCHEMA = 'spec.schema.json';
 export const specFile = (name: string) => `${SPECS_DIR}/${name}/${name}.spec.yaml`;
@@ -80,6 +82,10 @@ export interface Prop {
   /** A boolean prop: every use that sets it true must also set this prop. */
   'required-with'?: string;
   state?: State;
+  /** ADR 042: the prop is deprecated; replacement names another prop of this component. */
+  deprecated?: Deprecation;
+  /** ADR 042: enum values that are deprecated; each replacement names another value. */
+  'deprecated-values'?: Record<string, Deprecation>;
 }
 
 export interface Behavior {
@@ -104,6 +110,8 @@ export interface Spec {
   title: string;
   description: string;
   status: 'draft' | 'beta' | 'stable';
+  /** ADR 042: the component is deprecated; replacement names another spec. */
+  deprecated?: Deprecation;
   /** An id from specs/categories.yaml. */
   category: string;
   anatomy: Record<string, Part>;

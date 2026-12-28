@@ -13,12 +13,15 @@
 //   a ratio token "...line-height..." binds to its px twin, the same path with that segment as
 //   "leading" (type.md.line-height to type.md.leading, font.line-height.300 to font.leading.300).
 // - Primitives and brand slots are hidden from publishing: components use semantic tokens.
+// - A deprecated token's variable is hidden from publishing too, with a description naming its replacement: files
+//   bound to it keep working, but library users no longer see it in the picker (ADR 042).
 
 import Color from 'colorjs.io';
 import type { Issue } from '../issues.ts';
 import type { Resolver } from './resolver.ts';
 import { layerOf } from './resolver.ts';
 import type { TokenRecord } from './style-dictionary.ts';
+import { tokenDeprecation } from './deprecation.ts';
 
 export const FIGMA_PAYLOAD_VERSION = 1;
 const HIDDEN = new Set(['set:primitives', 'modifier:brand']);
@@ -35,6 +38,8 @@ export interface FigmaVariable {
   name: string;
   type: FigmaType;
   valuesByMode: Record<string, FigmaValue>;
+  /** ADR 042: the description of a deprecated variable, which ds figma sync also hides from publishing. */
+  deprecated?: string;
 }
 
 export interface FigmaCollection {
@@ -145,7 +150,8 @@ export function buildFigma(root: string, resolver: Resolver, perms: { tokens: To
       }
       try {
         const valuesByMode = Object.fromEntries(modes.map((mode, i) => [mode, value(t, type, maps[i]!.get(path)!.original)]));
-        variables.push({ name: figmaName(path), type, valuesByMode });
+        const d = tokenDeprecation(t);
+        variables.push({ name: figmaName(path), type, valuesByMode, ...(d ? { deprecated: `Deprecated: ${d.replacement ? `use ${d.replacement}. ` : ''}${d.reason}` } : {}) });
       } catch (e) {
         fail(t, e instanceof Error ? e.message : String(e));
       }

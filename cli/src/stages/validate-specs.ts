@@ -20,6 +20,8 @@ import { checkComposition } from '../lib/composition.ts';
 import { checkGlyphs } from '../lib/glyphs.ts';
 import { checkAccessibility } from '../lib/accessibility.ts';
 import { checkReferences } from '../lib/references.ts';
+import { checkSpecDeprecations, deprecatedUses } from '../lib/deprecation.ts';
+import { deprecatedTokens } from '../lib/tokens/deprecation.ts';
 import { hasErrors } from '../lib/issues.ts';
 import { tokenInfo } from '../lib/tokens/tiers.ts';
 import type { TokenInfo } from '../lib/tokens/tiers.ts';
@@ -117,6 +119,10 @@ export function validateSpecs(root: string, tokens?: SpecTokens, glyphs?: string
     issue(CATEGORIES_FILE, '', `${CATEGORIES_FILE} to exist, listing the categories specs belong to`, 'add it (schema: schema/categories.schema.json)');
   }
   result.issues.push(...checkComposition(result.specs, folders));
+  // Deprecations (ADR 042): replacements, then a warning at each use of something deprecated.
+  const byName = new Map(result.specs.map((l) => [l.data.name, l.data]));
+  const tokenMarks = tokens?.permutations[0] ? deprecatedTokens(tokens.permutations[0].tokens) : new Map();
+  for (const loaded of result.specs) result.issues.push(...checkSpecDeprecations(loaded, byName), ...deprecatedUses(loaded, byName, tokenMarks));
   if (glyphs) result.issues.push(...checkGlyphs(result.specs, glyphs));
   for (const loaded of result.specs) {
     if (result.issues.some((i) => i.file === loaded.file && i.severity === 'error')) continue;

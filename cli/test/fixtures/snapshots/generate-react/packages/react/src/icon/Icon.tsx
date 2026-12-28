@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import type { AriaAttributes, Ref } from 'react';
 import { glyphs, svgAttributes } from './glyphs.ts';
 import type { IconName } from './glyphs.ts';
+import { warnDeprecated } from '../deprecated.ts';
 
 /** The props of Icon, from its spec. */
 export interface IconProps extends AriaAttributes {
@@ -23,6 +24,7 @@ export interface IconProps extends AriaAttributes {
   size?: 'sm' | 'md' | 'lg';
   /**
    * The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own.
+   * Deprecated value 'muted' (use 'default'): A sample deprecation, for the tests.
    * @default 'inherit'
    */
   tone?: 'inherit' | 'default' | 'muted';
@@ -39,6 +41,7 @@ export interface IconProps extends AriaAttributes {
  * the label. A glyph flagged to mirror flips in right-to-left layouts (icon.css).
  */
 export function Icon({ name, label, size = 'md', tone = 'inherit', ref, ...attributes }: IconProps) {
+  if (tone === 'muted') warnDeprecated("value:icon.tone.muted", "tone=\"muted\" on Icon is deprecated: A sample deprecation, for the tests. Use tone=\"default\" instead.");
   const glyph = glyphs[name];
   const accessible = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
   return (

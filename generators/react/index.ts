@@ -8,7 +8,7 @@ import type { IconPackage } from '../../cli/src/lib/icon-package-types.ts';
 import { banner } from './banner.ts';
 import { iconFiles } from './icon.ts';
 import { buttonFiles } from './button.ts';
-import { pascal } from './props.ts';
+import { pascal, hasDeprecations } from './props.ts';
 import { rawValues } from '../../cli/src/lib/raw-values.ts';
 import type { TokenValue } from '../../cli/src/lib/raw-values.ts';
 
@@ -102,6 +102,24 @@ export function checkRawValues(spec: Spec, path: string, css: string, tokens?: T
   }
 }
 
+/** The development warning deprecated components, props, and values call (ADR 042). It relies on the bundler
+ *  replacing process.env.NODE_ENV, as Vite, webpack, and esbuild do; without one it stays silent. */
+const DEPRECATED_TS = `${banner('specs/', 'generators/react/index.ts')}
+
+declare const process: { env: { NODE_ENV?: string } };
+
+const warned = new Set<string>();
+
+/** In development, warns once per key that something deprecated is in use, naming its replacement. */
+export function warnDeprecated(key: string, message: string): void {
+  let development = false;
+  try { development = process.env.NODE_ENV !== 'production'; } catch { /* no bundler: stay silent */ }
+  if (!development || warned.has(key)) return;
+  warned.add(key);
+  console.warn(\`Datum: \${message} See the migration guide: packages/docs/migration.md\`);
+}
+`;
+
 export function generateReact(specs: Spec[], inputs: ReactInputs): ReactOutput {
   const sorted = [...specs].sort((a, b) => a.name.localeCompare(b.name));
   const withTemplate = sorted.filter((s) => TEMPLATES[s.name]);
@@ -123,6 +141,7 @@ export function generateReact(specs: Spec[], inputs: ReactInputs): ReactOutput {
     ];
   });
   files.set('src/index.ts', `${banner('specs/', 'generators/react/index.ts')}\n\n${index.join('\n')}\n`);
+  if (withTemplate.some(hasDeprecations)) files.set('src/deprecated.ts', DEPRECATED_TS);
   files.set(
     'src/styles.css',
     `${banner('specs/', 'generators/react/index.ts', 'css')}\n/* Import once, after packages/tokens/css/datum.css. Components come after tokens in the cascade. */\n\n@layer datum.tokens, datum.components;\n\n${withTemplate.map((s) => `@import url('./${s.name}/${s.name}.css');`).join('\n')}\n`,

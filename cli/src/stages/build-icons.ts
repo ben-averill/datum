@@ -19,7 +19,7 @@ change a mirror flag, edit \`${ICONS_FILE}\` and run \`npm run build\`. Commit t
 
 | File | What it is |
 | --- | --- |
-| \`icons.json\` | Every glyph in the set, by name: whether it mirrors in right-to-left layouts, Lucide's search tags, and its SVG elements, with the root \`svg\` attributes they share. |
+| \`icons.json\` | Every glyph in the set, by name: whether it mirrors in right-to-left layouts, its deprecation if it has one (ADR 042), Lucide's search tags, and its SVG elements, with the root \`svg\` attributes they share. |
 | \`package.json\` | The npm manifest, \`@datum/icons\`, with Datum's version from the root \`package.json\` (ADR 041). |
 | \`LICENSE\` | Lucide's license (ISC, with MIT for the glyphs that came from Feather), which must travel with the glyphs. |
 `;
@@ -42,7 +42,7 @@ export function buildIcons(set: IconSet, version = UNRELEASED): Map<string, stri
     version: 1,
     source: { package: 'lucide-static', version: l.version, license: l.license },
     svg: l.svg,
-    icons: Object.keys(set.icons).sort().map((name) => ({ name, mirror: set.icons[name]!.mirror, tags: l.tags[name] ?? [], nodes: l.nodes[name]! })),
+    icons: Object.keys(set.icons).sort().map((name) => ({ name, mirror: set.icons[name]!.mirror, ...(set.icons[name]!.deprecated ? { deprecated: set.icons[name]!.deprecated } : {}), tags: l.tags[name] ?? [], nodes: l.nodes[name]! })),
   };
   return new Map([
     [`${ICONS_PACKAGE}/GENERATED.md`, GENERATED_MD],

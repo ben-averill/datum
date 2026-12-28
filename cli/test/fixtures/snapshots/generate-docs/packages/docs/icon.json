@@ -52,7 +52,14 @@
       "type": "'inherit' | 'default' | 'muted'",
       "default": "inherit",
       "required": false,
-      "description": "The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own."
+      "description": "The color. inherit takes the foreground of the part the icon sits in, as inside a button; default and muted are for an icon on a surface of its own.",
+      "deprecatedValues": {
+        "muted": {
+          "reason": "A sample deprecation, for the tests.",
+          "replacement": "default",
+          "since": "unreleased"
+        }
+      }
     }
   ],
   "events": [],

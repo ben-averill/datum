@@ -14,6 +14,7 @@ import type { TokenRecord } from './style-dictionary.ts';
 import { CONTRAST_KEY, apcaContrast, contrastRatio } from './contrast.ts';
 import { tokenInfo } from './tiers.ts';
 import type { ExplorerData, ExplorerToken, ExplorerValue } from './explorer-types.ts';
+import { tokenDeprecation } from './deprecation.ts';
 
 export type * from './explorer-types.ts';
 
@@ -79,6 +80,8 @@ export function buildExplorer(root: string, resolver: Resolver, perms: { key: st
 
     const entry: ExplorerToken = { path: t.path, cssVar: `--${t.name}`, type: t.type, tier, layer, dependsOn, values: same ? [all[0]!] : all };
     if (info.get(t.path)!.provisional) entry.provisional = true;
+    const deprecated = tokenDeprecation(t);
+    if (deprecated) entry.deprecated = deprecated;
 
     const raw = t.extensions?.[CONTRAST_KEY] as { against: string; min: number } | { against: string; min: number }[] | undefined;
     if (raw && t.type === 'color') {

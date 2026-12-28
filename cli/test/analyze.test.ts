@@ -138,7 +138,7 @@ test('the playbooks are written as Markdown with each step, its command, and wha
     assert.ok(s.steps && s.steps.length > 0, `${s.id} has steps`);
   }
   assert.match(md, /`npm run sync -- --skip-figma`/);
-  assert.match(md, /Waits for m7-deprecation\./);
+  assert.match(md, /\[Remove\]\(#remove\) \| Major \| Nothing \|/);
 });
 
 test('next must be a task in the current milestone', () => {

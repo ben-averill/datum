@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-deprecation
+next: m7-versioned-docs
 blockers: []
 
 phases:
@@ -632,7 +632,10 @@ milestones:
         notes: ADR 041. ds release, releases/<version>.json snapshots, CHANGELOG.md, the Release workflow, Architecture / Releases. The first release (0.1.0) is cut on its own branch for the owner to merge.
       - id: m7-deprecation
         title: Deprecation flow and generated migration guides
-        status: todo
+        status: done
+        completed: 2026-12-28
+        by: claude-code
+        notes: Proposal approved as written; ADR 042.
       - id: m7-versioned-docs
         title: Versioned docs per release
         status: todo
@@ -2079,3 +2082,35 @@ sessions:
       manifest's release field. On merge, the Release workflow tags v0.1.0 and creates the GitHub Release. Next:
       m7-deprecation.
     files: [package.json, package-lock.json, packages/, skills/, releases/0.1.0.json, CHANGELOG.md, cli/src/lib/release.ts, cli/src/lib/git.ts, cli/src/commands/release.ts, cli/test/release.test.ts, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-deprecation]
+    summary: >-
+      PR 77 merged and the Release workflow published v0.1.0 as a GitHub Release with the three package tarballs;
+      installing @datum/tokens from its release URL worked. Started m7-deprecation with a proposal: deprecate bindable
+      tokens (DTCG $deprecated plus an org.datum.replaced-by extension; a rename keeps the old name as an alias),
+      components, props, enum values, and icons (a deprecated block in specs and icons.yaml), with the release read from
+      the snapshots. Each output marks them (CSS comment, @deprecated in TypeScript and React, a development-only React
+      warning, Figma variables hidden from publishing, docs banners, the manifest; DESIGN.md leaves them out). Removal
+      is allowed only after a released deprecation, with draft components exempt. packages/docs/migration.md is
+      generated per release with before and after examples. Next: the owner's six decisions, then build it.
+    files: [docs/proposals/m7-deprecation.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-deprecation]
+    summary: >-
+      Built m7-deprecation as approved (ADR 042). Tokens are marked with DTCG $deprecated (a reason) and
+      org.datum.replaced-by; specs with deprecated and deprecated-values blocks; icons with a deprecated block. ds
+      validate checks each marker and replacement, warns at each use in this repository's specs, fails a skill that
+      names a deprecated item, and refuses a removal the newest release snapshot does not record as deprecated (draft
+      components exempt, their breaking changes minor). Every output flags deprecations: a CSS comment, @deprecated
+      JSDoc in TypeScript and React, a development-only React warning (src/deprecated.ts), Figma variables hidden from
+      publishing and "Deprecated:" descriptions, docs banners and markers with the release they shipped in, the
+      manifest, the token explorer; DESIGN.md leaves deprecated tokens out. packages/docs/migration.md is generated per
+      release with before and after examples, shown on Architecture / Migration and in llms.txt; the changelog gains
+      Removed and Deprecated headings linking to it. The deprecate, rename, and remove playbooks have real steps. The
+      sample project carries one deprecation of each kind; cli/test/deprecation.test.ts covers the checks, the removal
+      rule, the release dating, and the guide. Next: m7-versioned-docs.
+    files: [cli/src/lib/tokens/deprecation.ts, cli/src/lib/deprecation.ts, cli/src/lib/release.ts, cli/src/lib/skills.ts, cli/src/stages/, cli/src/lib/tokens/, generators/docs/migration.ts, generators/docs/, generators/react/, generators/manifest/, generators/figma/, generators/design-md/index.ts, schema/, storybook/blocks/, storybook/pages/Architecture/Migration.mdx, pipeline.yaml, packages/, llms.txt, cli/test/, docs/decisions/042-deprecation-marked-in-sources-removal-after-a-released-deprecation.md, docs/proposals/m7-deprecation.md, docs/product-brief.md, tokens/AGENTS.md, specs/AGENTS.md, AGENTS.md, README.md, progress.yaml]
