@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-skills
+next: m7-versioning
 blockers: []
 
 phases:
@@ -620,7 +620,10 @@ milestones:
         notes: ADR 039. packages/design/<brand>/DESIGN.md and DESIGN.md at the root, in Google Labs' design.md format, linted with @google/design.md 0.5.0; Agents / DESIGN.md in Storybook.
       - id: m7-skills
         title: Published agent skills
-        status: todo
+        status: done
+        completed: 2026-12-28
+        by: claude-code
+        notes: ADR 040. skills/datum-setup, datum-buttons, datum-review, with generated references/; validate-skills checks every name; Agents / Skills in Storybook.
       - id: m7-versioning
         title: Semantic versioning and generated changelog
         status: todo
@@ -1987,3 +1990,32 @@ sessions:
       The brief's Purpose now names a third goal, at the owner's request: Datum as a testbed and template to fork
       for trying other pipelines and architectures. Next: m7-skills.
     files: [generators/design-md/, cli/src/stages/generate-design-md.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, generators/manifest/, schema/manifest.schema.json, packages/design/, DESIGN.md, packages/manifest/, llms.txt, pipeline.yaml, package.json, package-lock.json, storybook/blocks/design-md.tsx, storybook/blocks/manifest.css, storybook/blocks/env.d.ts, storybook/pages/Agents/DesignMd.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-design-md.md, docs/decisions/039-design-md-follows-google-labs-format-one-file-per-brand-linted-by-its-own-tool.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-skills]
+    summary: >-
+      PR 74 (m7-design-md) merged. Started m7-skills with a proposal: skills for people building with Datum, in the
+      Agent Skills open standard (as 18 of the 21 systems in Kaelig's survey ship), checked by ds validate rather than
+      the standard's Python validator; hand-written skills/<name>/SKILL.md with references generated from the docs,
+      DESIGN.md, and the manifest; every component, prop, token, link, and ds command a skill names checked against
+      the system; three to start (datum-setup, datum-buttons, datum-review), with forms waiting for an input
+      component; installed with npx skills add and shown on an Agents / Skills page. Also commits the m7-design-md
+      authoring log's last update. Next: m7-skills, once the owner decides.
+    files: [docs/proposals/m7-skills.md, logs/authoring/m7-design-md.json, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    milestone: m7
+    tasks: [m7-skills]
+    summary: >-
+      Built m7-skills as the owner approved it (ADR 040). Three hand-written Agent Skills in skills/ for people
+      building with Datum: datum-setup (stylesheets, brand, theme, and density, the app's CSS from bindable tokens,
+      DESIGN.md), datum-buttons (button or link, emphasis, label, size, icons, loading or disabled, submit), and
+      datum-review (must, should, and consider findings against usage, the accessibility contracts, and DESIGN.md).
+      A new validate-skills stage in ds validate checks each skill's front matter against the format and every
+      component, prop, value, glyph, token, CSS variable, link, and command it writes; a new generate-skills stage
+      copies the docs, DESIGN.md, and manifest each skill links into its references/, relinking the rest to the
+      repository. The manifest gains a skills array, llms.txt a Skills section, the add-component playbook a step to
+      update the skills, and Storybook an Agents / Skills page (axe clean). 299 tests pass. Next: m7-versioning,
+      which also publishes the skills with the package and fixes datum-setup's token stylesheet path.
+    files: [skills/, cli/src/lib/skills.ts, cli/src/stages/validate-skills.ts, cli/src/stages/generate-skills.ts, cli/src/stages/generate-manifest.ts, cli/src/stages/registry.ts, cli/src/commands/validate.ts, cli/src/commands/generate.ts, generators/manifest/, schema/manifest.schema.json, packages/manifest/, llms.txt, pipeline.yaml, storybook/blocks/skills.tsx, storybook/blocks/manifest.css, storybook/pages/Agents/Skills.mdx, cli/test/, packages/docs/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-skills.md, docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md, progress.yaml]

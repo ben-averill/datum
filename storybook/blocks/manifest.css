@@ -19,3 +19,5 @@
 .ds-dm-body li, .ds-dm-body p { font: var(--typography-body-sm); }
 .ds-dm-body code { overflow-wrap: anywhere; }
 .ds-dm-body p span, .ds-dm-body li span { font: inherit; }
+.ds-status .ds-dm-body h5 { font: var(--typography-label-sm); letter-spacing: var(--typography-label-sm-letter-spacing); margin: var(--space-md) 0 var(--space-2xs); }
+.ds-mf-summary { padding-inline-start: var(--space-lg); font: var(--typography-body-sm); } .ds-mf-summary li { margin-block-end: var(--space-xs); }

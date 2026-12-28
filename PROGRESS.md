@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 7 of 13 tasks done (54%)
-- **Next task:** `m7-skills` Published agent skills
+- **Milestone:** M7 Docs, agents, and release, 8 of 13 tasks done (62%)
+- **Next task:** `m7-versioning` Semantic versioning and generated changelog
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 92% |
+| Build | in progress | 94% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,7 +124,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 7 of 13)
+### M7 Docs, agents, and release (in progress, 8 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
@@ -133,7 +133,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-playbooks` Change lifecycle playbooks (2026-12-28, claude-code)
 - [x] `m7-manifest` manifest.json and llms.txt (2026-12-28, claude-code)
 - [x] `m7-design-md` Generated DESIGN.md (2026-12-28, claude-code)
-- [ ] `m7-skills` Published agent skills
+- [x] `m7-skills` Published agent skills (2026-12-28, claude-code)
 - [ ] `m7-versioning` Semantic versioning and generated changelog
 - [ ] `m7-deprecation` Deprecation flow and generated migration guides
 - [ ] `m7-versioned-docs` Versioned docs per release
@@ -143,6 +143,20 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+Built m7-skills as the owner approved it (ADR 040). Three hand-written Agent Skills in skills/ for people building with Datum: datum-setup (stylesheets, brand, theme, and density, the app's CSS from bindable tokens, DESIGN.md), datum-buttons (button or link, emphasis, label, size, icons, loading or disabled, submit), and datum-review (must, should, and consider findings against usage, the accessibility contracts, and DESIGN.md). A new validate-skills stage in ds validate checks each skill's front matter against the format and every component, prop, value, glyph, token, CSS variable, link, and command it writes; a new generate-skills stage copies the docs, DESIGN.md, and manifest each skill links into its references/, relinking the rest to the repository. The manifest gains a skills array, llms.txt a Skills section, the add-component playbook a step to update the skills, and Storybook an Agents / Skills page (axe clean). 299 tests pass. Next: m7-versioning, which also publishes the skills with the package and fixes datum-setup's token stylesheet path.
+
+- Tasks: `m7-skills`
+- Files: `skills/`, `cli/src/lib/skills.ts`, `cli/src/stages/validate-skills.ts`, `cli/src/stages/generate-skills.ts`, `cli/src/stages/generate-manifest.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/validate.ts`, `cli/src/commands/generate.ts`, `generators/manifest/`, `schema/manifest.schema.json`, `packages/manifest/`, `llms.txt`, `pipeline.yaml`, `storybook/blocks/skills.tsx`, `storybook/blocks/manifest.css`, `storybook/pages/Agents/Skills.mdx`, `cli/test/`, `packages/docs/`, `AGENTS.md`, `README.md`, `docs/product-brief.md`, `docs/proposals/m7-skills.md`, `docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md`, `progress.yaml`
+
+### 2026-12-28, claude-code, M7
+
+PR 74 (m7-design-md) merged. Started m7-skills with a proposal: skills for people building with Datum, in the Agent Skills open standard (as 18 of the 21 systems in Kaelig's survey ship), checked by ds validate rather than the standard's Python validator; hand-written skills/<name>/SKILL.md with references generated from the docs, DESIGN.md, and the manifest; every component, prop, token, link, and ds command a skill names checked against the system; three to start (datum-setup, datum-buttons, datum-review), with forms waiting for an input component; installed with npx skills add and shown on an Agents / Skills page. Also commits the m7-design-md authoring log's last update. Next: m7-skills, once the owner decides.
+
+- Tasks: `m7-skills`
+- Files: `docs/proposals/m7-skills.md`, `logs/authoring/m7-design-md.json`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 

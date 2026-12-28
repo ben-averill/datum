@@ -30,6 +30,7 @@ export interface ManifestInputs {
   explorer: ExplorerData;
   icons: Array<{ name: string; mirror: boolean }>;
   scenarios: Scenario[];
+  skills: Array<{ name: string; description: string }>;
 }
 
 
@@ -102,6 +103,7 @@ export function buildManifest(inputs: ManifestInputs): Manifest {
     tokens,
     icons: inputs.icons.map((i) => ({ name: i.name, mirror: i.mirror })),
     playbooks: inputs.scenarios.map((s) => ({ id: s.id, title: s.title, bump: s.bump, needs: s.needs ?? [], link: `${LINKS.playbooks}#${s.id}` })),
+    skills: inputs.skills.map((s) => ({ name: s.name, description: s.description, link: `skills/${s.name}/SKILL.md` })),
   };
 }
 
@@ -128,6 +130,12 @@ export function llmsTxt(m: Manifest): string {
     '## Design context',
     '',
     `- [DESIGN.md](${m.links.design}): the default brand's values, component recipes, and rules in Google Labs' design.md format; one per brand in packages/design/<brand>/DESIGN.md.`,
+    '',
+    '## Skills',
+    '',
+    `Agent Skills for building with Datum; install them with npx skills add ben-averill/datum.`,
+    '',
+    ...m.skills.map((s) => `- [${s.name}](${s.link}): ${s.description}`),
     '',
     '## Changing the system',
     '',

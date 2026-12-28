@@ -40,6 +40,13 @@ stages:
     milestone: m3
     status: implemented
     paths: [specs/]
+  - id: src-skills
+    kind: source
+    title: Agent skills
+    description: skills/<name>/SKILL.md, hand-written skills for people building with Datum, in the Agent Skills format (ADR 040). Each links the generated references it looks facts up in.
+    milestone: m7
+    status: implemented
+    paths: [skills/]
   - id: src-authoring
     kind: source
     title: Authoring log
@@ -86,6 +93,13 @@ stages:
     command: ds validate
 
   # ---- generators
+  - id: validate-skills
+    kind: validator
+    title: Validate skills
+    description: Each skill's front matter against the Agent Skills rules (a name matching its folder, a description of at most 1,024 characters, no other fields), and every component, prop, value, glyph, bindable token, CSS variable, link, and command it writes against the system (ADR 040).
+    milestone: m7
+    status: implemented
+    command: ds validate
   - id: generate-progress
     kind: generator
     title: Generate progress views
@@ -180,6 +194,13 @@ stages:
     kind: generator
     title: Generate DESIGN.md
     description: Writes packages/design/<brand>/DESIGN.md for each brand and DESIGN.md at the repo root, the default brand's (ADR 039), in Google Labs' design.md format (version alpha). Front matter holds the brand's colors (light and dark), typography, rounded, spacing, and a recipe per component variant and state from the resolved rows; the body follows the format's sections, then Accessibility, Icons, and Axes, and calls brand, style, and voice template defaults. Each file is linted with @google/design.md, accepting only contrast warnings on disabled recipes and colors no recipe references. Runs under ds generate; ds generate --check fails on drift.
+    milestone: m7
+    status: implemented
+    command: ds generate
+  - id: generate-skills
+    kind: generator
+    title: Generate skill references
+    description: Copies each file a skill links under references/ (a component's docs page, the default DESIGN.md, the manifest) into skills/<name>/references/, with a GENERATED.md, relinking what is not copied to the repository (ADR 040). Runs under ds generate; ds generate --check fails on drift.
     milestone: m7
     status: implemented
     command: ds generate
@@ -294,6 +315,13 @@ stages:
     milestone: m7
     status: implemented
     paths: [packages/design/, DESIGN.md]
+  - id: out-skills
+    kind: output
+    title: Agent skills
+    description: Committed. Each skill's SKILL.md with its generated references/, installed with npx skills add ben-averill/datum; shown on Storybook's Agents / Skills page.
+    milestone: m7
+    status: implemented
+    paths: [skills/datum-setup/references/, skills/datum-buttons/references/, skills/datum-review/references/]
   - id: out-storybook
     kind: output
     title: Storybook site
@@ -367,6 +395,16 @@ edges:
   - { from: out-tokens, to: generate-design-md }
   - { from: out-manifest, to: generate-design-md }
   - { from: generate-design-md, to: out-design-md }
+  - { from: src-skills, to: validate-skills }
+  - { from: src-skills, to: generate-manifest }
+  - { from: validate-specs, to: validate-skills }
+  - { from: validate-tokens, to: validate-skills }
+  - { from: validate-skills, to: generate-skills }
+  - { from: out-docs, to: generate-skills }
+  - { from: out-manifest, to: generate-skills }
+  - { from: out-design-md, to: generate-skills }
+  - { from: generate-skills, to: out-skills }
+  - { from: out-skills, to: build-storybook }
   - { from: out-design-md, to: build-storybook }
   - { from: validate-project, to: analyze }
   - { from: out-tokens, to: analyze }
@@ -433,6 +471,8 @@ scenarios:
         run: npm run sync
       - do: Commit, then open a pull request with both reviewers' verdicts. Add the update screenshots label for its new reference images.
       - do: Check the manifest and llms.txt list the new component; ds generate writes both.
+      - do: "Update the skills in skills/ the component changes, or add one (for a form field, the form skill), linking references/<name>.md for its facts. ds validate checks every name a skill writes (ADR 040)."
+        run: npm run validate
   - id: add-variant
     title: Add a variant or state
     description: Edit the spec; ds sync validates it, expands its resolved table with the new rows, and regenerates its React, stories, docs, and Figma variants. The stories show every combination, so the tests cover the new one.

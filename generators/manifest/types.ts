@@ -79,4 +79,6 @@ export interface Manifest {
   tokens: ManifestToken[];
   icons: Array<{ name: string; mirror: boolean }>;
   playbooks: Array<{ id: string; title: string; bump: string; needs: string[]; link: string }>;
+  /** The published agent skills (ADR 040). */
+  skills: Array<{ name: string; description: string; link: string }>;
 }

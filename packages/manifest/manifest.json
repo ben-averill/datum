@@ -1787,5 +1787,22 @@
       "needs": [],
       "link": "packages/docs/playbooks.md#change-pipeline"
     }
+  ],
+  "skills": [
+    {
+      "name": "datum-buttons",
+      "description": "Choose and write Datum buttons, deciding button or link, primary or secondary emphasis, size, icons, loading or disabled, and submit. Use when adding, reviewing, or changing an action in a UI built with Datum.",
+      "link": "skills/datum-buttons/SKILL.md"
+    },
+    {
+      "name": "datum-review",
+      "description": "Review UI code built with the Datum design system against each component's usage guidance, its accessibility contract, and DESIGN.md's rules, reporting each finding as must, should, or consider with a fix. Use when asked to review, audit, or check a screen, component, or pull request that uses Datum.",
+      "link": "skills/datum-review/SKILL.md"
+    },
+    {
+      "name": "datum-setup",
+      "description": "Set up the Datum design system in a React project, with its tokens and component styles, its brand, theme, and density, and its design context. Use when adding Datum to a project, when Datum components render unstyled, or when switching a brand, theme, or density.",
+      "link": "skills/datum-setup/SKILL.md"
+    }
   ]
 }

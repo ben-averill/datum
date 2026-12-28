@@ -26,6 +26,8 @@ import { buildFigmaChunks } from '../src/stages/generate-figma.ts';
 import { buildDocs } from '../src/stages/generate-docs.ts';
 import { buildManifestFiles } from '../src/stages/generate-manifest.ts';
 import { buildDesignMdFiles } from '../src/stages/generate-design-md.ts';
+import { validateSkills } from '../src/stages/validate-skills.ts';
+import { buildSkillFiles } from '../src/stages/generate-skills.ts';
 import { navigationFiles } from '../src/stages/generate-navigation.ts';
 import { progressFiles } from '../src/stages/generate-progress.ts';
 import { authoringFiles, readLogs } from '../src/stages/generate-authoring.ts';
@@ -80,6 +82,10 @@ before(async () => {
   outputs.set('generate-docs', buildDocs(root, tokens, specs.tables, data.filter((s) => react.generated.includes(s.name)), specs.categories ?? []));
   outputs.set('generate-manifest', buildManifestFiles(root, tokens, outputs.get('generate-docs')!, iconFiles));
   outputs.set('generate-design-md', buildDesignMdFiles(root, tokens, outputs.get('generate-docs')!, outputs.get('generate-manifest')!));
+  const skills = validateSkills(root, data, specTokens, glyphsOf(icons));
+  assert.deepEqual(skills.issues, [], 'the sample skill must be valid');
+  const generated = new Map([...outputs.get('generate-docs')!, ...outputs.get('generate-manifest')!, ...outputs.get('generate-design-md')!]);
+  outputs.set('generate-skills', new Map([...buildSkillFiles(root, skills.skills, generated).values()].flatMap((f) => [...f])));
   outputs.set('generate-navigation', navigationFiles(specs));
   // The sample pipeline declares only a few stages, so the stage registry check's issues are left out.
   outputs.set('generate-authoring', authoringFiles(readLogs(root), project));
@@ -95,7 +101,7 @@ before(async () => {
   outputs.set('generate-progress', progressFiles({ progress: project.progress, pipeline: project.pipeline, issues: [] }, GENERATED_AT));
 });
 
-for (const stage of ['analyze', 'build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-docs', 'generate-manifest', 'generate-design-md', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
+for (const stage of ['analyze', 'build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-docs', 'generate-manifest', 'generate-design-md', 'generate-skills', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
   test(`${stage} output matches its snapshot`, () => matchSnapshot(stage, outputs.get(stage)!));
 }
 

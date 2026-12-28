@@ -146,6 +146,7 @@ Latest results: [CI on main](https://github.com/ben-averill/datum/actions/workfl
 
 ## Decisions
 
+- [ADR 040: Agent skills are hand-written, with generated references, and every name they use is checked](https://github.com/ben-averill/datum/blob/main/docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md) (Accepted)
 - [ADR 029: A prop can be required with a boolean prop](https://github.com/ben-averill/datum/blob/main/docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md) (Accepted)
 - [ADR 027: Two read-only subagents review what validation cannot judge](https://github.com/ben-averill/datum/blob/main/docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md) (Accepted)
 - [ADR 019: Components follow the reading direction: logical CSS, checked when generated, with keyboard direction from React Aria's locale](https://github.com/ben-averill/datum/blob/main/docs/decisions/019-components-follow-the-reading-direction.md) (Accepted)

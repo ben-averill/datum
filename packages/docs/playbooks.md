@@ -79,6 +79,8 @@ A spec is written by hand (no task builds ds new; ADR 037), validated and expand
    `npm run sync`
 11. Commit, then open a pull request with both reviewers' verdicts. Add the update screenshots label for its new reference images.
 12. Check the manifest and llms.txt list the new component; ds generate writes both.
+13. Update the skills in skills/ the component changes, or add one (for a form field, the form skill), linking references/<name>.md for its facts. ds validate checks every name a skill writes (ADR 040).
+   `npm run validate`
 
 <a id="add-variant"></a>
 

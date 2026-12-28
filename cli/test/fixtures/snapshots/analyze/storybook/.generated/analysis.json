@@ -5382,6 +5382,8 @@
     "packages/tokens/figma/variables.json",
     "packages/tokens/swift/DatumTokens.swift",
     "packages/tokens/ts/tokens.ts",
+    "skills/sample-buttons/references/DESIGN.md",
+    "skills/sample-buttons/references/button.md",
     "stories/button.stories.tsx",
     "stories/icon.stories.tsx",
     "storybook/.generated/authoring.json",
