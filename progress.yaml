@@ -8,10 +8,10 @@ version: 1
 project: Datum
 
 current:
-  phase: build
-  milestone: m7
+  phase: dogfooding
+  milestone: m8
 
-next: m7-review
+next: m8-plan
 blockers: []
 
 phases:
@@ -21,7 +21,7 @@ phases:
     description: Prove the riskiest parts work before the full build.
   - id: build
     title: Build
-    status: in_progress
+    status: done
     description: Complete milestones 1 to 7 in order, with a review at the end of each.
   - id: dogfooding
     title: Dogfooding
@@ -564,14 +564,14 @@ milestones:
   - id: m7
     title: Docs, agents, and release
     phase: build
-    status: in_progress
+    status: done
     summary: >-
       The docs, agent files, and release are generated from the sources and published per version. Each component
       has a generated docs page; the pipeline diagram, playbooks, dependency and styling analysis, and authoring log
       show how the system works; agents get llms.txt, a manifest, DESIGN.md, and published skills; releases are
       versioned from API snapshots with a changelog, deprecations, and a migration guide; the docs site keeps one
       folder per release on GitHub Pages; and CONTRIBUTING.md, a code of conduct, issue forms, and the Governance and
-      Decisions pages say how changes get in. Awaiting the owner's review.
+      Decisions pages say how changes get in.
     tasks:
       - id: m7-auto-sync
         title: Run the steps a change affects automatically, in pipeline order
@@ -659,9 +659,30 @@ milestones:
         notes: Proposal approved with a code of conduct added now; ADR 044.
       - id: m7-review
         title: Owner review of milestone 7
+        status: done
+        completed: 2026-12-29
+        by: Ben Averill
+        assignee: Ben Averill
+        notes: >-
+          Approved milestone 7 and accepted ADRs 037, 038, and 039 (PR 81). Had the brief's Core Technical Commitments
+          ticked, and moved the unbuilt brief items to later phases: Patterns to Dogfooding; the AGENTS.md rules page,
+          ds new component, and ds check to Hardening.
+
+  - id: m8
+    title: Dogfooding
+    phase: dogfooding
+    status: todo
+    tasks:
+      - id: m8-plan
+        title: Propose the screen to build, what it needs from Datum, and how friction is logged
+        status: todo
+        notes: >-
+          A proposal for the owner. It must settle the scope: v1 has only Button and Icon, so a real screen either
+          stays within them or the brief's out-of-scope list changes. Build tasks are added once it is approved.
+      - id: m8-review
+        title: Owner review of milestone 8
         status: todo
         assignee: Ben Averill
-        notes: Review prepared on 2026-12-29 (PR 81). The owner accepted ADRs 037, 038, and 039 and had the brief's Core Technical Commitments ticked; moved the unbuilt brief items to later phases, Patterns to Dogfooding and the AGENTS.md rules page, ds new component, and ds check to Hardening. Approving the milestone is what remains.
 
 sessions:
   - date: 2026-12-06
@@ -2231,3 +2252,13 @@ sessions:
       name them. The brief now says CI runs each step's check, since ds check does not exist yet. Next: the owner
       approves milestone 7, then it and m7-review are marked done and Dogfooding starts.
     files: [docs/product-brief.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    milestone: m7
+    tasks: [m7-review]
+    summary: >-
+      The owner approved milestone 7, so m7-review, the milestone, and the Build phase are done. Added milestone 8 for
+      the Dogfooding phase with two tasks, a plan and the owner's review, since next must name an open task; its build
+      tasks come from the approved plan. Next: m8-plan, a proposal for the screen, which must settle how a real
+      screen fits a v1 that has only Button and Icon. README's status line now says the build milestones are done.
+    files: [README.md, docs/product-brief.md, progress.yaml]

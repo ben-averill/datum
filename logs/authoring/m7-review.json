@@ -27,6 +27,23 @@
     {"at":"2026-12-29T01:21:12.760Z","kind":"read","category":"outside"},
     {"at":"2026-12-29T01:21:12.760Z","kind":"write","category":"references","path":"docs/product-brief.md"},
     {"at":"2026-12-29T01:21:23.536Z","kind":"check","check":"validate","ok":true},
-    {"at":"2026-12-29T01:21:23.536Z","kind":"write","category":"project","path":"progress.yaml"}
+    {"at":"2026-12-29T01:21:23.536Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-29T01:22:40.972Z","kind":"owner"},
+    {"at":"2026-12-29T01:22:47.767Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-29T01:22:47.767Z","kind":"read","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-29T01:23:04.349Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-29T01:23:04.349Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-29T01:23:04.349Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-29T01:23:15.386Z","kind":"check","check":"ci"},
+    {"at":"2026-12-29T01:23:59.372Z","kind":"owner"},
+    {"at":"2026-12-29T01:24:05.626Z","kind":"read","category":"code","path":"cli/src/stages/validate-project.ts"},
+    {"at":"2026-12-29T01:24:05.626Z","kind":"read","category":"code","path":"cli/test"},
+    {"at":"2026-12-29T01:24:05.626Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-29T01:24:23.023Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-29T01:24:23.023Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-29T01:24:23.023Z","kind":"write","category":"references","path":"docs/product-brief.md"},
+    {"at":"2026-12-29T01:24:24.603Z","kind":"check","check":"test","ok":true},
+    {"at":"2026-12-29T01:24:34.265Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-29T01:24:34.265Z","kind":"read","category":"references","path":"README.md"}
   ]
 }

@@ -4,7 +4,7 @@ A small, unbranded design system built around a single source of truth. Componen
 
 ## Status
 
-Six of seven milestones are done, and milestone 7 (docs, agents, and release) is in progress. [PROGRESS.md](PROGRESS.md) has the current task list, and Storybook shows the same on its Start Here page.
+The seven build milestones are done. Next is dogfooding: building one real screen with Datum and logging every friction point. [PROGRESS.md](PROGRESS.md) has the current task list, and Storybook shows the same on its Start Here page.
 
 Working today:
 
@@ -15,7 +15,7 @@ Working today:
 
 Storybook's Architecture section also shows each component's dependencies, how components use the tokens, and the blast radius of a change, and the steps for each kind of change. Agents get the same system as [llms.txt](llms.txt), a compact manifest (`packages/manifest/manifest.json`), [DESIGN.md](DESIGN.md), each brand's values and component recipes in Google Labs' design.md format, and three Agent Skills in [skills/](skills/) (setup, buttons, review), installed with `npx skills add ben-averill/datum`; all are shown in Storybook's Agents section.
 
-Datum releases as one version, computed by `ds release` from what changed in the API since the last release, with a generated [CHANGELOG.md](CHANGELOG.md) once the first release is cut; each release is a GitHub Release with the packed packages (Storybook's Architecture / Releases). The docs are published for each release at [ben-averill.github.io/datum](https://ben-averill.github.io/datum/), one folder per version with a version menu, and `next/` for main.
+Datum releases as one version, computed by `ds release` from what changed in the API since the last release, with a generated [CHANGELOG.md](CHANGELOG.md); each release is a GitHub Release with the packed packages (Storybook's Architecture / Releases). The docs are published for each release at [ben-averill.github.io/datum](https://ben-averill.github.io/datum/), one folder per version with a version menu, and `next/` for main.
 
 To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md). Color and type values are placeholders for now.
 

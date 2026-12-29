@@ -246,7 +246,7 @@ Ideation and planning are complete. The remaining phases, in order:
 
 1. Spike: a few days proving the riskiest parts work before the full build. Confirm the Figma Console MCP can reliably generate a component set with variable bindings, and that Style Dictionary resolves the brand, theme, and density axes. Adjust this plan based on results and record findings in an ADR.
 2. Build: complete the milestones in order, with a review at the end of each.
-3. Dogfooding: build one real screen with Datum, such as a High Tower service interval dashboard, and log every friction point. Document the combinations it uses on the Patterns page.
+3. Dogfooding: build one real screen with Datum, such as a High Tower service interval dashboard, and log every friction point. Document the combinations it uses on the Patterns page. Tracked as milestone 8 in progress.yaml, starting with a proposal for the screen.
 4. Hardening: fix dogfooding issues, tidy docs, confirm every significant decision has an ADR. Build what milestone 7 left: the AGENTS.md rules page under Agents, ds new component, and ds check.
 5. Storytelling: write the portfolio case study covering the problem, key decisions, tradeoffs, and what would change next.
 6. Launch: publish the docs site and repo, then share on LinkedIn.
