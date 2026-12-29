@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/2 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/2 infos</a><span class="filter-pill ok" aria-disabled="true">6 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">13 docs ok</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note info" style="margin-bottom: 16px;">
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.0s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <pre><code>typescript: {
+  reactDocgen: 'react-docgen-typescript',
+}</code></pre>
+            Note: <code>react-docgen-typescript</code> can be slower. If performance is acceptable for your project, it generally produces better results.
+            <a href="https://storybook.js.org/docs/api/main-config/main-config-typescript#reactdocgen" target="_blank">Learn more</a>
+          </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="components-actions-button"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Button</h2>
+      <div class="badges">
+        <label for="c-0-components-actions-button-err" class="badge err as-toggle">API error</label>
+        <label for="c-0-components-actions-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-components-actions-button-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="../stories/button.stories.tsx">components-actions-button · ../stories/button.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-0-components-actions-button-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-0-components-actions-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-components-actions-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, CombinationGrid, ComponentDocs, ContractCases } from '@datum/react';
+import { fn } from 'storybook/test';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The spec&#39;s defaults and examples. Change any prop in Controls.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;Button
+    emphasis=&quot;primary&quot;
+    size=&quot;md&quot;
+    label=&quot;Save&quot;
+    disabled={false}
+    loading={false}
+    loadingLabel=&quot;Saving&quot;
+    type=&quot;button&quot;
+    onPress={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Combinations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Every combination of the props the token layers depend on, at rest and in each state. The hover, pressed and focus-visible states are forced with React Aria&#39;s data attributes, so they show without a pointer or keyboard.</div>
+              <pre><code>const Combinations = (args) =&gt; (
+  &lt;CombinationGrid
+    dimensions={[{ prop: &#39;emphasis&#39;, values: [&#39;primary&#39;, &#39;secondary&#39;] }, { prop: &#39;size&#39;, values: [&#39;sm&#39;, &#39;md&#39;, &#39;lg&#39;] }]}
+    states={[{ name: &#39;rest&#39; }, { name: &#39;hover&#39;, attribute: &#39;data-hovered&#39; }, { name: &#39;pressed&#39;, attribute: &#39;data-pressed&#39; }, { name: &#39;focus-visible&#39;, attribute: &#39;data-focus-visible&#39; }, { name: &#39;loading&#39;, props: { loading: true } }, { name: &#39;disabled&#39;, props: { disabled: true } }]}
+    render={(props) =&gt; &lt;Button {...args} {...props} /&gt;}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Accessibility</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The spec&#39;s accessibility contract, checked on the rendered component: each step shows in the Interactions panel.</div>
+              <pre><code>const Accessibility = (args) =&gt; &lt;ContractCases cases={contract.cases} render={(props) =&gt; &lt;Button {...args} {...props} /&gt;} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-media-icon"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Icon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Icon</h2>
+      <div class="badges">
+        <label for="c-1-components-media-icon-err" class="badge err as-toggle">API error</label>
+        <label for="c-1-components-media-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-components-media-icon-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="../stories/icon.stories.tsx">components-media-icon · ../stories/icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-1-components-media-icon-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-1-components-media-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-components-media-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { CombinationGrid, ComponentDocs, ContractCases, Icon } from '@datum/react';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The spec&#39;s defaults and examples. Change any prop in Controls.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;Icon name=&quot;settings&quot; label=&quot;Settings&quot; size=&quot;md&quot; tone=&quot;inherit&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Combinations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Every combination of the props the token layers depend on, at rest and in each state.</div>
+              <pre><code>const Combinations = (args) =&gt; (
+  &lt;CombinationGrid
+    dimensions={[{ prop: &#39;size&#39;, values: [&#39;sm&#39;, &#39;md&#39;, &#39;lg&#39;] }, { prop: &#39;tone&#39;, values: [&#39;inherit&#39;, &#39;default&#39;, &#39;muted&#39;] }]}
+    states={[{ name: &#39;rest&#39; }]}
+    render={(props) =&gt; &lt;Icon {...args} {...props} /&gt;}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Accessibility</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The spec&#39;s accessibility contract, checked on the rendered component: each step shows in the Interactions panel.</div>
+              <pre><code>const Accessibility = (args) =&gt; &lt;ContractCases cases={contract.cases} render={(props) =&gt; &lt;Icon {...args} {...props} /&gt;} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="sb-core-common-0034-typescriptwithoutcompilerapierror--toggle" class="group-tg" type="checkbox" hidden />
+          <label for="sb-core-common-0034-typescriptwithoutcompilerapierror--toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)</span>
+            <span class="group-count">2</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Button</h2>
+      <div class="badges">
+        <label for="c-error-0-components-actions-button-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-components-actions-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-components-actions-button-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="../stories/button.stories.tsx">components-actions-button · ../stories/button.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-components-actions-button-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-components-actions-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-components-actions-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, CombinationGrid, ComponentDocs, ContractCases } from '@datum/react';
+import { fn } from 'storybook/test';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The spec&#39;s defaults and examples. Change any prop in Controls.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;Button
+    emphasis=&quot;primary&quot;
+    size=&quot;md&quot;
+    label=&quot;Save&quot;
+    disabled={false}
+    loading={false}
+    loadingLabel=&quot;Saving&quot;
+    type=&quot;button&quot;
+    onPress={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Combinations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Every combination of the props the token layers depend on, at rest and in each state. The hover, pressed and focus-visible states are forced with React Aria&#39;s data attributes, so they show without a pointer or keyboard.</div>
+              <pre><code>const Combinations = (args) =&gt; (
+  &lt;CombinationGrid
+    dimensions={[{ prop: &#39;emphasis&#39;, values: [&#39;primary&#39;, &#39;secondary&#39;] }, { prop: &#39;size&#39;, values: [&#39;sm&#39;, &#39;md&#39;, &#39;lg&#39;] }]}
+    states={[{ name: &#39;rest&#39; }, { name: &#39;hover&#39;, attribute: &#39;data-hovered&#39; }, { name: &#39;pressed&#39;, attribute: &#39;data-pressed&#39; }, { name: &#39;focus-visible&#39;, attribute: &#39;data-focus-visible&#39; }, { name: &#39;loading&#39;, props: { loading: true } }, { name: &#39;disabled&#39;, props: { disabled: true } }]}
+    render={(props) =&gt; &lt;Button {...args} {...props} /&gt;}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Accessibility</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The spec&#39;s accessibility contract, checked on the rendered component: each step shows in the Interactions panel.</div>
+              <pre><code>const Accessibility = (args) =&gt; &lt;ContractCases cases={contract.cases} render={(props) =&gt; &lt;Button {...args} {...props} /&gt;} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Icon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Icon</h2>
+      <div class="badges">
+        <label for="c-error-1-components-media-icon-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-components-media-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-1-components-media-icon-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="../stories/icon.stories.tsx">components-media-icon · ../stories/icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-1-components-media-icon-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-components-media-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-components-media-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { CombinationGrid, ComponentDocs, ContractCases, Icon } from '@datum/react';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The spec&#39;s defaults and examples. Change any prop in Controls.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;Icon name=&quot;settings&quot; label=&quot;Settings&quot; size=&quot;md&quot; tone=&quot;inherit&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Combinations</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Every combination of the props the token layers depend on, at rest and in each state.</div>
+              <pre><code>const Combinations = (args) =&gt; (
+  &lt;CombinationGrid
+    dimensions={[{ prop: &#39;size&#39;, values: [&#39;sm&#39;, &#39;md&#39;, &#39;lg&#39;] }, { prop: &#39;tone&#39;, values: [&#39;inherit&#39;, &#39;default&#39;, &#39;muted&#39;] }]}
+    states={[{ name: &#39;rest&#39; }]}
+    render={(props) =&gt; &lt;Icon {...args} {...props} /&gt;}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Accessibility</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The spec&#39;s accessibility contract, checked on the rendered component: each step shows in the Interactions panel.</div>
+              <pre><code>const Accessibility = (args) =&gt; &lt;ContractCases cases={contract.cases} render={(props) =&gt; &lt;Icon {...args} {...props} /&gt;} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Start Here</h2>
+      <div class="badges">
+        
+        <label for="doc-0-start-here-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/StartHere.mdx">start-here--docs · ./pages/StartHere.mdx</div>
+    <div># Datum A small, unbranded design system where YAML specs and DTCG tokens are the only sou...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-start-here-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { StartHere } from &#39;../blocks/status.tsx&#39;;
+
+&lt;Meta title=&quot;Start Here&quot; /&gt;
+
+# Datum
+
+A small, unbranded design system where YAML specs and DTCG tokens are the only source of truth, and Figma, React, and these docs are generated from them. This page shows where the project stands right now.
+
+&lt;StartHere /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Project Status</h2>
+      <div class="badges">
+        
+        <label for="doc-1-project-status-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/ProjectStatus.mdx">project-status--docs · ./pages/ProjectStatus.mdx</div>
+    <div># Project status Full progress by phase and milestone, generated from `progress.yaml`. The...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-project-status-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { ProjectStatus } from &#39;../blocks/status.tsx&#39;;
+
+&lt;Meta title=&quot;Project Status&quot; /&gt;
+
+# Project status
+
+Full progress by phase and milestone, generated from `progress.yaml`. The summary at the top lists what changed since you last opened this page in this browser.
+
+&lt;ProjectStatus /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Agents/Authoring log</h2>
+      <div class="badges">
+        
+        <label for="doc-2-agents-authoring-log-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Agents/AuthoringLog.mdx">agents-authoring-log--docs · ./pages/Agents/AuthoringLog.mdx</div>
+    <div># Authoring log How each task was built: what the agent read, by category, what it wrote, ...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-2-agents-authoring-log-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { AuthoringLog } from &#39;../../blocks/authoring.tsx&#39;;
+
+&lt;Meta title=&quot;Agents/Authoring log&quot; /&gt;
+
+# Authoring log
+
+How each task was built: what the agent read, by category, what it wrote, and the checks it ran, from the first owner message to the handoff. It is read from Claude Code transcripts by `ds log import` into `logs/authoring/`, one file per task, with paths and times only, and the Stop hook adds each session as it ends.
+
+&lt;AuthoringLog /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Agents/DESIGN.md</h2>
+      <div class="badges">
+        
+        <label for="doc-3-agents-design-md-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Agents/DesignMd.mdx">agents-design-md--docs · ./pages/Agents/DesignMd.mdx</div>
+    <div># DESIGN.md Datum&#39;s design context for agents, one file per brand in Google Labs&#39; design.m...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-agents-design-md-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { DesignMd } from &#39;../../blocks/design-md.tsx&#39;;
+
+&lt;Meta title=&quot;Agents/DESIGN.md&quot; /&gt;
+
+# DESIGN.md
+
+Datum&#39;s design context for agents, one file per brand in Google Labs&#39; design.md format: the brand&#39;s values and a recipe per component variant and state as YAML front matter, then the format&#39;s sections and Datum&#39;s own (Accessibility, Icons, Axes). Drop one into a project that uses that brand. `ds generate` writes them from the tokens, the docs data, and the manifest, and lints each with `@google/design.md` (ADR 039); the default brand&#39;s is also `DESIGN.md` at the repository root. Brand, style, and voice are template defaults, since Datum is built to be forked.
+
+&lt;DesignMd /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Agents/Manifest</h2>
+      <div class="badges">
+        
+        <label for="doc-4-agents-manifest-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Agents/Manifest.mdx">agents-manifest--docs · ./pages/Agents/Manifest.mdx</div>
+    <div># Manifest What an agent reads to work with Datum: `packages/manifest/manifest.json`, a co...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-4-agents-manifest-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { ManifestSummary, ManifestComponents, ManifestTokens, ManifestRest } from &#39;../../blocks/manifest.tsx&#39;;
+
+&lt;Meta title=&quot;Agents/Manifest&quot; /&gt;
+
+# Manifest
+
+What an agent reads to work with Datum: `packages/manifest/manifest.json`, a compact index of every component, the tokens a spec may bind, the icons, and the change playbooks, and `llms.txt` at the repository root, which maps the Markdown docs. Both are written by `ds generate` from the docs data, the tokens, the icon set, and `pipeline.yaml` (ADR 038); this page only shows them.
+
+&lt;ManifestSummary /&gt;
+
+## Components
+
+Each component&#39;s props, parts, states, events, accessibility, and usage, and its token bindings by part property, without the resolved rows (those are in its docs data and resolved table).
+
+&lt;ManifestComponents /&gt;
+
+## Tokens
+
+The semantic and shared tokens, the only ones a spec may bind, with what follows each and which components bind it.
+
+&lt;ManifestTokens /&gt;
+
+&lt;ManifestRest /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Agents/Skills</h2>
+      <div class="badges">
+        
+        <label for="doc-5-agents-skills-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Agents/Skills.mdx">agents-skills--docs · ./pages/Agents/Skills.mdx</div>
+    <div># Skills Agent Skills for people building with Datum, in the open Agent Skills format, so ...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-5-agents-skills-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { Skills, SkillsSummary } from &#39;../../blocks/skills.tsx&#39;;
+
+&lt;Meta title=&quot;Agents/Skills&quot; /&gt;
+
+# Skills
+
+Agent Skills for people building with Datum, in the open Agent Skills format, so any agent that reads skills can use them. Each is a `SKILL.md` written by hand in `skills/`: the procedure and the judgment, which look facts up rather than restate them. `ds generate` copies the generated files a skill links (component pages, DESIGN.md, the manifest) into its `references/`, and `ds validate` fails when a skill names a component, prop, value, glyph, token, or link the system does not have (ADR 040). Install them in a project with:
+
+```sh
+npx skills add ben-averill/datum
+```
+
+&lt;SkillsSummary /&gt;
+
+&lt;Skills /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Architecture/Dependencies</h2>
+      <div class="badges">
+        
+        <label for="doc-6-architecture-dependencies-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Architecture/Dependencies.mdx">architecture-dependencies--docs · ./pages/Architecture/Dependencies.mdx</div>
+    <div># Dependencies What each component depends on and what depends on it, built by `ds analyze...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-6-architecture-dependencies-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { Dependencies } from &#39;../../blocks/analysis.tsx&#39;;
+
+&lt;Meta title=&quot;Architecture/Dependencies&quot; /&gt;
+
+# Dependencies
+
+What each component depends on and what depends on it, built by `ds analyze` from the specs, their resolved tables, and the tokens (ADR 036). Datum&#39;s dependencies run mostly through tokens, so a component&#39;s map lists the components it places and the glyphs it passes, and the table below it traces every token it binds down to a literal.
+
+- **Depends on:** the components it places (each part that is another component), the glyphs it always passes, and the tokens it binds.
+- **Depended on by:** the components that place it.
+- **Blast radius:** pick a component or a token to see every component, resolved row, and generated file a change to it reaches. The same data shows on Architecture / Pipeline for each change scenario.
+
+&lt;Dependencies /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Architecture/Pipeline</h2>
+      <div class="badges">
+        
+        <label for="doc-7-architecture-pipeline-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Architecture/Pipeline.mdx">architecture-pipeline--docs · ./pages/Architecture/Pipeline.mdx</div>
+    <div># Pipeline Every stage that turns Datum&#39;s sources into its outputs, drawn from `pipeline.y...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-7-architecture-pipeline-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { PipelineDiagram } from &#39;../../blocks/pipeline.tsx&#39;;
+
+&lt;Meta title=&quot;Architecture/Pipeline&quot; /&gt;
+
+# Pipeline
+
+Every stage that turns Datum&#39;s sources into its outputs, drawn from `pipeline.yaml`, the same file `ds sync` reads to decide what runs and in what order (ADRs 034 and 035). Sources are at the top and outputs at the bottom, and each arrow is a dependency.
+
+- **State:** each stage shows how its step did on the last `ds sync` run on this machine, which runs after each save in `npm run dev`, after each agent edit, and as the pre-commit check. Planned stages show whether their milestone is under way.
+- **Change scenarios:** pick a row of the change lifecycle playbook, or any source file, to see the stages it reaches, the commands that run on your machine and in CI, the files that change, and the version bump.
+- **Details:** select a stage, by click or keyboard, for its description, command, paths, and inputs. The table below the diagram lists every stage as text.
+
+&lt;PipelineDiagram /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Architecture/Releases</h2>
+      <div class="badges">
+        
+        <label for="doc-8-architecture-releases-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Architecture/Releases.mdx">architecture-releases--docs · ./pages/Architecture/Releases.mdx</div>
+    <div># Releases Datum releases as one version: the tokens, icons, React components, Figma libra...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-8-architecture-releases-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { Changelog, Unreleased } from &#39;../../blocks/releases.tsx&#39;;
+
+&lt;Meta title=&quot;Architecture/Releases&quot; /&gt;
+
+# Releases
+
+Datum releases as one version: the tokens, icons, React components, Figma library, docs, manifest, and skills all carry it (ADR 041). `ds release` compares the API with a snapshot of the last release in `releases/` and computes the bump:
+
+- **Major:** anything removed or made incompatible.
+- **Minor:** anything added.
+- **Patch:** anything else.
+
+Before 1.0, each level steps down one. The owner can raise the bump with a reason, never lower it. Each release writes the version, its snapshot, and its changelog section on a release branch. On merge, the Release workflow tags it and creates a GitHub Release with the packed packages.
+
+## Unreleased
+
+&lt;Unreleased /&gt;
+
+## Changelog
+
+&lt;Changelog /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Architecture/Styling</h2>
+      <div class="badges">
+        
+        <label for="doc-9-architecture-styling-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Architecture/Styling.mdx">architecture-styling--docs · ./pages/Architecture/Styling.mdx</div>
+    <div># Styling How the components use the tokens, built by `ds analyze` from the resolved table...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-9-architecture-styling-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { Styling } from &#39;../../blocks/analysis.tsx&#39;;
+
+&lt;Meta title=&quot;Architecture/Styling&quot; /&gt;
+
+# Styling
+
+How the components use the tokens, built by `ds analyze` from the resolved tables and the token data (ADR 036): each component&#39;s bindings by part, property, and tier, each token and the parts that bind it, and the tokens no component binds. It reports across every token what the provisional shared-tier warning reports for `control`.
+
+&lt;Styling /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Components/Overview</h2>
+      <div class="badges">
+        
+        <label for="doc-10-components-overview-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Components/Overview.mdx">components-overview--docs · ./pages/Components/Overview.mdx</div>
+    <div># Components Components are grouped by purpose, not by atomic level. Each spec names its c...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-10-components-overview-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { ComponentIndex } from &#39;../../blocks/components.tsx&#39;;
+
+&lt;Meta title=&quot;Components/Overview&quot; /&gt;
+
+# Components
+
+Components are grouped by purpose, not by atomic level. Each spec names its category (`category: actions`), and this page and the sidebar are generated from those fields and the category list in `specs/categories.yaml`, so moving a component is a one-field change.
+
+&lt;ComponentIndex /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Foundations/Iconography</h2>
+      <div class="badges">
+        
+        <label for="doc-11-foundations-iconography-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Foundations/Iconography.mdx">foundations-iconography--docs · ./pages/Foundations/Iconography.mdx</div>
+    <div># Iconography The icon set is a foundation: a curated list of Lucide glyphs in `icons/icon...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-11-foundations-iconography-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { IconBrowser, IconSizes, IconSource, MirroredGlyphs } from &#39;../../blocks/icons.tsx&#39;;
+
+&lt;Meta title=&quot;Foundations/Iconography&quot; /&gt;
+
+# Iconography
+
+The icon set is a foundation: a curated list of Lucide glyphs in `icons/icons.yaml`, built by `ds build` into `packages/icons/`. The Icon component that draws them is under Components &gt; Media; its spec owns the props and the accessibility contract, and the set owns which glyphs exist and how each one behaves in right-to-left layouts.
+
+&lt;IconSource /&gt;
+
+## Glyphs
+
+Search by name or by Lucide&#39;s tags (search &quot;delete&quot; to find trash). Switch the direction to see which glyphs mirror.
+
+&lt;IconBrowser /&gt;
+
+## Sizes
+
+Each icon size matches the line height of text at the same step, so a glyph beside a label fills the line without changing its height. The sizes follow the density axis with the type scale.
+
+&lt;IconSizes /&gt;
+
+## Stroke
+
+Every glyph is drawn with the `icon.stroke-width` token, in px like a border, and the stroke keeps that width at every icon size (Lucide&#39;s `absoluteStrokeWidth`). A large icon is bigger, not bolder, so icons of different sizes read as one family beside text of the same weight. The glyphs on this page are drawn the same way.
+
+## Decorative or labeled
+
+- **Decorative**: an icon beside text that already says what it means, such as the icon in a Save button. Leave the Icon&#39;s `label` unset; it is hidden from assistive technology, so the name is read once.
+- **Labeled**: an icon that stands alone and carries meaning, such as a warning glyph in a table cell. Set `label` to what it means, not what it shows (&quot;Warning&quot;, not &quot;Triangle&quot;); the Icon gets role `img` with that name.
+- An icon-only control names the control, not the icon: the button carries the label, and its icon stays decorative.
+
+## Right-to-left mirroring
+
+A glyph that points along the line of text flips in right-to-left layouts, so &quot;forward&quot; still points forward: arrows and chevrons to the side, undo and redo, log in and log out. Glyphs that point up or down, are symmetric, or show a real object (a clock, a checkmark) never flip, and neither do media transport controls such as fast-forward, which keep their direction in every language.
+
+The flag belongs to each glyph in `icons/icons.yaml`, so every component that draws a glyph mirrors it the same way. `ds icon add` sets it from the name and says why; check it, and override it with `--mirror` or `--no-mirror` when the name misleads.
+
+&lt;MirroredGlyphs /&gt;
+
+## Color
+
+Glyphs draw with `currentColor`. Inside a component an icon takes the foreground of the part around it (a Button&#39;s icon follows its label in every state); a standalone icon binds a `color.icon.*` token through the Icon&#39;s `tone`.
+
+A selected or active state changes the color or the background behind the icon, never the glyph: there are no filled variants to swap in, so the shape stays the same in every state.
+
+## Adding a glyph
+
+Find the name at [lucide.dev/icons](https://lucide.dev/icons), then run `npm run ds -- icon add &lt;name&gt;`. It checks the name against the pinned Lucide release (naming the replacement for an old name, or the closest names for a typo), adds it to `icons/icons.yaml` in order with its mirror flag, and rebuilds `packages/icons/`. Commit both.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Foundations/Tokens</h2>
+      <div class="badges">
+        
+        <label for="doc-12-foundations-tokens-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./pages/Foundations/Tokens.mdx">foundations-tokens--docs · ./pages/Foundations/Tokens.mdx</div>
+    <div># Tokens Every design token in every brand, theme, and density, generated by `ds build` fr...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-12-foundations-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { TokenExplorer } from &#39;../../blocks/tokens.tsx&#39;;
+
+&lt;Meta title=&quot;Foundations/Tokens&quot; /&gt;
+
+# Tokens
+
+Every design token in every brand, theme, and density, generated by `ds build` from `tokens/` (data in `packages/tokens/explorer.json`, previews from `packages/tokens/css/datum.css`). Pick a brand, theme, and density to see what a component gets there. All values are placeholders until real color and type decisions are made.
+
+To change a token, edit its source in `tokens/` (see `tokens/AGENTS.md`) and run `npm run build`.
+
+&lt;TokenExplorer /&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
+    
+  </div>
+</main>
+</body>
+</html>  
