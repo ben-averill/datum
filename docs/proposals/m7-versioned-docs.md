@@ -1,7 +1,7 @@
 # Proposal: versioned docs per release
 
 - Date: 2026-12-28
-- Status: Proposed
+- Status: Accepted (2026-12-28, Ben Averill), as ADR 043
 - Covers: where the docs are published, how each release keeps its own copy, how a reader moves between versions, and what agents get at each version
 
 The brief asks: "Versioned docs: docs are published per release so consumers can view the version they use, not only the latest. Generated docs make this cheap." ADR 038 adds a follow-up: "m7-versioned-docs, when Storybook is deployed, copies `llms.txt` to the site root." ADR 042 adds that versioned docs "can link each release's guide section."

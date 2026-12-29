@@ -1,7 +1,8 @@
 # Release (ADR 041): after a merge to main that changes the version in package.json, tags v<version> and creates a
 # GitHub Release, with that version's CHANGELOG.md section as its notes and the packed @datum/tokens, @datum/icons,
 # and @datum/react attached. ds release writes the version, the snapshot, and the changelog on a release branch;
-# this only publishes what was merged. A version already tagged is skipped. Start it by hand to retry.
+# this only publishes what was merged. A version already tagged is skipped. Start it by hand to retry. Then the
+# Docs workflow writes the release's folder on the docs site, v<version>/ (ADR 043).
 name: Release
 
 on:
@@ -23,6 +24,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.version.outputs.publish }}
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -68,3 +72,12 @@ jobs:
         run: |
           npm run --silent ds -- release --notes "$VERSION" > notes.md
           gh release create "v$VERSION" dist/*.tgz --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md
+
+  docs:
+    needs: release
+    if: needs.release.outputs.publish == 'true'
+    uses: ./.github/workflows/docs.yml
+    with:
+      version: ${{ needs.release.outputs.version }}
+    permissions:
+      contents: write

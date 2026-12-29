@@ -90,8 +90,14 @@ jobs:
         run: npm test
 
       - name: Build Storybook
+        id: storybook
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build-storybook
+
+      # The docs site's folder for this version assembles from that build, and every link in it resolves (ADR 043).
+      - name: Docs site folder
+        if: ${{ !cancelled() && steps.storybook.outcome == 'success' }}
+        run: npm run ds -- site --check
 
   # Every story in Chromium, in each brand and theme, right to left, and compact: axe-core on each, each
   # spec's accessibility contract on its Accessibility story (ADR 022), and each story's screenshot against

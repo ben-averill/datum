@@ -44,7 +44,8 @@
         "playbooks",
         "migration",
         "agents",
-        "decisions"
+        "decisions",
+        "site"
       ],
       "properties": {
         "llms": {
@@ -73,6 +74,10 @@
         },
         "decisions": {
           "type": "string"
+        },
+        "site": {
+          "type": "string",
+          "description": "The docs site, one folder per release (ADR 043); empty when there is none."
         }
       }
     },

@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Datum: a small, unbranded, spec-driven design system.",
   "license": "MIT",
+  "homepage": "https://ben-averill.github.io/datum/",
   "repository": {
     "type": "git",
     "url": "https://github.com/ben-averill/datum"

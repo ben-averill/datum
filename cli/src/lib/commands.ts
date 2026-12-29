@@ -37,6 +37,11 @@ Usage
                                             set the version, rebuild every package, and write the snapshot and
                                             CHANGELOG.md; --bump raises the computed bump, never lowers it; --check
                                             holds the releases to what ds release writes; --notes prints a section
+  ds site [site-dir] [--next] [--storybook <dir>] [--check] [--json]
+                                            Write the docs into a gh-pages checkout: the Storybook build and the
+                                            agent files in v<version>/ (once per release) or next/ (--next), then
+                                            versions.json, the root redirect, and the root llms.txt; --check
+                                            assembles a folder in a temporary site and checks its links
   ds hook session-start|stop|post-edit      Claude Code hooks (reads hook JSON on stdin)
   ds hook pre-commit|install                The git pre-commit check, and pointing git at .githooks/ (npm install)
 

@@ -183,7 +183,7 @@ export function nextVersion(version: string, bump: Level): string {
 }
 
 const SEMVER = /^\d+\.\d+\.\d+$/;
-const compareVersions = (a: string, b: string) => {
+export const compareVersions = (a: string, b: string) => {
   const pa = a.split('.').map(Number);
   const pb = b.split('.').map(Number);
   for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i]! - pb[i]!;
@@ -304,9 +304,18 @@ export function removalIssues(before: Api, after: Api, current: Record<string, s
 /** The migration guide's section for a release, as a link from its changelog section. */
 const migrationLink = (version: string, repoUrl: string) => `${repoUrl ? `${repoUrl}/blob/v${version}/` : ''}packages/docs/migration.md#v${version}`;
 
+/** The docs site's address, package.json's homepage, ending in a slash; empty when there is none (ADR 043). */
+export function siteUrlOf(root: string): string {
+  const file = join(root, 'package.json');
+  if (!existsSync(file)) return '';
+  const home = (JSON.parse(readFileSync(file, 'utf8')) as { homepage?: string }).homepage ?? '';
+  return home && !home.endsWith('/') ? `${home}/` : home;
+}
+
 /** A changelog section for a release. */
-export function changelogSection(o: { version: string; date: string; bump?: Level; reason?: string; changes: Change[]; first?: Api; pulls: Array<{ number: number; title: string }>; repoUrl: string; outputsChanged?: number }): string {
+export function changelogSection(o: { version: string; date: string; bump?: Level; reason?: string; changes: Change[]; first?: Api; pulls: Array<{ number: number; title: string }>; repoUrl: string; siteUrl?: string; outputsChanged?: number }): string {
   const lines = [`## ${o.version} (${o.date})`, ''];
+  if (o.siteUrl) lines.push(`Docs for this release: [${o.siteUrl}v${o.version}/](${o.siteUrl}v${o.version}/).`, '');
   if (o.first) {
     lines.push('First release.', '');
     lines.push(`- Components: ${Object.keys(o.first.components).map((c) => `\`${c}\``).join(', ')}.`);

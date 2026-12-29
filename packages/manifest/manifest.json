@@ -11,7 +11,8 @@
     "playbooks": "packages/docs/playbooks.md",
     "migration": "packages/docs/migration.md",
     "agents": "AGENTS.md",
-    "decisions": "docs/decisions/"
+    "decisions": "docs/decisions/",
+    "site": "https://ben-averill.github.io/datum/"
   },
   "axes": [
     {

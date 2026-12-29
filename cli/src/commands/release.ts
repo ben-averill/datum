@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 import type { Level } from '../lib/release.ts';
-import { CHANGELOG, CHANGELOG_HEADER, bumpFor, changelogSection, compareApis, currentApi, defaultPermutation, highest, nextVersion, packageVersion, readSnapshot, releaseFile, releaseIssues, releasedVersions, sectionOf, writeLockVersion } from '../lib/release.ts';
+import { CHANGELOG, CHANGELOG_HEADER, bumpFor, changelogSection, compareApis, currentApi, defaultPermutation, highest, nextVersion, packageVersion, readSnapshot, releaseFile, releaseIssues, releasedVersions, sectionOf, siteUrlOf, writeLockVersion } from '../lib/release.ts';
 import { changedSince, isGitRepo, lastCommitTouching, mergedPullsSince } from '../lib/git.ts';
 import { readPipeline } from '../lib/pipeline-file.ts';
 import { repoUrlOf } from '../lib/skills.ts';
@@ -70,7 +70,7 @@ export async function runRelease(root: string, opts: ReleaseOptions): Promise<nu
   let section: string;
   if (!latest) {
     version = '0.1.0';
-    section = changelogSection({ version, date, changes: [], first: currentApi(root), pulls: mergedPullsSince(root, null), repoUrl });
+    section = changelogSection({ version, date, changes: [], first: currentApi(root), pulls: mergedPullsSince(root, null), repoUrl, siteUrl: siteUrlOf(root) });
   } else {
     const since = isGitRepo(root) ? lastCommitTouching(root, releaseFile(latest)) : null;
     const changes = compareApis(readSnapshot(root, latest), currentApi(root), defaultPermutation(root));
@@ -84,7 +84,7 @@ export async function runRelease(root: string, opts: ReleaseOptions): Promise<nu
     }
     const bump = raised ?? level;
     version = nextVersion(latest, bump);
-    section = changelogSection({ version, date, bump, reason: raised && raised !== level ? opts.reason : undefined, changes, pulls: mergedPullsSince(root, since), repoUrl, outputsChanged });
+    section = changelogSection({ version, date, bump, reason: raised && raised !== level ? opts.reason : undefined, changes, pulls: mergedPullsSince(root, since), repoUrl, siteUrl: siteUrlOf(root), outputsChanged });
   }
 
   const pkgFile = join(root, 'package.json');

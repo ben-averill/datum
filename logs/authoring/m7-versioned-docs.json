@@ -1,0 +1,27 @@
+{
+  "branch": "m7/versioned-docs",
+  "task": "m7-versioned-docs",
+  "milestone": "m7",
+  "events": [
+    {"at":"2026-12-28T23:38:48.193Z","kind":"owner"},
+    {"at":"2026-12-28T23:39:04.122Z","kind":"read","category":"code","path":".github/workflows"},
+    {"at":"2026-12-28T23:39:04.122Z","kind":"read","category":"project","path":"pipeline.yaml"},
+    {"at":"2026-12-28T23:39:04.122Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-28T23:39:04.122Z","kind":"read","category":"references","path":"docs/decisions"},
+    {"at":"2026-12-28T23:39:07.531Z","kind":"read","category":"code","path":".github/workflows/release.yml"},
+    {"at":"2026-12-28T23:39:11.199Z","kind":"read","category":"project","path":"progress.yaml"},
+    {"at":"2026-12-28T23:39:21.864Z","kind":"read","category":"web"},
+    {"at":"2026-12-28T23:39:22.616Z","kind":"read","category":"web"},
+    {"at":"2026-12-28T23:39:50.052Z","kind":"read","category":"code","path":"package.json"},
+    {"at":"2026-12-28T23:39:50.052Z","kind":"read","category":"code","path":"storybook/.storybook/main.ts"},
+    {"at":"2026-12-28T23:39:50.052Z","kind":"read","category":"code","path":"storybook/.storybook"},
+    {"at":"2026-12-28T23:39:50.052Z","kind":"read","category":"code","path":"storybook/package.json"},
+    {"at":"2026-12-28T23:39:50.052Z","kind":"read","category":"code","path":"storybook/storybook-static"},
+    {"at":"2026-12-28T23:39:53.774Z","kind":"check","check":"build","ok":true},
+    {"at":"2026-12-28T23:39:53.774Z","kind":"read","category":"code","path":"storybook-static"},
+    {"at":"2026-12-28T23:40:32.184Z","kind":"write","category":"references","path":"docs/proposals/m7-versioned-docs.md"},
+    {"at":"2026-12-28T23:40:41.007Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-28T23:40:41.007Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-28T23:40:41.007Z","kind":"write","category":"project","path":"progress.yaml"}
+  ]
+}
