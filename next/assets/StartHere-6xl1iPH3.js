@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t}from"./iframe-D5p2MFiC.js";import{O as n,k as r,s as i,u as a}from"./blocks-Cua-cEV4.js";import{n as o,r as s}from"./status-BpXtlnjX.js";function c(e){let t={h1:`h1`,p:`p`,...r(),...e.components};return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(i,{title:`Start Here`}),`
+`,(0,u.jsx)(t.h1,{id:`datum`,children:`Datum`}),`
+`,(0,u.jsx)(t.p,{children:`A small, unbranded design system where YAML specs and DTCG tokens are the only source of truth, and Figma, React, and these docs are generated from them. This page shows where the project stands right now. The site keeps a copy for each release: pick a version from the Version menu in the toolbar (ADR 043).`}),`
+`,(0,u.jsx)(o,{})]})}function l(e={}){let{wrapper:t}={...r(),...e.components};return t?(0,u.jsx)(t,{...e,children:(0,u.jsx)(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=t(),n(),a(),s()})))()}d();export{l as default};
