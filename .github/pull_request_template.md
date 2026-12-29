@@ -1,3 +1,5 @@
+<!-- How changes get in, and what the review covers: CONTRIBUTING.md. -->
+
 ## What changed
 
 <!-- The change in a few lines. Link the files that matter. -->
@@ -20,3 +22,4 @@
 - [ ] `npm run validate`, `npm run typecheck`, and `npm test` pass
 - [ ] No hand edits to generated files
 - [ ] New dependencies approved by the owner, and significant decisions recorded as ADRs
+- [ ] A spec or React template change carries the spec-reviewer and accessibility-checker verdicts

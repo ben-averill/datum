@@ -24,6 +24,8 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `skills/` | source, with generated `references/` | Published agent skills for people building with Datum, `<name>/SKILL.md` in the Agent Skills format, written by hand; `ds validate` checks its front matter and every component, prop, value, glyph, token, link, and command it names. Each skill's `references/` is copied by `ds generate` from the generated docs it links (ADR 040). Not the contributor skills in `.claude/skills/` |
 | `docs/decisions/` | source | ADRs, numbered `NNN-title.md`; a `- Components:` line names the specs an ADR shaped, so their docs pages list it (ADR 033) |
 | `docs/proposals/` | source | Proposals awaiting owner approval |
+| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | source | For people contributing: who decides what, the three sizes of change, the review, and when a new semantic token is justified, linking the rules here rather than restating them; and the code of conduct. Written by hand; Storybook's Governance pages show them (ADR 044) |
+| `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | source | The issue forms (token request, component request, bug) and the pull request template; `ds validate` checks that they, CONTRIBUTING.md, and CODE_OF_CONDUCT.md link only files that exist (ADR 044) |
 | `logs/authoring/` | source | The authoring log: one file per task branch of what the agent read, wrote, and checked, with paths and times only (ADR 028). Written by `ds log import` and the Stop hook, never by hand |
 | `templates/` | source | Templates for ADRs (later: specs, component docs) |
 | `.githooks/` | tooling | `pre-commit`, the git hook that checks a commit's outputs against its sources (`ds hook pre-commit`, ADR 034); `npm install` points git here |
@@ -48,7 +50,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
 | `stories/` | generated | From `specs/` and `generators/stories/` by `ds generate`: one `<component>.stories.tsx` per component, rendered with `storybook/blocks/stories.tsx` (committed; see its `GENERATED.md`) |
 | `storybook/__screenshots__/` | generated | Reference images, one per story and mode, made by the Update screenshots workflow in the pinned Playwright container (committed; ADR 023) |
-| `storybook/.generated/` | generated | From `progress.yaml`, `pipeline.yaml`, `specs/`, and `logs/authoring/` by `ds progress`: status data, the Components navigation, and the authoring log data; by `ds analyze`, `analysis.json` for the Architecture pages; by each `ds sync` run, `state.json`, each step's last result (all gitignored; ADR 035) |
+| `storybook/.generated/` | generated | From `progress.yaml`, `pipeline.yaml`, `specs/`, and `logs/authoring/` by `ds progress`: status data, the Components navigation, the authoring log data, and `governance.json` for the Governance and Decisions pages (from CONTRIBUTING.md, CODE_OF_CONDUCT.md, the Rules sections of `tokens/AGENTS.md` and `specs/AGENTS.md`, this file's Source of truth table, the ADRs, and the proposals; it fails when one of those sections is missing, ADR 044); by `ds analyze`, `analysis.json` for the Architecture pages; by each `ds sync` run, `state.json`, each step's last result (all gitignored; ADR 035) |
 
 Later milestones add more of `packages/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
 

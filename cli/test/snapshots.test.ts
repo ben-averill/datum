@@ -1,6 +1,6 @@
 // Generator snapshot tests (ADR 024): every implemented generator stage runs against one frozen sample
-// project, cli/test/fixtures/project/ (tokens, icon set, specs, categories, two decisions, progress, pipeline
-// with one change scenario, and one task's authoring log), and
+// project, cli/test/fixtures/project/ (tokens, icon set, specs, categories, two decisions, one proposal, progress, pipeline
+// with one change scenario, one task's authoring log, and the contribution docs and AGENTS.md files), and
 // its whole output is compared with
 // cli/test/fixtures/snapshots/<stage>/. A change to a generator, a template, a schema, or a pinned
 // dependency shows as exactly the outputs it changes. The token outputs have their own snapshots from a
@@ -31,6 +31,7 @@ import { buildSkillFiles } from '../src/stages/generate-skills.ts';
 import { navigationFiles } from '../src/stages/generate-navigation.ts';
 import { progressFiles } from '../src/stages/generate-progress.ts';
 import { authoringFiles, readLogs } from '../src/stages/generate-authoring.ts';
+import { governanceFiles } from '../src/stages/generate-governance.ts';
 import { analysisFiles, tokenReferences } from '../src/stages/analyze.ts';
 import { buildTokens } from '../src/stages/build-tokens.ts';
 
@@ -91,6 +92,9 @@ before(async () => {
   outputs.set('generate-navigation', navigationFiles(specs));
   // The sample pipeline declares only a few stages, so the stage registry check's issues are left out.
   outputs.set('generate-authoring', authoringFiles(readLogs(root), project));
+  const governance = governanceFiles(root, 'https://github.com/example/sample');
+  assert.deepEqual(governance.issues, [], 'the sample contribution docs must have every section the Governance pages show');
+  outputs.set('generate-governance', governance.files);
   // analyze reads what build and generate wrote; here those are the other stages' outputs, never on disk.
   const tokenFiles = buildTokens(root, tokens).files;
   outputs.set('analyze', analysisFiles(root, project.pipeline, project.progress, {
@@ -103,7 +107,7 @@ before(async () => {
   outputs.set('generate-progress', progressFiles({ progress: project.progress, pipeline: project.pipeline, issues: [] }, GENERATED_AT));
 });
 
-for (const stage of ['analyze', 'build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-docs', 'generate-manifest', 'generate-design-md', 'generate-skills', 'generate-navigation', 'generate-authoring', 'generate-progress']) {
+for (const stage of ['analyze', 'build-icons', 'expand-specs', 'generate-react', 'generate-stories', 'generate-figma', 'generate-docs', 'generate-manifest', 'generate-design-md', 'generate-skills', 'generate-navigation', 'generate-authoring', 'generate-governance', 'generate-progress']) {
   test(`${stage} output matches its snapshot`, () => matchSnapshot(stage, outputs.get(stage)!));
 }
 

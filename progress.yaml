@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-governance
+next: m7-review
 blockers: []
 
 phases:
@@ -563,6 +563,13 @@ milestones:
     title: Docs, agents, and release
     phase: build
     status: in_progress
+    summary: >-
+      The docs, agent files, and release are generated from the sources and published per version. Each component
+      has a generated docs page; the pipeline diagram, playbooks, dependency and styling analysis, and authoring log
+      show how the system works; agents get llms.txt, a manifest, DESIGN.md, and published skills; releases are
+      versioned from API snapshots with a changelog, deprecations, and a migration guide; the docs site keeps one
+      folder per release on GitHub Pages; and CONTRIBUTING.md, a code of conduct, issue forms, and the Governance and
+      Decisions pages say how changes get in. Awaiting the owner's review.
     tasks:
       - id: m7-auto-sync
         title: Run the steps a change affects automatically, in pipeline order
@@ -641,10 +648,13 @@ milestones:
         status: done
         completed: 2026-12-28
         by: claude-code
-        notes: Proposal approved as written; ADR 043. GitHub Pages is turned on by the owner, then the Docs workflow backfills 0.1.0.
+        notes: Proposal approved as written; ADR 043. Live at https://ben-averill.github.io/datum/ with v0.1.0/ (backfilled) and next/.
       - id: m7-governance
         title: Governance and contribution docs
-        status: todo
+        status: done
+        completed: 2026-12-29
+        by: claude-code
+        notes: Proposal approved with a code of conduct added now; ADR 044.
       - id: m7-review
         title: Owner review of milestone 7
         status: todo
@@ -2145,3 +2155,42 @@ sessions:
       the site. package.json gains homepage, which the changelog ("Docs for this release"), the manifest (links.site),
       and llms.txt link. Waiting on the owner to turn on GitHub Pages, then the 0.1.0 backfill. Next: m7-governance.
     files: [cli/src/lib/site.ts, cli/src/commands/site.ts, cli/src/main.ts, cli/src/lib/commands.ts, cli/src/lib/release.ts, cli/src/commands/release.ts, cli/src/stages/generate-manifest.ts, cli/test/site.test.ts, cli/test/manifest.test.ts, generators/manifest/, schema/manifest.schema.json, storybook/.storybook/manager.ts, storybook/pages/StartHere.mdx, .github/workflows/docs.yml, .github/workflows/release.yml, .github/workflows/ci.yml, package.json, packages/manifest/, llms.txt, skills/datum-setup/SKILL.md, docs/decisions/043-versioned-docs-one-write-once-folder-per-release-on-github-pages.md, docs/proposals/m7-versioned-docs.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    milestone: m7
+    tasks: [m7-versioned-docs]
+    summary: >-
+      PR 79 merged and the owner turned on GitHub Pages from gh-pages. The Docs workflow published next/ from the
+      merge, then the 0.1.0 backfill (started by hand with version 0.1.0); both succeeded. Checked live: the root
+      redirects to v0.1.0/, versions.json lists 0.1.0 with next, the root llms.txt links into v0.1.0/, and the
+      release folder serves its Markdown docs. On next/ the Version menu lists next and 0.1.0, the notice names 0.1.0
+      as the latest release, and switching opens the same Button docs page in 0.1.0. Next: m7-governance.
+    files: [progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    milestone: m7
+    tasks: [m7-governance]
+    summary: >-
+      Started m7-governance with a proposal: a short, hand-written CONTRIBUTING.md at the root that links the existing
+      rules (anyone may propose through an issue or a fork's pull request; the owner decides, accepts ADRs, and merges;
+      three sizes of change, fix, addition, and change of shape, each with its path), five questions for a new semantic
+      token versus reuse with no new check, three issue templates, and Storybook pages that read existing files:
+      Governance / Contributing, Naming (the Rules sections of tokens/AGENTS.md and specs/AGENTS.md), and Repo map
+      (AGENTS.md's Source of truth table), plus the brief's missing Decisions page from docs/decisions. No code of
+      conduct yet. Next: the owner's six decisions, then build it.
+    files: [docs/proposals/m7-governance.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    milestone: m7
+    tasks: [m7-governance]
+    summary: >-
+      Built m7-governance as approved, with a code of conduct added now at the owner's choice (ADR 044).
+      CONTRIBUTING.md links the rules where they live: anyone proposes, the owner decides and merges, three sizes of
+      change each with its path, and five questions for a new semantic token. CODE_OF_CONDUCT.md is adapted in short
+      from the Contributor Covenant 2.1, with reports to the maintainer through the GitHub profile, so no address is
+      committed. Three issue forms and a pull request template that links CONTRIBUTING.md. A new stage,
+      generate-governance, run by ds progress, writes the data for Governance / Contributing, Code of conduct, Naming,
+      and Repo map and the brief's Decisions page, and fails naming the file and heading when a section is missing;
+      ds validate fails when a contribution file links a missing file. Tests and a snapshot from the sample project
+      cover both. That finishes M7's build tasks; M7 waits on the owner's review (m7-review is next), and its summary is written.
+    files: [CONTRIBUTING.md, CODE_OF_CONDUCT.md, .github/ISSUE_TEMPLATE/, .github/pull_request_template.md, cli/src/lib/governance.ts, cli/src/stages/generate-governance.ts, cli/src/stages/validate-project.ts, cli/src/stages/registry.ts, cli/src/commands/progress.ts, cli/test/governance.test.ts, cli/test/snapshots.test.ts, cli/test/analyze.test.ts, cli/test/sync.test.ts, cli/test/fixtures/project/, cli/test/fixtures/snapshots/, pipeline.yaml, storybook/blocks/governance.tsx, storybook/pages/Governance/, storybook/pages/Decisions.mdx, storybook/.storybook/preview.ts, docs/decisions/044-governance-one-contributing-doc-that-links-the-rules-where-they-live.md, docs/proposals/m7-governance.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]

@@ -17,7 +17,7 @@ Storybook's Architecture section also shows each component's dependencies, how c
 
 Datum releases as one version, computed by `ds release` from what changed in the API since the last release, with a generated [CHANGELOG.md](CHANGELOG.md) once the first release is cut; each release is a GitHub Release with the packed packages (Storybook's Architecture / Releases). The docs are published for each release at [ben-averill.github.io/datum](https://ben-averill.github.io/datum/), one folder per version with a version menu, and `next/` for main.
 
-Still to come in milestone 7: governance docs. Color and type values are placeholders for now.
+To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md). Color and type values are placeholders for now.
 
 ## Getting started
 

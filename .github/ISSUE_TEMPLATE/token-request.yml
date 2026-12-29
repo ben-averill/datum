@@ -1,0 +1,42 @@
+name: Token request
+description: Propose a new token, or a change to one, answering CONTRIBUTING.md's questions for a new semantic token.
+title: "Token: "
+labels: [token]
+body:
+  - type: markdown
+    attributes:
+      value: Read [A new semantic token, or reuse](https://github.com/ben-averill/datum/blob/main/CONTRIBUTING.md#a-new-semantic-token-or-reuse) first. Token rules are in tokens/AGENTS.md.
+  - type: input
+    id: role
+    attributes:
+      label: Role
+      description: What the token is for, named by role, not value (for example, the text of a disabled control).
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Existing tokens considered
+      description: Which semantic tokens carry a similar role, and why none fits (Foundations / Tokens lists them all).
+    validations:
+      required: true
+  - type: textarea
+    id: uses
+    attributes:
+      label: Where it is used
+      description: The components, parts, or pages that would bind it. One use belongs in its spec, bound to an existing token.
+    validations:
+      required: true
+  - type: dropdown
+    id: varies
+    attributes:
+      label: Varies by
+      multiple: true
+      options: [Nothing, Brand, Theme, Density]
+    validations:
+      required: true
+  - type: input
+    id: contrast
+    attributes:
+      label: Contrast (foreground colors only)
+      description: What it sits on, and the minimum (4.5 for text, 3 for borders, icons, and focus rings).

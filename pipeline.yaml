@@ -54,6 +54,13 @@ stages:
     milestone: m6
     status: implemented
     paths: [logs/authoring/]
+  - id: src-governance
+    kind: source
+    title: Contribution docs and rules
+    description: CONTRIBUTING.md, CODE_OF_CONDUCT.md, the GitHub issue and pull request templates, the proposals, and the AGENTS.md files whose repo map and Rules sections the Governance pages show (ADR 044).
+    milestone: m7
+    status: implemented
+    paths: [CONTRIBUTING.md, CODE_OF_CONDUCT.md, AGENTS.md, tokens/AGENTS.md, specs/AGENTS.md, docs/proposals/, .github/ISSUE_TEMPLATE/, .github/pull_request_template.md]
   - id: src-icons
     kind: source
     title: Icon set
@@ -118,6 +125,13 @@ stages:
     title: Generate the authoring log data
     description: The Agents / Authoring log page's data, from logs/authoring/ and the task titles in progress.yaml, written to storybook/.generated/authoring.json. Each task's events sit in active time, with idle gaps over ten minutes cut out, beside its measures (time to first write, reads, writes, corrections, checks).
     milestone: m6
+    status: implemented
+    command: ds progress
+  - id: generate-governance
+    kind: generator
+    title: Generate the governance data
+    description: The data for Governance / Contributing, Naming, and Repo map and for Decisions, from CONTRIBUTING.md, CODE_OF_CONDUCT.md, the Rules sections of tokens/AGENTS.md and specs/AGENTS.md, AGENTS.md's Source of truth table, the ADRs, and the proposals, written to storybook/.generated/governance.json. It fails, naming the file and heading, when a section a page shows is missing (ADR 044).
+    milestone: m7
     status: implemented
     command: ds progress
   - id: build-tokens
@@ -354,6 +368,9 @@ edges:
   - { from: src-authoring, to: generate-authoring }
   - { from: src-progress, to: generate-authoring }
   - { from: generate-authoring, to: out-storybook-data }
+  - { from: src-adrs, to: generate-governance }
+  - { from: src-governance, to: generate-governance }
+  - { from: generate-governance, to: out-storybook-data }
   - { from: out-storybook-data, to: build-storybook }
   - { from: build-storybook, to: out-storybook }
 

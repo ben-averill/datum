@@ -5410,6 +5410,7 @@
     "stories/button.stories.tsx",
     "stories/icon.stories.tsx",
     "storybook/.generated/authoring.json",
+    "storybook/.generated/governance.json",
     "storybook/.generated/navigation.json"
   ],
   "release": {
