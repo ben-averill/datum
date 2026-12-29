@@ -1,7 +1,7 @@
 # Proposal: governance and contribution docs
 
 - Date: 2026-12-29
-- Status: Proposed
+- Status: Accepted (2026-12-29, Ben Averill), with decision 6 changed: a code of conduct is added now. As ADR 044
 - Covers: who can propose what, how a change is reviewed, when a new semantic token is justified, the naming rules, the repo map, and where all of it shows
 
 The brief asks for "a short contribution doc covering who can propose a token, the review process, naming rules, and when a new semantic token is justified versus reusing an existing one". Storybook item 10 is "Governance: contribution process, naming rules, and repo map showing where every file type lives." Storybook item 4 is "Decisions: the full ADR log, filterable by status, with links to related specs."

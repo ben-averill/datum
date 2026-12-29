@@ -32,7 +32,9 @@ test('a source runs the steps downstream of it, and nothing else', () => {
 
 test('the code that writes outputs reruns every step; docs and Storybook code run none', () => {
   for (const p of ['generators/react/button.tsx', 'cli/src/lib/outputs.ts', 'schema/spec.schema.json']) assert.equal(steps(p).length, 5, p);
-  for (const p of ['AGENTS.md', 'docs/product-brief.md', 'storybook/blocks/docs.tsx', 'tokens.json', 'specsheet.md']) assert.deepEqual(steps(p), [], p);
+  // AGENTS.md's repo map and the Rules sections show on the Governance pages (ADR 044).
+  for (const p of ['AGENTS.md', 'CONTRIBUTING.md', '.github/ISSUE_TEMPLATE/bug.yml']) assert.deepEqual(steps(p), ['progress'], p);
+  for (const p of ['docs/product-brief.md', 'storybook/blocks/docs.tsx', 'tokens.json', 'specsheet.md']) assert.deepEqual(steps(p), [], p);
 });
 
 const tiny = (generateDocs: 'implemented' | 'planned'): Pipeline => ({

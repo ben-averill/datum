@@ -38,8 +38,8 @@ test('the layout puts every stage below what it reads, in its own space, inside 
       assert.ok(apart, `${a.id} and ${b.id} overlap`);
     }
   }
-  // Sources sit just above their first reader: the ADRs are read only by the docs generator.
-  assert.equal(at.get('src-adrs')!.layer, at.get('generate-docs')!.layer - 1);
+  // Sources sit just above their first reader: the ADRs are read by the governance data and the docs generator.
+  assert.equal(at.get('src-adrs')!.layer, Math.min(at.get('generate-governance')!.layer, at.get('generate-docs')!.layer) - 1);
   assert.deepEqual(layoutPipeline(pipeline), layout, 'deterministic');
 });
 
@@ -62,7 +62,7 @@ test('a stage takes its state from its own step, the first step it feeds, or the
 
 test('a change report splits what runs locally from what runs in CI, and lists only the outputs it reaches', () => {
   const adr = changeReport(pipeline, ['docs/decisions/033-component-docs.md']);
-  assert.deepEqual(adr.local.map((l) => l.command), ['ds generate', 'ds analyze'], 'and ds analyze, whose Releases data reads the manifest');
+  assert.deepEqual(adr.local.map((l) => l.command), ['ds generate', 'ds progress', 'ds analyze'], 'ds progress for the Decisions page (ADR 044), and ds analyze, whose Releases data reads the manifest');
   assert.deepEqual(adr.files, ['storybook/.generated/', 'packages/docs/', 'packages/manifest/', 'llms.txt', 'packages/design/', 'DESIGN.md', 'skills/datum-setup/references/', 'skills/datum-buttons/references/', 'skills/datum-review/references/'], 'ds generate runs, and only the docs and what reads them change');
   assert.deepEqual(adr.ci, ['build-storybook', 'out-storybook']);
   assert.deepEqual(adr.owner, ['release', 'out-releases'], 'the next release reaches it, cut by the owner');
@@ -76,7 +76,8 @@ test('a change report splits what runs locally from what runs in CI, and lists o
   const code = changeReport(pipeline, ['cli/src/lib/outputs.ts']);
   assert.equal(code.local.length, 5, 'the code that writes outputs reruns every step');
   assert.ok(!code.stages.includes('src-tokens'), 'but changes no source');
-  assert.deepEqual(changeReport(pipeline, ['AGENTS.md']).stages, []);
+  assert.deepEqual(changeReport(pipeline, ['docs/product-brief.md']).stages, []);
+  assert.deepEqual(changeReport(pipeline, ['AGENTS.md']).stages, ['src-governance', 'generate-governance', 'build-storybook', 'out-storybook-data', 'out-storybook'], 'its repo map shows on Governance / Repo map');
 });
 
 test('each scenario in pipeline.yaml is analyzed with the tasks it waits for', () => {
@@ -94,7 +95,7 @@ test('each scenario in pipeline.yaml is analyzed with the tasks it waits for', (
 test('a scenario must reach a stage, and wait only for tasks that exist and are not done', () => {
   const dir = fixture();
   const done = validateProject(REPO).progress!.milestones.flatMap((m) => m.tasks).find((t) => t.status === 'done')!.id;
-  edit(dir, 'pipeline.yaml', /^scenarios:\n/m, `scenarios:\n  - { id: nothing, title: Nothing, description: Reaches nothing., paths: [AGENTS.md], bump: None }\n  - { id: waits, title: Waits, description: Waits., paths: [progress.yaml], bump: None, needs: [m9-nope, ${done}] }\n  - { id: waits, title: Twice, description: Twice., paths: [progress.yaml], bump: None }\n`);
+  edit(dir, 'pipeline.yaml', /^scenarios:\n/m, `scenarios:\n  - { id: nothing, title: Nothing, description: Reaches nothing., paths: [docs/product-brief.md], bump: None }\n  - { id: waits, title: Waits, description: Waits., paths: [progress.yaml], bump: None, needs: [m9-nope, ${done}] }\n  - { id: waits, title: Twice, description: Twice., paths: [progress.yaml], bump: None }\n`);
   const issues = validateProject(dir).issues.filter((i) => i.severity === 'error');
   assert.ok(issues.some((i) => i.field === 'nothing.paths'));
   assert.ok(issues.some((i) => i.field === 'waits.needs' && /"m9-nope" is unknown/.test(i.expected)));

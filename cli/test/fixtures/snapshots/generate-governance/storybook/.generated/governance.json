@@ -1,0 +1,72 @@
+{
+  "repoUrl": "https://github.com/example/sample",
+  "contributing": "# Contributing to the sample\n\nAnyone can propose a change; the owner merges. See the [decisions](https://github.com/example/sample/tree/main/docs/decisions/) and the [code of conduct](https://github.com/example/sample/blob/main/CODE_OF_CONDUCT.md).\n",
+  "conduct": "# Code of conduct\n\nBe kind. Report concerns to the owner.\n",
+  "naming": [
+    {
+      "file": "tokens/AGENTS.md",
+      "title": "Tokens",
+      "rules": "- **Names are lowercase dot-separated segments.** See [the resolver](https://github.com/example/sample/blob/main/tokens/resolver.json)."
+    },
+    {
+      "file": "specs/AGENTS.md",
+      "title": "Specs",
+      "rules": "- **One folder per component**, named in lowercase words joined by hyphens."
+    }
+  ],
+  "repoMap": [
+    {
+      "path": "`tokens/`",
+      "kind": "source",
+      "holds": "DTCG token files; read `tokens/AGENTS.md`"
+    },
+    {
+      "path": "`specs/`",
+      "kind": "source",
+      "holds": "Component specs"
+    },
+    {
+      "path": "`packages/react/`",
+      "kind": "generated",
+      "holds": "From `specs/` by `ds generate`"
+    },
+    {
+      "path": "`cli/`",
+      "kind": "tooling",
+      "holds": "The `ds` CLI"
+    },
+    {
+      "path": "`releases/`",
+      "kind": "written by `ds release`",
+      "holds": "Each release's API"
+    }
+  ],
+  "decisions": [
+    {
+      "number": "001",
+      "title": "Buttons name their action with a verb",
+      "status": "Accepted",
+      "date": "2026-01-05",
+      "file": "docs/decisions/001-buttons-name-their-action.md",
+      "components": [
+        "button"
+      ]
+    },
+    {
+      "number": "002",
+      "title": "Tokens are the source of every value",
+      "status": "Proposed",
+      "date": "2026-01-05",
+      "file": "docs/decisions/002-tokens-are-the-source.md",
+      "components": []
+    }
+  ],
+  "proposals": [
+    {
+      "file": "docs/proposals/m1-sample.md",
+      "title": "a sample proposal",
+      "status": "Accepted",
+      "detail": "(2026-01-05, by the owner), as ADR 002"
+    }
+  ]
+}

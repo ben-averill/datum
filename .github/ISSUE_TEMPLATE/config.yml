@@ -1,0 +1,9 @@
+# Issue forms (ADR 044). Blank issues stay allowed; the links point at the rules before anyone writes a request.
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing
+    url: https://github.com/ben-averill/datum/blob/main/CONTRIBUTING.md
+    about: Who decides what, the three sizes of change, and when a new token is justified.
+  - name: Docs for each release
+    url: https://ben-averill.github.io/datum/
+    about: Storybook and the Markdown docs, one copy per release.

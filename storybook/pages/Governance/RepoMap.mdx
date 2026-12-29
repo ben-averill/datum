@@ -1,0 +1,10 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { RepoMap } from '../../blocks/governance.tsx';
+
+<Meta title="Governance/Repo map" />
+
+# Repo map
+
+Where every kind of file lives, and whether it is a source, generated, or tooling, shown from the Source of truth table in `AGENTS.md` (ADR 044). Change only sources; `ds sync` rebuilds the rest, and CI fails when a generated file differs from what its sources make.
+
+<RepoMap />

@@ -1,0 +1,32 @@
+name: Component request
+description: Propose a new component. A new component is a change of shape, so an accepted request becomes a proposal in docs/proposals/.
+title: "Component: "
+labels: [component]
+body:
+  - type: markdown
+    attributes:
+      value: Components beyond Button and Icon are out of scope for v1; a request is still welcome for later. See [Contributing](https://github.com/ben-averill/datum/blob/main/CONTRIBUTING.md).
+  - type: textarea
+    id: need
+    attributes:
+      label: The need
+      description: What people using the system cannot do today, and where it comes up.
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: What exists already
+      description: Why Button, Icon, or a combination of them does not cover it.
+    validations:
+      required: true
+  - type: input
+    id: pattern
+    attributes:
+      label: WAI-ARIA pattern
+      description: The Authoring Practices pattern it follows (for example, disclosure or tabs), or none.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [actions, forms, navigation, feedback, data-display, media, layout]

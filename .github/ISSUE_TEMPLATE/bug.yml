@@ -1,0 +1,23 @@
+name: Bug
+description: Something generated is wrong, a check fails when it should pass, or the docs say something untrue.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release you use (the release field in packages/manifest/manifest.json), or main.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Include the command and its output.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Docs page or file
+      description: A link to the docs page, story, or file involved.

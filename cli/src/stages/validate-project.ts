@@ -14,6 +14,8 @@ import { affectedStages } from '../lib/affected.ts';
 import { IMPLEMENTED_STAGES } from './registry.ts';
 import { checkCi } from '../lib/ci.ts';
 import { commandProblem } from '../lib/commands.ts';
+import { checkContributionLinks } from '../lib/governance.ts';
+import { repoUrlOf } from '../lib/skills.ts';
 
 export interface ProjectFiles {
   progress?: Progress;
@@ -164,5 +166,7 @@ export function validateProject(root: string): ProjectFiles {
   const pipeline = pipelineSchema.length ? undefined : pipelineY.data;
   if (progress) issues.push(...checkProgress(progressY));
   if (pipeline) issues.push(...checkPipeline(root, pipelineY, progress), ...checkCi(root, pipeline));
+  // The contribution files link only files that exist (ADR 044).
+  issues.push(...checkContributionLinks(root, repoUrlOf(root)));
   return { progress, pipeline, issues };
 }

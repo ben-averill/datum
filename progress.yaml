@@ -11,7 +11,7 @@ current:
   phase: build
   milestone: m7
 
-next: m7-governance
+next: m7-review
 blockers: []
 
 phases:
@@ -563,6 +563,13 @@ milestones:
     title: Docs, agents, and release
     phase: build
     status: in_progress
+    summary: >-
+      The docs, agent files, and release are generated from the sources and published per version. Each component
+      has a generated docs page; the pipeline diagram, playbooks, dependency and styling analysis, and authoring log
+      show how the system works; agents get llms.txt, a manifest, DESIGN.md, and published skills; releases are
+      versioned from API snapshots with a changelog, deprecations, and a migration guide; the docs site keeps one
+      folder per release on GitHub Pages; and CONTRIBUTING.md, a code of conduct, issue forms, and the Governance and
+      Decisions pages say how changes get in. Awaiting the owner's review.
     tasks:
       - id: m7-auto-sync
         title: Run the steps a change affects automatically, in pipeline order
@@ -644,8 +651,10 @@ milestones:
         notes: Proposal approved as written; ADR 043. Live at https://ben-averill.github.io/datum/ with v0.1.0/ (backfilled) and next/.
       - id: m7-governance
         title: Governance and contribution docs
-        status: in_progress
-        notes: Proposal in docs/proposals/m7-governance.md, awaiting the owner's six decisions.
+        status: done
+        completed: 2026-12-29
+        by: claude-code
+        notes: Proposal approved with a code of conduct added now; ADR 044.
       - id: m7-review
         title: Owner review of milestone 7
         status: todo
@@ -2170,3 +2179,18 @@ sessions:
       (AGENTS.md's Source of truth table), plus the brief's missing Decisions page from docs/decisions. No code of
       conduct yet. Next: the owner's six decisions, then build it.
     files: [docs/proposals/m7-governance.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    milestone: m7
+    tasks: [m7-governance]
+    summary: >-
+      Built m7-governance as approved, with a code of conduct added now at the owner's choice (ADR 044).
+      CONTRIBUTING.md links the rules where they live: anyone proposes, the owner decides and merges, three sizes of
+      change each with its path, and five questions for a new semantic token. CODE_OF_CONDUCT.md is adapted in short
+      from the Contributor Covenant 2.1, with reports to the maintainer through the GitHub profile, so no address is
+      committed. Three issue forms and a pull request template that links CONTRIBUTING.md. A new stage,
+      generate-governance, run by ds progress, writes the data for Governance / Contributing, Code of conduct, Naming,
+      and Repo map and the brief's Decisions page, and fails naming the file and heading when a section is missing;
+      ds validate fails when a contribution file links a missing file. Tests and a snapshot from the sample project
+      cover both. That finishes M7's build tasks; M7 waits on the owner's review (m7-review is next), and its summary is written.
+    files: [CONTRIBUTING.md, CODE_OF_CONDUCT.md, .github/ISSUE_TEMPLATE/, .github/pull_request_template.md, cli/src/lib/governance.ts, cli/src/stages/generate-governance.ts, cli/src/stages/validate-project.ts, cli/src/stages/registry.ts, cli/src/commands/progress.ts, cli/test/governance.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/project/, cli/test/fixtures/snapshots/, pipeline.yaml, storybook/blocks/governance.tsx, storybook/pages/Governance/, storybook/pages/Decisions.mdx, storybook/.storybook/preview.ts, docs/decisions/044-governance-one-contributing-doc-that-links-the-rules-where-they-live.md, docs/proposals/m7-governance.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]

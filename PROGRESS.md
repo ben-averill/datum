@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 11 of 13 tasks done (85%)
-- **Next task:** `m7-governance` Governance and contribution docs
+- **Milestone:** M7 Docs, agents, and release, 12 of 13 tasks done (92%)
+- **Next task:** `m7-review` Owner review of milestone 7
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 97% |
+| Build | in progress | 99% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,7 +124,9 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 11 of 13)
+### M7 Docs, agents, and release (in progress, 12 of 13)
+
+The docs, agent files, and release are generated from the sources and published per version. Each component has a generated docs page; the pipeline diagram, playbooks, dependency and styling analysis, and authoring log show how the system works; agents get llms.txt, a manifest, DESIGN.md, and published skills; releases are versioned from API snapshots with a changelog, deprecations, and a migration guide; the docs site keeps one folder per release on GitHub Pages; and CONTRIBUTING.md, a code of conduct, issue forms, and the Governance and Decisions pages say how changes get in. Awaiting the owner's review.
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
@@ -137,12 +139,19 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-versioning` Semantic versioning and generated changelog (2026-12-28, claude-code)
 - [x] `m7-deprecation` Deprecation flow and generated migration guides (2026-12-28, claude-code)
 - [x] `m7-versioned-docs` Versioned docs per release (2026-12-28, claude-code)
-- [ ] `m7-governance` Governance and contribution docs (in progress)
+- [x] `m7-governance` Governance and contribution docs (2026-12-29, claude-code)
 - [ ] `m7-review` Owner review of milestone 7 (assigned to Ben Averill)
 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-29, claude-code, M7
+
+Built m7-governance as approved, with a code of conduct added now at the owner's choice (ADR 044). CONTRIBUTING.md links the rules where they live: anyone proposes, the owner decides and merges, three sizes of change each with its path, and five questions for a new semantic token. CODE_OF_CONDUCT.md is adapted in short from the Contributor Covenant 2.1, with reports to the maintainer through the GitHub profile, so no address is committed. Three issue forms and a pull request template that links CONTRIBUTING.md. A new stage, generate-governance, run by ds progress, writes the data for Governance / Contributing, Code of conduct, Naming, and Repo map and the brief's Decisions page, and fails naming the file and heading when a section is missing; ds validate fails when a contribution file links a missing file. Tests and a snapshot from the sample project cover both. That finishes M7's build tasks; M7 waits on the owner's review (m7-review is next), and its summary is written.
+
+- Tasks: `m7-governance`
+- Files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md`, `cli/src/lib/governance.ts`, `cli/src/stages/generate-governance.ts`, `cli/src/stages/validate-project.ts`, `cli/src/stages/registry.ts`, `cli/src/commands/progress.ts`, `cli/test/governance.test.ts`, `cli/test/snapshots.test.ts`, `cli/test/fixtures/project/`, `cli/test/fixtures/snapshots/`, `pipeline.yaml`, `storybook/blocks/governance.tsx`, `storybook/pages/Governance/`, `storybook/pages/Decisions.mdx`, `storybook/.storybook/preview.ts`, `docs/decisions/044-governance-one-contributing-doc-that-links-the-rules-where-they-live.md`, `docs/proposals/m7-governance.md`, `docs/product-brief.md`, `AGENTS.md`, `README.md`, `progress.yaml`
 
 ### 2026-12-29, claude-code, M7
 

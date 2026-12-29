@@ -36,7 +36,7 @@ const preview: Preview = {
     docs: { theme: datumTheme },
     options: {
       storySort: {
-        order: ['Start Here', 'Project Status', 'Architecture', 'Decisions', 'Foundations', ['Tokens', 'Iconography'], 'Components', ['Overview', ...categories], 'Patterns', 'Releases', 'Agents', 'Governance'],
+        order: ['Start Here', 'Project Status', 'Architecture', 'Decisions', 'Foundations', ['Tokens', 'Iconography'], 'Components', ['Overview', ...categories], 'Patterns', 'Releases', 'Agents', 'Governance', ['Contributing', 'Naming', 'Repo map', 'Code of conduct']],
       },
     },
   },
