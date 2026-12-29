@@ -641,7 +641,7 @@ milestones:
         status: done
         completed: 2026-12-28
         by: claude-code
-        notes: Proposal approved as written; ADR 043. GitHub Pages is turned on by the owner, then the Docs workflow backfills 0.1.0.
+        notes: Proposal approved as written; ADR 043. Live at https://ben-averill.github.io/datum/ with v0.1.0/ (backfilled) and next/.
       - id: m7-governance
         title: Governance and contribution docs
         status: todo
@@ -2145,3 +2145,14 @@ sessions:
       the site. package.json gains homepage, which the changelog ("Docs for this release"), the manifest (links.site),
       and llms.txt link. Waiting on the owner to turn on GitHub Pages, then the 0.1.0 backfill. Next: m7-governance.
     files: [cli/src/lib/site.ts, cli/src/commands/site.ts, cli/src/main.ts, cli/src/lib/commands.ts, cli/src/lib/release.ts, cli/src/commands/release.ts, cli/src/stages/generate-manifest.ts, cli/test/site.test.ts, cli/test/manifest.test.ts, generators/manifest/, schema/manifest.schema.json, storybook/.storybook/manager.ts, storybook/pages/StartHere.mdx, .github/workflows/docs.yml, .github/workflows/release.yml, .github/workflows/ci.yml, package.json, packages/manifest/, llms.txt, skills/datum-setup/SKILL.md, docs/decisions/043-versioned-docs-one-write-once-folder-per-release-on-github-pages.md, docs/proposals/m7-versioned-docs.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    milestone: m7
+    tasks: [m7-versioned-docs]
+    summary: >-
+      PR 79 merged and the owner turned on GitHub Pages from gh-pages. The Docs workflow published next/ from the
+      merge, then the 0.1.0 backfill (started by hand with version 0.1.0); both succeeded. Checked live: the root
+      redirects to v0.1.0/, versions.json lists 0.1.0 with next, the root llms.txt links into v0.1.0/, and the
+      release folder serves its Markdown docs. On next/ the Version menu lists next and 0.1.0, the notice names 0.1.0
+      as the latest release, and switching opens the same Button docs page in 0.1.0. Next: m7-governance.
+    files: [progress.yaml]

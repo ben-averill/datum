@@ -144,6 +144,13 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 
 Newest first. Every session ends with an entry here.
 
+### 2026-12-29, claude-code, M7
+
+PR 79 merged and the owner turned on GitHub Pages from gh-pages. The Docs workflow published next/ from the merge, then the 0.1.0 backfill (started by hand with version 0.1.0); both succeeded. Checked live: the root redirects to v0.1.0/, versions.json lists 0.1.0 with next, the root llms.txt links into v0.1.0/, and the release folder serves its Markdown docs. On next/ the Version menu lists next and 0.1.0, the notice names 0.1.0 as the latest release, and switching opens the same Button docs page in 0.1.0. Next: m7-governance.
+
+- Tasks: `m7-versioned-docs`
+- Files: `progress.yaml`
+
 ### 2026-12-28, claude-code, M7
 
 Built m7-versioned-docs as approved (ADR 043). Created the gh-pages branch with a placeholder page. ds site assembles a release's write-once folder (v<version>/) or next/ into a gh-pages checkout: the Storybook build plus llms.txt, DESIGN.md, the manifest, and the Markdown docs, with links kept inside the folder or pointed at the repository at that tag, then versions.json, a root redirect to the newest release, and the root llms.txt. The Docs workflow publishes next/ on each merge to main and v<version>/ when the Release workflow calls it (or by hand, to backfill a tag); CI runs ds site --check. A Version menu in the Storybook toolbar opens the same page in another version, and old versions and next/ show a notice naming the latest release; checked on a local copy of the site. package.json gains homepage, which the changelog ("Docs for this release"), the manifest (links.site), and llms.txt link. Waiting on the owner to turn on GitHub Pages, then the 0.1.0 backfill. Next: m7-governance.
