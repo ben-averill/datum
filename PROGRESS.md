@@ -148,6 +148,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-29, claude-code, M7
 
+Prepared the owner's milestone 7 review. Every M7 deliverable in the brief is built (ADRs 033 to 044) and main's CI passes after PR 80; the Docs workflow published next/ with the Governance and Decisions pages. Open for the owner: ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039 (DESIGN.md) are still Proposed; the brief's Core Technical Commitments checkboxes are all built but unticked; and three brief items are not built: a Patterns page, an AGENTS.md rules page under Agents, and the ds new component and ds check commands. Fixed the Docs workflow's commit message on gh-pages, which read "Publish v0.1.00.1.0 docs" for a release. Next: the owner's review of M7.
+
+- Tasks: `m7-review`
+- Files: `.github/workflows/docs.yml`, `progress.yaml`
+
+### 2026-12-29, claude-code, M7
+
 Built m7-governance as approved, with a code of conduct added now at the owner's choice (ADR 044). CONTRIBUTING.md links the rules where they live: anyone proposes, the owner decides and merges, three sizes of change each with its path, and five questions for a new semantic token. CODE_OF_CONDUCT.md is adapted in short from the Contributor Covenant 2.1, with reports to the maintainer through the GitHub profile, so no address is committed. Three issue forms and a pull request template that links CONTRIBUTING.md. A new stage, generate-governance, run by ds progress, writes the data for Governance / Contributing, Code of conduct, Naming, and Repo map and the brief's Decisions page, and fails naming the file and heading when a section is missing; ds validate fails when a contribution file links a missing file. Tests and a snapshot from the sample project cover both. That finishes M7's build tasks; M7 waits on the owner's review (m7-review is next), and its summary is written.
 
 - Tasks: `m7-governance`
