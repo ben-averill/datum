@@ -148,6 +148,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-29, claude-code, M7
 
+At the owner's word in the M7 review, marked ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039 (DESIGN.md) Accepted and ticked all six Core Technical Commitments in the brief, each already built. Still open in the review: whether to schedule or drop the unbuilt brief items (a Patterns page, an AGENTS.md rules page, ds new component, ds check), and approving the milestone. Next: the rest of the owner's review of M7.
+
+- Tasks: `m7-review`
+- Files: `docs/decisions/037-*`, `docs/decisions/038-*`, `docs/decisions/039-*`, `docs/product-brief.md`, `progress.yaml`
+
+### 2026-12-29, claude-code, M7
+
 Prepared the owner's milestone 7 review. Every M7 deliverable in the brief is built (ADRs 033 to 044) and main's CI passes after PR 80; the Docs workflow published next/ with the Governance and Decisions pages. Open for the owner: ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039 (DESIGN.md) are still Proposed; the brief's Core Technical Commitments checkboxes are all built but unticked; and three brief items are not built: a Patterns page, an AGENTS.md rules page under Agents, and the ds new component and ds check commands. Fixed the Docs workflow's commit message on gh-pages, which read "Publish v0.1.00.1.0 docs" for a release. Next: the owner's review of M7.
 
 - Tasks: `m7-review`

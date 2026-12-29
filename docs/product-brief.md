@@ -413,12 +413,12 @@ These are part of v1.
 
 These are part of v1, not future work. Each is assigned to a milestone above and must be complete before v1 is done.
 
-- [ ] OKLCH color: author color primitives in OKLCH, generate tonal scales, and check contrast automatically during validation.
-- [ ] Modern CSS output: cascade layers for ordering, container queries for component-level responsiveness (ADR 020), and light-dark() for theme modes.
-- [ ] Headless accessibility primitives: build interactive components on React Aria Components, with the system's own styling layer on top (chosen in ADR 017).
-- [ ] Storybook testing: automated accessibility checks and visual regression on every generated variant and state: axe-core and each spec's accessibility contract on every story (ADR 022), and each story's screenshot compared with a reference image made only in a pinned Linux container, updated by a workflow and reviewed as image diffs in the pull request (ADR 023).
-- [ ] Figma Code Connect: link each generated Figma component to its generated React component (templates generated from the specs and linked by ds figma sync, and published, ADR 032).
-- [ ] Stable DTCG: build tokens against the stable DTCG specification (verify current version before starting).
+- [x] OKLCH color: author color primitives in OKLCH, generate tonal scales, and check contrast automatically during validation.
+- [x] Modern CSS output: cascade layers for ordering, container queries for component-level responsiveness (ADR 020), and light-dark() for theme modes.
+- [x] Headless accessibility primitives: build interactive components on React Aria Components, with the system's own styling layer on top (chosen in ADR 017).
+- [x] Storybook testing: automated accessibility checks and visual regression on every generated variant and state: axe-core and each spec's accessibility contract on every story (ADR 022), and each story's screenshot compared with a reference image made only in a pinned Linux container, updated by a workflow and reviewed as image diffs in the pull request (ADR 023).
+- [x] Figma Code Connect: link each generated Figma component to its generated React component (templates generated from the specs and linked by ds figma sync, and published, ADR 032).
+- [x] Stable DTCG: build tokens against the stable DTCG specification (verify current version before starting).
 
 ## Open Questions
 

@@ -659,7 +659,7 @@ milestones:
         title: Owner review of milestone 7
         status: todo
         assignee: Ben Averill
-        notes: Review prepared on 2026-12-29 (PR 81). ADRs 037, 038, and 039 are still Proposed and wait on this review.
+        notes: Review prepared on 2026-12-29 (PR 81). The owner accepted ADRs 037, 038, and 039 and had the brief's Core Technical Commitments ticked; still to decide are the unbuilt brief items (Patterns, an AGENTS.md rules page, ds new component, ds check) and approving the milestone.
 
 sessions:
   - date: 2026-12-06
@@ -2208,3 +2208,13 @@ sessions:
       Fixed the Docs workflow's commit message on gh-pages, which read "Publish v0.1.00.1.0 docs" for a release.
       Next: the owner's review of M7.
     files: [.github/workflows/docs.yml, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    milestone: m7
+    tasks: [m7-review]
+    summary: >-
+      At the owner's word in the M7 review, marked ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039
+      (DESIGN.md) Accepted and ticked all six Core Technical Commitments in the brief, each already built. Still open
+      in the review: whether to schedule or drop the unbuilt brief items (a Patterns page, an AGENTS.md rules page,
+      ds new component, ds check), and approving the milestone. Next: the rest of the owner's review of M7.
+    files: [docs/decisions/037-*, docs/decisions/038-*, docs/decisions/039-*, docs/product-brief.md, progress.yaml]
