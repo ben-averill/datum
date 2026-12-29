@@ -148,6 +148,13 @@ Newest first. Every session ends with an entry here.
 
 ### 2026-12-29, claude-code, M7
 
+At the owner's choice in the M7 review, moved the four unbuilt brief items to later phases: Storybook's Patterns page to Dogfooding, where a real screen gives combinations to document, and the AGENTS.md rules page, ds new component, and ds check to Hardening. The brief marks each where it is described, and the phase descriptions name them. The brief now says CI runs each step's check, since ds check does not exist yet. Next: the owner approves milestone 7, then it and m7-review are marked done and Dogfooding starts.
+
+- Tasks: `m7-review`
+- Files: `docs/product-brief.md`, `progress.yaml`
+
+### 2026-12-29, claude-code, M7
+
 At the owner's word in the M7 review, marked ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039 (DESIGN.md) Accepted and ticked all six Core Technical Commitments in the brief, each already built. Still open in the review: whether to schedule or drop the unbuilt brief items (a Patterns page, an AGENTS.md rules page, ds new component, ds check), and approving the milestone. Next: the rest of the owner's review of M7.
 
 - Tasks: `m7-review`

@@ -120,9 +120,9 @@ Storybook contains:
 4. Decisions: the full ADR log, filterable by status, with links to related specs.
 5. Foundations: token explorer showing every token across brand, theme, and density, with tier and references; and Iconography, showing the icon set with its size tokens and usage rules.
 6. Components: generated docs, stories, resolved token tables, and accessibility test results.
-7. Patterns: documented combinations.
+7. Patterns: documented combinations. Not built yet: moved to Dogfooding at the milestone 7 review, when a real screen gives combinations to document.
 8. Releases: changelog (Architecture / Releases, with what is unreleased, ADR 041), migration guides and deprecations (Architecture / Migration, ADR 042).
-9. Agents: manifest viewer (Agents / Manifest, ADR 038), DESIGN.md (Agents / DESIGN.md, ADR 039), skills (Agents / Skills, ADR 040), AGENTS.md rules, the agent activity log, and the authoring log: a timeline per task of what the agent read, wrote, and checked.
+9. Agents: manifest viewer (Agents / Manifest, ADR 038), DESIGN.md (Agents / DESIGN.md, ADR 039), skills (Agents / Skills, ADR 040), AGENTS.md rules (not built yet: moved to Hardening at the milestone 7 review), the agent activity log, and the authoring log: a timeline per task of what the agent read, wrote, and checked.
 10. Governance: contribution process, naming rules, and repo map showing where every file type lives, each shown from the file that holds it (ADR 044).
 
 ### Information Architecture
@@ -170,7 +170,7 @@ Each change type has a documented playbook, a matching CLI path, and a scenario 
 | --- | --- | --- |
 | Edit a token value | Validate, rebuild tokens, regenerate affected components, Figma variables update, visual regression flags diffs | Patch or minor |
 | Add a token | Validate naming and that every brand and theme has a value, rebuild, manifest updates | Minor |
-| Add a component | ds new component scaffolds the spec, validate, generate React, Storybook, Figma, docs, manifest | Minor |
+| Add a component | ds new component scaffolds the spec (from Hardening; until then, written by hand), validate, generate React, Storybook, Figma, docs, manifest | Minor |
 | Add a variant or state | Edit the spec, expanded table regenerates, all outputs update, tests cover the new state | Minor |
 | Deprecate a token or component | Mark deprecated with a replacement, build warnings, alias kept, changelog and docs flag it | Minor |
 | Rename | Treated as deprecate plus add, old name aliased to new until the next major | Minor, then major on removal |
@@ -246,8 +246,8 @@ Ideation and planning are complete. The remaining phases, in order:
 
 1. Spike: a few days proving the riskiest parts work before the full build. Confirm the Figma Console MCP can reliably generate a component set with variable bindings, and that Style Dictionary resolves the brand, theme, and density axes. Adjust this plan based on results and record findings in an ADR.
 2. Build: complete the milestones in order, with a review at the end of each.
-3. Dogfooding: build one real screen with Datum, such as a High Tower service interval dashboard, and log every friction point.
-4. Hardening: fix dogfooding issues, tidy docs, confirm every significant decision has an ADR.
+3. Dogfooding: build one real screen with Datum, such as a High Tower service interval dashboard, and log every friction point. Document the combinations it uses on the Patterns page.
+4. Hardening: fix dogfooding issues, tidy docs, confirm every significant decision has an ADR. Build what milestone 7 left: the AGENTS.md rules page under Agents, ds new component, and ds check.
 5. Storytelling: write the portfolio case study covering the problem, key decisions, tradeoffs, and what would change next.
 6. Launch: publish the docs site and repo, then share on LinkedIn.
 
@@ -344,9 +344,9 @@ A lightweight CLI wraps the pipeline so humans and agents use the same commands.
 3. ds generate [component]: generate React, Storybook, and docs output for one or all components.
 4. ds figma sync [component]: push generated components and variables to Figma through the Figma Desktop Bridge plugin, the one the Figma Console MCP uses (ADR 031).
    ds sync [path...]: every output from the sources, Figma included, with one command (ADR 031). Decided. Its steps (ds build, ds generate, ds figma sync, ds progress) and their order come from pipeline.yaml, and given changed paths it runs only the steps they affect. It runs on each save under npm run dev (ds dev, with Storybook, and Figma while the plugin is open), after each agent edit (a Claude Code PostToolUse hook, without Figma), and as a check before each commit (a git pre-commit hook that blocks a source staged without its outputs). ds sync --check with paths covers what ds check was planned for (ADR 034).
-5. ds new component <name>: scaffold a new YAML spec from a template.
+5. ds new component <name>: scaffold a new YAML spec from a template. Not built yet: moved to Hardening at the milestone 7 review.
 6. ds manifest: decided as part of ds generate, not a command of its own: it writes packages/manifest/manifest.json and llms.txt with the docs, so ds sync and ds generate --check cover them (ADR 038).
-7. ds check: run validate, build, and generate in dry-run mode and report what would change.
+7. ds check: run validate, build, and generate in dry-run mode and report what would change. Not built yet: moved to Hardening at the milestone 7 review; ds sync --check covers most of it today.
 8. ds status [--since date]: print the phase, milestone, next task, blockers, and checks, or what changed since a date (see Resuming Work).
 9. ds progress: regenerate PROGRESS.md and the Storybook status and navigation data from progress.yaml and the specs.
 10. ds icon add <name>: add Lucide glyphs to the icon set, judging each one's right-to-left mirror flag from its name.
@@ -377,7 +377,7 @@ These are part of v1.
 
 ### Continuous Integration
 
-- A GitHub Actions workflow runs ds check on every pull request: validation, token build, generation, accessibility tests, and visual regression.
+- A GitHub Actions workflow runs each step's check on every pull request: validation, token build, generation, accessibility tests, and visual regression.
 - A drift check confirms generated output matches source, so hand edits to generated files fail CI.
 - Pull requests cannot merge while any check fails.
 
