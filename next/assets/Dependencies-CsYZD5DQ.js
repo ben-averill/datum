@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t}from"./iframe-CRMviz11.js";import{O as n,k as r,s as i,u as a}from"./blocks-DunFjGcd.js";import{r as o,t as s}from"./analysis-BrgOWJE4.js";function c(e){let t={code:`code`,h1:`h1`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...r(),...e.components};return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(i,{title:`Architecture/Dependencies`}),`
+`,(0,u.jsx)(t.h1,{id:`dependencies`,children:`Dependencies`}),`
+`,(0,u.jsxs)(t.p,{children:[`What each component depends on and what depends on it, built by `,(0,u.jsx)(t.code,{children:`ds analyze`}),` from the specs, their resolved tables, and the tokens (ADR 036). Datum's dependencies run mostly through tokens, so a component's map lists the components it places and the glyphs it passes, and the table below it traces every token it binds down to a literal.`]}),`
+`,(0,u.jsxs)(t.ul,{children:[`
+`,(0,u.jsxs)(t.li,{children:[(0,u.jsx)(t.strong,{children:`Depends on:`}),` the components it places (each part that is another component), the glyphs it always passes, and the tokens it binds.`]}),`
+`,(0,u.jsxs)(t.li,{children:[(0,u.jsx)(t.strong,{children:`Depended on by:`}),` the components that place it.`]}),`
+`,(0,u.jsxs)(t.li,{children:[(0,u.jsx)(t.strong,{children:`Blast radius:`}),` pick a component or a token to see every component, resolved row, and generated file a change to it reaches. The same data shows on Architecture / Pipeline for each change scenario.`]}),`
+`]}),`
+`,(0,u.jsx)(s,{})]})}function l(e={}){let{wrapper:t}={...r(),...e.components};return t?(0,u.jsx)(t,{...e,children:(0,u.jsx)(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=t(),n(),a(),o()})))()}d();export{l as default};

@@ -1,0 +1,71 @@
+{
+  "v": 0,
+  "components": {
+    "components-actions-button": {
+      "id": "components-actions-button",
+      "path": "../stories/button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-actions-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Button\n    emphasis=\"primary\"\n    size=\"md\"\n    label=\"Save\"\n    disabled={false}\n    loading={false}\n    loadingLabel=\"Saving\"\n    type=\"button\"\n    onPress={fn()}\n  />\n);",
+          "description": "The spec's defaults and examples. Change any prop in Controls."
+        },
+        {
+          "id": "components-actions-button--combinations",
+          "name": "Combinations",
+          "snippet": "const Combinations = (args) => (\n  <CombinationGrid\n    dimensions={[{ prop: 'emphasis', values: ['primary', 'secondary'] }, { prop: 'size', values: ['sm', 'md', 'lg'] }]}\n    states={[{ name: 'rest' }, { name: 'hover', attribute: 'data-hovered' }, { name: 'pressed', attribute: 'data-pressed' }, { name: 'focus-visible', attribute: 'data-focus-visible' }, { name: 'loading', props: { loading: true } }, { name: 'disabled', props: { disabled: true } }]}\n    render={(props) => <Button {...args} {...props} />}\n  />\n);",
+          "description": "Every combination of the props the token layers depend on, at rest and in each state. The hover, pressed and focus-visible states are forced with React Aria's data attributes, so they show without a pointer or keyboard."
+        },
+        {
+          "id": "components-actions-button--accessibility",
+          "name": "Accessibility",
+          "snippet": "const Accessibility = (args) => <ContractCases cases={contract.cases} render={(props) => <Button {...args} {...props} />} />;",
+          "description": "The spec's accessibility contract, checked on the rendered component: each step shows in the Interactions panel."
+        }
+      ],
+      "import": "import { Button, CombinationGrid, ComponentDocs, ContractCases } from '@datum/react';\nimport { fn } from 'storybook/test';"
+    },
+    "components-media-icon": {
+      "id": "components-media-icon",
+      "path": "../stories/icon.stories.tsx",
+      "name": "Icon",
+      "jsDocTags": {},
+      "error": {
+        "name": "SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)",
+        "message": "Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.\n\nIf package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook's peer dependency. Add `typescript@^6` to the devDependencies in package.json.\n\nIf your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:\n\n  \"@typescript/native\": \"npm:typescript@^7.0.2\",\n  \"typescript\": \"npm:@typescript/typescript6@^6.0.2\"\n\n`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.\n\nThen install dependencies and restart Storybook.\n\nMore info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7\n"
+      },
+      "stories": [
+        {
+          "id": "components-media-icon--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Icon name=\"settings\" label=\"Settings\" size=\"md\" tone=\"inherit\" />\n);",
+          "description": "The spec's defaults and examples. Change any prop in Controls."
+        },
+        {
+          "id": "components-media-icon--combinations",
+          "name": "Combinations",
+          "snippet": "const Combinations = (args) => (\n  <CombinationGrid\n    dimensions={[{ prop: 'size', values: ['sm', 'md', 'lg'] }, { prop: 'tone', values: ['inherit', 'default', 'muted'] }]}\n    states={[{ name: 'rest' }]}\n    render={(props) => <Icon {...args} {...props} />}\n  />\n);",
+          "description": "Every combination of the props the token layers depend on, at rest and in each state."
+        },
+        {
+          "id": "components-media-icon--accessibility",
+          "name": "Accessibility",
+          "snippet": "const Accessibility = (args) => <ContractCases cases={contract.cases} render={(props) => <Icon {...args} {...props} />} />;",
+          "description": "The spec's accessibility contract, checked on the rendered component: each step shows in the Interactions panel."
+        }
+      ],
+      "import": "import { CombinationGrid, ComponentDocs, ContractCases, Icon } from '@datum/react';"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 24
+  }
+}
