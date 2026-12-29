@@ -137,12 +137,19 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-versioning` Semantic versioning and generated changelog (2026-12-28, claude-code)
 - [x] `m7-deprecation` Deprecation flow and generated migration guides (2026-12-28, claude-code)
 - [x] `m7-versioned-docs` Versioned docs per release (2026-12-28, claude-code)
-- [ ] `m7-governance` Governance and contribution docs
+- [ ] `m7-governance` Governance and contribution docs (in progress)
 - [ ] `m7-review` Owner review of milestone 7 (assigned to Ben Averill)
 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-29, claude-code, M7
+
+Started m7-governance with a proposal: a short, hand-written CONTRIBUTING.md at the root that links the existing rules (anyone may propose through an issue or a fork's pull request; the owner decides, accepts ADRs, and merges; three sizes of change, fix, addition, and change of shape, each with its path), five questions for a new semantic token versus reuse with no new check, three issue templates, and Storybook pages that read existing files: Governance / Contributing, Naming (the Rules sections of tokens/AGENTS.md and specs/AGENTS.md), and Repo map (AGENTS.md's Source of truth table), plus the brief's missing Decisions page from docs/decisions. No code of conduct yet. Next: the owner's six decisions, then build it.
+
+- Tasks: `m7-governance`
+- Files: `docs/proposals/m7-governance.md`, `progress.yaml`
 
 ### 2026-12-29, claude-code, M7
 

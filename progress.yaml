@@ -644,7 +644,8 @@ milestones:
         notes: Proposal approved as written; ADR 043. Live at https://ben-averill.github.io/datum/ with v0.1.0/ (backfilled) and next/.
       - id: m7-governance
         title: Governance and contribution docs
-        status: todo
+        status: in_progress
+        notes: Proposal in docs/proposals/m7-governance.md, awaiting the owner's six decisions.
       - id: m7-review
         title: Owner review of milestone 7
         status: todo
@@ -2156,3 +2157,16 @@ sessions:
       release folder serves its Markdown docs. On next/ the Version menu lists next and 0.1.0, the notice names 0.1.0
       as the latest release, and switching opens the same Button docs page in 0.1.0. Next: m7-governance.
     files: [progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    milestone: m7
+    tasks: [m7-governance]
+    summary: >-
+      Started m7-governance with a proposal: a short, hand-written CONTRIBUTING.md at the root that links the existing
+      rules (anyone may propose through an issue or a fork's pull request; the owner decides, accepts ADRs, and merges;
+      three sizes of change, fix, addition, and change of shape, each with its path), five questions for a new semantic
+      token versus reuse with no new check, three issue templates, and Storybook pages that read existing files:
+      Governance / Contributing, Naming (the Rules sections of tokens/AGENTS.md and specs/AGENTS.md), and Repo map
+      (AGENTS.md's Source of truth table), plus the brief's missing Decisions page from docs/decisions. No code of
+      conduct yet. Next: the owner's six decisions, then build it.
+    files: [docs/proposals/m7-governance.md, progress.yaml]

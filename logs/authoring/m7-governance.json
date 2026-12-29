@@ -1,0 +1,10 @@
+{
+  "branch": "m7/governance",
+  "task": "m7-governance",
+  "milestone": "m7",
+  "events": [
+    {"at":"2026-12-29T00:28:49.847Z","kind":"check","check":"progress","ok":true},
+    {"at":"2026-12-29T00:28:49.847Z","kind":"check","check":"validate","ok":true},
+    {"at":"2026-12-29T00:28:49.847Z","kind":"write","category":"project","path":"progress.yaml"}
+  ]
+}
