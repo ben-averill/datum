@@ -2,9 +2,9 @@
 
 # Datum progress
 
-- **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 12 of 13 tasks done (92%)
-- **Next task:** `m7-review` Owner review of milestone 7
+- **Phase:** Dogfooding (to do)
+- **Milestone:** M8 Dogfooding, 0 of 2 tasks done (0%)
+- **Next task:** `m8-plan` Propose the screen to build, what it needs from Datum, and how friction is logged
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 99% |
+| Build | done | 100% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,9 +124,9 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 12 of 13)
+### M7 Docs, agents, and release (done, 13 of 13)
 
-The docs, agent files, and release are generated from the sources and published per version. Each component has a generated docs page; the pipeline diagram, playbooks, dependency and styling analysis, and authoring log show how the system works; agents get llms.txt, a manifest, DESIGN.md, and published skills; releases are versioned from API snapshots with a changelog, deprecations, and a migration guide; the docs site keeps one folder per release on GitHub Pages; and CONTRIBUTING.md, a code of conduct, issue forms, and the Governance and Decisions pages say how changes get in. Awaiting the owner's review.
+The docs, agent files, and release are generated from the sources and published per version. Each component has a generated docs page; the pipeline diagram, playbooks, dependency and styling analysis, and authoring log show how the system works; agents get llms.txt, a manifest, DESIGN.md, and published skills; releases are versioned from API snapshots with a changelog, deprecations, and a migration guide; the docs site keeps one folder per release on GitHub Pages; and CONTRIBUTING.md, a code of conduct, issue forms, and the Governance and Decisions pages say how changes get in.
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
@@ -140,11 +140,44 @@ The docs, agent files, and release are generated from the sources and published 
 - [x] `m7-deprecation` Deprecation flow and generated migration guides (2026-12-28, claude-code)
 - [x] `m7-versioned-docs` Versioned docs per release (2026-12-28, claude-code)
 - [x] `m7-governance` Governance and contribution docs (2026-12-29, claude-code)
-- [ ] `m7-review` Owner review of milestone 7 (assigned to Ben Averill)
+- [x] `m7-review` Owner review of milestone 7 (2026-12-29, Ben Averill)
+
+### M8 Dogfooding (to do, 0 of 2)
+
+- [ ] `m8-plan` Propose the screen to build, what it needs from Datum, and how friction is logged
+- [ ] `m8-review` Owner review of milestone 8 (assigned to Ben Averill)
 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-29, claude-code, M7
+
+The owner approved milestone 7, so m7-review, the milestone, and the Build phase are done. Added milestone 8 for the Dogfooding phase with two tasks, a plan and the owner's review, since next must name an open task; its build tasks come from the approved plan. Next: m8-plan, a proposal for the screen, which must settle how a real screen fits a v1 that has only Button and Icon. README's status line now says the build milestones are done.
+
+- Tasks: `m7-review`
+- Files: `README.md`, `docs/product-brief.md`, `progress.yaml`
+
+### 2026-12-29, claude-code, M7
+
+At the owner's choice in the M7 review, moved the four unbuilt brief items to later phases: Storybook's Patterns page to Dogfooding, where a real screen gives combinations to document, and the AGENTS.md rules page, ds new component, and ds check to Hardening. The brief marks each where it is described, and the phase descriptions name them. The brief now says CI runs each step's check, since ds check does not exist yet. Next: the owner approves milestone 7, then it and m7-review are marked done and Dogfooding starts.
+
+- Tasks: `m7-review`
+- Files: `docs/product-brief.md`, `progress.yaml`
+
+### 2026-12-29, claude-code, M7
+
+At the owner's word in the M7 review, marked ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039 (DESIGN.md) Accepted and ticked all six Core Technical Commitments in the brief, each already built. Still open in the review: whether to schedule or drop the unbuilt brief items (a Patterns page, an AGENTS.md rules page, ds new component, ds check), and approving the milestone. Next: the rest of the owner's review of M7.
+
+- Tasks: `m7-review`
+- Files: `docs/decisions/037-*`, `docs/decisions/038-*`, `docs/decisions/039-*`, `docs/product-brief.md`, `progress.yaml`
+
+### 2026-12-29, claude-code, M7
+
+Prepared the owner's milestone 7 review. Every M7 deliverable in the brief is built (ADRs 033 to 044) and main's CI passes after PR 80; the Docs workflow published next/ with the Governance and Decisions pages. Open for the owner: ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039 (DESIGN.md) are still Proposed; the brief's Core Technical Commitments checkboxes are all built but unticked; and three brief items are not built: a Patterns page, an AGENTS.md rules page under Agents, and the ds new component and ds check commands. Fixed the Docs workflow's commit message on gh-pages, which read "Publish v0.1.00.1.0 docs" for a release. Next: the owner's review of M7.
+
+- Tasks: `m7-review`
+- Files: `.github/workflows/docs.yml`, `progress.yaml`
 
 ### 2026-12-29, claude-code, M7
 
