@@ -22,7 +22,7 @@ npm install \
   https://github.com/ben-averill/datum/releases/download/v<version>/datum-react-<version>.tgz
 ```
 
-Add `datum-icons-<version>.tgz` only to read the glyph data itself; the React package already draws its icons. React 19 is a peer dependency. Every release, with its changes, is listed at https://github.com/ben-averill/datum/releases.
+Add `datum-icons-<version>.tgz` only to read the glyph data itself; the React package already draws its icons. React 19 is a peer dependency. Every release, with its changes, is listed at https://github.com/ben-averill/datum/releases. Read the docs for the version you install, not the latest: each release's Storybook and Markdown docs are at https://ben-averill.github.io/datum/v<version>/, with its own `llms.txt`.
 
 ## 2. Load the styles, tokens first
 

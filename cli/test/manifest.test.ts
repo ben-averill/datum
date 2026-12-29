@@ -21,7 +21,8 @@ test('the manifest matches schema/manifest.schema.json', () => {
 
 test('every path the manifest and llms.txt name exists', () => {
   const paths = [
-    ...Object.values(manifest.links),
+    // The site link (ADR 043) is a URL, not a path in the repository.
+    ...Object.values(manifest.links).filter((l) => l && !l.startsWith('https://')),
     ...manifest.components.flatMap((c) => [c.links.docs, c.links.data, c.links.table]),
     ...manifest.playbooks.map((p) => p.link.split('#')[0]!),
     ...[...llms.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]!),

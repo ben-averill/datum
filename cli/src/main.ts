@@ -18,6 +18,7 @@ import { runDev } from './commands/dev.ts';
 import { runAnalyze } from './commands/analyze.ts';
 import { HELP } from './lib/commands.ts';
 import { runRelease } from './commands/release.ts';
+import { runSite } from './commands/site.ts';
 
 
 async function main(argv: string[]): Promise<number> {
@@ -37,6 +38,8 @@ async function main(argv: string[]): Promise<number> {
       bump: { type: 'string' },
       reason: { type: 'string' },
       notes: { type: 'string' },
+      next: { type: 'boolean', default: false },
+      storybook: { type: 'string' },
       since: { type: 'string' },
       mirror: { type: 'boolean' },
       prune: { type: 'boolean', default: false },
@@ -83,6 +86,8 @@ async function main(argv: string[]): Promise<number> {
       return 2;
     case 'release':
       return runRelease(root, { json: values.json, check: values.check, bump: values.bump, reason: values.reason, notes: values.notes });
+    case 'site':
+      return runSite(root, positionals[0], { json: values.json, check: values.check, next: values.next, storybook: values.storybook });
     case 'hook':
       if (positionals[0] === 'session-start') return sessionStart(root);
       if (positionals[0] === 'stop') return stop(root);

@@ -14,7 +14,7 @@ import { DOCS_PACKAGE } from './generate-docs.ts';
 import { ICONS_PACKAGE } from '../lib/icons.ts';
 import { LLMS_FILE, MANIFEST_PACKAGE, generateManifest } from '../../../generators/manifest/index.ts';
 import { readSkill, skillNames } from '../lib/skills.ts';
-import { deprecationReleases, packageVersion } from '../lib/release.ts';
+import { deprecationReleases, packageVersion, siteUrlOf } from '../lib/release.ts';
 
 export { LLMS_FILE, MANIFEST_PACKAGE };
 const COMMAND = 'npm run generate';
@@ -23,7 +23,7 @@ const COMMAND = 'npm run generate';
 export function buildManifestFiles(root: string, tokens: TokenResult, docs: Map<string, string>, iconFiles: Map<string, string>): Map<string, string> {
   const data = [...docs].filter(([path]) => path.startsWith(`${DOCS_PACKAGE}/`) && path.endsWith('.json')).map(([, json]) => JSON.parse(json) as DocsData);
   const icons = JSON.parse(iconFiles.get(`${ICONS_PACKAGE}/icons.json`) ?? '{"icons":[]}').icons as Array<{ name: string; mirror: boolean; deprecated?: { reason: string; replacement?: string } }>;
-  return generateManifest({ docs: data, explorer: buildExplorer(root, tokens.resolver!, tokens.permutations), icons, scenarios: readPipeline(root).scenarios ?? [], skills: skillNames(root).flatMap((n) => readSkill(root, n, []) ?? []), release: packageVersion(root), since: deprecationReleases(root) });
+  return generateManifest({ docs: data, explorer: buildExplorer(root, tokens.resolver!, tokens.permutations), icons, scenarios: readPipeline(root).scenarios ?? [], skills: skillNames(root).flatMap((n) => readSkill(root, n, []) ?? []), release: packageVersion(root), since: deprecationReleases(root), site: siteUrlOf(root) });
 }
 
 const inPackage = (files: Map<string, string>) => new Map([...files].filter(([path]) => path.startsWith(`${MANIFEST_PACKAGE}/`)));

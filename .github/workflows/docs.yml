@@ -1,0 +1,89 @@
+# Docs (ADR 043): publishes the docs site on GitHub Pages, from the gh-pages branch. On each merge to main it
+# rewrites next/; given a version (called by the Release workflow, or started by hand to backfill a tag), it writes
+# v<version>/ once, built from that tag. ds site, from main, assembles the folder: the Storybook build and the agent
+# files, then versions.json, the root redirect to the newest release, and the root llms.txt. Nothing else on
+# gh-pages is touched, so every release folder stays as it was published.
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: A released version to publish (such as 0.1.0); empty publishes next/ from main
+        required: false
+        type: string
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+# One publish at a time, never cancelled, so two pushes to gh-pages never race.
+concurrency:
+  group: docs-site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main (ds site)
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: tools
+
+      - name: Check out the release
+        if: inputs.version != ''
+        uses: actions/checkout@v5
+        with:
+          ref: v${{ inputs.version }}
+          path: src
+
+      - name: Check out gh-pages
+        uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+          path: site
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: tools/.nvmrc
+          cache: npm
+          cache-dependency-path: |
+            tools/package-lock.json
+            src/package-lock.json
+
+      - name: Install
+        run: |
+          npm ci --prefix tools
+          if [ -n "${{ inputs.version }}" ]; then npm ci --prefix src; fi
+
+      - name: Build Storybook and write the folder
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          src=tools
+          flag=--next
+          if [ -n "$VERSION" ]; then src=src; flag=; fi
+          (cd "$src" && npm run build-storybook)
+          # ds site from main, reading the checkout it publishes (its sources, version, and Storybook build).
+          (cd "$src" && node "$GITHUB_WORKSPACE/tools/cli/bin/ds.mjs" site "$GITHUB_WORKSPACE/site" $flag)
+
+      - name: Push gh-pages
+        working-directory: site
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Publish ${VERSION:+v$VERSION}${VERSION:-next} docs from ${GITHUB_SHA::7}"
+          git push origin gh-pages

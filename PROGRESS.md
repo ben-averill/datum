@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Build (in progress)
-- **Milestone:** M7 Docs, agents, and release, 10 of 13 tasks done (77%)
-- **Next task:** `m7-versioned-docs` Versioned docs per release
+- **Milestone:** M7 Docs, agents, and release, 11 of 13 tasks done (85%)
+- **Next task:** `m7-governance` Governance and contribution docs
 - **Blockers:** none
 
 ## Phases
@@ -12,7 +12,7 @@
 | Phase | Status | Progress |
 | --- | --- | --- |
 | Spike | done | 100% |
-| Build | in progress | 96% |
+| Build | in progress | 97% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -124,7 +124,7 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m6-code-connect` Code Connect links from Figma components to React components (2026-12-12, claude-code)
 - [x] `m6-review` Owner review of milestone 6 (2026-12-12, Ben Averill)
 
-### M7 Docs, agents, and release (in progress, 10 of 13)
+### M7 Docs, agents, and release (in progress, 11 of 13)
 
 - [x] `m7-auto-sync` Run the steps a change affects automatically, in pipeline order (2026-12-12, claude-code)
 - [x] `m7-docs` Generated component docs (2026-12-12, claude-code)
@@ -136,13 +136,27 @@ Figma is generated from the specs and tokens and kept in step with one sync. ds 
 - [x] `m7-skills` Published agent skills (2026-12-28, claude-code)
 - [x] `m7-versioning` Semantic versioning and generated changelog (2026-12-28, claude-code)
 - [x] `m7-deprecation` Deprecation flow and generated migration guides (2026-12-28, claude-code)
-- [ ] `m7-versioned-docs` Versioned docs per release
+- [x] `m7-versioned-docs` Versioned docs per release (2026-12-28, claude-code)
 - [ ] `m7-governance` Governance and contribution docs
 - [ ] `m7-review` Owner review of milestone 7 (assigned to Ben Averill)
 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-28, claude-code, M7
+
+Built m7-versioned-docs as approved (ADR 043). Created the gh-pages branch with a placeholder page. ds site assembles a release's write-once folder (v<version>/) or next/ into a gh-pages checkout: the Storybook build plus llms.txt, DESIGN.md, the manifest, and the Markdown docs, with links kept inside the folder or pointed at the repository at that tag, then versions.json, a root redirect to the newest release, and the root llms.txt. The Docs workflow publishes next/ on each merge to main and v<version>/ when the Release workflow calls it (or by hand, to backfill a tag); CI runs ds site --check. A Version menu in the Storybook toolbar opens the same page in another version, and old versions and next/ show a notice naming the latest release; checked on a local copy of the site. package.json gains homepage, which the changelog ("Docs for this release"), the manifest (links.site), and llms.txt link. Waiting on the owner to turn on GitHub Pages, then the 0.1.0 backfill. Next: m7-governance.
+
+- Tasks: `m7-versioned-docs`
+- Files: `cli/src/lib/site.ts`, `cli/src/commands/site.ts`, `cli/src/main.ts`, `cli/src/lib/commands.ts`, `cli/src/lib/release.ts`, `cli/src/commands/release.ts`, `cli/src/stages/generate-manifest.ts`, `cli/test/site.test.ts`, `cli/test/manifest.test.ts`, `generators/manifest/`, `schema/manifest.schema.json`, `storybook/.storybook/manager.ts`, `storybook/pages/StartHere.mdx`, `.github/workflows/docs.yml`, `.github/workflows/release.yml`, `.github/workflows/ci.yml`, `package.json`, `packages/manifest/`, `llms.txt`, `skills/datum-setup/SKILL.md`, `docs/decisions/043-versioned-docs-one-write-once-folder-per-release-on-github-pages.md`, `docs/proposals/m7-versioned-docs.md`, `docs/product-brief.md`, `AGENTS.md`, `README.md`, `progress.yaml`
+
+### 2026-12-28, claude-code, M7
+
+PR 78 merged (m7-deprecation). Started m7-versioned-docs with a proposal: publish Storybook to GitHub Pages at ben-averill.github.io/datum from a gh-pages branch, one write-once folder per release (v<version>/) written by the Release workflow, next/ for main, a root redirect to the newest release, and versions.json. A version menu and an "old version" notice use Storybook's addon API with no dependency. Each release folder carries llms.txt, the manifest, DESIGN.md, and the Markdown docs; the root llms.txt is the newest release's. package.json gains homepage, which the changelog and manifest link. Assembly is a tested ds site command; no new pipeline stage. A Storybook build is 8.9 MB, so every release is kept. Next: the owner's five decisions, then build it.
+
+- Tasks: `m7-versioned-docs`
+- Files: `docs/proposals/m7-versioned-docs.md`, `progress.yaml`
 
 ### 2026-12-28, claude-code, M7
 
