@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Datum is a small, unbranded design system where YAML specs and DTCG tokens are the only source of truth. React, Storybook, Figma, and docs are generated from them by the `ds` CLI. The product brief, [docs/product-brief.md](docs/product-brief.md), is the source of truth for scope and plan.
+Datum is a small, unbranded design system where YAML specs and DTCG tokens are the only source of truth. React, Storybook, Figma, and docs are generated from them by the `ds` CLI. It is an exploration template: the pipeline is what is being explored, it keeps changing as the landscape of design systems does, and it has no finished state (the brief's Purpose). No systems are created from it yet, so do not add tooling for that unless the owner asks. The product brief, [docs/product-brief.md](docs/product-brief.md), is the source of truth for scope and plan.
 
 ## Start of a session
 

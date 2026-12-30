@@ -2,9 +2,11 @@
 
 A small, unbranded design system built around a single source of truth. Component specs (YAML) and design tokens (DTCG JSON) are the only places changes are authored; Figma components, React components, Storybook stories, and docs are generated from them.
 
+Datum is an exploration template: a place to explore how design systems can be built, which keeps changing as the field does. Design systems created from it later will each reflect what it was at the time; none are created from it yet.
+
 ## Status
 
-The seven build milestones are done. Next is dogfooding: building one real screen with Datum and logging every friction point. [PROGRESS.md](PROGRESS.md) has the current task list, and Storybook shows the same on its Start Here page.
+The seven build milestones are done. Next is the first exploration round: reviewing the pipeline against how design systems are built today, and choosing what to simplify, replace, or try. [PROGRESS.md](PROGRESS.md) has the current task list, and Storybook shows the same on its Start Here page.
 
 Working today:
 

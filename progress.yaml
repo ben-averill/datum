@@ -8,7 +8,7 @@ version: 1
 project: Datum
 
 current:
-  phase: dogfooding
+  phase: exploration
   milestone: m8
 
 next: m8-plan
@@ -23,6 +23,12 @@ phases:
     title: Build
     status: done
     description: Complete milestones 1 to 7 in order, with a review at the end of each.
+  - id: exploration
+    title: Exploration
+    status: todo
+    description: >-
+      Ongoing, in rounds, each a milestone. Explore how design systems are being built now, and try, simplify, or
+      replace parts of the pipeline. No end condition; the owner decides when to start a later phase.
   - id: dogfooding
     title: Dogfooding
     status: todo
@@ -669,16 +675,16 @@ milestones:
           ds new component, and ds check to Hardening.
 
   - id: m8
-    title: Dogfooding
-    phase: dogfooding
+    title: First exploration round
+    phase: exploration
     status: todo
     tasks:
       - id: m8-plan
-        title: Propose the screen to build, what it needs from Datum, and how friction is logged
+        title: Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep
         status: todo
         notes: >-
-          A proposal for the owner. It must settle the scope: v1 has only Button and Icon, so a real screen either
-          stays within them or the brief's out-of-scope list changes. Build tasks are added once it is approved.
+          A proposal for the owner, covering the sources, stages, outputs, commands, checks, and docs. Build tasks
+          are added once it is approved. Tooling to create systems from Datum is out of scope until the owner asks.
       - id: m8-review
         title: Owner review of milestone 8
         status: todo
@@ -2262,3 +2268,17 @@ sessions:
       tasks come from the approved plan. Next: m8-plan, a proposal for the screen, which must settle how a real
       screen fits a v1 that has only Button and Icon. README's status line now says the build milestones are done.
     files: [README.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-30
+    by: claude-code
+    milestone: m8
+    tasks: [m8-plan]
+    summary: >-
+      The owner rescoped the project: Datum is an exploration template, a place to explore how design systems can be
+      built. It has no finished state, it changes as the landscape does, and systems created from it later will differ
+      by when they were made; none are created yet. The brief's Purpose now leads with that, the portfolio piece is the
+      second goal, and a base for personal projects is the third. Added an open-ended Exploration phase before
+      Dogfooding, run in rounds, and milestone 8, not yet started, is now the first round; the dogfooding screen moves
+      to its own later phase, where its proposal must settle how a real screen fits a v1 with only Button and Icon.
+      README and AGENTS.md say the same. Next: m8-plan, a review of the pipeline against today's design systems,
+      proposing what to simplify, replace, try, or keep.
+    files: [docs/product-brief.md, README.md, AGENTS.md, progress.yaml, logs/authoring/m7-diagram.json, logs/authoring/m8-rescope.json]

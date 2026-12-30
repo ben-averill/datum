@@ -2,9 +2,9 @@
 
 # Datum progress
 
-- **Phase:** Dogfooding (to do)
-- **Milestone:** M8 Dogfooding, 0 of 2 tasks done (0%)
-- **Next task:** `m8-plan` Propose the screen to build, what it needs from Datum, and how friction is logged
+- **Phase:** Exploration (to do)
+- **Milestone:** M8 First exploration round, 0 of 2 tasks done (0%)
+- **Next task:** `m8-plan` Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep
 - **Blockers:** none
 
 ## Phases
@@ -13,6 +13,7 @@
 | --- | --- | --- |
 | Spike | done | 100% |
 | Build | done | 100% |
+| Exploration | to do | 0% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -142,14 +143,21 @@ The docs, agent files, and release are generated from the sources and published 
 - [x] `m7-governance` Governance and contribution docs (2026-12-29, claude-code)
 - [x] `m7-review` Owner review of milestone 7 (2026-12-29, Ben Averill)
 
-### M8 Dogfooding (to do, 0 of 2)
+### M8 First exploration round (to do, 0 of 2)
 
-- [ ] `m8-plan` Propose the screen to build, what it needs from Datum, and how friction is logged
+- [ ] `m8-plan` Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep
 - [ ] `m8-review` Owner review of milestone 8 (assigned to Ben Averill)
 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-30, claude-code, M8
+
+The owner rescoped the project: Datum is an exploration template, a place to explore how design systems can be built. It has no finished state, it changes as the landscape does, and systems created from it later will differ by when they were made; none are created yet. The brief's Purpose now leads with that, the portfolio piece is the second goal, and a base for personal projects is the third. Added an open-ended Exploration phase before Dogfooding, run in rounds, and milestone 8, not yet started, is now the first round; the dogfooding screen moves to its own later phase, where its proposal must settle how a real screen fits a v1 with only Button and Icon. README and AGENTS.md say the same. Next: m8-plan, a review of the pipeline against today's design systems, proposing what to simplify, replace, try, or keep.
+
+- Tasks: `m8-plan`
+- Files: `docs/product-brief.md`, `README.md`, `AGENTS.md`, `progress.yaml`, `logs/authoring/m7-diagram.json`, `logs/authoring/m8-rescope.json`
 
 ### 2026-12-29, claude-code, M7
 
