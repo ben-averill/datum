@@ -2,9 +2,9 @@
 
 # Datum progress
 
-- **Phase:** Exploration (to do)
-- **Milestone:** M8 First exploration round, 0 of 2 tasks done (0%)
-- **Next task:** `m8-plan` Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep
+- **Phase:** Exploration (in progress)
+- **Milestone:** M8 First exploration round, 1 of 6 tasks done (17%)
+- **Next task:** `m8-history` Split sessions out of progress.yaml, and write the authoring log at handoff instead of every turn
 - **Blockers:** none
 
 ## Phases
@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | Spike | done | 100% |
 | Build | done | 100% |
-| Exploration | to do | 0% |
+| Exploration | in progress | 17% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -143,14 +143,32 @@ The docs, agent files, and release are generated from the sources and published 
 - [x] `m7-governance` Governance and contribution docs (2026-12-29, claude-code)
 - [x] `m7-review` Owner review of milestone 7 (2026-12-29, Ben Averill)
 
-### M8 First exploration round (to do, 0 of 2)
+### M8 First exploration round (in progress, 1 of 6)
 
-- [ ] `m8-plan` Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep
+- [x] `m8-plan` Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep (2026-12-31, claude-code)
+- [ ] `m8-history` Split sessions out of progress.yaml, and write the authoring log at handoff instead of every turn
+- [ ] `m8-recipes` Try shared renderers and a recipe per behavior pattern in place of component templates
+- [ ] `m8-text-field-spec` Write the Text field spec and the schema changes it needs
+- [ ] `m8-text-field` Generate Text field for React, Storybook, docs, and Figma
 - [ ] `m8-review` Owner review of milestone 8 (assigned to Ben Averill)
 
 ## Sessions
 
 Newest first. Every session ends with an entry here.
+
+### 2026-12-31, claude-code, M8
+
+The owner approved the milestone 8 proposal, all four decisions as written, so m8-plan is done and the four build tasks are added: m8-history, m8-recipes, m8-text-field-spec, and m8-text-field, each its own pull request against main. The brief now allows one draft Text field beyond Button and Icon and describes the round. Next: m8-history, which moves sessions out of progress.yaml and the authoring log's write from every turn to handoff.
+
+- Tasks: `m8-plan`
+- Files: `docs/proposals/m8-first-exploration-round.md`, `docs/product-brief.md`, `progress.yaml`
+
+### 2026-12-30, claude-code, M8
+
+Reviewed the pipeline and how design systems are built now, and wrote the proposal for the first exploration round (docs/proposals/m8-first-exploration-round.md). Its question is what adding a component costs: each one still needs a React and a Figma template by hand, and two components cannot show whether the pipeline scales. It recommends trying shared renderers and a recipe per behavior pattern in place of the templates, with Button and Icon's output unchanged as the test and a stated point at which to stop; a Text field as the third component; and two simplifications, sessions split out of progress.yaml and the authoring log written at handoff instead of every turn. A test build showed Storybook's own component manifest cannot read Datum's props under TypeScript 7, so Datum's stays. Next: the owner's four decisions, then the build tasks are added.
+
+- Tasks: `m8-plan`
+- Files: `docs/proposals/m8-first-exploration-round.md`, `progress.yaml`, `logs/authoring/`
 
 ### 2026-12-30, claude-code, M8
 
