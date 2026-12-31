@@ -2,7 +2,11 @@
 
 ## Purpose
 
-Build a small, unbranded design system as a standalone product, architected around a single source of truth. Component specs (YAML) and design tokens (DTCG JSON) are the only places changes are authored. Figma components, React components, and Storybook stories are generated outputs. The primary goal is a public portfolio piece that demonstrates system architecture, token governance, and documented reasoning. A secondary goal is a reusable base for personal projects such as High Tower. A third is a testbed and template: a working system to fork for trying other design system pipelines and architectures, and a starting point for new systems. So brand values and brand prose stay replaceable defaults, and what carries over is the structure: the sources, the token tiers, the axes, the pipeline, and its checks (the owner's direction, 2026-12-28; ADR 039 writes DESIGN.md this way).
+Datum is an exploration template for design systems: a small, unbranded, working design system used to explore how a design system can be built. What it explores is the pipeline (the sources, the token tiers, the axes, the specs, the generators, and the checks); Button, Icon, and the placeholder brands are there to prove each idea works. It has no finished state. It keeps changing as the landscape of design systems changes, so any part of it can be simplified, replaced, or removed when a better approach appears. Design systems created from it later will differ from one another, since each starts from what Datum was at the time. No systems are created from it yet; that starts when the owner chooses (the owner's direction, 2026-12-30).
+
+The system is architected around a single source of truth. Component specs (YAML) and design tokens (DTCG JSON) are the only places changes are authored. Figma components, React components, and Storybook stories are generated outputs. Brand values and brand prose stay replaceable defaults, since what will carry over is the structure (ADR 039 writes DESIGN.md this way).
+
+The primary goal is that exploration. A second is a public portfolio piece that demonstrates system architecture, token governance, and documented reasoning. A third, later, is a base for personal projects such as High Tower.
 
 Inspiration: Nathan Curtis's spec-first component authoring work (see his Substack posts "Spec-Driven UI Component Development" and "A Spec-first Component Authoring Harness"), Brad Frost's atomic and global design system thinking, and current DTCG token practice.
 
@@ -239,6 +243,7 @@ Out of scope for v1:
 5. Quality: accessibility tests, visual regression, generator snapshot tests, lint enforcement, and full CI gating every pull request.
 6. Figma: generation via the Figma Console MCP, linked to code with Code Connect.
 7. Docs, agents, and release: generated component docs, living pipeline diagram with state overlay and change scenarios, playbooks, manifest, llms.txt, DESIGN.md, skills, versioning, deprecation, migration guides, and versioned docs.
+8. First exploration round: review the whole pipeline against the current landscape of design systems and for what is more than it needs to be, agree with the owner what to simplify, replace, try, or keep, then make those changes. Starts with a proposal.
 
 ## Project Phases
 
@@ -246,10 +251,13 @@ Ideation and planning are complete. The remaining phases, in order:
 
 1. Spike: a few days proving the riskiest parts work before the full build. Confirm the Figma Console MCP can reliably generate a component set with variable bindings, and that Style Dictionary resolves the brand, theme, and density axes. Adjust this plan based on results and record findings in an ADR.
 2. Build: complete the milestones in order, with a review at the end of each.
-3. Dogfooding: build one real screen with Datum, such as a High Tower service interval dashboard, and log every friction point. Document the combinations it uses on the Patterns page. Tracked as milestone 8 in progress.yaml, starting with a proposal for the screen.
-4. Hardening: fix dogfooding issues, tidy docs, confirm every significant decision has an ADR. Build what milestone 7 left: the AGENTS.md rules page under Agents, ds new component, and ds check.
-5. Storytelling: write the portfolio case study covering the problem, key decisions, tradeoffs, and what would change next.
-6. Launch: publish the docs site and repo, then share on LinkedIn.
+3. Exploration: ongoing, in rounds, each a milestone that starts with a proposal. A round looks at how design systems are being built now and tries, simplifies, or replaces parts of the pipeline. The first is milestone 8 in progress.yaml. This phase has no end condition: the owner decides when to start a later phase, and exploration can continue alongside it.
+4. Dogfooding: build one real screen with Datum, such as a High Tower service interval dashboard, and log every friction point. Document the combinations it uses on the Patterns page. Starts with a proposal for the screen.
+5. Hardening: fix dogfooding issues, tidy docs, confirm every significant decision has an ADR. Build what milestone 7 left: the AGENTS.md rules page under Agents, ds new component, and ds check.
+6. Storytelling: write the portfolio case study covering the problem, key decisions, tradeoffs, and what would change next.
+7. Launch: publish the docs site and repo, then share on LinkedIn.
+
+Creating design systems from Datum has no phase yet; the owner adds one when they want to start.
 
 ## Resuming Work
 
