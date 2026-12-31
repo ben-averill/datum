@@ -11,7 +11,7 @@ current:
   phase: exploration
   milestone: m8
 
-next: m8-plan
+next: m8-history
 blockers: []
 
 phases:
@@ -25,7 +25,7 @@ phases:
     description: Complete milestones 1 to 7 in order, with a review at the end of each.
   - id: exploration
     title: Exploration
-    status: todo
+    status: in_progress
     description: >-
       Ongoing, in rounds, each a milestone. Explore how design systems are being built now, and try, simplify, or
       replace parts of the pipeline. No end condition; the owner decides when to start a later phase.
@@ -677,14 +677,38 @@ milestones:
   - id: m8
     title: First exploration round
     phase: exploration
-    status: todo
+    status: in_progress
     tasks:
       - id: m8-plan
         title: Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep
+        status: done
+        completed: 2026-12-31
+        by: claude-code
+        notes: >-
+          docs/proposals/m8-first-exploration-round.md, approved by the owner on 2026-12-31 as written. Tooling to
+          create systems from Datum is out of scope until the owner asks.
+      - id: m8-history
+        title: Split sessions out of progress.yaml, and write the authoring log at handoff instead of every turn
         status: todo
         notes: >-
-          A proposal for the owner, covering the sources, stages, outputs, commands, checks, and docs. Build tasks
-          are added once it is approved. Tooling to create systems from Datum is out of scope until the owner asks.
+          Done when PROGRESS.md is under 30 KB and a commit leaves the tree clean. Sessions go in one file per
+          milestone under logs/sessions/, PROGRESS.md shows the newest five, and nothing is deleted.
+      - id: m8-recipes
+        title: Try shared renderers and a recipe per behavior pattern in place of component templates
+        status: todo
+        notes: >-
+          Done when Button and Icon come from recipes with packages/react/ and packages/figma/ unchanged. The proposal
+          says when the try fails; a failure is recorded as an ADR.
+      - id: m8-text-field-spec
+        title: Write the Text field spec and the schema changes it needs
+        status: todo
+        notes: >-
+          Done when it validates, both reviewers have passed it, and the control tier is no longer provisional.
+      - id: m8-text-field
+        title: Generate Text field for React, Storybook, docs, and Figma
+        status: todo
+        notes: >-
+          Passes if it needs no template and at most one short override per platform; otherwise the failure is recorded.
       - id: m8-review
         title: Owner review of milestone 8
         status: todo
@@ -2282,3 +2306,27 @@ sessions:
       README and AGENTS.md say the same. Next: m8-plan, a review of the pipeline against today's design systems,
       proposing what to simplify, replace, try, or keep.
     files: [docs/product-brief.md, README.md, AGENTS.md, progress.yaml, logs/authoring/m7-diagram.json, logs/authoring/m8-rescope.json]
+  - date: 2026-12-30
+    by: claude-code
+    milestone: m8
+    tasks: [m8-plan]
+    summary: >-
+      Reviewed the pipeline and how design systems are built now, and wrote the proposal for the first exploration
+      round (docs/proposals/m8-first-exploration-round.md). Its question is what adding a component costs: each one
+      still needs a React and a Figma template by hand, and two components cannot show whether the pipeline scales.
+      It recommends trying shared renderers and a recipe per behavior pattern in place of the templates, with Button
+      and Icon's output unchanged as the test and a stated point at which to stop; a Text field as the third
+      component; and two simplifications, sessions split out of progress.yaml and the authoring log written at handoff
+      instead of every turn. A test build showed Storybook's own component manifest cannot read Datum's props under
+      TypeScript 7, so Datum's stays. Next: the owner's four decisions, then the build tasks are added.
+    files: [docs/proposals/m8-first-exploration-round.md, progress.yaml, logs/authoring/]
+  - date: 2026-12-31
+    by: claude-code
+    milestone: m8
+    tasks: [m8-plan]
+    summary: >-
+      The owner approved the milestone 8 proposal, all four decisions as written, so m8-plan is done and the four build
+      tasks are added: m8-history, m8-recipes, m8-text-field-spec, and m8-text-field, each its own pull request against
+      main. The brief now allows one draft Text field beyond Button and Icon and describes the round. Next: m8-history,
+      which moves sessions out of progress.yaml and the authoring log's write from every turn to handoff.
+    files: [docs/proposals/m8-first-exploration-round.md, docs/product-brief.md, progress.yaml]

@@ -231,7 +231,7 @@ Out of scope for v1:
 
 - Sync from Figma back to source
 - Publishing to npm (releases ship as GitHub Releases with packed tarballs instead, ADR 041)
-- Components beyond Button and Icon
+- Components beyond Button and Icon, except a draft Text field, added in milestone 8 to test what adding a component costs (docs/proposals/m8-first-exploration-round.md)
 
 ## Milestones
 
@@ -243,7 +243,7 @@ Out of scope for v1:
 5. Quality: accessibility tests, visual regression, generator snapshot tests, lint enforcement, and full CI gating every pull request.
 6. Figma: generation via the Figma Console MCP, linked to code with Code Connect.
 7. Docs, agents, and release: generated component docs, living pipeline diagram with state overlay and change scenarios, playbooks, manifest, llms.txt, DESIGN.md, skills, versioning, deprecation, migration guides, and versioned docs.
-8. First exploration round: review the whole pipeline against the current landscape of design systems and for what is more than it needs to be, agree with the owner what to simplify, replace, try, or keep, then make those changes. Starts with a proposal.
+8. First exploration round: review the whole pipeline against the current landscape of design systems and for what is more than it needs to be, agree with the owner what to simplify, replace, try, or keep, then make those changes. Starts with a proposal. The approved one (docs/proposals/m8-first-exploration-round.md) asks what adding a component costs: it tries shared recipes in place of a template per component, adds a Text field as the third component to test them, and simplifies the session history and the authoring log.
 
 ## Project Phases
 
