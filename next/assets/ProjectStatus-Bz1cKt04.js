@@ -1,4 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t}from"./iframe-D5p2MFiC.js";import{O as n,k as r,s as i,u as a}from"./blocks-Cua-cEV4.js";import{r as o,t as s}from"./status-BpXtlnjX.js";function c(e){let t={code:`code`,h1:`h1`,p:`p`,...r(),...e.components};return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(i,{title:`Project Status`}),`
-`,(0,u.jsx)(t.h1,{id:`project-status`,children:`Project status`}),`
-`,(0,u.jsxs)(t.p,{children:[`Full progress by phase and milestone, generated from `,(0,u.jsx)(t.code,{children:`progress.yaml`}),`. The summary at the top lists what changed since you last opened this page in this browser.`]}),`
-`,(0,u.jsx)(s,{})]})}function l(e={}){let{wrapper:t}={...r(),...e.components};return t?(0,u.jsx)(t,{...e,children:(0,u.jsx)(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=t(),n(),a(),o()})))()}d();export{l as default};
