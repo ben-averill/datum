@@ -1,5 +1,5 @@
 // Stage generate-react: writes packages/react/, the React components, from the valid specs, the icon set,
-// and the templates in generators/react/ (ADR 017). Committed like the other packages, so a pull request shows
+// and the recipes in generators/react/ (ADRs 017 and 046). Committed like the other packages, so a pull request shows
 // what a spec change does to the code, and ds generate --check fails on drift.
 
 import type { Issue } from '../lib/issues.ts';

@@ -1,5 +1,5 @@
 // Raw values in component CSS (ADR 025). Every styled value in a component comes from a token, so it follows
-// brand, theme, and density; a template in generators/react/ writes only mechanics (display, position,
+// brand, theme, and density; a recipe or override in generators/react/ writes only mechanics (display, position,
 // alignment, a reset to 0). This finds each declaration that writes a color, a length, or a font by hand where
 // Datum has tokens for it, and names the token that has the same value, when one does.
 //

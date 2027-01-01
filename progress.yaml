@@ -11,7 +11,7 @@ current:
   phase: exploration
   milestone: m8
 
-next: m8-recipes
+next: m8-text-field-spec
 blockers: []
 
 phases:
@@ -697,20 +697,28 @@ milestones:
           and the Stop hook no longer writes, so a commit leaves the tree clean.
       - id: m8-recipes
         title: Try shared renderers and a recipe per behavior pattern in place of component templates
-        status: todo
+        status: done
+        completed: 2026-12-31
+        by: claude-code
         notes: >-
           Done when Button and Icon come from recipes with packages/react/ and packages/figma/ unchanged. The proposal
-          says when the try fails; a failure is recorded as an ADR.
+          says when the try fails; a failure is recorded as an ADR. ADR 046. Output unchanged, 495
+          lines for 367; m8-text-field decides whether recipes stay.
       - id: m8-text-field-spec
         title: Write the Text field spec and the schema changes it needs
         status: todo
         notes: >-
           Done when it validates, both reviewers have passed it, and the control tier is no longer provisional.
+          From the m8-recipes reviews, to settle here: textbox is not in the role enum; the role sits on the root, but
+          a text field's belongs to its input; there is no invalid state; parts are a flat list, so an icon inside the
+          input's border has no place.
       - id: m8-text-field
         title: Generate Text field for React, Storybook, docs, and Figma
         status: todo
         notes: >-
           Passes if it needs no template and at most one short override per platform; otherwise the failure is recorded.
+          Also fix two things the m8-recipes reviews found in the shipped output: Button's doc comment says reset, which
+          is not a type, and Icon accepts aria-label but stays hidden.
       - id: m8-review
         title: Owner review of milestone 8
         status: todo

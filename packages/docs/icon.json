@@ -637,6 +637,12 @@
   },
   "decisions": [
     {
+      "number": "046",
+      "title": "One renderer and a recipe per role replace component templates, as an experiment",
+      "status": "Accepted",
+      "href": "https://github.com/ben-averill/datum/blob/main/docs/decisions/046-one-renderer-and-a-recipe-per-role-in-place-of-component-templates.md"
+    },
+    {
       "number": "040",
       "title": "Agent skills are hand-written, with generated references, and every name they use is checked",
       "status": "Accepted",

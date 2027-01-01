@@ -6,7 +6,7 @@ import type { Issue } from './issues.ts';
 import type { LoadedYaml } from './yaml.ts';
 import { pathToField } from './yaml.ts';
 import type { Prop, Spec } from './specs.ts';
-import { aType, layersOf, placeholderOf, specFile } from './specs.ts';
+import { aType, layersOf, placeholderOf, specFile, textPropOf } from './specs.ts';
 
 const describeProp = (p: Prop) => (p.type === 'enum' ? `an enum of ${p.values!.join(', ')}` : aType(p.type));
 const optional = (p: Prop) => p.default === null;
@@ -35,8 +35,20 @@ export function checkComposition(specs: LoadedYaml<Spec>[], folders: string[]): 
     const props = s.props ?? {};
     const propList = Object.keys(props).join(', ') || 'none declared';
 
-    for (const [name, part] of Object.entries(s.anatomy)) {
+    for (const [i, [name, part]] of Object.entries(s.anatomy).entries()) {
       const at = ['anatomy', name];
+
+      // The renderers draw the first part as the component itself (ADR 046).
+      if (i === 0) {
+        for (const key of ['when', 'component'] as const) {
+          if (part[key] !== undefined) err([...at, key], `no ${key} on ${name}, because the first part is the root, which is always there and is this component`, `remove ${key}, or list the root part first`);
+        }
+      } else {
+        const text = textPropOf(s, name);
+        if (text && part.when === undefined && optional(props[text]!)) {
+          err(at, `a when on ${name}, because it shows the ${text} prop, which may be unset`, `add when: ${text}, or make ${text} required`);
+        }
+      }
 
       if (part.when !== undefined) {
         const p = props[part.when];
