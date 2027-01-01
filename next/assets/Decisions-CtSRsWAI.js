@@ -1,4 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t}from"./iframe-CMToU4tU.js";import{O as n,k as r,s as i,u as a}from"./blocks-r1SeoBU_.js";import{o,r as s}from"./governance-B-_MPpDS.js";function c(e){let t={code:`code`,h1:`h1`,p:`p`,...r(),...e.components};return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(i,{title:`Decisions`}),`
-`,(0,u.jsx)(t.h1,{id:`decisions`,children:`Decisions`}),`
-`,(0,u.jsxs)(t.p,{children:[`Every architecture decision record in `,(0,u.jsx)(t.code,{children:`docs/decisions/`}),`, newest first, filterable by status. An ADR names the components it shaped on its Components line, and their docs pages list it (ADR 033). Below them, the proposals that led to most of them.`]}),`
-`,(0,u.jsx)(s,{})]})}function l(e={}){let{wrapper:t}={...r(),...e.components};return t?(0,u.jsx)(t,{...e,children:(0,u.jsx)(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=t(),n(),a(),o()})))()}d();export{l as default};

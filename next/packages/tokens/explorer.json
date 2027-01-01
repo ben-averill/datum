@@ -4517,6 +4517,30 @@
             -63.1,
             -63.1
           ]
+        },
+        {
+          "against": "color.surface.sunken",
+          "min": 4.5,
+          "ratio": [
+            6.94,
+            6.94,
+            10.75,
+            10.75,
+            6.94,
+            6.94,
+            10.75,
+            10.75
+          ],
+          "apca": [
+            73,
+            73,
+            -65.1,
+            -65.1,
+            73,
+            73,
+            -65.1,
+            -65.1
+          ]
         }
       ]
     },
@@ -5008,6 +5032,148 @@
             65.5,
             -49.5,
             -49.5
+          ]
+        }
+      ]
+    },
+    {
+      "path": "color.border.danger",
+      "cssVar": "--color-border-danger",
+      "type": "color",
+      "tier": "semantic",
+      "layer": "modifier:theme",
+      "dependsOn": [
+        "theme"
+      ],
+      "values": [
+        {
+          "value": "oklch(0.5200 0.2000 27.00)",
+          "hex": "#c2181d",
+          "chain": [
+            "palette.red.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 27.00)",
+          "hex": "#c2181d",
+          "chain": [
+            "palette.red.600"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 27.00)",
+          "hex": "#fa695e",
+          "chain": [
+            "palette.red.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 27.00)",
+          "hex": "#fa695e",
+          "chain": [
+            "palette.red.400"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 27.00)",
+          "hex": "#c2181d",
+          "chain": [
+            "palette.red.600"
+          ]
+        },
+        {
+          "value": "oklch(0.5200 0.2000 27.00)",
+          "hex": "#c2181d",
+          "chain": [
+            "palette.red.600"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 27.00)",
+          "hex": "#fa695e",
+          "chain": [
+            "palette.red.400"
+          ]
+        },
+        {
+          "value": "oklch(0.7000 0.1800 27.00)",
+          "hex": "#fa695e",
+          "chain": [
+            "palette.red.400"
+          ]
+        }
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3,
+          "ratio": [
+            6.11,
+            6.11,
+            6.61,
+            6.61,
+            6.11,
+            6.11,
+            6.61,
+            6.61
+          ],
+          "apca": [
+            78.4,
+            78.4,
+            -47,
+            -47,
+            78.4,
+            78.4,
+            -47,
+            -47
+          ]
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 3,
+          "ratio": [
+            5.6,
+            5.6,
+            5.69,
+            5.69,
+            5.6,
+            5.6,
+            5.69,
+            5.69
+          ],
+          "apca": [
+            72.4,
+            72.4,
+            -45.4,
+            -45.4,
+            72.4,
+            72.4,
+            -45.4,
+            -45.4
+          ]
+        },
+        {
+          "against": "color.surface.sunken",
+          "min": 3,
+          "ratio": [
+            4.97,
+            4.97,
+            7.26,
+            7.26,
+            4.97,
+            4.97,
+            7.26,
+            7.26
+          ],
+          "apca": [
+            64.6,
+            64.6,
+            -47.4,
+            -47.4,
+            64.6,
+            64.6,
+            -47.4,
+            -47.4
           ]
         }
       ]
@@ -7192,8 +7358,7 @@
             "dimension.size.24"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.sm.padding-inline",
@@ -7253,8 +7418,7 @@
             "dimension.size.8"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.sm.padding-block",
@@ -7314,8 +7478,7 @@
             "dimension.size.4"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.sm.gap",
@@ -7375,8 +7538,7 @@
             "dimension.size.4"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.sm.font-size",
@@ -7444,8 +7606,7 @@
             "font.size.100"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.sm.radius",
@@ -7513,8 +7674,7 @@
             "dimension.radius.full"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.md.height",
@@ -7574,8 +7734,7 @@
             "dimension.size.32"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.md.padding-inline",
@@ -7635,8 +7794,7 @@
             "dimension.size.12"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.md.padding-block",
@@ -7696,8 +7854,7 @@
             "dimension.size.6"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.md.gap",
@@ -7757,8 +7914,7 @@
             "dimension.size.6"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.md.font-size",
@@ -7826,8 +7982,7 @@
             "font.size.200"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.md.radius",
@@ -7895,8 +8050,7 @@
             "dimension.radius.full"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.lg.height",
@@ -7956,8 +8110,7 @@
             "dimension.size.40"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.lg.padding-inline",
@@ -8017,8 +8170,7 @@
             "dimension.size.16"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.lg.padding-block",
@@ -8034,8 +8186,7 @@
             "dimension.size.8"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.lg.gap",
@@ -8051,8 +8202,7 @@
             "dimension.size.8"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.lg.font-size",
@@ -8120,8 +8270,7 @@
             "font.size.300"
           ]
         }
-      ],
-      "provisional": true
+      ]
     },
     {
       "path": "control.lg.radius",
@@ -8189,8 +8338,7 @@
             "dimension.radius.full"
           ]
         }
-      ],
-      "provisional": true
+      ]
     }
   ]
 }
