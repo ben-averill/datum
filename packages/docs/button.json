@@ -4320,7 +4320,6 @@
       "cssVar": "--control-lg-gap",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [],
       "values": [
         {
@@ -4332,7 +4331,6 @@
       "cssVar": "--control-lg-height",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4367,7 +4365,6 @@
       "cssVar": "--control-lg-padding-block",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [],
       "values": [
         {
@@ -4379,7 +4376,6 @@
       "cssVar": "--control-lg-padding-inline",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4414,7 +4410,6 @@
       "cssVar": "--control-lg-radius",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "brand"
       ],
@@ -4449,7 +4444,6 @@
       "cssVar": "--control-md-gap",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4484,7 +4478,6 @@
       "cssVar": "--control-md-height",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4519,7 +4512,6 @@
       "cssVar": "--control-md-padding-block",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4554,7 +4546,6 @@
       "cssVar": "--control-md-padding-inline",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4589,7 +4580,6 @@
       "cssVar": "--control-md-radius",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "brand"
       ],
@@ -4624,7 +4614,6 @@
       "cssVar": "--control-sm-gap",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4659,7 +4648,6 @@
       "cssVar": "--control-sm-height",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4694,7 +4682,6 @@
       "cssVar": "--control-sm-padding-block",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4729,7 +4716,6 @@
       "cssVar": "--control-sm-padding-inline",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -4764,7 +4750,6 @@
       "cssVar": "--control-sm-radius",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "brand"
       ],

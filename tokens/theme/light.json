@@ -105,6 +105,10 @@
             {
               "against": "color.surface.raised",
               "min": 4.5
+            },
+            {
+              "against": "color.surface.sunken",
+              "min": 4.5
             }
           ]
         }
@@ -163,6 +167,25 @@
           "org.datum.contrast": [
             {
               "against": "color.surface.default",
+              "min": 3
+            }
+          ]
+        }
+      },
+      "danger": {
+        "$value": "{palette.red.600}",
+        "$extensions": {
+          "org.datum.contrast": [
+            {
+              "against": "color.surface.default",
+              "min": 3
+            },
+            {
+              "against": "color.surface.raised",
+              "min": 3
+            },
+            {
+              "against": "color.surface.sunken",
               "min": 3
             }
           ]

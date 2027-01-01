@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateSpecs, tokensFor } from '../src/stages/validate-specs.ts';
 import { validateTokens } from '../src/stages/validate-tokens.ts';
@@ -24,7 +24,7 @@ test('the sample Button expands to every emphasis and size in rest and each stat
   const t = button();
   assert.deepEqual(t.dimensions, [{ prop: 'emphasis', values: ['primary', 'secondary'] }, { prop: 'size', values: ['sm', 'md', 'lg'] }]);
   assert.deepEqual(t.states, ['rest', 'hover', 'pressed', 'focus-visible', 'loading', 'disabled']);
-  assert.deepEqual(t.precedence, ['hover', 'pressed', 'focus-visible', 'loading', 'disabled']);
+  assert.deepEqual(t.precedence, ['hover', 'pressed', 'focus-visible', 'invalid', 'loading', 'disabled']);
   assert.equal(t.rows.length, 2 * 3 * 6);
 });
 
@@ -133,4 +133,16 @@ test('a border, or the background, tells a part apart from every surface, and a 
   const issues = errors(dir).map((i) => i.expected);
   assert.ok(issues.some((e) => /container's border, or its background, against color\.surface\.(default|raised|sunken)/.test(e)), issues.join('\n'));
   assert.ok(issues.some((e) => /container's focus ring against color\.surface\.(default|sunken)/.test(e)), issues.join('\n'));
+});
+
+test('text with no background behind it must be readable on every surface', () => {
+  const dir = withSampleSpecs();
+  const field = 'specs/text-field/text-field.spec.yaml';
+  mkdirSync(join(dir, 'specs/text-field'));
+  copyFileSync(join(REPO, field), join(dir, field));
+  assert.deepEqual(errors(dir), []);
+  edit(dir, field, '    error-message:\n      foreground: color.text.danger', '    error-message:\n      foreground: color.text.muted');
+  const found = errors(dir);
+  assert.deepEqual(found.map((i) => i.field), ['accessibility.contrast.text']);
+  assert.match(found[0]!.expected, /error-message's text against color\.surface\.sunken, but color\.text\.muted on color\.surface\.sunken is 4\.48:1/);
 });

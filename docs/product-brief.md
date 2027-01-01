@@ -41,7 +41,7 @@ Inspiration: Nathan Curtis's spec-first component authoring work (see his Substa
 
 Admission rule: a group enters the shared tier only when at least two components actually use it. Validation flags any shared-tier group referenced by fewer than two specs, so the tier stays small and optional (a half tier, not a layer everything passes through).
 
-Exception for v1: the control group is created with Button and marked provisional. A provisional group produces a validation warning instead of a failure while fewer than two components use it. The provisional flag is removed once a second component, such as Input, references the group.
+Exception for v1: the control group is created with Button and marked provisional. A provisional group produces a validation warning instead of a failure while fewer than two components use it. The provisional flag is removed once a second component, such as Input, references the group: Text field did, in milestone 8 (ADR 047).
 
 ### Multi-Brand Theming
 
@@ -74,7 +74,7 @@ Each component has one YAML file describing:
 - anatomy (named parts, such as container, label, icon-leading, icon-trailing)
 - props (name, type, allowed values, default)
 - variants and sizes
-- states (rest, hover, pressed, focus-visible, loading, disabled)
+- states (rest, hover, pressed, focus-visible, invalid, loading, disabled)
 - token bindings per part, per variant, per state
 - accessibility requirements (role, keyboard behavior, focus treatment, minimum contrast)
 - usage guidance (do and don't, short)
@@ -85,7 +85,7 @@ A JSON Schema defines what a valid spec looks like. The schema itself is a first
 
 - Anatomy: every spec lists named parts (for Button: container, label, icon-leading, icon-trailing). All other sections reference these names.
 - Props versus variants: props are the component API (size, emphasis, icon placement). Variants are the visual combinations props produce. Keep them separate so Figma variant thinking does not leak into code.
-- States: hover, pressed, focus-visible, and loading are states, not props. Disabled is both a prop and a visual state; the schema defines it as a prop that activates a disabled state.
+- States: hover, pressed, focus-visible, and loading are states, not props. Disabled is both a prop and a visual state; the schema defines it as a prop that activates a disabled state. Invalid works the same way (ADR 047).
 - Platform neutrality: no React-specific terms in specs, so native generators can consume them.
 - A prop can be required with another: an optional prop names the boolean prop it must come with (`required-with`), and each generator enforces it in that platform's API, such as a TypeScript union in React (ADR 029).
 - Token bindings use layered overrides: a base binding per part, then overrides only where something changes.

@@ -135,13 +135,18 @@
     {"at":"2027-01-01T00:58:51.620Z","kind":"write","category":"code","path":"generators/react/button.ts"},
     {"at":"2027-01-01T00:58:51.620Z","kind":"write","category":"code","path":"generators/react/recipes.ts"},
     {"at":"2027-01-01T00:58:51.620Z","kind":"write","category":"code","path":"generators/react/render.ts"},
-    {"at":"2027-01-01T00:59:13.967Z","kind":"check","check":"progress"},
-    {"at":"2027-01-01T00:59:13.967Z","kind":"check","check":"test"},
-    {"at":"2027-01-01T00:59:13.967Z","kind":"check","check":"typecheck"},
-    {"at":"2027-01-01T00:59:13.967Z","kind":"check","check":"validate"},
+    {"at":"2027-01-01T00:59:13.967Z","kind":"check","check":"progress","ok":true},
+    {"at":"2027-01-01T00:59:13.967Z","kind":"check","check":"test","ok":true},
+    {"at":"2027-01-01T00:59:13.967Z","kind":"check","check":"typecheck","ok":true},
+    {"at":"2027-01-01T00:59:13.967Z","kind":"check","check":"validate","ok":true},
     {"at":"2027-01-01T00:59:13.967Z","kind":"read","category":"references","path":"docs/decisions"},
     {"at":"2027-01-01T00:59:13.967Z","kind":"write","category":"code","path":"cli/src/stages/generate-react.ts"},
     {"at":"2027-01-01T00:59:13.967Z","kind":"write","category":"project","path":"logs/sessions/m8.yaml"},
-    {"at":"2027-01-01T00:59:13.967Z","kind":"write","category":"project","path":"progress.yaml"}
+    {"at":"2027-01-01T00:59:13.967Z","kind":"write","category":"project","path":"progress.yaml"},
+    {"at":"2027-01-01T00:59:40.563Z","kind":"check","check":"progress","ok":true},
+    {"at":"2027-01-01T00:59:40.563Z","kind":"check","check":"validate","ok":true},
+    {"at":"2027-01-01T00:59:40.563Z","kind":"write","category":"references","path":"docs/decisions"},
+    {"at":"2027-01-01T18:51:47.734Z","kind":"owner"},
+    {"at":"2027-01-01T18:52:01.087Z","kind":"read","category":"outside"}
   ]
 }

@@ -6,7 +6,7 @@ import { validateTokens } from '../src/stages/validate-tokens.ts';
 import { buildTokens } from '../src/stages/build-tokens.ts';
 import type { ExplorerData } from '../src/lib/tokens/explorer.ts';
 import { apcaContrast } from '../src/lib/tokens/contrast.ts';
-import { REPO } from './helpers.ts';
+import { fixture, REPO } from './helpers.ts';
 
 // The shared fixture token set. After an intended change to the explorer data, run UPDATE_SNAPSHOTS=1
 // npm test and review the diff.
@@ -61,8 +61,9 @@ test('tiers follow the resolver layer and the shared-tier marker', async () => {
   assert.equal(tierOf('brand.accent.600'), 'brand');
   assert.equal(tierOf('color.action.primary.background'), 'semantic');
   assert.equal(tierOf('control.md.height'), 'shared');
-  assert.ok(d.tokens.filter((t) => t.tier === 'shared').every((t) => t.provisional), 'control is still provisional');
-  assert.ok(d.tokens.filter((t) => t.tier !== 'shared').every((t) => !t.provisional));
+  assert.ok(d.tokens.every((t) => !t.provisional), 'Button and Text field share control');
+  const sample = await dataOf(fixture());
+  assert.ok(sample.tokens.every((t) => !!t.provisional === (t.tier === 'shared')), 'the marker reaches every token of a provisional group');
 });
 
 test('declared contrast carries the WCAG ratio and APCA Lc in every permutation', async () => {

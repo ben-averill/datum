@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Exploration (in progress)
-- **Milestone:** M8 First exploration round, 3 of 6 tasks done (50%)
-- **Next task:** `m8-text-field-spec` Write the Text field spec and the schema changes it needs
+- **Milestone:** M8 First exploration round, 4 of 6 tasks done (67%)
+- **Next task:** `m8-text-field` Generate Text field for React, Storybook, docs, and Figma
 - **Blockers:** none
 
 ## Phases
@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | Spike | done | 100% |
 | Build | done | 100% |
-| Exploration | in progress | 50% |
+| Exploration | in progress | 67% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -143,18 +143,25 @@ The docs, agent files, and release are generated from the sources and published 
 - [x] `m7-governance` Governance and contribution docs (2026-12-29, claude-code)
 - [x] `m7-review` Owner review of milestone 7 (2026-12-29, Ben Averill)
 
-### M8 First exploration round (in progress, 3 of 6)
+### M8 First exploration round (in progress, 4 of 6)
 
 - [x] `m8-plan` Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep (2026-12-31, claude-code)
 - [x] `m8-history` Split sessions out of progress.yaml, and write the authoring log at handoff instead of every turn (2026-12-31, claude-code)
 - [x] `m8-recipes` Try shared renderers and a recipe per behavior pattern in place of component templates (2026-12-31, claude-code)
-- [ ] `m8-text-field-spec` Write the Text field spec and the schema changes it needs
+- [x] `m8-text-field-spec` Write the Text field spec and the schema changes it needs (2027-01-01, claude-code)
 - [ ] `m8-text-field` Generate Text field for React, Storybook, docs, and Figma
 - [ ] `m8-review` Owner review of milestone 8 (assigned to Ben Averill)
 
 ## Recent sessions
 
 The newest 5, newest first. Every session is in `logs/sessions/`, one file per milestone.
+
+### 2027-01-01, claude-code, M8
+
+Wrote the draft Text field spec and the schema changes it needs (ADR 047): the role can sit on an inner part, text parts can describe it, invalid is a state, and textbox is an interactive role with no pattern. Parts stay a flat list, so it has no icons inside the input. Added color.border.danger, and the control tier is no longer provisional. ds generate skips Text field until m8-text-field adds its recipe. Both reviewers ran, and their must findings are fixed: a blur event, so apps can check the value when the person leaves, and an announced list, so an error that appears then is heard. Their other gaps became ds validate rules. Next: m8-text-field, whose notes list what the textbox recipe must deliver.
+
+- Tasks: `m8-text-field-spec`
+- Files: `specs/text-field/`, `schema/spec.schema.json`, `cli/`, `tokens/`, `docs/`, `specs/AGENTS.md`, `generators/react/`, `packages/`
 
 ### 2026-12-31, claude-code, M8
 
@@ -183,10 +190,3 @@ Reviewed the pipeline and how design systems are built now, and wrote the propos
 
 - Tasks: `m8-plan`
 - Files: `docs/proposals/m8-first-exploration-round.md`, `progress.yaml`, `logs/authoring/`
-
-### 2026-12-30, claude-code, M8
-
-The owner rescoped the project: Datum is an exploration template, a place to explore how design systems can be built. It has no finished state, it changes as the landscape does, and systems created from it later will differ by when they were made; none are created yet. The brief's Purpose now leads with that, the portfolio piece is the second goal, and a base for personal projects is the third. Added an open-ended Exploration phase before Dogfooding, run in rounds, and milestone 8, not yet started, is now the first round; the dogfooding screen moves to its own later phase, where its proposal must settle how a real screen fits a v1 with only Button and Icon. README and AGENTS.md say the same. Next: m8-plan, a review of the pipeline against today's design systems, proposing what to simplify, replace, try, or keep.
-
-- Tasks: `m8-plan`
-- Files: `docs/product-brief.md`, `README.md`, `AGENTS.md`, `progress.yaml`, `logs/authoring/m7-diagram.json`, `logs/authoring/m8-rescope.json`

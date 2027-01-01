@@ -50,7 +50,7 @@ Architecture / Styling in Storybook lists the tokens nothing binds yet, and Arch
 
 ## Out of scope for v1
 
-From the [product brief](docs/product-brief.md): syncing from Figma back to the sources, publishing to npm (releases ship as GitHub Releases), and components beyond Button and Icon. A proposal for any of these waits for a later version.
+From the [product brief](docs/product-brief.md): syncing from Figma back to the sources, publishing to npm (releases ship as GitHub Releases), and components beyond Button, Icon, and the draft Text field. A proposal for any of these waits for a later version.
 
 ## Getting started
 

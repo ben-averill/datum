@@ -5,6 +5,7 @@
     "hover",
     "pressed",
     "focus-visible",
+    "invalid",
     "loading",
     "disabled"
   ],

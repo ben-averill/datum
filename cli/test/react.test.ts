@@ -22,12 +22,13 @@ const file = (path: string) => generate().files.get(`${REACT_PACKAGE}/${path}`)!
 test('every spec whose role has a recipe gets a component, and one without is reported, not generated', () => {
   const out = generate();
   assert.deepEqual(out.generated, ['button', 'icon']);
-  assert.deepEqual(out.skipped, []);
+  // Until m8-text-field adds a textbox recipe.
+  assert.deepEqual(out.skipped, ['text-field']);
   const card = spec('icon');
   card.name = 'card';
   card.accessibility.role = 'region';
   const withCard = generate([...specs, card]);
-  assert.deepEqual(withCard.skipped, ['card']);
+  assert.deepEqual(withCard.skipped, ['card', 'text-field']);
   assert.ok(![...withCard.files.keys()].some((f) => f.includes('/card/')));
   assert.match(file('src/index.ts'), /export \{ Button \} from '\.\/button\/Button\.tsx';\nexport type \{ ButtonProps \} from '\.\/button\/Button\.tsx';\nexport \{ Icon \}/);
   assert.match(file('src/styles.css'), /@layer datum\.tokens, datum\.components;\n\n@import url\('\.\/button\/button\.css'\);\n@import url\('\.\/icon\/icon\.css'\);/);

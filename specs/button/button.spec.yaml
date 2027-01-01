@@ -1,6 +1,5 @@
 # Button: starts an action. It composes Icon for its optional icons and its loading spinner, and binds
-# its size from the shared control tier (control.*), the first component to use it (provisional until a
-# second control such as Input does). The container binds the foreground, so the label and every icon
+# its size from the shared control tier (control.*), as Text field does. The container binds the foreground, so the label and every icon
 # follow it in each state.
 schema: 1
 name: button

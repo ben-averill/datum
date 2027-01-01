@@ -1,0 +1,160 @@
+# Text field: takes one line of text. The input plays the role, inside a container that stacks it with its
+# label, description, and error message (ADR 047). It shares the control tier (control.*) with Button, so a
+# field and a button of one size line up.
+schema: 1
+name: text-field
+title: Text field
+description: Collects one line of text, such as a name or an email address, with a label, optional help, and an error message.
+status: draft
+category: forms
+width: fill
+
+anatomy:
+  container:
+    description: Holds the other parts in a column, in this order, at the width its parent gives it. It has no surface of its own.
+  label:
+    description: The visible text naming what to enter, above the input. It wraps when it runs out of room. Pressing it moves focus to the input.
+  input:
+    description: The bordered box the person types in. It shows the value on one line, which scrolls when it is longer than the box.
+  description:
+    description: Help that stays visible below the input, such as a format or why it is asked for. It is read after the label when the input takes focus.
+    when: description
+  error-message:
+    description: What is wrong and how to fix it, below the description, so the help stays while the person corrects the value. It is announced when it appears, without moving focus, and read after the description when the input takes focus.
+    when: invalid
+
+props:
+  size:
+    type: enum
+    description: How large the input is, from its minimum height and padding to the text of its label and value. Match the size of the controls around it.
+    values: [sm, md, lg]
+    default: md
+  label:
+    type: string
+    description: What to enter, as a noun such as Email address. It is also the accessible name, and it stays visible while the field has a value.
+    required: true
+    example: Email address
+  description:
+    type: string
+    description: Help to read before typing, such as the format expected.
+    default: null
+    example: We send your receipt here.
+  value:
+    type: string
+    description: The text in the input. Set it to control the field from the app, updating it on each change; leave it unset and the field keeps its own text, starting empty.
+    default: null
+    example: sam@example.com
+  type:
+    type: enum
+    description: What kind of text it takes, which picks the on-screen keyboard. Nothing checks the value for it, the browser included; the app does, and sets invalid, so the person sees one error message.
+    values: [text, email, tel, url]
+    default: text
+  autocomplete:
+    type: string
+    description: What the field asks about the person filling it in, as an HTML autofill name such as email or given-name, so the browser or device can fill it in. Set it on every field that asks for the person's own details.
+    default: null
+    example: email
+  name:
+    type: string
+    description: The key the value is sent under when the form the field is in is submitted.
+    default: null
+    example: email
+  required:
+    type: boolean
+    description: Says that the field must be filled in, announced with the label. It does not check the value or stop the form; the app does, and sets invalid. It is not shown, so also say it in the label or once for the form.
+    default: false
+  invalid:
+    type: boolean
+    description: Says that the value needs correcting, with the error message and the error border. Set it after the person leaves the field or submits, not while they first type.
+    default: false
+    state: invalid
+  error-message:
+    type: string
+    description: What is wrong and how to fix it, such as Enter an email address with an @. Required whenever invalid may be true.
+    default: null
+    example: Enter an email address with an @.
+    required-with: invalid
+  disabled:
+    type: boolean
+    description: Prevents typing and shows the disabled state. A disabled field leaves the tab order and is not sent with its form; say nearby what would enable it. Do not set invalid with it, since the person cannot correct the value.
+    default: false
+    state: disabled
+
+states: [focus-visible, invalid, disabled]
+
+tokens:
+  base:
+    container:
+      foreground: color.text.default
+      gap: space.xs
+    label:
+      typography: typography.label.{size}
+    input:
+      background: color.surface.default
+      border-color: color.border.strong
+      border-width: border.width.default
+      min-height: control.{size}.height
+      padding-inline: control.{size}.padding-inline
+      padding-block: control.{size}.padding-block
+      radius: control.{size}.radius
+      typography: typography.body.{size}
+    description:
+      typography: typography.body.sm
+    error-message:
+      foreground: color.text.danger
+      typography: typography.body.sm
+  states:
+    focus-visible:
+      input:
+        focus-ring-color: color.focus.ring
+        focus-ring-width: focus.ring.width
+        focus-ring-offset: focus.ring.offset
+    invalid:
+      input:
+        border-color: color.border.danger
+    disabled:
+      input:
+        background: color.surface.sunken
+        border-color: color.border.default
+        foreground: color.text.disabled
+
+behavior:
+  pattern: none
+  events:
+    change:
+      description: The person changed the text, by typing, pasting, dictating, or autofill. It carries the new text.
+      blocked-by: [disabled]
+    blur:
+      description: The person left the field. Check the value here, and set invalid if it needs correcting.
+      blocked-by: [disabled]
+
+accessibility:
+  role: textbox
+  part: input
+  name: label
+  described-by: [description, error-message]
+  announced: [error-message]
+  focus:
+    tab-stop: true
+    disabled: skipped
+  states:
+    invalid: aria-invalid
+    disabled: aria-disabled
+  contrast:
+    text: 4.5
+    non-text: 3
+
+usage:
+  do:
+    - Name what to enter in a word or two, such as Email address.
+    - Put help the person needs before typing in the description, where it stays visible.
+    - Say in the error message what is wrong and how to fix it, such as Enter a date after today.
+    - Check the value when the person leaves the field, and again on submit; on submit, move focus to the first invalid field.
+    - Set autocomplete on fields that ask for the person's own details, such as name, email, and address.
+    - Mark required fields in the label, such as Name (required), or say once that every field is required.
+  dont:
+    - Use it for text that runs to several lines, which needs a text area, or for choosing from a known set, which needs a select or radio group. Datum has none of these yet.
+    - Use it for a password, which needs a way to show what was typed.
+    - Look for placeholder text; there is none, because it disappears on typing. Put a format or an example in the description.
+    - Mark a field invalid while the person is still typing in it for the first time.
+    - Disable a field to show a value that cannot change; show it as text.

@@ -20,7 +20,7 @@ export interface Categories {
 }
 
 /** States in precedence order: when several apply at once, a later one wins. */
-export const STATES = ['hover', 'pressed', 'focus-visible', 'loading', 'disabled'] as const;
+export const STATES = ['hover', 'pressed', 'focus-visible', 'invalid', 'loading', 'disabled'] as const;
 export type State = (typeof STATES)[number];
 
 export type Property =
@@ -109,8 +109,14 @@ export interface Behavior {
 
 export interface Accessibility {
   role: string;
+  /** The part that plays the role, when it is not the root (ADR 047). */
+  part?: string;
   /** The string prop that gives the accessible name. */
   name?: string;
+  /** The text parts read after the name, each while it is shown. */
+  'described-by'?: string[];
+  /** The text parts announced when they appear, without moving focus. */
+  announced?: string[];
   keyboard?: Array<{ keys: string[]; fires: string }>;
   focus?: { 'tab-stop': boolean; disabled?: 'focusable' | 'skipped' };
   states?: Partial<Record<State, string>>;

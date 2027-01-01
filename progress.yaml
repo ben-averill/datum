@@ -11,7 +11,7 @@ current:
   phase: exploration
   milestone: m8
 
-next: m8-text-field-spec
+next: m8-text-field
 blockers: []
 
 phases:
@@ -706,7 +706,9 @@ milestones:
           lines for 367; m8-text-field decides whether recipes stay.
       - id: m8-text-field-spec
         title: Write the Text field spec and the schema changes it needs
-        status: todo
+        status: done
+        completed: 2027-01-01
+        by: claude-code
         notes: >-
           Done when it validates, both reviewers have passed it, and the control tier is no longer provisional.
           From the m8-recipes reviews, to settle here: textbox is not in the role enum; the role sits on the root, but
@@ -719,6 +721,12 @@ milestones:
           Passes if it needs no template and at most one short override per platform; otherwise the failure is recorded.
           Also fix two things the m8-recipes reviews found in the shipped output: Button's doc comment says reset, which
           is not a type, and Icon accepts aria-label but stays hidden.
+          From the Text field reviews, the textbox recipe must deliver: a real label tied to the input; ref, aria, and
+          data attributes on the input; described-by ids only while shown; a polite live region already on the page for
+          the error; no browser validation (validationBehavior aria, and no type that blocks submit); aria-required;
+          the focus ring on the input, in forced colors too; readable autofill colors; and email, tel, and url values
+          left to right. The contract story needs checks for those fields, must type to test a blocked change, and must
+          stop accepting native :invalid as aria-invalid. Stories must keep a field with a value typable.
       - id: m8-review
         title: Owner review of milestone 8
         status: todo
