@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{i as t}from"./iframe-CMToU4tU.js";import{O as n,k as r,s as i,u as a}from"./blocks-r1SeoBU_.js";import{n as o,o as s}from"./governance-B-_MPpDS.js";function c(e){let t={h1:`h1`,p:`p`,...r(),...e.components};return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(i,{title:`Governance/Contributing`}),`
+`,(0,u.jsx)(t.h1,{id:`contributing`,children:`Contributing`}),`
+`,(0,u.jsx)(t.p,{children:`Who decides what, the three sizes of change and the path each takes, how a pull request is reviewed, and when a new semantic token is justified (ADR 044). GitHub links the same file from every new issue and pull request.`}),`
+`,(0,u.jsx)(o,{})]})}function l(e={}){let{wrapper:t}={...r(),...e.components};return t?(0,u.jsx)(t,{...e,children:(0,u.jsx)(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=t(),n(),a(),s()})))()}d();export{l as default};
