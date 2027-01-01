@@ -9,6 +9,7 @@ export const REPO = resolve(import.meta.dirname, '../..');
 export function fixture(): string {
   const dir = mkdtempSync(join(tmpdir(), 'datum-test-'));
   for (const f of ['progress.yaml', 'pipeline.yaml', 'package.json']) cpSync(join(REPO, f), join(dir, f));
+  cpSync(join(REPO, 'logs/sessions'), join(dir, 'logs/sessions'), { recursive: true });
   cpSync(join(REPO, 'schema'), join(dir, 'schema'), { recursive: true });
   cpSync(join(REPO, 'tokens'), join(dir, 'tokens'), { recursive: true });
   cpSync(join(REPO, '.github'), join(dir, '.github'), { recursive: true });

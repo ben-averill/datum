@@ -205,6 +205,7 @@
         "schema/pipeline.schema.json",
         "schema/progress.schema.json",
         "schema/scale.schema.json",
+        "schema/sessions.schema.json",
         "schema/spec.schema.json",
         "schema/type-scale.schema.json"
       ]

@@ -6,11 +6,11 @@ import { validateSkills } from '../stages/validate-skills.ts';
 import type { Issue } from '../lib/issues.ts';
 import { formatIssue, hasErrors, summarize } from '../lib/issues.ts';
 import { changedSinceBase, isGitRepo } from '../lib/git.ts';
-import { countsAsWork, isProgressFile } from '../lib/changes.ts';
+import { SESSIONS_DIR, countsAsWork, isSessionLog } from '../lib/changes.ts';
 import { releaseIssues } from '../lib/release.ts';
 
-// CI backstop for handoffs: a branch that changed work files must also change progress.yaml.
-export function progressUpdatedIssues(root: string, base: string): Issue[] {
+// CI backstop for handoffs: a branch that changed work files must also log a session.
+export function sessionLoggedIssues(root: string, base: string): Issue[] {
   if (!isGitRepo(root)) return [{ severity: 'error', file: '.', field: '--base', expected: 'a git repository', fix: 'run inside the repo' }];
   let changed: string[];
   try {
@@ -19,14 +19,14 @@ export function progressUpdatedIssues(root: string, base: string): Issue[] {
     return [{ severity: 'error', file: '.', field: '--base', expected: `a git ref that exists (got "${base}")`, fix: 'fetch the base branch, for example git fetch origin main' }];
   }
   const work = changed.filter(countsAsWork);
-  if (work.length === 0 || changed.some(isProgressFile)) return [];
+  if (work.length === 0 || changed.some(isSessionLog)) return [];
   const list = work.slice(0, 8).join(', ') + (work.length > 8 ? `, and ${work.length - 8} more` : '');
   return [{
     severity: 'error',
-    file: 'progress.yaml',
+    file: SESSIONS_DIR,
     field: 'sessions',
-    expected: `an update on this branch, because it changes ${list}`,
-    fix: 'update task statuses and next, add a sessions entry with a handoff note, run ds progress, and commit both files',
+    expected: `a session entry on this branch, because it changes ${list}`,
+    fix: 'add an entry with a handoff note to logs/sessions/<milestone>.yaml, update task statuses and next in progress.yaml, run ds progress, and commit them',
   }];
 }
 
@@ -41,7 +41,7 @@ export async function runValidate(root: string, opts: { json: boolean; base?: st
   issues.push(...validateSkills(root, specs.specs.map((s) => s.data), specTokens, glyphsOf(icons), deprecatedGlyphsOf(icons)).issues);
   issues.push(...icons.issues);
   issues.push(...releaseIssues(root));
-  if (opts.base) issues.push(...progressUpdatedIssues(root, opts.base));
+  if (opts.base) issues.push(...sessionLoggedIssues(root, opts.base));
   const ok = !hasErrors(issues);
   if (opts.json) console.log(JSON.stringify({ ok, summary: summarize(issues), issues }, null, 2));
   else {

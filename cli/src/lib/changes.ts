@@ -1,6 +1,9 @@
-// Which changed files count as work that must be logged in progress.yaml.
+// Which changed files count as work that must be logged with a session entry in logs/sessions/.
 // Everything counts except the progress files themselves and generated or local-only output,
-// which change as a consequence of other work. The authoring log is written by the Stop hook itself.
+// which change as a consequence of other work. The authoring log is written by ds log import.
+
+/** One file of handoff notes per milestone (ADR 045). */
+export const SESSIONS_DIR = 'logs/sessions';
 
 const NOT_WORK = [
   /^progress\.yaml$/,
@@ -13,6 +16,7 @@ const NOT_WORK = [
   /(^|\/)node_modules\//,
   /^\.claude\/\.session-state\//,
   /^logs\/authoring\//,
+  /^logs\/sessions\//,
   /^\.claude\/settings\.local\.json$/,
 ];
 
@@ -23,4 +27,4 @@ export function countsAsWork(path: string): boolean {
   return !NOT_WORK.some((re) => re.test(p));
 }
 
-export const isProgressFile = (path: string) => normalize(path) === 'progress.yaml';
+export const isSessionLog = (path: string) => normalize(path).startsWith(`${SESSIONS_DIR}/`);

@@ -1,7 +1,7 @@
 // ds log import [transcript...]: reads Claude Code transcripts into the authoring log, one committed
 // file per task in logs/authoring/ (docs/proposals/m6-analysis-and-authoring-log.md). With no
-// transcript named, it reads every transcript Claude Code keeps for this repository. The Stop hook
-// imports the current session's transcript as each turn ends.
+// transcript named, it reads every transcript Claude Code keeps for this repository. The handoff runs
+// it, so the log is committed with the work it describes (ADR 045).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';

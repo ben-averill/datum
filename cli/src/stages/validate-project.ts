@@ -1,13 +1,14 @@
-// Stage validate-project: schema and cross-reference checks for progress.yaml and pipeline.yaml, and the CI
-// workflow's gate against the pipeline (ADR 026).
+// Stage validate-project: schema and cross-reference checks for progress.yaml, logs/sessions/, and
+// pipeline.yaml, and the CI workflow's gate against the pipeline (ADR 026).
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Issue } from '../lib/issues.ts';
 import { loadYaml } from '../lib/yaml.ts';
 import type { LoadedYaml } from '../lib/yaml.ts';
 import { validateAgainstSchema } from '../lib/schema.ts';
-import type { Progress } from '../lib/progress.ts';
+import type { Progress, ProgressFile, Session, SessionsFile } from '../lib/progress.ts';
+import { SESSIONS_DIR } from '../lib/changes.ts';
 import type { Pipeline } from '../lib/pipeline.ts';
 import { topoOrder, isDsStage } from '../lib/pipeline.ts';
 import { affectedStages } from '../lib/affected.ts';
@@ -29,7 +30,7 @@ function dupes(ids: string[]): string[] {
   return ids.filter((id, i) => ids.indexOf(id) !== i);
 }
 
-function checkProgress(y: LoadedYaml<Progress>): Issue[] {
+function checkProgress(y: LoadedYaml<ProgressFile>): Issue[] {
   const p = y.data;
   const issues: Issue[] = [];
   const err = (path: Array<string | number>, field: string, expected: string, fix: string, severity: Issue['severity'] = 'error') =>
@@ -80,16 +81,41 @@ function checkProgress(y: LoadedYaml<Progress>): Issue[] {
     });
   });
 
-  p.sessions.forEach((s, si) => {
-    const at = ['sessions', si];
-    if (!milestoneIds.includes(s.milestone)) err([...at, 'milestone'], `sessions[${si}].milestone`, `one of ${milestoneIds.join(', ')}`, 'use a declared milestone id');
-    if (!isRealDate(s.date)) err([...at, 'date'], `sessions[${si}].date`, 'a real calendar date', 'fix the date');
-    for (const t of s.tasks ?? []) if (!taskIds.includes(t)) err([...at, 'tasks'], `sessions[${si}].tasks`, `existing task ids, but "${t}" is unknown`, `fix or remove "${t}"`);
-  });
   p.blockers.forEach((b, bi) => {
     if (b.task && !taskIds.includes(b.task)) err(['blockers', bi, 'task'], `blockers[${bi}].task`, 'an existing task id', `fix or remove "${b.task}"`);
   });
   return issues;
+}
+
+/** Every session in logs/sessions/, in milestone order, and what is wrong with those files. */
+function loadSessions(root: string, p: ProgressFile): { sessions: Session[]; issues: Issue[] } {
+  const sessions: Session[] = [];
+  const issues: Issue[] = [];
+  const dir = join(root, SESSIONS_DIR);
+  const order = p.milestones.map((m) => m.id);
+  const taskIds = new Set(p.milestones.flatMap((m) => m.tasks.map((t) => t.id)));
+  const names = existsSync(dir) ? readdirSync(dir).sort() : [];
+  for (const name of names) {
+    if (!order.some((id) => name === `${id}.yaml`)) {
+      issues.push({ severity: 'error', file: `${SESSIONS_DIR}/${name}`, field: '', expected: `a file named for a milestone in progress.yaml (${order.join(', ')})`, fix: 'rename it to <milestone>.yaml, or remove it' });
+    }
+  }
+  for (const milestone of order) {
+    if (!names.includes(`${milestone}.yaml`)) continue;
+    const file = `${SESSIONS_DIR}/${milestone}.yaml`;
+    const y = loadYaml<SessionsFile>(join(root, file), file);
+    const problems = y.issues.length ? y.issues : validateAgainstSchema(root, 'sessions.schema.json', y);
+    issues.push(...problems);
+    if (problems.length) continue;
+    y.data.sessions.forEach((s, i) => {
+      const err = (key: 'date' | 'tasks', expected: string, fix: string) =>
+        issues.push({ severity: 'error', file, line: y.lineOf(['sessions', i, key]), field: `sessions[${i}].${key}`, expected, fix });
+      if (!isRealDate(s.date)) err('date', 'a real calendar date', 'fix the date');
+      for (const t of s.tasks ?? []) if (!taskIds.has(t)) err('tasks', `existing task ids, but "${t}" is unknown`, `fix or remove "${t}"`);
+      sessions.push({ ...s, milestone });
+    });
+  }
+  return { sessions, issues };
 }
 
 function checkPipeline(root: string, y: LoadedYaml<Pipeline>, progress: Progress | undefined): Issue[] {
@@ -154,7 +180,7 @@ function checkPipeline(root: string, y: LoadedYaml<Pipeline>, progress: Progress
 
 export function validateProject(root: string): ProjectFiles {
   const issues: Issue[] = [];
-  const progressY = loadYaml<Progress>(join(root, 'progress.yaml'), 'progress.yaml');
+  const progressY = loadYaml<ProgressFile>(join(root, 'progress.yaml'), 'progress.yaml');
   const pipelineY = loadYaml<Pipeline>(join(root, 'pipeline.yaml'), 'pipeline.yaml');
   issues.push(...progressY.issues, ...pipelineY.issues);
   if (progressY.issues.length || pipelineY.issues.length) return { issues };
@@ -162,7 +188,12 @@ export function validateProject(root: string): ProjectFiles {
   const progressSchema = validateAgainstSchema(root, 'progress.schema.json', progressY);
   const pipelineSchema = validateAgainstSchema(root, 'pipeline.schema.json', pipelineY);
   issues.push(...progressSchema, ...pipelineSchema);
-  const progress = progressSchema.length ? undefined : progressY.data;
+  let progress: Progress | undefined;
+  if (!progressSchema.length) {
+    const logged = loadSessions(root, progressY.data);
+    progress = { ...progressY.data, sessions: logged.sessions };
+    issues.push(...logged.issues);
+  }
   const pipeline = pipelineSchema.length ? undefined : pipelineY.data;
   if (progress) issues.push(...checkProgress(progressY));
   if (pipeline) issues.push(...checkPipeline(root, pipelineY, progress), ...checkCi(root, pipeline));

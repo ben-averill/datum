@@ -15,7 +15,8 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 
 | Path | Kind | What it holds |
 | --- | --- | --- |
-| `progress.yaml` | source | Phases, milestones, tasks, blockers, session log |
+| `progress.yaml` | source | Phases, milestones, tasks, blockers, and the next task |
+| `logs/sessions/` | source | The handoff notes: one file per milestone, `<milestone>.yaml`, oldest first; the first session of a milestone creates its file (ADR 045) |
 | `pipeline.yaml` | source | Every pipeline stage, its command, and its status, and the change scenarios, each with its playbook steps (ADRs 035, 037) |
 | `tokens/` | source | DTCG token files and `resolver.json`; read `tokens/AGENTS.md` before editing |
 | `schema/` | source | JSON Schemas for the YAML sources, including `spec.schema.json` for component specs |
@@ -26,7 +27,7 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `docs/proposals/` | source | Proposals awaiting owner approval |
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | source | For people contributing: who decides what, the three sizes of change, the review, and when a new semantic token is justified, linking the rules here rather than restating them; and the code of conduct. Written by hand; Storybook's Governance pages show them (ADR 044) |
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | source | The issue forms (token request, component request, bug) and the pull request template; `ds validate` checks that they, CONTRIBUTING.md, and CODE_OF_CONDUCT.md link only files that exist (ADR 044) |
-| `logs/authoring/` | source | The authoring log: one file per task branch of what the agent read, wrote, and checked, with paths and times only (ADR 028). Written by `ds log import` and the Stop hook, never by hand |
+| `logs/authoring/` | source | The authoring log: one file per task branch of what the agent read, wrote, and checked, with paths and times only (ADR 028). Written by `ds log import` at each handoff, never by hand (ADR 045) |
 | `templates/` | source | Templates for ADRs (later: specs, component docs) |
 | `.githooks/` | tooling | `pre-commit`, the git hook that checks a commit's outputs against its sources (`ds hook pre-commit`, ADR 034); `npm install` points git here |
 | `.claude/` | tooling | Claude Code settings and hooks (SessionStart, Stop, and the PostToolUse hook that regenerates after each edit), `commands/`, `skills/` (`write-adr`), and `agents/`: the `spec-reviewer` and `accessibility-checker` subagents (ADR 027) |
@@ -47,10 +48,10 @@ Author changes only in source files. Everything generated is rebuilt by `ds`, ne
 | `releases/` | written by `ds release` | `<version>.json`, the API at each release (components, props, events, states, bindable tokens and their values, icons, skills, and each item's deprecation), committed and never edited; the next version is computed against the newest (ADR 041), and an item can be removed only if the newest records it as deprecated (ADR 042) |
 | `gh-pages` branch | written by the Docs workflow | The docs site at `homepage` in `package.json`: `v<version>/` per release (written once), `next/` for main, `versions.json`, the root redirect, and the root `llms.txt`, assembled by `ds site`. Never edited by hand or merged (ADR 043) |
 | `CHANGELOG.md` | written by `ds release` | Each release's API changes and merged pull requests; never edited by hand (ADR 041) |
-| `PROGRESS.md` | generated | From `progress.yaml` by `ds progress` |
+| `PROGRESS.md` | generated | From `progress.yaml` and the newest five sessions in `logs/sessions/` by `ds progress` |
 | `stories/` | generated | From `specs/` and `generators/stories/` by `ds generate`: one `<component>.stories.tsx` per component, rendered with `storybook/blocks/stories.tsx` (committed; see its `GENERATED.md`) |
 | `storybook/__screenshots__/` | generated | Reference images, one per story and mode, made by the Update screenshots workflow in the pinned Playwright container (committed; ADR 023) |
-| `storybook/.generated/` | generated | From `progress.yaml`, `pipeline.yaml`, `specs/`, and `logs/authoring/` by `ds progress`: status data, the Components navigation, the authoring log data, and `governance.json` for the Governance and Decisions pages (from CONTRIBUTING.md, CODE_OF_CONDUCT.md, the Rules sections of `tokens/AGENTS.md` and `specs/AGENTS.md`, this file's Source of truth table, the ADRs, and the proposals; it fails when one of those sections is missing, ADR 044); by `ds analyze`, `analysis.json` for the Architecture pages; by each `ds sync` run, `state.json`, each step's last result (all gitignored; ADR 035) |
+| `storybook/.generated/` | generated | From `progress.yaml`, `logs/sessions/`, `pipeline.yaml`, `specs/`, and `logs/authoring/` by `ds progress`: status data, the Components navigation, the authoring log data, and `governance.json` for the Governance and Decisions pages (from CONTRIBUTING.md, CODE_OF_CONDUCT.md, the Rules sections of `tokens/AGENTS.md` and `specs/AGENTS.md`, this file's Source of truth table, the ADRs, and the proposals; it fails when one of those sections is missing, ADR 044); by `ds analyze`, `analysis.json` for the Architecture pages; by each `ds sync` run, `state.json`, each step's last result (all gitignored; ADR 035) |
 
 Later milestones add more of `packages/` (generated, each with a `GENERATED.md`). Generated files say so in their header. To change generated output, change its source or its generator, then regenerate.
 
@@ -59,7 +60,7 @@ Later milestones add more of `packages/` (generated, each with a `GENERATED.md`)
 Run from the repo root. Each command is non-interactive, accepts `--json`, and exits non-zero on failure.
 
 - `npm run status`: phase, milestone, next task, blockers, checks, recent work. `npm run ds -- status --since YYYY-MM-DD` summarizes what changed since a date.
-- `npm run validate`: checks `progress.yaml`, `pipeline.yaml`, the CI workflow's gate, the tokens, and the specs. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
+- `npm run validate`: checks `progress.yaml`, `logs/sessions/`, `pipeline.yaml`, the CI workflow's gate, the tokens, and the specs. Each error gives file, line, field, expected, and fix; apply the fix and rerun.
 - `npm run build`: validates the tokens, the icon set, and the specs, resolves every brand, theme, and density, and writes `packages/tokens/`, `packages/icons/`, and `packages/specs/`. Commit the result with the source change; `npm run ds -- build --check` (run in CI) fails when they differ.
 - `npm run generate`: validates, then writes `packages/react/`, `stories/`, `packages/docs/`, `packages/figma/`, `packages/manifest/` with `llms.txt`, and `packages/design/` with `DESIGN.md`, which it lints with `@google/design.md`, and each skill's `references/` (`npm run ds -- generate <component>` writes one component's folder, story, and docs). A spec without a template in `generators/react/` (or `generators/figma/`) is skipped and named. It fails when a template writes a color, a length, or a font by hand, naming the token with that value (ADR 025). Commit the result; `npm run ds -- generate --check` (run in CI) fails when they differ. `npm run typecheck` also typechecks the package and the Storybook workspace, stories included.
 - `npm run sync`: every output from the sources, the Figma file included (ADRs 031, 034): `ds build`, `ds generate`, `ds figma sync`, `ds progress`, and `ds analyze`, in `pipeline.yaml`'s order, stopping at the first failure. Each run records its steps' results for the pipeline diagram (ADR 035). `npm run sync -- <path...>` runs only the steps those paths affect; `--skip-figma` leaves Figma alone; `--check` runs each step's check instead.
@@ -71,8 +72,8 @@ Run from the repo root. Each command is non-interactive, accepts `--json`, and e
 - `npm run ds -- release`: cuts a release, run by the owner (or an agent asked to) on a `release/v<version>` branch (ADR 041). Datum has one version, `version` in the root `package.json`, written into every package. It compares the API with the newest snapshot in `releases/` and computes the bump: removed or incompatible is major, added is minor, anything else patch, each one step lower before 1.0. `--bump <level> --reason <text>` raises it, never lowers it. It then rebuilds every package at the new version and writes `releases/<version>.json` and a `CHANGELOG.md` section. Never change the version by hand: `ds validate` and `ds release --check` (run in CI) fail on it. On merge, the Release workflow tags the version and creates a GitHub Release with the packed packages; npm is out of scope for v1.
 - `npm run ds -- site <site-dir> [--next]`: writes this checkout's docs into a checkout of the `gh-pages` branch: the Storybook build (`npm run build-storybook` first) and the agent files in `v<version>/`, once per release, or `next/` with `--next`, then `versions.json`, the root redirect, and the root `llms.txt` (ADR 043). The Docs workflow runs it on each merge to main and after each release; start that workflow by hand with a version to backfill a tag. `--check` (run in CI) assembles a folder in a temporary site and checks every link in it.
 - `npm run ds -- analyze`: writes `storybook/.generated/analysis.json` for the Architecture pages. For Pipeline: the diagram's layout, each stage's step, and the change scenarios in `pipeline.yaml`'s `scenarios`, which `ds validate` checks (ADR 035). For Dependencies and Styling: what each component places and binds, what each token references, and the blast radius code (`cli/src/lib/dependencies.ts`), read from `packages/specs/`, `packages/tokens/explorer.json`, and `tokens/`, so run it after `ds build`, as `ds sync` does (ADR 036). `--json` prints it; `--check` (run in CI) builds it without writing.
-- `npm run progress`: regenerates PROGRESS.md and the Storybook data (status, Components navigation, and the authoring log). Run it after every edit to `progress.yaml` or a spec.
-- `npm run ds -- log import [transcript...]`: reads Claude Code transcripts into `logs/authoring/` (ADR 028). The Stop hook imports each session as it ends, so run it by hand only to backfill; commit the files it changes.
+- `npm run progress`: regenerates PROGRESS.md and the Storybook data (status, Components navigation, and the authoring log). Run it after every edit to `progress.yaml`, `logs/sessions/`, or a spec.
+- `npm run ds -- log import [transcript...]`: reads Claude Code transcripts into `logs/authoring/` (ADR 028). Each handoff runs it, once, before the commit (ADR 045); commit the files it changes.
 - `npm run test-storybook`: every story as a test in Chromium, in each brand and theme, once right to left, and once compact, with axe-core on each and each spec's accessibility contract on its Accessibility story (ADR 022). On Linux it also compares each story's screenshot with its reference image (ADR 023); on Windows that comparison is skipped, so CI is where visual changes show. Run `npx playwright install chromium` once first.
 - Reference images in `storybook/__screenshots__/` are made only in CI's pinned Playwright container: to accept a visual change, add the `update screenshots` label to the pull request (or run the Update screenshots workflow on the branch), review the image diffs it commits, then re-run the checks.
 - `npm test`, `npm run typecheck`, `npm run storybook`, `npm run build-storybook`. Each token output has a snapshot built from a small fixture token set, and every other generator stage's whole output has one built from the sample project (ADR 024). After an intended output change, run `UPDATE_SNAPSHOTS=1 npm test` and review the diff; a failure lists each file as changed, new, or gone. CI also typechecks the Swift output with `swiftc`, which is not installed locally.
@@ -92,12 +93,13 @@ A new pipeline stage needs both a module in `cli/src/stages/` and an entry in `p
 
 ## Ending a session
 
-No session ends without a handoff. The Stop hook blocks stopping when files changed but `progress.yaml` did not, and CI fails a pull request the same way. Run `/handoff` in Claude Code, or by hand:
+No session ends without a handoff. The Stop hook blocks stopping when files changed but no session was logged in `logs/sessions/`, and CI fails a pull request the same way. Run `/handoff` in Claude Code, or by hand:
 
 1. If this session's decisions change what the brief says, update `docs/product-brief.md` (see "Keep the brief current").
 2. In `progress.yaml`, update the status of every task you touched. A done task gets `completed` (date) and `by` (your agent name or the person).
 3. Set `next` to the single recommended next task.
-4. Append a `sessions` entry: `date`, `by`, `milestone`, `tasks`, a one-paragraph `summary` (what changed, why, what is next), and `files`.
-5. Run `npm run progress`, then `npm run validate`. Done when both pass.
+4. Append an entry to `logs/sessions/<milestone>.yaml`: `date`, `by`, `tasks`, a one-paragraph `summary` (what changed, why, what is next), and `files`.
+5. In Claude Code, run `npm run ds -- log import`, which adds the session to the authoring log.
+6. Run `npm run progress`, then `npm run validate`. Done when both pass. Commit the log and session files with the work.
 
 At the end of a milestone, also set the milestone `status: done` with a short `summary`, then stop for owner review.

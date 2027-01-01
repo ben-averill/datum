@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { validateProject } from '../src/stages/validate-project.ts';
 import { generateProgress } from '../src/stages/generate-progress.ts';
 import { REPO, fixture, edit } from './helpers.ts';
-import { writeFileSync, appendFileSync, readFileSync, rmSync } from 'node:fs';
+import { renderProgressMarkdown } from '../../generators/progress/index.ts';
+import { writeFileSync, appendFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 const errors = (dir: string) => validateProject(dir).issues.filter((i) => i.severity === 'error');
@@ -125,4 +126,33 @@ test('a missing CI workflow, or a second job named checks, fails', () => {
   const dir2 = fixture();
   edit(dir2, '.github/workflows/update-screenshots.yml', /^  update:$/m, '  checks:');
   assert.ok(ciErrors(dir2).some((i) => i.file.endsWith('update-screenshots.yml') && i.field === 'jobs.checks'));
+});
+
+// ADR 045: sessions live in logs/sessions/<milestone>.yaml, and progress.yaml holds only the plan.
+test('sessions are read from every milestone file, in milestone order, with the milestone from the file name', () => {
+  const dir = fixture();
+  rmSync(join(dir, 'logs/sessions'), { recursive: true });
+  mkdirSync(join(dir, 'logs/sessions'));
+  const entry = (summary: string) => `sessions:\n  - { date: 2026-01-01, by: agent, summary: ${summary} }\n`;
+  writeFileSync(join(dir, 'logs/sessions/m2.yaml'), entry('Second'));
+  writeFileSync(join(dir, 'logs/sessions/m1.yaml'), entry('First'));
+  const { progress } = validateProject(dir);
+  assert.deepEqual(errors(dir).filter((i) => i.file.startsWith('logs/sessions/')), []);
+  assert.deepEqual(progress?.sessions.map((s) => [s.milestone, s.summary]), [['m1', 'First'], ['m2', 'Second']]);
+  const markdown = renderProgressMarkdown({ ...progress!, sessions: Array.from({ length: 7 }, (_, i) => ({ date: `2026-01-0${i + 1}`, by: 'agent', milestone: 'm1', summary: `Session ${i + 1}` })) });
+  assert.match(markdown, /Session 7[\s\S]*Session 3/);
+  assert.doesNotMatch(markdown, /Session 2/);
+});
+
+test('a bad session, a file for no milestone, and sessions left in progress.yaml are reported where they are', () => {
+  const dir = fixture();
+  writeFileSync(join(dir, 'logs/sessions/m1.yaml'), 'sessions:\n  - { date: 2026-02-30, by: agent, summary: Work, tasks: [m1-nope] }\n');
+  writeFileSync(join(dir, 'logs/sessions/notes.yaml'), 'sessions: []\n');
+  const found = errors(dir);
+  assert.ok(found.some((i) => i.file === 'logs/sessions/m1.yaml' && i.field === 'sessions[0].date' && i.line === 2));
+  assert.ok(found.some((i) => i.field === 'sessions[0].tasks' && /m1-nope/.test(i.expected)));
+  assert.ok(found.some((i) => i.file === 'logs/sessions/notes.yaml' && /named for a milestone/.test(i.expected)));
+
+  appendFileSync(join(dir, 'progress.yaml'), 'sessions: []\n');
+  assert.ok(errors(dir).some((i) => i.file === 'progress.yaml' && i.field === 'sessions'));
 });

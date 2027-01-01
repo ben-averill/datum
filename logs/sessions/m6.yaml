@@ -1,0 +1,161 @@
+# Sessions of milestone m6, oldest first. Append each handoff at the end. Schema: schema/sessions.schema.json
+
+sessions:
+  - date: 2026-12-12
+    by: claude-code
+    tasks: []
+    summary: >-
+      Wrote a proposal for the owner, who asked at the milestone 5 review when Storybook would chart the
+      architecture and for pages like Nathan Curtis's Spectacular analysis and his authoring timelines. The
+      pipeline diagram is already m7-diagram. The proposal adds an authoring log first in milestone 6: ds log
+      import reads Claude Code transcripts (each line carries its time and git branch, so its task) into
+      condensed per-task files of paths, times, and check results, shown on an Agents / Authoring log page;
+      the local transcript covers milestones 2 to 5 and is deleted after 30 days by default. It adds
+      Dependencies (tokens, glyphs, components, outputs, and blast radius) and Styling pages in milestone 7
+      beside the pipeline diagram, with Props deferred. A prototype over milestone 5 found most reads and
+      writes run through the shell. The owner approved it as written, with the logs committed: m6-authoring-log
+      is first in milestone 6, m7-analysis sits beside m7-diagram, and the brief names both. Next:
+      m6-authoring-log.
+    files: [progress.yaml, docs/proposals/m6-analysis-and-authoring-log.md, docs/product-brief.md]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-authoring-log]
+    summary: >-
+      Built the authoring log (ADR 028), approved by the owner with the logs committed. ds log import reads
+      Claude Code transcripts into logs/authoring/, one file per task branch: each read by category, write,
+      check with its result, review, and owner message, with times and repository paths only (never prompts,
+      contents, command text, or outside paths, which a test checks). Shell commands are read for paths,
+      since most reads and writes go through them; a check fails on its exit code or on its output, since
+      pipes hide the code; reading before a task's checkout counts toward it. The Stop hook imports each
+      session, and logs/ is not work for its handoff check. A new generate-authoring stage in ds progress
+      computes active time, time to first write, reads before it, repeated reads, corrections, and failed
+      checks for the Agents / Authoring log page: a milestone filter, a table, and a timeline per task with
+      a lane per category (checked in the browser). Backfilled milestones 2 to 5 (48 branches) from the local
+      transcript, then trimmed stray punctuation from paths read out of inline scripts and checked the
+      committed logs hold no home-folder path. 224 tests (9 new, plus a generate-authoring snapshot) and every
+      check pass. Next: m6-button-fixes.
+    files: [progress.yaml, docs/decisions/028-the-authoring-log-is-read-from-agent-transcripts.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, cli/src/lib/authoring.ts, cli/src/commands/log.ts, cli/src/commands/hook.ts, cli/src/commands/progress.ts, cli/src/lib/changes.ts, cli/src/main.ts, cli/src/stages/generate-authoring.ts, cli/src/stages/registry.ts, cli/test/authoring.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/transcripts/sample.jsonl, cli/test/fixtures/project/logs/authoring/m1-cli.json, storybook/blocks/authoring.tsx, storybook/blocks/authoring.css, storybook/pages/Agents/AuthoringLog.mdx, logs/authoring/]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-button-fixes]
+    summary: >-
+      PR 53 merged into its stacked base after PR 52 had merged, so PR 54 carries the authoring log to main;
+      this branch stacks on it. Fixed the reviewers' Button findings (ADR 027's follow-up, now marked
+      resolved). Specs gain required-with (ADR 029, proposed): Button's loading-label is required with
+      loading, and the React props type is a union that refuses loading, or any boolean, without
+      loadingLabel (checked with a type test). height now emits min-block-size and the label may wrap, so
+      zoomed or spaced text is not clipped. The size description names typography.label. A type prop
+      (button, submit, reset) lets a Button submit its form. ds validate now requires every activation key
+      of an APG pattern (Enter and Space for button) and checks that a bordered part stands apart from every
+      surface by its border or background and that a focus ring contrasts with every surface. 227 tests,
+      typecheck, build and generate --check, and test-storybook (36) pass. Both reviewers then said ready
+      with no must findings, and their should findings are fixed: a min-height binding (min-block-size)
+      keeps height fixed; control.{size}.padding-block tokens and border-box sizing give a wrapped label
+      room without changing one-line heights; reset is dropped (a loading reset would still reset); the
+      loading label's description says it is announced only while focused and usage asks for a live region
+      when a form submits from a field; the props leave out aria-label and aria-labelledby, which would hide
+      the loading label; forced colors draw every button's edge. Also: a long word breaks, required-with
+      needs default null and another prop, and the spinner, size, and loading wording. 228 tests pass.
+      Next: m6-generator.
+    files: [progress.yaml, specs/button/button.spec.yaml, specs/AGENTS.md, schema/spec.schema.json, docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md, docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md, docs/product-brief.md, generators/react/button.ts, generators/react/props.ts, generators/react/css.ts, cli/src/lib/accessibility.ts, cli/src/lib/references.ts, cli/src/lib/spec-contrast.ts, cli/src/lib/specs.ts, cli/test/accessibility.test.ts, cli/test/expand.test.ts, cli/test/react.test.ts, cli/test/specs.test.ts, cli/test/stories.test.ts, cli/test/fixtures/project/specs/button/button.spec.yaml, cli/test/shared-tier.test.ts, tokens/density/comfortable.json, tokens/density/compact.json, packages/tokens/, packages/react/, stories/, cli/test/fixtures/snapshots/]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-generator]
+    summary: >-
+      PR 55 merged into its stacked base after PR 54 had merged, so PR 56 carries the Button fixes to main;
+      from now on every PR targets main. Built the Figma generator (ADR 030, proposed): ds generate writes
+      packages/figma/, Plugin API chunks for the Figma Console MCP's figma_execute (preflight that writes
+      nothing, variables, text styles, glyphs, Icon, Button), each fully resolved from the variable payload,
+      the resolved spec tables, and the icon set, under 64 KB, refusing any file but Datum, and an upsert by
+      name that keeps ids and removes nothing unless PRUNE is set. A binding Figma cannot draw, or a token with
+      no variable, fails generation. The focus ring is a frame at the ring offset; a bound font weight follows
+      CSS matching. Run in the Datum file: 192 variables, the Semantic collection, 9 text styles (the three
+      code styles skipped, SFMono is not installed), 28 glyphs, Icon with 9 variants, Button with 36; a second
+      run of every chunk created nothing and changed no variable, and brand B, dark, compact resolved to a 32px
+      violet pill. The plugin fetched each chunk from a local file server, which m6-sync can build on. 236
+      tests (a generate-figma snapshot and seven generator tests), typecheck, validate, and the build and
+      generate checks pass. At the owner's request the spike's 16 stale variables and the Spike page were then
+      removed; the file holds exactly the 214 generated variables. Next: m6-sync, ds figma sync.
+    files: [progress.yaml, docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, generators/figma/, cli/src/stages/generate-figma.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, cli/test/figma-generator.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/snapshots/generate-figma/, packages/figma/]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-sync]
+    summary: >-
+      PRs 56 and 57 merged. Built ds figma sync (ADR 031,
+      proposed): it rebuilds the Figma chunks, refuses to run when packages/figma/ is not current, listens on
+      the first free port of 9223 to 9232 as the Desktop Bridge plugin expects (the /health reply, a WebSocket
+      written in the repo rather than a dependency, FILE_INFO, EXECUTE_CODE), waits for the plugin in the
+      Datum file, and runs each chunk in manifest order, stopping at the first failure. A component name runs
+      the preflight and that chunk; --prune removes stale items; --check stops before Figma and runs in CI. The
+      runtime's warnings and errors now carry a problem and a fix. It warns when the plugin's major version
+      differs from 2.5.2, the one checked. Run against Datum with no agent: all six chunks in about five
+      seconds, 214 variables unchanged. 243 tests (seven for the sync, with a fake plugin), typecheck,
+      validate, and the build and generate checks pass. Next:
+      m6-code-connect.
+    files: [progress.yaml, docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, cli/src/main.ts, cli/src/commands/figma.ts, cli/src/stages/figma-sync.ts, cli/src/stages/registry.ts, cli/src/lib/figma-bridge.ts, cli/test/figma-sync.test.ts, cli/test/snapshots.test.ts, cli/test/validate.test.ts, generators/figma/, packages/figma/, cli/test/fixtures/snapshots/generate-figma/]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-code-connect]
+    summary: >-
+      PR 58 merged. The owner approved @figma/code-connect (2.2.0, MIT) as a devDependency, chose Code Connect
+      plus links that work on any plan, and named the plan as Professional. Built Code Connect (ADR 032,
+      proposed): ds generate writes packages/figma/code-connect/, a template per component (Code Connect 2
+      reads only templates) mapping each spec prop from its Figma property with defaults left out, a nested
+      icon read through its own template, and the loading label from the spec example; plus a batch template
+      making each of the 28 glyphs an Icon. Their URLs are placeholders; ds figma sync now reads every marked
+      node's id after a run and writes figma.config.json, and sets each component set's description to carry
+      its React import and its documentation link to its spec. figma connect parse reads all 30 mappings with
+      every URL resolved, and CI runs it; ds figma sync --check warns on an unlinked placeholder. Preview and
+      publish need a token (the one in this environment has expired) and the library published, both the
+      owner's. 249 tests (six run the templates against a stand-in for Figma's template API), typecheck,
+      validate, and the build, generate, and sync checks pass. Next: m6-review.
+    files: [progress.yaml, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, package.json, package-lock.json, figma.config.json, generators/figma/, cli/src/commands/figma.ts, cli/src/stages/figma-sync.ts, cli/src/stages/generate-figma.ts, cli/test/code-connect.test.ts, cli/test/fixtures/snapshots/generate-figma/, packages/figma/]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-code-connect]
+    summary: >-
+      PR 59 merged. The owner published the Datum library and set a Code Connect token; at the owner's request
+      the 30 mappings were then published, and the Professional plan accepted them. Preview rendered all 500
+      Button combinations and Icon with its glyph name; Button's nested icons do not show in preview, which
+      gives a template only the default variant's visible layers, but the owner confirmed iconLeading in Dev
+      Mode. A nested template resolves only once the template it reads is published. ADR 032, the brief, and
+      AGENTS.md record this. Next: m6-review.
+    files: [progress.yaml, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-review]
+    summary: >-
+      PR 60 merged. Prepared the milestone 6 review: the milestone summary, and the success criterion tested
+      end to end. Pointing radius.md at dimension.radius.lg changed CSS (--radius-md), the TypeScript and Swift
+      outputs, and the Figma chunk; ds figma sync updated exactly one variable (radius/md, now aliasing
+      dimension/radius/lg); the token was then restored and synced back, and nothing was committed. It took
+      three commands (build, generate, figma sync), where the brief says one. Decisions for the owner: accept
+      ADRs 029 to 032; one command or three; the missing SFMono font that skips the code text styles; whether
+      to report unchanged styles and components as unchanged; and whether CI should publish Code Connect.
+      Next: m6-review, the owner's.
+    files: [progress.yaml]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-review]
+    summary: >-
+      Acted on four of the owner's milestone 6 review decisions. ds sync (npm run sync) runs ds build, ds
+      generate, and ds figma sync as one command, stopping at the first failure. The mono font stack now lists
+      Roboto Mono before SFMono-Regular, so Figma's three code text styles are created instead of skipped. Each
+      text style, glyph, and variant carries a hash of its data and runtime, so a sync rewrites only what
+      changed and the counts show it (a second run: 214 variables, 12 styles, 28 glyphs, 45 variants
+      unchanged); --force rewrites all, to undo an edit made in Figma. A Publish Code Connect workflow publishes
+      the templates on each merge to main that changes them, with the owner's token as the repository secret
+      FIGMA_ACCESS_TOKEN, which the owner adds. Generated files are now written only when their content
+      changes, with a short retry for a file Windows briefly holds, which running build and generate in one
+      process exposed. ADRs 031 and 032 (still proposed), the brief, and AGENTS.md record it. Next: m6-review,
+      the owner's: accept ADRs 029 to 032, add the secret, then close the milestone.
+    files: [cli/src/commands/sync.ts, cli/src/main.ts, cli/src/commands/figma.ts, cli/src/commands/generate.ts, cli/src/lib/outputs.ts, cli/src/stages/figma-sync.ts, generators/figma/runtime.js, generators/figma/index.ts, tokens/primitives/font.json, .github/workflows/publish-code-connect.yml, package.json, docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md, docs/product-brief.md, AGENTS.md, cli/test/figma-generator.test.ts, cli/test/figma-sync.test.ts, progress.yaml]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m6-review]
+    summary: >-
+      PR 61 merged and the owner accepted ADRs 029 to 032, which closes milestone 6. Merged main into PR 62,
+      keeping both session entries, marked the four ADRs Accepted, set m6-review and the milestone done, and
+      pointed next at m7-docs, the first task of milestone 7. Still the owner's: adding the FIGMA_ACCESS_TOKEN
+      repository secret, so the Publish Code Connect workflow can publish after PR 62 merges.
+    files: [progress.yaml, docs/decisions/029-a-prop-can-be-required-with-a-boolean-prop.md, docs/decisions/030-figma-is-generated-as-plugin-chunks-run-through-the-figma-console-mcp.md, docs/decisions/031-ds-figma-sync-speaks-the-desktop-bridge-protocol-itself.md, docs/decisions/032-code-connect-templates-are-generated-and-linked-by-ds-figma-sync.md]

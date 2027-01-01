@@ -1,6 +1,6 @@
 // Display-only blocks for the Start Here and Project Status pages.
-// Data comes from storybook/.generated/status.json, which `ds progress` builds from progress.yaml
-// and pipeline.yaml. Nothing here is a source of truth; to change what shows, edit progress.yaml.
+// Data comes from storybook/.generated/status.json, which `ds progress` builds from progress.yaml,
+// logs/sessions/, and pipeline.yaml. Nothing here is a source of truth; to change what shows, edit progress.yaml.
 
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -137,7 +137,7 @@ export function StartHere() {
           : <span key={s.title}>{s.title} <small>(arrives {s.when})</small></span>))}
       </nav>
 
-      <p className="ds-footnote">Generated from progress.yaml and pipeline.yaml at {new Date(data.generatedAt).toLocaleString()}. To change anything here, edit those files and run ds progress.</p>
+      <p className="ds-footnote">Generated from progress.yaml, logs/sessions/, and pipeline.yaml at {new Date(data.generatedAt).toLocaleString()}. To change anything here, edit those files and run ds progress.</p>
     </div>
   );
 }

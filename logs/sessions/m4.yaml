@@ -1,0 +1,183 @@
+# Sessions of milestone m4, oldest first. Append each handoff at the end. Schema: schema/sessions.schema.json
+
+sessions:
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m4-headless]
+    summary: >-
+      Started milestone 4 with the headless primitive. At the owner's request, researched what Nathan Curtis,
+      Brad Frost, and TJ Pitre say and do, and the 2026 field: none of the three names a library for
+      generated code, Curtis treats the spec as a platform-neutral hub with React downstream, Frost objects to
+      headless libraries' framework ties (met here because the specs and tokens are the agnostic layer), and
+      Pitre wants role-based part names carried into class names and props; shadcn/ui moved its default from
+      Radix to Base UI in July 2026. docs/proposals/m4-headless.md recommends React Aria Components, because
+      every spec state has one of its data attributes, press is its own event, and its pending Button already
+      does what the milestone 3 review chose. It also recommends the components layer, generated CSS in a
+      datum.components layer keyed on part names and data attributes, no className or style, and changing
+      Button's loading announcement from aria-busy to React Aria's aria-disabled plus live announcement. ADR
+      017 records it as Proposed. Next is the owner's decision, including the react-aria-components dependency;
+      on approval, accept ADR 017, update the brief, and start m4-icon.
+    files: [docs/proposals/m4-headless.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m4-headless]
+    summary: >-
+      The owner approved the headless proposal as written, including the react-aria-components dependency.
+      ADR 017 and the proposal are Accepted. The brief now names React Aria Components where it said React
+      Aria or Radix, and its Composition and Behavior section adds how generated React maps states to data
+      attributes, where its CSS lives, and that components take no className or style. m4-button's notes
+      carry the loading change (aria-busy to aria-disabled). Nothing is installed yet; the dependency arrives
+      with the first generated package. Next is m4-icon.
+    files: [docs/decisions/017-generated-react-builds-on-react-aria-components.md, docs/proposals/m4-headless.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m4-icon]
+    summary: >-
+      Built the React generator and the Icon component. ds generate [component] validates, then writes
+      packages/react/, committed TypeScript source with its own package.json and tsconfig (typechecked by npm
+      run typecheck) and drift-checked in CI by ds generate --check. generators/react/ derives each
+      component's props interface (camelCase names, types, defaults, descriptions) and its CSS from the spec:
+      token layers become rules in resolution order in the datum.components cascade layer, every condition
+      inside :where() so later layers win by order, states on React Aria's data attributes. A template per
+      component supplies markup and behavior; Icon's draws the glyph's SVG elements from the icon set with
+      non-scaling strokes at icon.stroke-width, hides an unlabelled icon from assistive technology, names a
+      labelled one as an image, and mirrors flagged glyphs under :dir(rtl). Button has no template yet and is
+      reported as skipped. Checked in Storybook on a scratch page (removed): sizes 20, 24, and 28px, tones,
+      inherited color, a 2px stroke at every size, mirroring only inside right-to-left content. ADR 018
+      (Proposed) records the generator's shape; ADR 011, the brief, AGENTS.md, and the README describe it.
+      170 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-button, which
+      installs react-aria-components.
+    files: [generators/react/, cli/src/commands/generate.ts, cli/src/stages/generate-react.ts, cli/src/stages/registry.ts, cli/src/lib/outputs.ts, cli/src/main.ts, cli/test/react.test.ts, cli/test/validate.test.ts, cli/test/css.test.ts, packages/react/, pipeline.yaml, package.json, .github/workflows/ci.yml, docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md, docs/decisions/011-icon-strokes-keep-one-width.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m4-button]
+    summary: >-
+      Generated Button on React Aria Components 1.23.0, the dependency the owner approved with ADR 017, pinned in
+      the generated packages/react/package.json; packages/react is now an npm workspace so it installs. The
+      Button template takes markup and the loading layout from generators/react/button.ts and everything else
+      from the spec: props, the onPress event (documented with the states that block it), the child Icons
+      with their when props and passed props, and every token rule. Read React Aria's source to confirm the
+      behavior: isDisabled renders a native disabled button, and isPending keeps focus, sets aria-disabled,
+      drops press handlers, and announces the button's name. The Button spec's loading announcement is now
+      aria-disabled (ADR 015 notes it). One refinement to ADR 017, recorded there: the spinner is decorative,
+      because a progressbar labelled by the button's label would make the name read twice, and naming it
+      ("Save, pending") needs localized strings the system does not have yet. Checked in Storybook on a scratch
+      page (removed): sizes, emphases, icons, mirroring, the disabled colors, Tab skipping disabled, a loading
+      button keeping focus and width and ignoring Enter, and Space and Enter pressing. 174 tests, typecheck,
+      validate, build --check, and generate --check pass. Next is m4-rtl.
+    files: [generators/react/button.ts, generators/react/props.ts, generators/react/index.ts, packages/react/, specs/button/button.spec.yaml, cli/src/lib/accessibility.ts, cli/test/react.test.ts, package.json, package-lock.json, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, README.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m4-button]
+    summary: >-
+      Settled the loading button's name with the owner, who asked what the gurus would recommend. Nathan
+      Curtis treats text as content declared in the spec, TJ Pitre wants explicit, described contracts, and
+      Brad Frost's view that the system carries the burden points to a built-in translated default, which
+      Datum cannot ship without translations. The Button spec gains an optional string prop, loading-label
+      (such as Saving), passed to the spinner Icon as its label. The template marks the root
+      data-loading-label, and a loading button with one hides its content with visibility, so the name is the
+      loading label; without one the content stays at opacity 0 and the name stays the label. Width is kept
+      either way. Usage guidance asks for a loading label. Checked in the browser on a scratch page (removed):
+      the computed names are Saving and Save, both 98px wide. ADRs 015 and 017 record it. PR 36 merged before
+      this commit, so it has its own pull request. 175 tests, typecheck, validate, build --check, and generate --check pass. Next is m4-rtl.
+    files: [specs/button/button.spec.yaml, generators/react/button.ts, packages/react/, packages/specs/button.json, cli/test/react.test.ts, cli/test/expand.test.ts, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/017-generated-react-builds-on-react-aria-components.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m4-rtl]
+    summary: >-
+      Made right-to-left a checked rule. The generated CSS already used logical properties, so the work was
+      keeping it that way: cli/src/lib/direction.ts finds any declaration that names a left or right side
+      (margin-left, left, text-align: left, a shorthand or radius whose two sides differ) with its logical
+      replacement, componentCss fails ds generate on one, and a test runs it over every generated and
+      Storybook stylesheet. The token explorer had seven such declarations and now uses logical properties, so
+      its segmented control rounds the right ends in a right-to-left page. React Aria reads direction from its
+      locale, not the dir attribute, so packages/react/GENERATED.md tells apps to set dir and lang and the same
+      locale in I18nProvider, and the schema says arrow keys swap in right-to-left. Checked on a scratch
+      Storybook page (removed): in rtl the leading icon sits at the inline start (right), the trailing at the
+      left, and arrows mirror. ADR 019 (Proposed); the brief cites it. 179 tests, typecheck, validate, build
+      --check, and generate --check pass. Next is m4-container.
+    files: [cli/src/lib/direction.ts, cli/test/direction.test.ts, generators/react/css.ts, generators/react/index.ts, packages/react/GENERATED.md, storybook/blocks/tokens.css, schema/spec.schema.json, docs/decisions/019-components-follow-the-reading-direction.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m4-container]
+    summary: >-
+      Researched container queries before building, as the owner asked for undecided questions. Frost wants
+      fluid components that manage their own breakpoints, Curtis puts responsiveness in the spec, and Pitre
+      asks for explicit contracts; the field splits media queries (page) from container queries (component)
+      and disagrees on shared versus per-component breakpoints. Three browser checks on a scratch page
+      (removed) set the limits: a container cannot size to its content (a button shrank from 120px to 36px),
+      a query cannot read a custom property, and a container cannot restyle itself. The proposal
+      docs/proposals/m4-container.md recommends hug or fill in the spec, a shared container token scale, a
+      containers layer between sizes and states, and building it on a fixture now. Next is m4-container once
+      the owner decides.
+    files: [docs/proposals/m4-container.md, progress.yaml]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m4-container]
+    summary: >-
+      Built container queries after the owner approved the proposal as written, because the specs are the
+      source of truth. ADR 020 records it and amends ADR 012. New tokens container.{sm,md,lg} (placeholders
+      320, 512, 768px) live in semantic/base.json, and ds validate fails when one differs between brand,
+      theme, or density, since the generator writes the value into the CSS. Specs gain width (hug, the
+      default, or fill) and tokens.containers between sizes and states; the checks require fill, a real
+      step, narrowest first, and no root binding. The resolved table gains a container axis only for specs
+      that use one, so the Button and Icon tables are unchanged, and the React generator makes the root a
+      named container with one @container block per step. A sample fill Card in cli/test/fixtures/specs
+      exercises it. In the browser its body padding and title size switch at md and lg. Storybook docs
+      pages override layered font sizes on divs, so m4-stories should wrap components in sb-unstyled. 188
+      tests, typecheck, validate, build --check, and generate --check pass. Next is m4-stories.
+    files: [docs/proposals/m4-container.md, docs/decisions/020-fill-components-respond-to-their-container.md, docs/decisions/012-layered-bindings-in-a-fixed-order.md, docs/product-brief.md, tokens/primitives/dimension.json, tokens/semantic/base.json, tokens/AGENTS.md, packages/tokens/, schema/spec.schema.json, specs/AGENTS.md, cli/src/lib/specs.ts, cli/src/lib/references.ts, cli/src/lib/expand.ts, cli/src/lib/tokens/containers.ts, cli/src/stages/validate-tokens.ts, cli/src/stages/validate-specs.ts, cli/src/stages/generate-react.ts, cli/src/commands/generate.ts, generators/react/, cli/test/container.test.ts, cli/test/fixtures/specs/card/card.spec.yaml, cli/test/category.test.ts, cli/test/expand.test.ts, cli/test/specs.test.ts, cli/test/react.test.ts, cli/test/direction.test.ts, progress.yaml]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m4-stories]
+    summary: >-
+      Generated the Storybook stories, the last build task of milestone 4. ADR 021 (Proposed) records it.
+      ds generate now writes stories/ beside packages/react/: per component, a Default story, a
+      Combinations table with a row per variant and size and a column per state, and a Containers story for
+      a fill component. Disabled and loading come from their props; hover, pressed, and focus-visible are
+      forced by keeping React Aria's data attribute on the element, from the same map the CSS uses, so no
+      addon is needed. Storybook cannot read props under TypeScript 7, so the generator writes argTypes from
+      the spec (descriptions, radios, glyph pickers, defaults), which keeps the spec the source. Specs gain
+      an optional example on string and icon props (Button label Save) for stories and later docs. The
+      toolbar lists brand, theme, and density from the token build and adds direction (dir with React Aria's
+      locale) and a pseudo-locale that accents text and grows it by IBM's expansion rates. Checked in the
+      browser: each state resolves differently, and brand b, dark, compact, rtl, and pseudo-locale all apply.
+      npm run typecheck now covers the Storybook workspace, running ds progress first for its generated data. 194 tests and every check pass. Next is the
+      owner's milestone 4 review; this branch stacks on PR 39.
+    files: [docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md, docs/product-brief.md, AGENTS.md, specs/AGENTS.md, schema/spec.schema.json, specs/button/button.spec.yaml, specs/icon/icon.spec.yaml, cli/src/lib/specs.ts, cli/src/lib/glyphs.ts, cli/src/stages/generate-stories.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, generators/stories/index.ts, stories/, storybook/blocks/stories.tsx, storybook/blocks/stories.css, storybook/blocks/pseudo.ts, storybook/.storybook/preview.ts, storybook/.storybook/main.ts, storybook/package.json, storybook/tsconfig.json, package.json, package-lock.json, pipeline.yaml, cli/test/stories.test.ts, cli/test/validate.test.ts, cli/test/fixtures/specs/card/card.spec.yaml, progress.yaml]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m4-stories]
+    summary: >-
+      PR 40 (the generated stories) was stacked on m4/container and merged into that branch after PR 39 had
+      already reached main, so the stories never reached main. Cherry-picked its two commits unchanged onto
+      m4/stories-to-main and opened PR 41 to main; validate, generate --check, progress --check, and CI pass.
+      Next is the owner's milestone 4 review once PR 41 merges; m4/container can be deleted.
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m4-review]
+    summary: >-
+      Prepared the milestone 4 review. Wrote the milestone summary. As the owner asked in the milestone 3
+      review, checked the three Proposed ADRs against industry practice and added an Industry practice
+      section to each. ADR 018: generating components from a spec into a template is unusual (it is Datum's
+      premise), while committing generated output (Material Web), cascade layers and :where() (React
+      Spectrum 2, Tailwind 4, Pico), and TypeScript source in a monorepo (Turborepo) have precedent. ADR 019:
+      enforced logical properties are common (Carbon, Spectrum CSS, Android lint), and keyboard direction from
+      the locale is React Aria's own model; the claim that the APG describes the right-to-left key swap was
+      wrong, so ADR 019 and the schema's keys description now credit React Aria. ADR 021: the combinations
+      table, forced states, written argTypes, and the toolbar each have precedent; the pseudo-locale expands
+      more than peers' 30 to 40%, on purpose for short labels. Next: the owner reviews milestone 4 and
+      decides on ADRs 018, 019, and 021.
+    files: [progress.yaml, docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md, docs/decisions/019-components-follow-the-reading-direction.md, docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md, schema/spec.schema.json]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m4-review]
+    summary: >-
+      The owner approved milestone 4 and accepted ADRs 018 (generated React from a spec and a template per
+      component), 019 (components follow the reading direction), and 021 (generated stories under a toolbar)
+      as written, after the industry practice check. Marked the three ADRs Accepted, closed m4-review, and
+      set milestone 4 done. Next is milestone 5, Quality, starting with m5-a11y-tests: accessibility tests
+      for every generated state, which the Combinations stories were built to feed. Moved current.milestone
+      to m5; it had stayed at m3 through milestone 4, so the status page showed milestone 3.
+    files: [progress.yaml, docs/decisions/018-generated-react-is-typescript-source-from-a-template-per-component.md, docs/decisions/019-components-follow-the-reading-direction.md, docs/decisions/021-generated-stories-show-every-combination-under-a-toolbar.md]

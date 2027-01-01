@@ -1,0 +1,275 @@
+# Sessions of milestone m2, oldest first. Append each handoff at the end. Schema: schema/sessions.schema.json
+
+sessions:
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m1-review, m2-plan]
+    summary: >-
+      The owner finished the milestone 1 review, so M1 is marked done with a summary and the current
+      milestone is now M2. Added an m2-plan task and drafted docs/proposals/m2-token-pipeline.md: the token
+      source layout, what carries over from the spike, and nine decisions with recommendations (palette
+      prefix for primitives, OKLCH scales generated from definitions, a WCAG 2.2 contrast gate, colorjs.io as
+      a direct dependency, a committed packages/tokens, Swift as the native format, a fixed type scale with a
+      density step, icon sizes tied to line height, and ADRs 004 to 007). Style Dictionary 5.8.0 is still the
+      latest and still lacks resolver support, so the spike adapter carries forward. Next is the owner's
+      decision on the proposal; no token work starts before it.
+    files: [progress.yaml, docs/proposals/m2-token-pipeline.md]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-plan]
+    summary: >-
+      Ben Averill approved the milestone 2 proposal as written, accepting all nine recommendations and
+      colorjs.io as a dependency. Marked the proposal accepted and m2-plan done. Next is m2-resolver: port
+      the spike's resolver adapter into the CLI, add tokens/resolver.json, and add ds build.
+    files: [progress.yaml, docs/proposals/m2-token-pipeline.md]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-resolver]
+    summary: >-
+      Ported the spike's DTCG resolver adapter into the CLI as a typed module that reports issues instead of
+      throwing, and added tokens/ with the spike's placeholder values, primitives renamed to palette.* per
+      the approved proposal. ds validate now runs a validate-tokens stage: it checks the resolver document
+      and root keys, then resolves all 8 brand, theme, and density permutations through Style Dictionary
+      5.8.0 (added to the CLI), rewriting broken references as file, token, missing target, and fix. New
+      ds build (npm run build) reports each permutation; it writes no outputs yet. Added tokens/AGENTS.md
+      and 7 tests (23 in total). Next is m2-oklch: OKLCH scale definitions, expansion, and the contrast check.
+    files: [tokens/, cli/src/lib/tokens/, cli/src/stages/validate-tokens.ts, cli/src/commands/build.ts, cli/src/main.ts, cli/src/commands/validate.ts, cli/src/stages/registry.ts, cli/test/tokens.test.ts, cli/test/helpers.ts, cli/package.json, package.json, package-lock.json, pipeline.yaml, AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-oklch]
+    summary: >-
+      Replaced the hand-typed palette with tokens/primitives/palette.scales.json: one lightness curve, one
+      chroma curve, and a hue plus peak chroma for blue, violet, and neutral, with white and black as fixed
+      colors (schema/scale.schema.json). A Style Dictionary parser expands it into 11 OKLCH steps per hue at
+      build time; steps that would leave sRGB keep lightness and hue and get less chroma, recorded in
+      $extensions (13 of 33 steps are held back). Added the WCAG 2.2 contrast gate: foreground tokens declare
+      their surface and minimum in $extensions.org.datum.contrast, checked in every permutation, and a
+      failure names the file, token, ratio, and where it fails. Five pairs are declared per theme; the lowest
+      is 5.6:1. Added colorjs.io 0.5.2 (owner approved, the version Style Dictionary already uses) and 6
+      tests (29 in total). Next is m2-semantic: fill out the semantic color tier.
+    files: [tokens/primitives/palette.scales.json, tokens/theme/light.json, tokens/theme/dark.json, tokens/resolver.json, tokens/AGENTS.md, schema/scale.schema.json, cli/src/lib/tokens/, cli/src/stages/validate-tokens.ts, cli/test/scales.test.ts, cli/test/tokens.test.ts, cli/package.json, package-lock.json, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-semantic]
+    summary: >-
+      Filled out the semantic tier with placeholder values. The primitive set gains dimension.json (size,
+      radius, border width), and a new semantic set holds tokens no axis changes (border widths, focus ring
+      width and offset). The theme files now define surface (default, raised, sunken, inverse), text
+      (default, muted, inverse, link, disabled), icon, border, action (primary and secondary with hover and
+      active, plus disabled), and focus ring colors in light and dark; brands gained accent slots 200 to 800
+      and map their control radius to dimension.radius. Density defines semantic spacing (space.2xs to
+      space.2xl). A contrast declaration can now list several surfaces, so a button label is checked on its
+      background, hover, and active colors: 21 pairs pass in every permutation, the lowest at 3.79:1 against
+      a 3:1 minimum. Status colors wait until a component needs them. 106 tokens per permutation, 30 tests.
+      Next is m2-axes: completeness and cross-axis checks.
+    files: [tokens/, cli/src/lib/tokens/contrast.ts, cli/test/tokens.test.ts, cli/test/scales.test.ts, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-axes]
+    summary: >-
+      Added source-level axis checks to ds validate (cli/src/lib/tokens/axes.ts), run before Style
+      Dictionary. Completeness: every context of a modifier defines the same tokens with the same $type, and
+      one name belongs to one axis. Cross-axis rule from ADR 001: a token that differs between contexts may
+      not reference another modifier axis, except theme colors (light-dark()). Naming: lowercase segments,
+      primitive roots only in the primitive set, brand.* only in the brand files. Collisions: a token defined
+      twice in one combination is reported, because Style Dictionary crashes the process on a collision when
+      warnings are errors instead of reporting it. Source-level errors now stop validation before resolving.
+      The real tokens pass every check; 7 tests added (37 in total). Next is m2-control: the provisional
+      control tier.
+    files: [cli/src/lib/tokens/axes.ts, cli/src/stages/validate-tokens.ts, cli/test/axes.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-control]
+    summary: >-
+      Built the provisional shared control tier: control.sm, md, and lg, each with height, padding-inline,
+      gap, font-size, and radius, in both density files (compact moves each size down one step; radius
+      follows brand.radius.control). The group is marked with $extensions org.datum.shared { provisional:
+      true }. New check cli/src/lib/tokens/shared-tier.ts applies the admission rule: a shared group used by
+      fewer than two component specs fails, or warns while provisional, and a provisional group used by two
+      or more warns that the flag should go. Every file defining the group must carry the same marker. The
+      real tokens now pass with one expected warning (no specs until M3). Warnings no longer stop token
+      validation, only errors do. 5 tests added (42 in total). Next is m2-type: the fixed type scale, which
+      should replace the placeholder control font sizes.
+    files: [tokens/density/comfortable.json, tokens/density/compact.json, cli/src/lib/tokens/shared-tier.ts, cli/src/stages/validate-tokens.ts, cli/test/shared-tier.test.ts, cli/test/tokens.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-type]
+    summary: >-
+      Added the fixed type scale. tokens/primitives/type-scale.json defines each step as a font size and a
+      leading in whole pixels; the build expands it into font.size, font.leading, and font.line-height (the
+      ratio DTCG typography expects), so the ratio is never typed by hand. font.json holds families (a
+      system sans and serif stack), weights, and letter spacing. Brands gain brand.font.family.body and
+      heading (brand b uses serif headings, to show a per-brand family). Density gains type.sm, md, and lg,
+      and compact moves each down one step; control font sizes now reference them. Composites
+      typography.body, label, and heading (sm, md, lg) live in the semantic set and reference brand and
+      density, which m2-css re-declares. The palette and type scale now share one definitions module
+      (cli/src/lib/tokens/definitions.ts), and a new check requires all five typography properties. 4 tests
+      added (46 in total). Next is m2-icon-size: icon sizes that alias type.*.leading.
+    files: [tokens/primitives/type-scale.json, tokens/primitives/font.json, tokens/resolver.json, tokens/brand/a.json, tokens/brand/b.json, tokens/density/comfortable.json, tokens/density/compact.json, tokens/semantic/base.json, schema/type-scale.schema.json, cli/src/lib/tokens/definitions.ts, cli/src/lib/tokens/type-scale.ts, cli/src/lib/tokens/composites.ts, cli/src/lib/tokens/axes.ts, cli/src/lib/tokens/shared-tier.ts, cli/src/lib/tokens/style-dictionary.ts, cli/src/stages/validate-tokens.ts, cli/test/type.test.ts, cli/test/tokens.test.ts, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-icon-size]
+    summary: >-
+      Added icon.size.sm, md, and lg to the semantic set, each aliasing the leading of the matching text step
+      (type.sm, md, lg .leading), as proposal decision 8 asks. An icon and its label share a row height in
+      both densities: icon.size.md is 24px in comfortable and 20px in compact. The tokens sit in
+      semantic/base.json rather than the density files, since the authored value is the same in both
+      densities. 1 test added (47 in total). Next is m2-css: the CSS output with cascade layers,
+      light-dark(), and re-declaration of set tokens that reference an axis (typography composites and icon
+      sizes among them), plus the rem policy.
+    files: [tokens/semantic/base.json, cli/test/type.test.ts, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-css]
+    summary: >-
+      Added the CSS output. ds build now writes packages/tokens/ (committed, with GENERATED.md):
+      css/datum.css in @layer datum.tokens, with set tokens on :root, one block per brand, theme, and
+      density context (the default also on :root), and theme colors folded into light-dark() with
+      [data-theme] setting color-scheme. Any token that depends on an axis, directly or through other
+      tokens (typography composites, icon sizes, brand-linked colors), is re-declared wherever an axis is
+      set; a per-context token that reaches another axis through a set token now fails the build.
+      References stay var(); px is written as rem; typography becomes a font shorthand plus a
+      letter-spacing property. Verified in a browser that nested brand, theme, and density work in any
+      order. Line-height ratios now round up so text lays out at whole pixels. ds build --check reports
+      drift and stray files, and CI runs it. 6 tests added on a fixture token set with a CSS snapshot (53
+      in total). Next is m2-ts: the typed TypeScript map of every permutation.
+    files: [cli/src/lib/tokens/css.ts, cli/src/stages/build-tokens.ts, cli/src/stages/registry.ts, cli/src/commands/build.ts, cli/src/main.ts, cli/src/lib/tokens/type-scale.ts, cli/test/css.test.ts, cli/test/type.test.ts, cli/test/validate.test.ts, cli/test/fixtures/css/, packages/tokens/, .github/workflows/ci.yml, pipeline.yaml, AGENTS.md, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-css]
+    summary: >-
+      Applied the owner's rem policy to the CSS output. Dimensions are written in rem by default (type, line
+      heights, letter spacing, spacing, control and icon sizes, later breakpoints); a group or token marked
+      $extensions org.datum.css { unit px } stays px. dimension.border, dimension.radius, border.width, and
+      focus.ring.width are marked, so borders, focus rings, and radius are px; the focus ring offset stays rem
+      as spacing. New check cli/src/lib/tokens/units.ts: the marker's shape, dimension tokens only, the same
+      marker in every context, and a px token may only reference px tokens. These checks now run after
+      naming, collisions, and axes pass. 1 test added (54 in total). Next is still m2-ts.
+    files: [cli/src/lib/tokens/units.ts, cli/src/lib/tokens/axes.ts, cli/src/lib/tokens/css.ts, cli/src/stages/validate-tokens.ts, cli/test/css.test.ts, cli/test/fixtures/css/, tokens/primitives/dimension.json, tokens/semantic/base.json, packages/tokens/, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-css]
+    summary: >-
+      The focus ring offset is now px, as the owner asked in review. A new px primitive group
+      dimension.offset (offset.2 is 2px) backs it, and the px marker moved from focus.ring.width to the
+      focus.ring group, so width and offset are both px. Next is still m2-ts.
+    files: [tokens/primitives/dimension.json, tokens/semantic/base.json, packages/tokens/, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-ts]
+    summary: >-
+      Added the TypeScript output, packages/tokens/ts/tokens.ts. It exports cssVar (the custom property for
+      each token; typography gives { font, letterSpacing }), tokens (every token resolved in all 8
+      permutations, in the same units as the CSS, with a reference taking the unit of the token it resolves
+      to; typography as a style object), typed axes, defaults, TokenName, and PermutationKey, and
+      permutationKey() and tokenValue(). The repo typecheck now includes the generated file. 3 tests: a
+      snapshot on the shared fixture token set (now cli/test/fixtures/outputs), importing the generated
+      module and resolving values, and a cross-check that every custom property the TypeScript names is
+      declared in the CSS (57 in total). Next is m2-figma-vars: the Figma variable payload.
+    files: [cli/src/lib/tokens/typescript.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/ts.test.ts, cli/test/css.test.ts, cli/test/fixtures/outputs/, packages/tokens/, tsconfig.json, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-figma-vars]
+    summary: >-
+      Added the Figma variable payload, packages/tokens/figma/variables.json (cli/src/lib/tokens/figma.ts).
+      One collection per resolver layer (Primitives, Semantic, Brand, Theme, Density), with a mode per
+      context; references stay aliases, colors are sRGB 0 to 1 (colorjs.io, gamut mapped), dimensions are
+      px numbers, and a font family is the first named family of its stack. Primitives and brand slots are
+      hidden from publishing. Each typography token becomes a text style bound to variables; since Figma
+      binds line height in px, a lineHeight referencing a ratio binds to its px twin (type.md.line-height to
+      type.md.leading), and the build fails without one. The shared fixture now covers that case. 5 tests
+      added (62 in total). Nothing talks to Figma yet; milestone 6 pushes the payload. Next is m2-native.
+    files: [cli/src/lib/tokens/figma.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/figma.test.ts, cli/test/css.test.ts, cli/test/ts.test.ts, cli/test/fixtures/outputs/, packages/tokens/, tokens/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m2-native]
+    summary: >-
+      Added the Swift output, packages/tokens/swift/DatumTokens.swift (cli/src/lib/tokens/swift.ts), the
+      native format the brief asks for. DatumTokens has one property per token in lower camel case
+      (color.action.primary.background becomes colorActionPrimaryBackground), one resolved value set per
+      permutation, and DatumTokens.resolve(brand:theme:density:) with the resolver defaults. Values are
+      points, sRGB colors (DatumColor), font stacks, and DatumTypography with a ratio line height and a
+      lineHeightPoints helper. It has no imports, so it typechecks on Linux; a SwiftUI Color accessor is
+      added where SwiftUI exists. Two paths with one Swift name fail the build. CI runs swiftc -typecheck on
+      the output and the fixture snapshot. 4 tests added (66 in total). Next is m2-explorer.
+    files: [cli/src/lib/tokens/swift.ts, cli/src/stages/build-tokens.ts, cli/src/commands/build.ts, cli/test/swift.test.ts, cli/test/fixtures/outputs/expected.swift, packages/tokens/, .github/workflows/ci.yml, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m2-native, m2-explorer]
+    summary: >-
+      PR 15 (Swift) passed CI, so swiftc typechecked the output on the Ubuntu runner, and it is merged.
+      Added the token explorer. ds build now writes packages/tokens/explorer.json
+      (cli/src/lib/tokens/explorer.ts, types in explorer-types.ts so Storybook imports no CLI code): each
+      token's tier (primitive, brand slot, semantic, or shared, with the provisional flag), CSS custom
+      property, the axes its value depends on, its value and alias chain per permutation (stored once when
+      it never varies), and the WCAG 2.2 ratio and APCA Lc for every declared contrast pair. The Storybook
+      page Foundations/Tokens has a brand, theme, and density toolbar, color scale swatches, a filter, and a
+      table per tier whose previews render with the built datum.css under the chosen axes. A browser check
+      found all 1,152 color, size, and radius previews equal to the data in all 8 permutations; it caught a
+      typography literal printed as [object Object] and a negative letter spacing shown as a bar, both
+      fixed. The fixture's color.text now declares contrast. 4 tests added (70 in total). Next is m2-adrs.
+    files: [cli/src/lib/tokens/explorer.ts, cli/src/lib/tokens/explorer-types.ts, cli/src/lib/tokens/contrast.ts, cli/src/lib/tokens/shared-tier.ts, cli/src/stages/build-tokens.ts, cli/test/explorer.test.ts, cli/test/fixtures/outputs/, packages/tokens/, storybook/blocks/tokens.tsx, storybook/blocks/tokens.css, storybook/pages/Foundations/Tokens.mdx, pipeline.yaml, AGENTS.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m2-explorer, m2-adrs]
+    summary: >-
+      PR 16 (token explorer) passed CI and is merged. Wrote ADRs 004 to 008. 004: brand, theme, and density
+      as independent resolver modifiers, slots versus semantics, a difference living in the axis that
+      varies, and transitive re-declaration in CSS. 005: the shared control tier as grouped plain tokens with
+      the two-spec admission rule (provisional control, textual usage count until M3). 006: the fixed type
+      scale as a size and leading definition, density moving one step, composites in the semantic set, and
+      icon sizes aliasing leading. 007: generated OKLCH scales with chroma-only gamut fitting, the palette
+      prefix, the WCAG 2.2 gate in every permutation, and APCA for information. 004 to 007 are Accepted
+      through the proposal; 008 (committed package, rem by default with px for borders, focus rings, and
+      radius, the Figma leading twin, and the Swift rules) is Proposed for the owner. Linked them from the
+      README, the proposal, and tokens/AGENTS.md. Added m2-wrapup (proposal step 10) as the next task.
+    files: [docs/decisions/004-axis-model.md, docs/decisions/005-shared-control-tier.md, docs/decisions/006-fixed-type-scale.md, docs/decisions/007-oklch-scales-and-contrast.md, docs/decisions/008-token-outputs.md, docs/proposals/m2-token-pipeline.md, README.md, tokens/AGENTS.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m2-adrs]
+    summary: >-
+      The owner accepted ADR 008 (token outputs and units) as written, so its status is now Accepted
+      (2026-12-07, by Ben Averill). All five milestone 2 ADRs are accepted. Next is m2-wrapup.
+    files: [docs/decisions/008-token-outputs.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m2-adrs, m2-wrapup]
+    summary: >-
+      PR 17 merged with only its first commit, so the ADR 008 acceptance (pushed after the merge) was
+      cherry-picked here; ADR 008 is now Accepted on main with this PR. Wrapped up milestone 2: deleted
+      spike/ (ADR 003; it stays in git history at 9490dd6) and its launch.json entry; updated AGENTS.md (no
+      spike row, cli/src/lib/tokens and the package outputs in the map, snapshot updating and the CI Swift
+      check under Commands), the README (milestone 2 status, npm run build, tokens/ and its outputs), and two
+      stale comments. All checks pass: 70 tests, both typechecks, validate, build --check, and the Storybook
+      build. Every milestone 2 task but the owner review is done, and the milestone summary is written; the milestone is marked done when m2-review closes.
+    files: [spike/, .claude/launch.json, AGENTS.md, README.md, cli/src/lib/tokens/style-dictionary.ts, storybook/blocks/status.css, docs/decisions/008-token-outputs.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m2-storybook-tokens, m2-review]
+    summary: >-
+      The owner reviewed milestone 2, approved everything, and asked that Storybook use Datum tokens. The
+      Start Here, Project Status, and token explorer styles now use semantic tokens for color, type,
+      spacing, borders, and focus rings, with datum.css loaded once in .storybook/preview.ts and the status
+      blocks opted out of Storybook's docs styles (sb-unstyled), which had overridden their font. The status
+      pages needed success, danger, and warning colors, so the palette gained placeholder green, red, and
+      amber hues and the themes gained color.text.success, danger, and warning (700 in light, 300 in dark,
+      6.7:1 or better on surface.default and surface.raised). Literal sizes remain only for layout and
+      code text (no monospace token yet). Task rows stack below 560px, which fixed a horizontal scroll.
+      Checked in the browser on all three pages; 70 tests, both typechecks, build --check, and the Storybook
+      build pass. Milestone 2 is done; next is m3-schema.
+    files: [tokens/primitives/palette.scales.json, tokens/theme/light.json, tokens/theme/dark.json, packages/tokens/, storybook/.storybook/preview.ts, storybook/blocks/status.css, storybook/blocks/status.tsx, storybook/blocks/tokens.css, storybook/blocks/tokens.tsx, AGENTS.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m2-storybook-tokens]
+    summary: >-
+      The owner asked that nothing in Storybook be hard coded unless it is arbitrary or outside the system.
+      Added the tokens the pages were missing: a monospace primitive (font.family.mono), a brand slot for it
+      (brand.font.family.code), typography.code.{sm,md,lg} composites, and a semantic radius scale
+      (radius.{sm,md,lg,full}, px, over dimension.radius). status.css and tokens.css now take every radius and
+      the code font from these, and the uppercase tracked labels became plain label.sm. Storybook's own chrome
+      (sidebar, toolbar) and the MDX text around the blocks now use a theme built from the token values in
+      storybook/.storybook/theme.ts (hex fallbacks from explorer.json, since Storybook's theme needs sRGB). The
+      only literals left are page layout: column widths, the progress bar and swatch sizes, and the 560px
+      breakpoint. Checked in the browser; 70 tests, both typechecks, build --check, and the Storybook build
+      pass. Next is m3-schema.
+    files: [tokens/primitives/font.json, tokens/brand/a.json, tokens/brand/b.json, tokens/semantic/base.json, tokens/AGENTS.md, packages/tokens/, storybook/.storybook/theme.ts, storybook/.storybook/manager.ts, storybook/.storybook/preview.ts, storybook/blocks/status.css, storybook/blocks/tokens.css, progress.yaml]

@@ -1,4 +1,4 @@
-// Types and derived views for progress.yaml. Derived numbers are computed, never stored.
+// Types and derived views for progress.yaml and the sessions in logs/sessions/. Derived numbers are computed, never stored.
 
 export type Status = 'todo' | 'in_progress' | 'done' | 'blocked';
 
@@ -54,7 +54,16 @@ export interface Progress {
   phases: Phase[];
   milestones: Milestone[];
   blockers: Blocker[];
+  /** From logs/sessions/<milestone>.yaml, in milestone order, then file order (ADR 045). */
   sessions: Session[];
+}
+
+/** What progress.yaml itself holds. */
+export type ProgressFile = Omit<Progress, 'sessions'>;
+
+/** What logs/sessions/<milestone>.yaml holds: the file's name is each session's milestone. */
+export interface SessionsFile {
+  sessions: Array<Omit<Session, 'milestone'>>;
 }
 
 export interface MilestoneView extends Milestone {
@@ -91,7 +100,7 @@ export function findTask(p: Progress, id: string): { task: Task; milestone: Mile
   return undefined;
 }
 
-// Newest first. Sessions on the same date keep file order, last written first.
+// Newest first. On the same date, the later milestone comes first, then the one written last.
 export function sessionsNewestFirst(p: Progress): Session[] {
   return p.sessions.map((s, i) => ({ s, i })).sort((a, b) => b.s.date.localeCompare(a.s.date) || b.i - a.i).map((x) => x.s);
 }

@@ -18,7 +18,7 @@
 
 ## Checklist
 
-- [ ] `progress.yaml` updated (task statuses, `next`, a sessions entry), then `npm run progress`
+- [ ] `progress.yaml` updated (task statuses, `next`), a session added to `logs/sessions/<milestone>.yaml`, then `npm run progress`
 - [ ] `npm run validate`, `npm run typecheck`, and `npm test` pass
 - [ ] No hand edits to generated files
 - [ ] New dependencies approved by the owner, and significant decisions recorded as ADRs

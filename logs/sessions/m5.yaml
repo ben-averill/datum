@@ -1,0 +1,159 @@
+# Sessions of milestone m5, oldest first. Append each handoff at the end. Schema: schema/sessions.schema.json
+
+sessions:
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-a11y-tests]
+    summary: >-
+      Started milestone 5. m5-a11y-tests needs a real browser and an accessibility engine (axe-core), and
+      neither is in the approved stack, so it starts with a proposal for the owner. Candidate tooling, at
+      current versions: Storybook's addon-vitest and addon-a11y 11.0.5 (Storybook itself would move from
+      11.0.2), Vitest 5.1.2 in browser mode with Playwright 1.66.0, and axe-core 4.14.1. Research on how
+      established systems test accessibility, and what Curtis, Frost, and Pitre say, went into
+      docs/proposals/m5-a11y-tests.md: everyone runs axe in a real browser, only React Aria and Primer test
+      keyboard behavior in code, axe finds about half of real issues, and none of the three writers generates
+      tests from a spec. It recommends the Storybook Vitest and accessibility addons, a generated
+      Accessibility story per component whose play function checks the spec's role, name, keys, blocked
+      events, focus, and announced states, axe on every story in every brand and theme and once right to
+      left, and a CI step. Next: the owner approves the proposal and its dependencies, then build it.
+    files: [progress.yaml, docs/proposals/m5-a11y-tests.md]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-a11y-tests]
+    summary: >-
+      The owner approved the m5-a11y-tests proposal as written, with its dependencies, and it is built
+      (ADR 022). Storybook moved to 11.0.5 with its accessibility and Vitest addons; npm run test-storybook
+      runs every story in Chromium in five modes (each brand in each theme, then right to left), built from
+      the token axes, with axe-core on each (WCAG 2.0 to 2.2 A and AA rules only). ds generate now writes
+      each spec's accessibility contract into its story file as data, and an Accessibility story that
+      renders rest and each state and checks the contract with storybook/blocks/contract.tsx: role and
+      name, the loading-label name while loading, the announcing attribute (native disabled counts), events
+      blocked by press and by key, Enter and Space each firing press, and the tab order. Icon's label gained
+      an example. Deliberately wrong contracts and a low-contrast color each failed with a message naming
+      the rule. CI installs Chromium and runs the tests; pipeline.yaml gains the test-a11y stage; the brief
+      and AGENTS.md cite ADR 022. Next: m5-visual, whose screenshot baselines (Linux in CI, Windows
+      locally) need a decision first.
+    files: [progress.yaml, docs/decisions/022-every-story-is-an-accessibility-test-checked-against-its-spec.md, docs/proposals/m5-a11y-tests.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, package.json, package-lock.json, storybook/package.json, storybook/tsconfig.json, storybook/vitest.config.ts, storybook/.storybook/main.ts, storybook/.storybook/preview.ts, storybook/blocks/contract.tsx, storybook/blocks/stories.css, storybook/blocks/env.d.ts, generators/stories/index.ts, cli/test/stories.test.ts, specs/icon/icon.spec.yaml, stories/]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-visual]
+    summary: >-
+      Started m5-visual with a proposal, docs/proposals/m5-visual.md, because where reference images come
+      from and how they are reviewed are the owner's call. Research found most large systems pay for a
+      hosted service (Chromatic, Percy, Argos), while Primer commits images made only in a pinned
+      Playwright container. A local prototype of Vitest's built-in toMatchScreenshot on every story in all
+      five modes was stable across runs and caught a 2px change to brand A's control radius in exactly the
+      brand A Button stories, once anti-aliased pixels were counted (the default ignores them). Storybook's
+      Vitest plugin disables file writes unless the config allows them. The proposal recommends Vitest
+      screenshots with no new dependency, Linux-only reference images made in the pinned Playwright
+      container in CI, an update workflow that commits images to the branch for review in GitHub's image
+      diff, a compact density mode, and no hosted service yet. Next: the owner decides, then build it.
+    files: [progress.yaml, docs/proposals/m5-visual.md]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-visual]
+    summary: >-
+      The owner approved the m5-visual proposal as written, and it is built (ADR 023). After each story's
+      test, storybook/visual.setup.ts compares a screenshot of the story's frame with its reference image in
+      storybook/__screenshots__/<mode>/, counting anti-aliased pixels and allowing no mismatched pixel.
+      Reference images are made only in the pinned Playwright container (v1.66.0-noble): CI's new
+      storybook-tests job runs the accessibility and visual tests there, and on Windows the comparison is
+      skipped. Compact density is a sixth mode. The Update screenshots workflow remakes every image and
+      commits it to the branch; because GitHub dispatches only workflows already on main, it also runs when
+      a pull request gets the "update screenshots" label, which made the first 36 images on this branch.
+      A temporary change to brand A's control radius failed exactly the 12 brand A Button tests in CI and
+      uploaded the actual and diff images (after fixing the upload to include the hidden .vitest folder);
+      it was reverted. The brief, AGENTS.md, and pipeline.yaml (test-visual) cite ADR 023. Next:
+      m5-snapshots.
+    files: [progress.yaml, docs/decisions/023-every-story-is-compared-with-a-linux-reference-image.md, docs/proposals/m5-visual.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .gitignore, .github/workflows/ci.yml, .github/workflows/update-screenshots.yml, storybook/vitest.config.ts, storybook/visual.setup.ts, storybook/__screenshots__/]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-snapshots]
+    summary: >-
+      Built generator snapshot tests (ADR 024, proposed for the milestone 5 review). Every implemented
+      generator stage beyond the tokens (build-icons, expand-specs, generate-react, generate-stories,
+      generate-navigation, generate-progress) now runs against one frozen sample project in
+      cli/test/fixtures/project/ (a copy of today's tokens, the current Button and Icon specs, the sample
+      Card, a four-glyph icon set, and small progress and pipeline files), and each stage's whole output is
+      a snapshot folder in cli/test/fixtures/snapshots/<stage>/. A failure lists each file as changed, new,
+      or gone; UPDATE_SNAPSHOTS=1 npm test rewrites the folders. A coverage test fails when a ds generator
+      stage in pipeline.yaml has no snapshot. The progress and navigation stages now return their files as
+      maps like the others. Renaming the React CSS layer, renaming a PROGRESS.md heading, and declaring a
+      new generator stage each failed as expected and were reverted. The brief and AGENTS.md cite ADR 024.
+      Next: m5-lint.
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md, docs/product-brief.md, AGENTS.md, tsconfig.json, cli/src/stages/generate-progress.ts, cli/src/stages/generate-navigation.ts, cli/test/snapshot.ts, cli/test/snapshots.test.ts, cli/test/fixtures/project/, cli/test/fixtures/snapshots/]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-lint]
+    summary: >-
+      Built the raw-value rule (ADR 025, proposed for the milestone 5 review). Component CSS is generated, so
+      the rule runs inside ds generate, as ADR 019's left-or-right check does, with no new dependency:
+      cli/src/lib/raw-values.ts finds each color, non-zero length, or font written by hand where Datum has
+      tokens for it, and generateReact fails on any in a template's stylesheet. The error names each line
+      and the token with that value in the default modes (8px is space.sm (var(--space-sm))), preferring
+      bindable tokens that suit the property, or the nearest one by pixels or CIEDE2000. Durations, z-index,
+      opacity, and shadows are not checked until tokens exist for them. Storybook's stylesheets are checked
+      for raw colors in a test. Adding padding-block: 4px and color: #fff to the Button template failed
+      generation with both tokens named, and was reverted. Research found Primer, Carbon, Atlassian, and
+      SLDS name the matching token the same way; a Stylelint plugin for apps is a later option. The owner
+      chose no auto-fix for now: the error offers a spec or a template fix and only a person can tell which,
+      and a value can match a token by number but not by meaning. ADR 025 records an auto-fix as follow-up
+      for that consumer plugin, where CSS is hand-written. The brief,
+      AGENTS.md, and pipeline.yaml (generate-react) cite ADR 025. Next: m5-ci.
+    files: [progress.yaml, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, cli/src/lib/raw-values.ts, cli/src/lib/tokens/explorer.ts, cli/src/stages/generate-react.ts, cli/src/commands/generate.ts, generators/react/index.ts, cli/test/raw-values.test.ts, cli/test/snapshots.test.ts]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-ci]
+    summary: >-
+      Built full CI gating (ADR 026, proposed for the milestone 5 review). Branch protection required only the
+      checks job, so a failing accessibility or visual test in storybook-tests could still be merged. The old
+      checks job is now verify, where every check after npm ci runs even when an earlier one failed, so one run
+      reports every failure; a new checks job needs every other job, runs with if: always() (GitHub counts a
+      skipped required check as passing), and fails unless every job succeeded. Branch protection still
+      requires checks by name, so no repository setting changed. ds validate (cli/src/lib/ci.ts) now fails when
+      a job is outside the gate, the gate lacks always() or its result step, an implemented ds stage has no CI
+      step (a generator with --check), or another workflow has a job named checks; five tests cover it. Every
+      job has a timeout. A temporary commit that hand-edited PROGRESS.md and failed storybook-tests showed
+      verify running every later check, the gate failing, and the pull request blocked; it was removed.
+      Also carried the ADR 025 auto-fix note, which missed the PR 47 merge. The brief,
+      AGENTS.md, and pipeline.yaml (validate-project) cite ADR 026. Next: m5-agents.
+    files: [progress.yaml, docs/decisions/026-one-required-check-gates-every-pull-request.md, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/product-brief.md, AGENTS.md, pipeline.yaml, .github/workflows/ci.yml, cli/src/lib/ci.ts, cli/src/stages/validate-project.ts, cli/test/validate.test.ts, cli/test/helpers.ts]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-agents]
+    summary: >-
+      Built the spec-reviewer and accessibility-checker subagents (ADR 027, proposed for the milestone 5
+      review). Each in .claude/agents/ is read-only, runs ds validate first, reads the spec, its resolved
+      table, the other specs or the generated React, CSS, stories, and APG pattern, gives each of twelve
+      checklist items a verdict (pass, finding, not applicable, or not checked with the reason), and reports
+      must, should, and could findings with file, line, reason, and fix, noting any a rule could catch.
+      Authors run both before a pull request that changes a spec or template and put the verdicts in it
+      (AGENTS.md, specs/AGENTS.md, the brief). Trials: on Button both said ready with should and could
+      findings; with five problems planted that pass ds validate, each reviewer found all five. Their
+      findings on Button (loading without a loading label, fixed height and no wrap, the size description,
+      no form submit, and rule candidates for ds validate) are listed in ADR 027 for the owner to weigh.
+      Research: Primer, Fluent, Spectrum, Salesforce, and Coinbase ship similar reviewers. Next: m5-review.
+    files: [progress.yaml, .claude/agents/spec-reviewer.md, .claude/agents/accessibility-checker.md, docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md, AGENTS.md, specs/AGENTS.md, docs/product-brief.md]
+  - date: 2026-12-11
+    by: claude-code
+    tasks: [m5-review]
+    summary: >-
+      Prepared the milestone 5 review. Wrote the milestone summary. ADRs 025 to 027 already carry an
+      Industry practice section; added one to ADR 024: whole-output snapshots from a fixed input are common
+      (Style Dictionary, Terrazzo, Mitosis, Go's golden files, Rust's insta, Jest), while one shared sample
+      project and the coverage check are Datum's own. On main, Claude Code now loads spec-reviewer and
+      accessibility-checker as agent types with the tools their files name. Next: the owner reviews
+      milestone 5 and decides on ADRs 024 to 027 and on the reviewers' findings on Button listed in ADR 027.
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m5-review]
+    summary: >-
+      Closed milestone 5 after the owner's review. The owner accepted ADRs 024 to 027 as written and the
+      reviewers' findings on Button listed in ADR 027, so each ADR's status is Accepted, ADR 027's follow-up
+      names the new task, and milestone 6 starts with m6-button-fixes: the loading label, text that can wrap
+      or grow, the size description, a form submit type, and two ds validate rules (Enter and Space for the
+      button pattern; contrast for border and focus ring). It comes before m6-generator so Figma builds the
+      fixed Button. The owner also asked about architecture and authoring charts in Storybook; that is a
+      separate proposal. Next: m6-button-fixes.
+    files: [progress.yaml, docs/decisions/024-every-generator-stage-is-snapshotted-from-one-frozen-sample-project.md, docs/decisions/025-a-raw-value-in-component-css-fails-generation-and-names-its-token.md, docs/decisions/026-one-required-check-gates-every-pull-request.md, docs/decisions/027-two-read-only-subagents-review-what-validation-cannot-judge.md]

@@ -2,7 +2,7 @@
 
 - Date: 2026-12-06
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Accepted (2026-12-06, by Ben Averill, approving the proposal with all six recommendations)
+- Status: Accepted (2026-12-06, by Ben Averill, approving the proposal with all six recommendations). Amended by [ADR 045](045-sessions-in-one-file-per-milestone-and-the-authoring-log-written-at-handoff.md): a session logged in `logs/sessions/` proves the handoff, not a `progress.yaml` update
 
 ## Context
 
