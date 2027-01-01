@@ -61,3 +61,15 @@ sessions:
       read. It is more code so far, 495 lines for 367, which only more components can repay. Next: m8-text-field-spec,
       whose notes list what the reviews left for it.
     files: [generators/react/, generators/figma/, cli/, schema/spec.schema.json, specs/AGENTS.md, docs/, pipeline.yaml, AGENTS.md, packages/docs/, skills/]
+  - date: 2027-01-01
+    by: claude-code
+    tasks: [m8-text-field-spec]
+    summary: >-
+      Wrote the draft Text field spec and the schema changes it needs (ADR 047): the role can sit on an inner part,
+      text parts can describe it, invalid is a state, and textbox is an interactive role with no pattern. Parts stay a
+      flat list, so it has no icons inside the input. Added color.border.danger, and the control tier is no longer
+      provisional. ds generate skips Text field until m8-text-field adds its recipe. Both reviewers ran, and their must
+      findings are fixed: a blur event, so apps can check the value when the person leaves, and an announced list, so
+      an error that appears then is heard. Their other gaps became ds validate rules. Next: m8-text-field, whose notes
+      list what the textbox recipe must deliver.
+    files: [specs/text-field/, schema/spec.schema.json, cli/, tokens/, docs/, specs/AGENTS.md, generators/react/, packages/]

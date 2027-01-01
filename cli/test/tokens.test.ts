@@ -10,8 +10,7 @@ const errors = async (dir: string) => (await validateTokens(dir)).issues.filter(
 
 test('the real tokens resolve in every brand, theme, and density', async () => {
   const r = await validateTokens(REPO);
-  // The provisional control group warns until two specs use it (M3); a warning does not stop resolving.
-  assert.deepEqual(r.issues.map((i) => [i.severity, i.field]), [['warning', 'control.$extensions.org.datum.shared']]);
+  assert.deepEqual(r.issues, []);
   assert.equal(r.permutations.length, 8);
   const p = r.permutations.find((x) => x.key === 'brand-b.theme-dark.density-compact');
   const value = (path: string) => p?.tokens.find((t) => t.path === path)?.value;

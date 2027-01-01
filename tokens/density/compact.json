@@ -70,9 +70,7 @@
   "control": {
     "$type": "dimension",
     "$extensions": {
-      "org.datum.shared": {
-        "provisional": true
-      }
+      "org.datum.shared": {}
     },
     "sm": {
       "height": {

@@ -106,21 +106,21 @@ Values at the defaults (brand a, theme light, density comfortable). Every row an
 | `color.action.secondary.border` | semantic | oklch(0.5200 0.1700 256.00) (#0e66c8) | brand, theme |
 | `color.action.secondary.foreground` | semantic | oklch(0.4400 0.1502 256.00) (#0050a3) | brand, theme |
 | `color.focus.ring` | semantic | oklch(0.5200 0.1700 256.00) (#0e66c8) | brand, theme |
-| `control.lg.gap` | shared (provisional) | 8px |  |
-| `control.lg.height` | shared (provisional) | 48px | density |
-| `control.lg.padding-block` | shared (provisional) | 8px |  |
-| `control.lg.padding-inline` | shared (provisional) | 20px | density |
-| `control.lg.radius` | shared (provisional) | 6px | brand |
-| `control.md.gap` | shared (provisional) | 8px | density |
-| `control.md.height` | shared (provisional) | 40px | density |
-| `control.md.padding-block` | shared (provisional) | 8px | density |
-| `control.md.padding-inline` | shared (provisional) | 16px | density |
-| `control.md.radius` | shared (provisional) | 6px | brand |
-| `control.sm.gap` | shared (provisional) | 6px | density |
-| `control.sm.height` | shared (provisional) | 32px | density |
-| `control.sm.padding-block` | shared (provisional) | 6px | density |
-| `control.sm.padding-inline` | shared (provisional) | 12px | density |
-| `control.sm.radius` | shared (provisional) | 6px | brand |
+| `control.lg.gap` | shared | 8px |  |
+| `control.lg.height` | shared | 48px | density |
+| `control.lg.padding-block` | shared | 8px |  |
+| `control.lg.padding-inline` | shared | 20px | density |
+| `control.lg.radius` | shared | 6px | brand |
+| `control.md.gap` | shared | 8px | density |
+| `control.md.height` | shared | 40px | density |
+| `control.md.padding-block` | shared | 8px | density |
+| `control.md.padding-inline` | shared | 16px | density |
+| `control.md.radius` | shared | 6px | brand |
+| `control.sm.gap` | shared | 6px | density |
+| `control.sm.height` | shared | 32px | density |
+| `control.sm.padding-block` | shared | 6px | density |
+| `control.sm.padding-inline` | shared | 12px | density |
+| `control.sm.radius` | shared | 6px | brand |
 | `focus.ring.offset` | semantic | 2px |  |
 | `focus.ring.width` | semantic | 2px |  |
 | `typography.label.lg` | semantic | 500 18px/1.5556 system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; letter-spacing 0px | density |

@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { copyFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { validateSpecs } from '../src/stages/validate-specs.ts';
 import { withSampleSpecs, edit } from './helpers.ts';
 
@@ -125,4 +127,78 @@ test('required-with keeps a null default and names another prop', () => {
   const dir = withSamples();
   edit(dir, BUTTON, '    description: The text naming the action.\n    required: true', '    description: The text naming the action.\n    required: true\n  note:\n    type: string\n    description: A note.\n    default: Hi\n    required-with: disabled');
   assert.match(find(dir, 'props.note.required-with').expected, /default: null and another prop, since note is unset until disabled is true/);
+});
+
+const FIELD = 'specs/text-field/text-field.spec.yaml';
+/** The sample project with the real Text field, whose role sits on an inner part (ADR 047). */
+const withField = () => {
+  const dir = withSamples();
+  mkdirSync(join(dir, 'specs/text-field'));
+  copyFileSync(join(import.meta.dirname, '../..', FIELD), join(dir, FIELD));
+  return dir;
+};
+
+test('a textbox has no APG pattern but is interactive: events and a tab stop pass, and it needs a required name and a focus rule', () => {
+  assert.deepEqual(errors(withField()), []);
+  const dir = withField();
+  edit(dir, FIELD, '    required: true\n', '    default: null\n');
+  edit(dir, FIELD, /  focus:\n    tab-stop: true\n    disabled: skipped\n/, '');
+  assert.match(find(dir, 'accessibility.name').expected, /since a textbox must always have a name/);
+  assert.match(find(dir, 'accessibility').expected, /since a textbox is interactive/);
+});
+
+test('the part that plays the role is an inner part, always there, that shows no string prop', () => {
+  const part = (name: string) => {
+    const dir = withField();
+    edit(dir, FIELD, '  part: input', `  part: ${name}`);
+    return find(dir, 'accessibility.part').expected;
+  };
+  assert.match(part('box'), /a part in the anatomy/);
+  assert.match(part('container'), /a part inside the root/);
+  assert.match(part('description'), /always there/);
+  assert.match(part('label'), /shows no string prop/);
+});
+
+test('described-by names text parts other than the name', () => {
+  const dir = withField();
+  edit(dir, FIELD, 'described-by: [description, error-message]', 'described-by: [input, label]');
+  assert.match(find(dir, 'accessibility.described-by[0]').expected, /a text part/);
+  assert.match(find(dir, 'accessibility.described-by[1]').expected, /already the accessible name/);
+});
+
+test('an invalid state is explained in words, read with the control and announced', () => {
+  const unread = withField();
+  edit(unread, FIELD, '  announced: [error-message]\n', '');
+  edit(unread, FIELD, 'described-by: [description, error-message]', 'described-by: [description]');
+  assert.match(find(unread, 'accessibility.announced').expected, /error-message in announced/);
+  assert.match(find(unread, 'accessibility.described-by').expected, /error-message/);
+  const color = withField();
+  edit(color, FIELD, '    required-with: invalid\n', '');
+  assert.match(find(color, 'states').expected, /an error message with the invalid state/);
+});
+
+test('a textbox is reachable, visibly labelled, and says which part it is', () => {
+  const dir = withField();
+  edit(dir, FIELD, 'tab-stop: true', 'tab-stop: false');
+  edit(dir, FIELD, '  part: input\n', '');
+  edit(dir, FIELD, /  label:\n    description: The visible text[^\n]*\n/, '');
+  edit(dir, FIELD, 'pattern: none', 'pattern: button');
+  assert.match(find(dir, 'accessibility.focus.tab-stop').expected, /reachable by keyboard/);
+  assert.match(find(dir, 'accessibility').expected, /the part that plays the role textbox/);
+  assert.match(find(dir, 'accessibility.name').expected, /a visible label/);
+  assert.match(find(dir, 'behavior.pattern').expected, /no pattern for a textbox/);
+});
+
+test('the focus ring is on the part that takes focus, and each state has its own attribute', () => {
+  const dir = withField();
+  edit(dir, FIELD, '    focus-visible:\n      input:', '    focus-visible:\n      label:');
+  edit(dir, FIELD, 'invalid: aria-invalid', 'invalid: aria-busy');
+  assert.match(find(dir, 'tokens.states').expected, /on input, the part that takes focus/);
+  assert.match(find(dir, 'accessibility.states.invalid').expected, /^aria-invalid, which announces invalid, not aria-busy/);
+});
+
+test('a text part shown by an unrelated prop could be empty', () => {
+  const dir = withField();
+  edit(dir, FIELD, '    when: description\n', '    when: disabled\n');
+  assert.match(find(dir, 'anatomy.description.when').expected, /may be unset while disabled is on/);
 });

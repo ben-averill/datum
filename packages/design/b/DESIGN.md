@@ -24,6 +24,7 @@ colors:
     icon-muted: "#7f838b"
     border-default: "#d2d4d9"
     border-strong: "#7f838b"
+    border-danger: "#c2181d"
     action-primary-background: "#7a42ca"
     action-primary-background-hover: "#622da8"
     action-primary-background-active: "#45147d"
@@ -54,6 +55,7 @@ colors:
     icon-muted: "#9a9fa5"
     border-default: "#35383d"
     border-strong: "#9a9fa5"
+    border-danger: "#fa695e"
     action-primary-background: "#c7adff"
     action-primary-background-hover: "#ad81fe"
     action-primary-background-active: "#dacbff"
@@ -253,9 +255,9 @@ This file describes brand b, one of 2 placeholder brands (a, b). Every hue, type
 
 ## Colors
 
-Colors are semantic roles, never raw palette steps: surface (4), text (8), icon (2), border (2), action (12), focus (1). Each role has a light and a dark value, under `colors.light` and `colors.dark`; `primary` is the primary action background. The values are oklch placeholders derived from one hue per brand, written here as sRGB hex.
+Colors are semantic roles, never raw palette steps: surface (4), text (8), icon (2), border (3), action (12), focus (1). Each role has a light and a dark value, under `colors.light` and `colors.dark`; `primary` is the primary action background. The values are oklch placeholders derived from one hue per brand, written here as sRGB hex.
 
-14 foreground colors declare the surfaces they must stand apart from, and `ds validate` checks each pair in every brand and theme.
+15 foreground colors declare the surfaces they must stand apart from, and `ds validate` checks each pair in every brand and theme.
 
 ## Typography
 

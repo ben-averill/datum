@@ -47,6 +47,9 @@ export function checkComposition(specs: LoadedYaml<Spec>[], folders: string[]): 
         const text = textPropOf(s, name);
         if (text && part.when === undefined && optional(props[text]!)) {
           err(at, `a when on ${name}, because it shows the ${text} prop, which may be unset`, `add when: ${text}, or make ${text} required`);
+        } else if (text && optional(props[text]!) && ![text, props[text]!['required-with']].includes(part.when)) {
+          const allowed = [text, props[text]!['required-with']].filter(Boolean).join(' or ');
+          err([...at, 'when'], `${allowed}, since ${name} shows the ${text} prop, which may be unset while ${part.when} is on`, `set when: ${props[text]!['required-with'] ?? text}`);
         }
       }
 

@@ -89,6 +89,7 @@ function check(spec: Spec, recipe: Recipe, o: Override | undefined): void {
     ...(keyboard ?? []).flatMap((k) => k.keys).filter((k) => !c.keys?.includes(k)).map((k) => `the key ${k}`),
     ...(['tab-stop', 'disabled'] as const).filter((k) => focus?.[k] !== undefined && focus[k] !== (c.focus?.[k] ?? false)).map((k) => `accessibility.focus.${k} ${focus![k]}`),
     ...(Object.entries(states ?? {}) as Array<[State, string]>).filter(([s, aria]) => c.states?.[s] !== aria).map(([s, aria]) => `accessibility.states.${s} ${aria}`),
+    ...(['part', 'described-by', 'announced'] as const).filter((k) => spec.accessibility[k] !== undefined).map((k) => `accessibility.${k}`),
   ], (l) => `${theRecipe} does not deliver what ${specPath(spec)} asks for: ${l}`);
   if (recipe.drawnByOverride && !o?.children) throw new Error(`${theRecipe} needs an override with children to draw ${specPath(spec)}; add generators/react/${spec.name}.ts`);
 

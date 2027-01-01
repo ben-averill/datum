@@ -13,6 +13,13 @@ export function fixture(): string {
   cpSync(join(REPO, 'logs/sessions'), join(dir, 'logs/sessions'), { recursive: true });
   cpSync(join(REPO, 'schema'), join(dir, 'schema'), { recursive: true });
   cpSync(join(REPO, 'tokens'), join(dir, 'tokens'), { recursive: true });
+  // The copy has none of the specs that share the control tier, so there it is provisional.
+  for (const f of ['comfortable', 'compact']) {
+    const path = join(dir, `tokens/density/${f}.json`);
+    const doc = JSON.parse(readFileSync(path, 'utf8'));
+    doc.control.$extensions['org.datum.shared'] = { provisional: true };
+    writeFileSync(path, JSON.stringify(doc, null, 2));
+  }
   cpSync(join(REPO, '.github'), join(dir, '.github'), { recursive: true });
   mkdirSync(join(dir, 'docs/decisions'), { recursive: true });
   return dir;

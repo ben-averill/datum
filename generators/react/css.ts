@@ -16,6 +16,7 @@ export const STATE_ATTRIBUTES: Record<State, string> = {
   hover: 'data-hovered',
   pressed: 'data-pressed',
   'focus-visible': 'data-focus-visible',
+  invalid: 'data-invalid',
   loading: 'data-pending',
   disabled: 'data-disabled',
 };

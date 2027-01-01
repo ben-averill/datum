@@ -82,7 +82,7 @@
     "states": {
       "type": "array",
       "uniqueItems": true,
-      "description": "The visual states this component has. Precedence is fixed by the schema, not by this list: hover, pressed, focus-visible, loading, disabled (later wins).",
+      "description": "The visual states this component has. Precedence is fixed by the schema, not by this list: hover, pressed, focus-visible, invalid, loading, disabled (later wins).",
       "items": {
         "$ref": "#/$defs/state"
       }
@@ -145,7 +145,7 @@
             "tooltip",
             "slider"
           ],
-          "description": "The WAI-ARIA Authoring Practices pattern the component follows, or none for a component with no interaction of its own."
+          "description": "The WAI-ARIA Authoring Practices pattern the component follows, or none for a component with no interaction of its own, or whose role has no pattern (textbox)."
         },
         "events": {
           "type": "object",
@@ -207,6 +207,7 @@
             "listbox",
             "option",
             "combobox",
+            "textbox",
             "tooltip",
             "slider",
             "progressbar",
@@ -214,11 +215,33 @@
             "group",
             "heading"
           ],
-          "description": "The ARIA role of the root part, which also chooses the recipe each generator uses (ADR 046). none means the component adds no semantics of its own."
+          "description": "The ARIA role of the root part, or of the part accessibility.part names. It also chooses the recipe each generator uses (ADR 046). none means the component adds no semantics of its own."
+        },
+        "part": {
+          "$ref": "#/$defs/name",
+          "description": "The part that plays the role and takes focus, when it is not the root, such as a text field's input. The recipe draws it, so it is not a component, is always there, and shares no string prop's name (ADR 047)."
         },
         "name": {
           "$ref": "#/$defs/name",
           "description": "The string prop that gives the accessible name, such as label. When that prop is optional and unset, the component is decorative and hidden from assistive technology."
+        },
+        "described-by": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "description": "The text parts read after the name, in this order, such as a description and an error message, each while it is shown."
+        },
+        "announced": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "description": "The text parts announced when they appear, without moving focus, such as an error message that shows after the person has left the field (WCAG 4.1.3)."
         },
         "keyboard": {
           "type": "array",
@@ -372,10 +395,11 @@
         "hover",
         "pressed",
         "focus-visible",
+        "invalid",
         "loading",
         "disabled"
       ],
-      "description": "A visual state. hover, pressed, and focus-visible come from interaction; loading and disabled are turned on by a boolean prop that names them."
+      "description": "A visual state. hover, pressed, and focus-visible come from interaction; invalid, loading, and disabled are turned on by a boolean prop that names them."
     },
     "prop": {
       "type": "object",

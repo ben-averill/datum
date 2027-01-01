@@ -192,6 +192,7 @@
     --color-icon-muted: light-dark(var(--palette-neutral-500), var(--palette-neutral-400));
     --color-border-default: light-dark(var(--palette-neutral-200), var(--palette-neutral-800));
     --color-border-strong: light-dark(var(--palette-neutral-500), var(--palette-neutral-400));
+    --color-border-danger: light-dark(var(--palette-red-600), var(--palette-red-400));
     --color-action-primary-foreground: light-dark(var(--palette-white), var(--palette-neutral-950));
     --color-action-secondary-background: light-dark(var(--palette-white), var(--palette-neutral-950));
     --color-action-secondary-background-hover: light-dark(var(--palette-neutral-50), var(--palette-neutral-900));

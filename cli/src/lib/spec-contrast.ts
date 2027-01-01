@@ -4,7 +4,7 @@
 // parts (child components such as icons, and parts binding a size) use the non-text minimum.
 //
 // - A part sits on its own background, or else the root part's. A part with no background in that chain
-//   sits on whatever surface holds the component, which the token gate (org.datum.contrast) covers.
+//   sits on whatever surface holds the component, so its text is checked against every surface.
 // - Disabled rows are skipped: WCAG 2.2 exempts inactive components from contrast minimums.
 // - Against the page: a part with a border is told apart from every surface (color.surface.default, raised,
 //   sunken) by its background or its border, and a focus ring, drawn outside the part, meets the non-text
@@ -85,7 +85,7 @@ export function checkTableContrast(y: LoadedYaml<Spec>, table: ResolvedTable, pe
       fix: `change ${pair.foreground} or ${pair.background} in tokens/ (and declare the pair in org.datum.contrast so the token gate guards it), or bind other tokens in ${[...pair.layers].map((l) => `tokens.${l}`).join(' or ')}`,
     });
   }
-  issues.push(...checkAgainstSurfaces(y, checked, label, mins['non-text'], perms, maps));
+  issues.push(...checkAgainstSurfaces(y, checked, label, mins, perms, maps));
   return issues;
 }
 
@@ -96,12 +96,13 @@ function checkAgainstSurfaces(
   y: LoadedYaml<Spec>,
   rows: ResolvedTable['rows'],
   label: (r: ResolvedTable['rows'][number]) => Record<string, string>,
-  min: number | undefined,
+  mins: Record<Kind, number>,
   perms: PermutationTokens[],
   maps: Map<string, unknown>[],
 ): Issue[] {
-  if (min === undefined) return [];
-  interface Failure { what: string; tokens: string; worst: number; rows: Array<Record<string, string>>; failed: PermutationTokens['inputs'][]; layer: string }
+  const min = mins['non-text'];
+  const root = Object.keys(y.data.anatomy)[0]!;
+  interface Failure { kind: Kind; what: string; tokens: string; worst: number; rows: Array<Record<string, string>>; failed: PermutationTokens['inputs'][]; layer: string }
   const failures = new Map<string, Failure>();
   const ratio = (i: number, a: string, b: string) => {
     const fa = maps[i]!.get(a);
@@ -120,30 +121,35 @@ function checkAgainstSurfaces(
       const border = part.bindings['border-color'];
       const ring = part.bindings['focus-ring-color'];
       const bg = part.bindings.background;
+      const text = part.bindings.typography && !bg && !row.parts[root]!.bindings.background ? part.bindings.foreground : undefined;
       perms.forEach((p, i) => {
         for (const surface of SURFACES) {
           if (border) {
             const r = ratio(i, border.token, surface);
             const viaBackground = bg ? ratio(i, bg.token, surface) : 0;
             if (r < min && viaBackground < min) {
-              note(`border|${name}|${border.token}|${surface}`, { what: `${name}'s border, or its background, against ${surface}`, tokens: `${border.token} on ${surface}`, layer: border.from }, label(row), p.inputs, r);
+              note(`border|${name}|${border.token}|${surface}`, { kind: 'non-text', what: `${name}'s border, or its background, against ${surface}`, tokens: `${border.token} on ${surface}`, layer: border.from }, label(row), p.inputs, r);
             }
+          }
+          // Text with nothing behind it in the component sits straight on the surface.
+          if (text) {
+            const r = ratio(i, text.token, surface);
+            if (r < mins.text) note(`text|${name}|${text.token}|${surface}`, { kind: 'text', what: `${name}'s text against ${surface}`, tokens: `${text.token} on ${surface}`, layer: text.from }, label(row), p.inputs, r);
           }
           if (ring) {
             const r = ratio(i, ring.token, surface);
-            if (r < min) note(`ring|${name}|${ring.token}|${surface}`, { what: `${name}'s focus ring against ${surface}`, tokens: `${ring.token} on ${surface}`, layer: ring.from }, label(row), p.inputs, r);
+            if (r < min) note(`ring|${name}|${ring.token}|${surface}`, { kind: 'non-text', what: `${name}'s focus ring against ${surface}`, tokens: `${ring.token} on ${surface}`, layer: ring.from }, label(row), p.inputs, r);
           }
         }
       });
     }
   }
-  const field = ['accessibility', 'contrast', 'non-text'];
   return [...failures.values()].map((f) => ({
     severity: 'error' as const,
     file: y.file,
-    line: y.lineOf(field),
-    field: field.join('.'),
-    expected: `non-text contrast of at least ${min}:1 for ${f.what}, but ${f.tokens} is ${f.worst.toFixed(2)}:1 (${describe(f.rows, rows.map(label))}; ${describe(f.failed, perms.map((p) => p.inputs))})`,
+    line: y.lineOf(['accessibility', 'contrast', f.kind]),
+    field: `accessibility.contrast.${f.kind}`,
+    expected: `${f.kind} contrast of at least ${mins[f.kind]}:1 for ${f.what}, but ${f.tokens} is ${f.worst.toFixed(2)}:1 (${describe(f.rows, rows.map(label))}; ${describe(f.failed, perms.map((p) => p.inputs))})`,
     fix: `change the token in tokens/ (and declare the pair in org.datum.contrast so the token gate guards it), or bind another in tokens.${f.layer}`,
   }));
 }

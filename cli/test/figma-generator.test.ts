@@ -91,7 +91,7 @@ test('a new component is drawn from its role with no code of its own, and a role
   const data = DATA(out.files.get(`${FIGMA_PACKAGE}/07-chip.js`)!);
   assert.deepEqual(data.properties.map((p: { name: string }) => p.name), ['Label', 'Icon leading', 'Icon trailing']);
   assert.deepEqual(data.variants[0].tree.children.map((c: { part: string }) => c.part), ['icon-leading', 'label', 'icon-trailing']);
-  assert.deepEqual(withChip('region').skipped, ['chip']);
+  assert.deepEqual(withChip('region').skipped, ['chip', 'text-field']);
 });
 
 test('an optional text part gets a text and a boolean property with different names', () => {

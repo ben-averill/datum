@@ -402,6 +402,8 @@ public struct DatumTokens: Equatable, Sendable {
     public let colorBorderDefault: DatumColor
     /// color.border.strong
     public let colorBorderStrong: DatumColor
+    /// color.border.danger
+    public let colorBorderDanger: DatumColor
     /// color.action.primary.background
     public let colorActionPrimaryBackground: DatumColor
     /// color.action.primary.background-hover
@@ -691,6 +693,7 @@ public struct DatumTokens: Equatable, Sendable {
         colorIconMuted: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
         colorBorderStrong: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
+        colorBorderDanger: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
         colorActionPrimaryBackground: DatumColor(red: 0.05451, green: 0.39986, blue: 0.78257, alpha: 1),
         colorActionPrimaryBackgroundHover: DatumColor(red: 0.00016, green: 0.3118, blue: 0.63765, alpha: 1),
         colorActionPrimaryBackgroundActive: DatumColor(red: 0, green: 0.21073, blue: 0.44689, alpha: 1),
@@ -920,6 +923,7 @@ public struct DatumTokens: Equatable, Sendable {
         colorIconMuted: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
         colorBorderStrong: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
+        colorBorderDanger: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
         colorActionPrimaryBackground: DatumColor(red: 0.05451, green: 0.39986, blue: 0.78257, alpha: 1),
         colorActionPrimaryBackgroundHover: DatumColor(red: 0.00016, green: 0.3118, blue: 0.63765, alpha: 1),
         colorActionPrimaryBackgroundActive: DatumColor(red: 0, green: 0.21073, blue: 0.44689, alpha: 1),
@@ -1149,6 +1153,7 @@ public struct DatumTokens: Equatable, Sendable {
         colorIconMuted: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         colorBorderStrong: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
+        colorBorderDanger: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
         colorActionPrimaryBackground: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         colorActionPrimaryBackgroundHover: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
         colorActionPrimaryBackgroundActive: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
@@ -1378,6 +1383,7 @@ public struct DatumTokens: Equatable, Sendable {
         colorIconMuted: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         colorBorderStrong: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
+        colorBorderDanger: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
         colorActionPrimaryBackground: DatumColor(red: 0.57275, green: 0.75499, blue: 0.99998, alpha: 1),
         colorActionPrimaryBackgroundHover: DatumColor(red: 0.35153, green: 0.62548, blue: 0.98572, alpha: 1),
         colorActionPrimaryBackgroundActive: DatumColor(red: 0.72521, green: 0.84211, blue: 1, alpha: 1),
@@ -1607,6 +1613,7 @@ public struct DatumTokens: Equatable, Sendable {
         colorIconMuted: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
         colorBorderStrong: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
+        colorBorderDanger: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
         colorActionPrimaryBackground: DatumColor(red: 0.47884, green: 0.25838, blue: 0.79223, alpha: 1),
         colorActionPrimaryBackgroundHover: DatumColor(red: 0.38454, green: 0.17712, blue: 0.65858, alpha: 1),
         colorActionPrimaryBackgroundActive: DatumColor(red: 0.27089, green: 0.08008, blue: 0.49139, alpha: 1),
@@ -1836,6 +1843,7 @@ public struct DatumTokens: Equatable, Sendable {
         colorIconMuted: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.82202, green: 0.83249, blue: 0.84938, alpha: 1),
         colorBorderStrong: DatumColor(red: 0.49799, green: 0.51537, blue: 0.5434, alpha: 1),
+        colorBorderDanger: DatumColor(red: 0.75959, green: 0.09527, blue: 0.11404, alpha: 1),
         colorActionPrimaryBackground: DatumColor(red: 0.47884, green: 0.25838, blue: 0.79223, alpha: 1),
         colorActionPrimaryBackgroundHover: DatumColor(red: 0.38454, green: 0.17712, blue: 0.65858, alpha: 1),
         colorActionPrimaryBackgroundActive: DatumColor(red: 0.27089, green: 0.08008, blue: 0.49139, alpha: 1),
@@ -2065,6 +2073,7 @@ public struct DatumTokens: Equatable, Sendable {
         colorIconMuted: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         colorBorderStrong: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
+        colorBorderDanger: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
         colorActionPrimaryBackground: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         colorActionPrimaryBackgroundHover: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
         colorActionPrimaryBackgroundActive: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),
@@ -2294,6 +2303,7 @@ public struct DatumTokens: Equatable, Sendable {
         colorIconMuted: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
         colorBorderDefault: DatumColor(red: 0.20798, green: 0.21997, blue: 0.23932, alpha: 1),
         colorBorderStrong: DatumColor(red: 0.60585, green: 0.62205, blue: 0.64818, alpha: 1),
+        colorBorderDanger: DatumColor(red: 0.9815, green: 0.41207, blue: 0.36917, alpha: 1),
         colorActionPrimaryBackground: DatumColor(red: 0.77913, green: 0.67958, blue: 1, alpha: 1),
         colorActionPrimaryBackgroundHover: DatumColor(red: 0.68002, green: 0.50572, blue: 0.99618, alpha: 1),
         colorActionPrimaryBackgroundActive: DatumColor(red: 0.85323, green: 0.79416, blue: 1, alpha: 1),

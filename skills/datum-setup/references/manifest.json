@@ -929,6 +929,10 @@
         {
           "against": "color.surface.raised",
           "min": 4.5
+        },
+        {
+          "against": "color.surface.sunken",
+          "min": 4.5
         }
       ],
       "boundBy": []
@@ -1014,6 +1018,30 @@
       "contrast": [
         {
           "against": "color.surface.default",
+          "min": 3
+        }
+      ],
+      "boundBy": []
+    },
+    {
+      "path": "color.border.danger",
+      "cssVar": "--color-border-danger",
+      "type": "color",
+      "tier": "semantic",
+      "dependsOn": [
+        "theme"
+      ],
+      "contrast": [
+        {
+          "against": "color.surface.default",
+          "min": 3
+        },
+        {
+          "against": "color.surface.raised",
+          "min": 3
+        },
+        {
+          "against": "color.surface.sunken",
           "min": 3
         }
       ],
@@ -1390,7 +1418,6 @@
       "cssVar": "--control-sm-height",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1403,7 +1430,6 @@
       "cssVar": "--control-sm-padding-inline",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1416,7 +1442,6 @@
       "cssVar": "--control-sm-padding-block",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1429,7 +1454,6 @@
       "cssVar": "--control-sm-gap",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1442,7 +1466,6 @@
       "cssVar": "--control-sm-font-size",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1453,7 +1476,6 @@
       "cssVar": "--control-sm-radius",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "brand"
       ],
@@ -1466,7 +1488,6 @@
       "cssVar": "--control-md-height",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1479,7 +1500,6 @@
       "cssVar": "--control-md-padding-inline",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1492,7 +1512,6 @@
       "cssVar": "--control-md-padding-block",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1505,7 +1524,6 @@
       "cssVar": "--control-md-gap",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1518,7 +1536,6 @@
       "cssVar": "--control-md-font-size",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1529,7 +1546,6 @@
       "cssVar": "--control-md-radius",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "brand"
       ],
@@ -1542,7 +1558,6 @@
       "cssVar": "--control-lg-height",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1555,7 +1570,6 @@
       "cssVar": "--control-lg-padding-inline",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1568,7 +1582,6 @@
       "cssVar": "--control-lg-padding-block",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [],
       "boundBy": [
         "button"
@@ -1579,7 +1592,6 @@
       "cssVar": "--control-lg-gap",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [],
       "boundBy": [
         "button"
@@ -1590,7 +1602,6 @@
       "cssVar": "--control-lg-font-size",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "density"
       ],
@@ -1601,7 +1612,6 @@
       "cssVar": "--control-lg-radius",
       "type": "dimension",
       "tier": "shared",
-      "provisional": true,
       "dependsOn": [
         "brand"
       ],

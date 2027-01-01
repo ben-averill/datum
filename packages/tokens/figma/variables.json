@@ -1720,6 +1720,18 @@
           }
         },
         {
+          "name": "color/border/danger",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "alias": "palette/red/600"
+            },
+            "dark": {
+              "alias": "palette/red/400"
+            }
+          }
+        },
+        {
           "name": "color/action/primary/background",
           "type": "COLOR",
           "valuesByMode": {

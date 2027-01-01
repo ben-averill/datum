@@ -5,13 +5,13 @@
     {
       "file": "01-preflight.js",
       "chunk": "preflight",
-      "bytes": 14807,
+      "bytes": 14839,
       "writes": false
     },
     {
       "file": "02-variables.js",
       "chunk": "variables",
-      "bytes": 29963,
+      "bytes": 30082,
       "writes": true
     },
     {

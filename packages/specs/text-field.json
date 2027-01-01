@@ -1,0 +1,1275 @@
+{
+  "version": 1,
+  "component": "text-field",
+  "precedence": [
+    "hover",
+    "pressed",
+    "focus-visible",
+    "invalid",
+    "loading",
+    "disabled"
+  ],
+  "dimensions": [
+    {
+      "prop": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    }
+  ],
+  "states": [
+    "rest",
+    "focus-visible",
+    "invalid",
+    "disabled"
+  ],
+  "rows": [
+    {
+      "props": {
+        "size": "sm"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.strong",
+              "from": "base"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "sm"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.strong",
+              "from": "base"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "sm"
+      },
+      "state": "invalid",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.danger",
+              "from": "states.invalid"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "sm"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.sunken",
+              "from": "states.disabled"
+            },
+            "border-color": {
+              "token": "color.border.default",
+              "from": "states.disabled"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.sm.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.sm.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.sm.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.sm.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.disabled",
+              "from": "states.disabled"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "md"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.strong",
+              "from": "base"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "md"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.strong",
+              "from": "base"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.md",
+              "from": "base"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "md"
+      },
+      "state": "invalid",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.danger",
+              "from": "states.invalid"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "md"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.sunken",
+              "from": "states.disabled"
+            },
+            "border-color": {
+              "token": "color.border.default",
+              "from": "states.disabled"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.md.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.md.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.md.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.md.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.md",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.disabled",
+              "from": "states.disabled"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "lg"
+      },
+      "state": "rest",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.strong",
+              "from": "base"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "lg"
+      },
+      "state": "focus-visible",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.strong",
+              "from": "base"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.lg",
+              "from": "base"
+            },
+            "focus-ring-color": {
+              "token": "color.focus.ring",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-width": {
+              "token": "focus.ring.width",
+              "from": "states.focus-visible"
+            },
+            "focus-ring-offset": {
+              "token": "focus.ring.offset",
+              "from": "states.focus-visible"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "lg"
+      },
+      "state": "invalid",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.default",
+              "from": "base"
+            },
+            "border-color": {
+              "token": "color.border.danger",
+              "from": "states.invalid"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    },
+    {
+      "props": {
+        "size": "lg"
+      },
+      "state": "disabled",
+      "parts": {
+        "container": {
+          "bindings": {
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base"
+            },
+            "gap": {
+              "token": "space.xs",
+              "from": "base"
+            }
+          }
+        },
+        "label": {
+          "bindings": {
+            "typography": {
+              "token": "typography.label.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "input": {
+          "bindings": {
+            "background": {
+              "token": "color.surface.sunken",
+              "from": "states.disabled"
+            },
+            "border-color": {
+              "token": "color.border.default",
+              "from": "states.disabled"
+            },
+            "border-width": {
+              "token": "border.width.default",
+              "from": "base"
+            },
+            "min-height": {
+              "token": "control.lg.height",
+              "from": "base"
+            },
+            "padding-inline": {
+              "token": "control.lg.padding-inline",
+              "from": "base"
+            },
+            "padding-block": {
+              "token": "control.lg.padding-block",
+              "from": "base"
+            },
+            "radius": {
+              "token": "control.lg.radius",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.lg",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.disabled",
+              "from": "states.disabled"
+            }
+          }
+        },
+        "description": {
+          "when": "description",
+          "bindings": {
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            },
+            "foreground": {
+              "token": "color.text.default",
+              "from": "base",
+              "inherited": "container"
+            }
+          }
+        },
+        "error-message": {
+          "when": "invalid",
+          "bindings": {
+            "foreground": {
+              "token": "color.text.danger",
+              "from": "base"
+            },
+            "typography": {
+              "token": "typography.body.sm",
+              "from": "base"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
