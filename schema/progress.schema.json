@@ -5,7 +5,7 @@
   "description": "Schema for progress.yaml, the source of truth for project progress. PROGRESS.md and the Storybook status pages are generated from it. Version 1.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "project", "current", "next", "phases", "milestones", "blockers", "sessions"],
+  "required": ["version", "project", "current", "next", "phases", "milestones", "blockers"],
   "properties": {
     "version": { "const": 1, "description": "Schema version of this file." },
     "project": { "type": "string", "minLength": 1 },
@@ -21,8 +21,7 @@
     "next": { "$ref": "#/$defs/taskId", "description": "The single recommended next task." },
     "phases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/phase" } },
     "milestones": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/milestone" } },
-    "blockers": { "type": "array", "items": { "$ref": "#/$defs/blocker" } },
-    "sessions": { "type": "array", "items": { "$ref": "#/$defs/session" } }
+    "blockers": { "type": "array", "items": { "$ref": "#/$defs/blocker" } }
   },
   "$defs": {
     "phaseId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
@@ -78,20 +77,6 @@
         "since": { "$ref": "#/$defs/date" },
         "task": { "$ref": "#/$defs/taskId" },
         "owner": { "type": "string" }
-      }
-    },
-    "session": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["date", "by", "milestone", "summary"],
-      "properties": {
-        "date": { "$ref": "#/$defs/date" },
-        "by": { "type": "string", "description": "Person or named agent." },
-        "milestone": { "$ref": "#/$defs/milestoneId" },
-        "summary": { "type": "string", "minLength": 1, "description": "One-paragraph handoff note." },
-        "tasks": { "type": "array", "items": { "$ref": "#/$defs/taskId" } },
-        "files": { "type": "array", "items": { "type": "string" } },
-        "prs": { "type": "array", "items": { "type": "string" } }
       }
     }
   }

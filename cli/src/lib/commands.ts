@@ -6,7 +6,7 @@ export const HELP = `ds: the Datum pipeline CLI
 Usage
   ds status [--since YYYY-MM-DD] [--json]   Phase, milestone, next task, blockers, checks, recent work
   ds validate [--base <git-ref>] [--json]   Validate progress.yaml, pipeline.yaml, tokens, specs, and icons; with --base,
-                                            also require progress.yaml to change when work files changed
+                                            also require a session in logs/sessions/ when work files changed
   ds build [--check] [--json]               Validate tokens and icons, write packages/tokens/ and packages/icons/;
                                             --check fails on drift instead
   ds generate [component] [--check] [--json]

@@ -1,0 +1,6 @@
+sessions:
+  - date: 2026-01-04
+    by: agent
+    tasks: [m2-schema]
+    summary: Wrote the token schema. Next, build the tokens.
+    files: [schema/]

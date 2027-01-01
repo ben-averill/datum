@@ -272,8 +272,8 @@ This project will be paused and resumed often, so the repo must always say where
 
 Instructions alone cannot guarantee handoffs, because agents do not reliably know when a session ends. Enforcement is layered:
 
-- Claude Code hooks: a Stop hook checks whether source files changed without a matching progress.yaml update and, if so, requires the handoff before stopping. A SessionStart hook loads the progress summary automatically. A PostToolUse hook regenerates the outputs an agent's edit affects, and a git pre-commit hook blocks a source committed without its outputs (ADR 034). Confirm current hook names in the Claude Code docs.
-- CI backstop: a pull request fails if source files changed but progress.yaml did not.
+- Claude Code hooks: a Stop hook checks whether source files changed without a session logged in logs/sessions/ (ADR 045) and, if so, requires the handoff before stopping. A SessionStart hook loads the progress summary automatically. A PostToolUse hook regenerates the outputs an agent's edit affects, and a git pre-commit hook blocks a source committed without its outputs (ADR 034). Confirm current hook names in the Claude Code docs.
+- CI backstop: a pull request fails if source files changed but no session was logged (ADR 045).
 - Git fallback: if a session ends abruptly, ds status reconstructs recent work from commit history.
 - Test: deliberately skip a handoff in one session and confirm both the hook and CI catch it.
 
@@ -284,7 +284,7 @@ No code reaches main without a human reviewing it.
 - Agents always work on branches and open pull requests. They never push to main and never merge.
 - Branch protection on main requires a pull request and all CI checks passing, with zero required approvals: agents commit as the owner's own account, and GitHub does not let an account approve its own pull request. The human gate is the merge itself, which only the owner performs (ADR 003, revised in the milestone 1 review; there is no separate bot account).
 - "All CI checks" is one required check, the `checks` job, which passes only when every other CI job succeeded, accessibility and visual tests included. `ds validate` fails when a job is outside it or an implemented pipeline stage has no CI step (ADR 026).
-- Agent work stays identifiable through its m<N>/ branch, its pull request, and the by field of its progress.yaml session entry.
+- Agent work stays identifiable through its m<N>/ branch, its pull request, and the by field of its session entry in logs/sessions/.
 - Claude Code permission settings deny git push to main, merging, and force pushes, so the rule holds even if instructions are ignored.
 - Every pull request includes a generated summary: what changed, why, the related milestone, and screenshots or visual regression diffs for UI changes.
 
@@ -292,13 +292,13 @@ No code reaches main without a human reviewing it.
 
 Progress is tracked as data so it can be visualized, following the same source-of-truth principle as the rest of the system.
 
-- progress.yaml is the source: phases, milestones, tasks, status per task, dates, and who completed it (person or named agent). PROGRESS.md is generated from it.
+- progress.yaml is the source: phases, milestones, tasks, status per task, dates, and who completed it (person or named agent). PROGRESS.md is generated from it and the newest five sessions. Sessions are in logs/sessions/, one file per milestone (ADR 045).
 - Storybook Project Status page, generated from progress.yaml: a progress bar per phase and per milestone, the current task highlighted, blockers flagged, and a timeline of completed work.
 - Pipeline diagram overlay: the living pipeline diagram colors each stage by state (not started, in progress, working, failing), so the build state is visible at a glance. Working and failing come from each step's last ds sync run on this machine, recorded in storybook/.generated/state.json; a stage whose source changed since is stale, and one that runs only in CI is not checked here (ADR 035).
 - Since-you-were-away summary: ds status --since <date> lists what changed, which agent did it, which checks are failing, and the single recommended next task.
 - Agent activity log: every agent session appends a dated entry with what it did, files touched, and links to pull requests, so agent work is never invisible.
-- Authoring log: logs/authoring/ (committed) records how each task was built, read from Claude Code transcripts: reads by category, writes, checks passed and failed, active time, and time to first write, with paths and times only (ADR 028).
-- Session handoff rule in AGENTS.md: no agent session ends without updating progress.yaml and writing a one-paragraph handoff note.
+- Authoring log: logs/authoring/ (committed) records how each task was built, read from Claude Code transcripts: reads by category, writes, checks passed and failed, active time, and time to first write, with paths and times only (ADR 028). Each handoff adds to it, before the commit (ADR 045).
+- Session handoff rule in AGENTS.md: no agent session ends without updating progress.yaml and writing a one-paragraph handoff note in logs/sessions/.
 
 ## Success Criteria
 

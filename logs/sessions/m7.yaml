@@ -1,0 +1,402 @@
+# Sessions of milestone m7, oldest first. Append each handoff at the end. Schema: schema/sessions.schema.json
+
+sessions:
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m7-docs]
+    summary: >-
+      PR 62 merged and the Publish Code Connect workflow, run by hand once the owner added the secret, uploaded
+      the templates. Started milestone 7 with a proposal for m7-docs, in the format of earlier milestones. Each
+      component's Storybook Docs entry becomes a generated page (usage, anatomy, props, states, tokens with a
+      brand, theme, and density picker, accessibility, Figma, decisions, source) through the docs.page
+      parameter. Its data is packages/docs/<name>.json plus a Markdown copy for agents and llms.txt, both
+      committed. ADRs gain a Components line naming the components they shaped. The page shows what the
+      accessibility tests check rather than a run's results. Next: m7-docs, once the owner decides the four
+      questions in the proposal.
+    files: [docs/proposals/m7-component-docs.md, progress.yaml]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m7-docs]
+    summary: >-
+      The owner approved the component docs proposal as written, and m7-docs is built (ADR 033, accepted with
+      the proposal). A new generate-docs stage writes packages/docs/<name>.json and <name>.md for each component.
+      The generated stories set each component's Docs page to the ComponentDocs block, which shows usage,
+      anatomy, props and events, states, each token layer, and a picker for every row's resolved values in each
+      brand, theme, and density. It also shows the accessibility contract and what the tests check, the Figma
+      link (read from figma.config.json), the ADRs that name the component, and its source. ADRs gain an
+      optional Components line, checked by ds validate; 005, 009, 010, 011, 014, 019, 027, and 029 are tagged.
+      Checked in Storybook: both pages render, the picker resolves secondary hover in dark to #1d1f23, and axe
+      finds nothing in the page's own content (Storybook's Controls panel has two contrast failures of its own).
+      Next: m7-diagram, the living pipeline diagram, built with m7-analysis.
+    files: [docs/decisions/033-component-docs-are-generated-data-shown-as-each-components-docs-page.md, docs/proposals/m7-component-docs.md, generators/docs/index.ts, generators/docs/types.ts, cli/src/stages/generate-docs.ts, cli/src/lib/adrs.ts, cli/src/stages/validate-specs.ts, cli/src/commands/generate.ts, cli/src/stages/registry.ts, generators/stories/index.ts, storybook/blocks/docs.tsx, storybook/blocks/docs.css, pipeline.yaml, packages/docs/, stories/, templates/adr.md, .claude/skills/write-adr/SKILL.md, AGENTS.md, docs/product-brief.md, cli/test/docs.test.ts, cli/test/snapshots.test.ts, cli/test/validate.test.ts, cli/test/fixtures/project/docs/decisions/, progress.yaml]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m7-auto-sync]
+    summary: >-
+      The owner asked for the manual regenerate steps to run on their own, in the right order. ds sync now reads
+      its steps (ds build, ds generate, ds figma sync, and now ds progress) and their order from pipeline.yaml, and
+      given changed paths runs only the steps they affect (cli/src/lib/affected.ts): a token or spec runs all four,
+      progress.yaml only progress, and a change to cli/src/, generators/, or schema/ reruns everything. It runs at
+      three points. npm run dev (ds dev) starts Storybook, watches the sources, and syncs Figma too while the plugin
+      is open. A Claude Code PostToolUse hook runs it after each agent edit, without Figma, and reports to the agent.
+      A git pre-commit hook (.githooks/, turned on by npm install) blocks a commit whose staged sources have stale
+      or unstaged outputs, naming the fix. Build and generate now list only the files they changed. Tried for real:
+      the agent hook regenerated after a spec edit, the pre-commit check blocked both an unstaged and a stale
+      output, and ds dev reran on a spec save and synced Figma once the plugin connected (all unchanged). ADR 034
+      is Proposed. Next: m7-diagram, after PR 64 (m7-docs) merges; this branch then needs main merged in.
+    files: [docs/decisions/034-ds-sync-runs-the-steps-a-change-affects-automatically.md, cli/src/lib/affected.ts, cli/src/commands/sync.ts, cli/src/commands/auto.ts, cli/src/commands/dev.ts, cli/src/commands/figma.ts, cli/src/commands/build.ts, cli/src/commands/generate.ts, cli/src/lib/outputs.ts, cli/src/lib/changes.ts, cli/src/main.ts, cli/test/sync.test.ts, .githooks/pre-commit, .claude/settings.json, package.json, AGENTS.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m7-auto-sync]
+    summary: >-
+      PR 64 (m7-docs) merged, so main is merged into this branch (PR 65). The conflicts were the generate summary
+      line, which now names packages/docs/ and counts changed files, the npm run generate and npm run sync lines in
+      AGENTS.md, and the two session entries here, both kept. With generate-docs implemented, an edit to an ADR
+      now runs ds generate. Tests (264), typecheck, validate, and every step's check pass. ADR 034 still awaits the
+      owner. Next: m7-diagram.
+    files: [cli/src/commands/generate.ts, AGENTS.md, progress.yaml, logs/authoring/m7-auto-sync.json]
+  - date: 2026-12-12
+    by: claude-code
+    tasks: [m7-auto-sync, m7-diagram]
+    summary: >-
+      PR 65 merged, so ADR 034 is accepted. Started m7-diagram with a proposal (docs/proposals/m7-pipeline-diagram.md),
+      as m7-docs started. A throwaway prototype laid out the real pipeline.yaml (39 stages, 56 edges) in nine layers:
+      left to right it is 2,144 px wide, top to bottom 1,252 by 836, which fits Storybook without pan or zoom. The
+      proposal draws it with a layout ds analyze computes and hand-written SVG (no React Flow, which would also need
+      dagre), colours each stage from planned status and the last local ds sync run (recorded, gitignored), and runs
+      the playbook's eight change types through the same affected.ts that ds sync uses, splitting what runs locally
+      from what runs in CI. Next: m7-diagram, once the owner decides the three questions; m7-analysis follows in its
+      own pull request.
+    files: [docs/proposals/m7-pipeline-diagram.md, docs/decisions/034-ds-sync-runs-the-steps-a-change-affects-automatically.md, logs/authoring/m7-auto-sync.json, progress.yaml]
+  - date: 2026-12-19
+    by: claude-code
+    tasks: [m7-diagram]
+    summary: >-
+      The owner approved the pipeline diagram proposal as written, and m7-diagram is built (ADR 035). A new ds analyze
+      stage and ds sync step writes storybook/.generated/analysis.json: a top-to-bottom layout of pipeline.yaml
+      (cli/src/lib/layout.ts, 40 stages in nine layers, 1,262 units wide), each stage's ds sync step, and the
+      playbook's eight change scenarios, now kept in pipeline.yaml and run through changeReport in affected.ts, the code
+      ds sync runs. Each ds sync run records its steps' results and the newest source changes in state.json, so
+      Architecture / Pipeline shows every stage as working, failing, stale, not checked here, in progress, or not
+      started, with icons and labels. Stages are keyboard buttons with details, every stage is also a table, and any
+      source file can be picked to see what a change to it runs. ds validate now checks scenarios and that next is in
+      the current milestone, which had stayed on m5 and is now m7. Checked in Storybook: the scenarios, the file pick,
+      and the stale and failing states render, and axe finds nothing on the page. Next: m7-analysis, the Dependencies
+      and Styling pages and the blast radius in the scenarios.
+    files: [docs/decisions/035-the-pipeline-diagram-is-drawn-from-pipeline-yaml-by-ds-analyze-with-state-from-ds-sync-runs.md, docs/proposals/m7-pipeline-diagram.md, cli/src/lib/layout.ts, cli/src/lib/affected.ts, cli/src/lib/analysis.ts, cli/src/lib/run-state.ts, cli/src/lib/pipeline.ts, cli/src/lib/pipeline-file.ts, cli/src/stages/analyze.ts, cli/src/stages/registry.ts, cli/src/stages/validate-project.ts, cli/src/commands/analyze.ts, cli/src/commands/sync.ts, cli/src/commands/figma.ts, cli/src/commands/auto.ts, cli/src/commands/dev.ts, cli/src/main.ts, schema/pipeline.schema.json, pipeline.yaml, .github/workflows/ci.yml, storybook/blocks/pipeline.tsx, storybook/blocks/pipeline.css, storybook/blocks/env.d.ts, storybook/pages/Architecture/Pipeline.mdx, storybook/package.json, cli/test/analyze.test.ts, cli/test/sync.test.ts, cli/test/validate.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/project/pipeline.yaml, cli/test/fixtures/snapshots/analyze/, AGENTS.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-22
+    by: claude-code
+    tasks: []
+    summary: >-
+      Brought README.md up to date at the owner's request: it still said milestone 3 of 7. It now gives the status
+      (six of seven milestones done, milestone 7 in progress), what works today and what milestone 7 has left, the
+      current commands (npm run dev, sync, and the tests among them), a table of each source and what it generates, and
+      a short list of ADRs to start with. It leaves task counts to PROGRESS.md so it goes stale less often. No code
+      changed. Next is still m7-analysis.
+    files: [README.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-analysis]
+    summary: >-
+      Built m7-analysis (ADR 036, Proposed) from the approved proposal. ds analyze now also reads the specs, the resolved
+      tables, the token data, and each token's references from tokens/ (composite fields included, which the explorer
+      data drops), and cli/src/lib/dependencies.ts turns them into what each component places, passes, binds, and
+      generates, and what each token references and is bound by. Architecture / Dependencies shows a component between
+      what it depends on and what depends on it, every token it binds traced to a literal, and a blast radius for any
+      token or component; Architecture / Styling shows bindings by component and by token, and the 41 of 90 bindable
+      tokens nothing binds or references. The pipeline page's change report gains the components a change reaches.
+      Two experiments set the blast radius rules: a palette change rewrote the token outputs, the Figma variables chunk
+      and manifest, and Button's docs, but not its CSS, React, or stories; an Icon description edit rewrote only Icon's
+      files. pipeline.yaml gains edges from the token package and resolved tables to analyze, so token and spec edits
+      rerun it, and ds analyze --json now prints the data. Checked in Storybook, with axe clean in the docs pages' light
+      theme. Also: a README line saying Storybook's TypeScript 7 warning is expected (ADR 021). Next: m7-playbooks.
+    files: [docs/decisions/036-dependencies-and-styling-are-built-by-ds-analyze-from-the-resolved-tables-and-token-references.md, cli/src/lib/dependencies.ts, cli/src/lib/analysis.ts, cli/src/stages/analyze.ts, cli/src/commands/analyze.ts, storybook/blocks/analysis.tsx, storybook/blocks/analysis.css, storybook/blocks/pipeline.tsx, storybook/pages/Architecture/Dependencies.mdx, storybook/pages/Architecture/Styling.mdx, pipeline.yaml, cli/test/analyze.test.ts, cli/test/sync.test.ts, cli/test/snapshots.test.ts, cli/test/fixtures/snapshots/analyze/, AGENTS.md, docs/product-brief.md, README.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-playbooks]
+    summary: >-
+      PR 69 (m7-analysis) merged, so ADR 036 is accepted, and its authoring log is committed here. Started m7-playbooks
+      with a proposal, as m7-docs and m7-diagram started. The scenarios and most CLI paths already exist (ds sync), so
+      what is missing is the steps themselves, now scattered over AGENTS.md and the nested AGENTS.md files and partly
+      stale (their After an edit steps predate ds sync; tokens/AGENTS.md still expects Input in M3). The proposal keeps
+      each scenario's steps in pipeline.yaml, checked by ds validate, shown on the Pipeline page and generated into
+      packages/docs/playbooks.md; replaces the nested After an edit sections with links; and leaves ds new component
+      out until components are added often enough to need it. Next: m7-playbooks, once the owner decides.
+    files: [docs/proposals/m7-playbooks.md, logs/authoring/m7-analysis.json, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-playbooks]
+    summary: >-
+      Built m7-playbooks as the owner approved it (ADR 037). Each of the eight scenarios in pipeline.yaml now carries
+      its steps, each with an optional command, note, and task it waits for. ds validate checks every command against
+      package.json's scripts and ds help (which moved to cli/src/lib/commands.ts), and every task against
+      progress.yaml. Architecture / Pipeline lists a scenario's steps, and ds generate writes them to
+      packages/docs/playbooks.md, with a new src-pipeline to generate-docs edge. AGENTS.md points to the playbooks; the
+      nested After an edit sections link to theirs, and the stale line expecting Input in M3 is fixed. ds new component
+      is deferred. Next: m7-manifest, which can list playbooks.md in llms.txt.
+    files: [pipeline.yaml, schema/pipeline.schema.json, cli/src/lib/commands.ts, cli/src/lib/pipeline.ts, cli/src/main.ts, cli/src/stages/validate-project.ts, cli/src/stages/generate-docs.ts, generators/docs/playbooks.ts, generators/docs/index.ts, storybook/blocks/pipeline.tsx, storybook/blocks/pipeline.css, packages/docs/, AGENTS.md, tokens/AGENTS.md, specs/AGENTS.md, docs/decisions/037-change-playbooks-are-steps-in-pipeline-yaml-checked-by-ds-validate.md, docs/product-brief.md, docs/proposals/m7-playbooks.md, cli/test/, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-playbooks, m7-manifest]
+    summary: >-
+      PR 70 merged at its proposal commit, before the playbooks build was pushed, so the build is re-landed unchanged
+      in PR 71. Started m7-manifest with a proposal: a compact packages/manifest/manifest.json (components with props,
+      parts, states, accessibility, usage, and bindings by part property; the bindable tokens with what binds them;
+      icons; playbooks) linking to the large generated files, llms.txt at the repo root, both written by ds generate
+      rather than a new ds manifest command, and the manifest viewer left for the Agents section. It notes that no
+      token has a description. Next: m7-manifest, once the owner decides and PR 71 merges.
+    files: [docs/proposals/m7-manifest.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-manifest]
+    summary: >-
+      Built m7-manifest as the owner approved it, with the viewer added (ADR 038). ds generate now writes
+      packages/manifest/manifest.json (version 1, schema/manifest.schema.json), a 42 KB index built from the docs
+      data: each component's props, parts, states, events, accessibility, usage, and bindings by part property; the 90
+      bindable tokens with what binds them; the icons; and the playbooks, linking to the files that hold every row and
+      value. It also writes llms.txt at the repo root in the llmstxt.org format. The generate-manifest stage is
+      implemented under ds generate (no ds manifest command); DESIGN.md got its own planned stage; the add-token and
+      add-component playbooks no longer wait on m7-manifest. Storybook's Agents / Manifest page shows both files, with
+      each component's entry, a searchable token table, and the raw JSON; axe is clean. Tests check the schema, that
+      every linked path exists, and a snapshot from the sample project. Stacked on PR 71. Next: m7-design-md.
+    files: [generators/manifest/, cli/src/stages/generate-manifest.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, schema/manifest.schema.json, packages/manifest/, llms.txt, pipeline.yaml, storybook/blocks/manifest.tsx, storybook/blocks/manifest.css, storybook/blocks/env.d.ts, storybook/pages/Agents/Manifest.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-manifest.md, docs/decisions/038-the-manifest-is-a-compact-index-written-by-ds-generate-with-llms-txt-and-a-viewer.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-manifest, m7-design-md]
+    summary: >-
+      PR 72 was merged into its stacked base (m7/playbooks-build) instead of main, so the manifest work is re-opened
+      against main as PR 73, unchanged. Started m7-design-md with a proposal: follow Google Labs' design.md format (as
+      Atlassian and Ant Design do), with front matter and component recipes generated from the tokens and resolved
+      tables; one file per brand under packages/design/, with the default brand at the repo root; judgment sections
+      (overview, brand and style, voice) saying plainly they are undecided until branding is; lint with
+      @google/design.md if the owner approves the dependency; and an Agents / DESIGN.md page. This PR targets main
+      directly so it cannot be stranded on a side branch. Next: m7-design-md, once the owner decides and PR 73 merges.
+    files: [docs/proposals/m7-design-md.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-design-md]
+    summary: >-
+      Built m7-design-md as the owner approved it (ADR 039). ds generate now writes packages/design/<brand>/DESIGN.md
+      for brands a and b, and DESIGN.md at the repo root (the default brand), in Google Labs' design.md format: front
+      matter with the semantic colors in light and dark groups, typography, rounded, spacing, and 17 component recipes
+      (per variant, state, and size) that reference those values, then the format's sections plus Accessibility,
+      Icons, and Axes. Brand, style, and voice are written as template defaults, following the owner's note that
+      Datum may become a template for trying pipelines and architectures. Each file is linted with @google/design.md
+      0.5.0 (new dev dependency, approved); any error fails, as does any warning except contrast on disabled recipes
+      and colors no recipe references. llms.txt and the manifest link it; Storybook's Agents / DESIGN.md page shows
+      each brand's front matter, rendered body, and raw file, axe clean. No planned stage remains in pipeline.yaml.
+      The brief's Purpose now names a third goal, at the owner's request: Datum as a testbed and template to fork
+      for trying other pipelines and architectures. Next: m7-skills.
+    files: [generators/design-md/, cli/src/stages/generate-design-md.ts, cli/src/stages/registry.ts, cli/src/commands/generate.ts, generators/manifest/, schema/manifest.schema.json, packages/design/, DESIGN.md, packages/manifest/, llms.txt, pipeline.yaml, package.json, package-lock.json, storybook/blocks/design-md.tsx, storybook/blocks/manifest.css, storybook/blocks/env.d.ts, storybook/pages/Agents/DesignMd.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-design-md.md, docs/decisions/039-design-md-follows-google-labs-format-one-file-per-brand-linted-by-its-own-tool.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-skills]
+    summary: >-
+      PR 74 (m7-design-md) merged. Started m7-skills with a proposal: skills for people building with Datum, in the
+      Agent Skills open standard (as 18 of the 21 systems in Kaelig's survey ship), checked by ds validate rather than
+      the standard's Python validator; hand-written skills/<name>/SKILL.md with references generated from the docs,
+      DESIGN.md, and the manifest; every component, prop, token, link, and ds command a skill names checked against
+      the system; three to start (datum-setup, datum-buttons, datum-review), with forms waiting for an input
+      component; installed with npx skills add and shown on an Agents / Skills page. Also commits the m7-design-md
+      authoring log's last update. Next: m7-skills, once the owner decides.
+    files: [docs/proposals/m7-skills.md, logs/authoring/m7-design-md.json, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-skills]
+    summary: >-
+      Built m7-skills as the owner approved it (ADR 040). Three hand-written Agent Skills in skills/ for people
+      building with Datum: datum-setup (stylesheets, brand, theme, and density, the app's CSS from bindable tokens,
+      DESIGN.md), datum-buttons (button or link, emphasis, label, size, icons, loading or disabled, submit), and
+      datum-review (must, should, and consider findings against usage, the accessibility contracts, and DESIGN.md).
+      A new validate-skills stage in ds validate checks each skill's front matter against the format and every
+      component, prop, value, glyph, token, CSS variable, link, and command it writes; a new generate-skills stage
+      copies the docs, DESIGN.md, and manifest each skill links into its references/, relinking the rest to the
+      repository. The manifest gains a skills array, llms.txt a Skills section, the add-component playbook a step to
+      update the skills, and Storybook an Agents / Skills page (axe clean). 299 tests pass. Next: m7-versioning,
+      which also publishes the skills with the package and fixes datum-setup's token stylesheet path.
+    files: [skills/, cli/src/lib/skills.ts, cli/src/stages/validate-skills.ts, cli/src/stages/generate-skills.ts, cli/src/stages/generate-manifest.ts, cli/src/stages/registry.ts, cli/src/commands/validate.ts, cli/src/commands/generate.ts, generators/manifest/, schema/manifest.schema.json, packages/manifest/, llms.txt, pipeline.yaml, storybook/blocks/skills.tsx, storybook/blocks/manifest.css, storybook/pages/Agents/Skills.mdx, cli/test/, packages/docs/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-skills.md, docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-versioning]
+    summary: >-
+      PR 75 (m7-skills) merged. Started m7-versioning with a proposal: one version for the whole system, kept in the
+      root package.json and written into every generated package and the manifest; the bump computed by comparing the
+      API (components, props, events, states, bindable tokens and their values, icons, skills) with a snapshot
+      committed at each release (releases/<version>.json), raisable with a reason but never lowered, mapped for 0.x;
+      CHANGELOG.md generated from the same comparison plus the merged pull requests, with no committed Unreleased
+      section; ds release on a release branch, then a workflow that tags and creates a GitHub Release with packed
+      tarballs, since npm stays out of scope for v1; and an Architecture / Releases page. It corrects ADR 040's
+      "published package" wording. Also commits the m7-skills authoring log's last update. Next: m7-versioning, once
+      the owner decides.
+    files: [docs/proposals/m7-versioning.md, logs/authoring/m7-skills.json, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-versioning]
+    summary: >-
+      Built m7-versioning as the owner approved it (ADR 041). Datum has one version, in the root package.json
+      (0.0.0 until the first release), written into the new @datum/tokens and @datum/icons package.json files,
+      @datum/react, and the manifest's release field. ds release compares the API (components, props, events,
+      states, bindable tokens and values, icons, skills) with the newest snapshot in releases/, computes the bump
+      (major for removed or incompatible, minor for added, patch otherwise; one step lower before 1.0; --bump with
+      --reason raises it, never lowers it), rebuilds every package at the new version, and writes the snapshot and a
+      CHANGELOG.md section with the merged pull requests. ds release --check, in CI and ds validate, fails on a
+      version set by hand. The Release workflow tags each new version on main and creates a GitHub Release with the
+      packed tarballs (npm stays out of scope). ds analyze writes the Unreleased data for a new Architecture /
+      Releases page (axe clean); the change report gains an owner list for stages run by hand. ADR 040's status is
+      amended. A trial 0.1.0 in the working tree packed all three packages and was then discarded; the real one goes
+      on its own branch. 306 tests pass. Next: m7-deprecation.
+    files: [cli/src/lib/release.ts, cli/src/commands/release.ts, cli/src/lib/git.ts, cli/src/lib/affected.ts, cli/src/lib/analysis.ts, cli/src/lib/commands.ts, cli/src/main.ts, cli/src/commands/, cli/src/stages/, generators/manifest/, generators/docs/playbooks.ts, schema/manifest.schema.json, package.json, packages/, skills/, pipeline.yaml, .github/workflows/ci.yml, .github/workflows/release.yml, storybook/blocks/releases.tsx, storybook/blocks/pipeline.tsx, storybook/pages/Architecture/Releases.mdx, cli/test/, AGENTS.md, README.md, docs/product-brief.md, docs/proposals/m7-versioning.md, docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md, docs/decisions/041-one-version-computed-from-api-snapshots-released-on-github.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-versioning]
+    summary: >-
+      PR 76 failed CI on one stale snapshot: the playbooks header changed (ds release computes the bump) after the
+      snapshots were last refreshed, so cli/test/fixtures/snapshots/generate-docs/packages/docs/playbooks.md still had
+      the old paragraph. Refreshed it; the snapshot tests pass locally, and CI is re-running. Next: once PR 76 merges,
+      cut 0.1.0 on release/v0.1.0, then m7-deprecation.
+    files: [cli/test/fixtures/snapshots/generate-docs/packages/docs/playbooks.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-versioning]
+    summary: >-
+      PR 76 merged. Cut Datum's first release, 0.1.0, with ds release on release/v0.1.0: package.json, every package,
+      and the manifest at 0.1.0, releases/0.1.0.json, and CHANGELOG.md listing the 71 merged pull requests. The first
+      run showed two gaps in ds release, fixed here with tests: it now writes the version into package-lock.json (and
+      ds validate fails when the lockfile is behind package.json), and a merge commit with an empty body takes its
+      title from the merged branch's last commit, skipping merges, instead of "Merge pull request #N from". The
+      datum-setup skill gains an install step from the GitHub Release tarballs, with the version read from the
+      manifest's release field. On merge, the Release workflow tags v0.1.0 and creates the GitHub Release. Next:
+      m7-deprecation.
+    files: [package.json, package-lock.json, packages/, skills/, releases/0.1.0.json, CHANGELOG.md, cli/src/lib/release.ts, cli/src/lib/git.ts, cli/src/commands/release.ts, cli/test/release.test.ts, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-deprecation]
+    summary: >-
+      PR 77 merged and the Release workflow published v0.1.0 as a GitHub Release with the three package tarballs;
+      installing @datum/tokens from its release URL worked. Started m7-deprecation with a proposal: deprecate bindable
+      tokens (DTCG $deprecated plus an org.datum.replaced-by extension; a rename keeps the old name as an alias),
+      components, props, enum values, and icons (a deprecated block in specs and icons.yaml), with the release read from
+      the snapshots. Each output marks them (CSS comment, @deprecated in TypeScript and React, a development-only React
+      warning, Figma variables hidden from publishing, docs banners, the manifest; DESIGN.md leaves them out). Removal
+      is allowed only after a released deprecation, with draft components exempt. packages/docs/migration.md is
+      generated per release with before and after examples. Next: the owner's six decisions, then build it.
+    files: [docs/proposals/m7-deprecation.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-deprecation]
+    summary: >-
+      Built m7-deprecation as approved (ADR 042). Tokens are marked with DTCG $deprecated (a reason) and
+      org.datum.replaced-by; specs with deprecated and deprecated-values blocks; icons with a deprecated block. ds
+      validate checks each marker and replacement, warns at each use in this repository's specs, fails a skill that
+      names a deprecated item, and refuses a removal the newest release snapshot does not record as deprecated (draft
+      components exempt, their breaking changes minor). Every output flags deprecations: a CSS comment, @deprecated
+      JSDoc in TypeScript and React, a development-only React warning (src/deprecated.ts), Figma variables hidden from
+      publishing and "Deprecated:" descriptions, docs banners and markers with the release they shipped in, the
+      manifest, the token explorer; DESIGN.md leaves deprecated tokens out. packages/docs/migration.md is generated per
+      release with before and after examples, shown on Architecture / Migration and in llms.txt; the changelog gains
+      Removed and Deprecated headings linking to it. The deprecate, rename, and remove playbooks have real steps. The
+      sample project carries one deprecation of each kind; cli/test/deprecation.test.ts covers the checks, the removal
+      rule, the release dating, and the guide. Next: m7-versioned-docs.
+    files: [cli/src/lib/tokens/deprecation.ts, cli/src/lib/deprecation.ts, cli/src/lib/release.ts, cli/src/lib/skills.ts, cli/src/stages/, cli/src/lib/tokens/, generators/docs/migration.ts, generators/docs/, generators/react/, generators/manifest/, generators/figma/, generators/design-md/index.ts, schema/, storybook/blocks/, storybook/pages/Architecture/Migration.mdx, pipeline.yaml, packages/, llms.txt, cli/test/, docs/decisions/042-deprecation-marked-in-sources-removal-after-a-released-deprecation.md, docs/proposals/m7-deprecation.md, docs/product-brief.md, tokens/AGENTS.md, specs/AGENTS.md, AGENTS.md, README.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-versioned-docs]
+    summary: >-
+      PR 78 merged (m7-deprecation). Started m7-versioned-docs with a proposal: publish Storybook to GitHub Pages at
+      ben-averill.github.io/datum from a gh-pages branch, one write-once folder per release (v<version>/) written by
+      the Release workflow, next/ for main, a root redirect to the newest release, and versions.json. A version menu
+      and an "old version" notice use Storybook's addon API with no dependency. Each release folder carries llms.txt,
+      the manifest, DESIGN.md, and the Markdown docs; the root llms.txt is the newest release's. package.json gains
+      homepage, which the changelog and manifest link. Assembly is a tested ds site command; no new pipeline stage.
+      A Storybook build is 8.9 MB, so every release is kept. Next: the owner's five decisions, then build it.
+    files: [docs/proposals/m7-versioned-docs.md, progress.yaml]
+  - date: 2026-12-28
+    by: claude-code
+    tasks: [m7-versioned-docs]
+    summary: >-
+      Built m7-versioned-docs as approved (ADR 043). Created the gh-pages branch with a placeholder page. ds site
+      assembles a release's write-once folder (v<version>/) or next/ into a gh-pages checkout: the Storybook build plus
+      llms.txt, DESIGN.md, the manifest, and the Markdown docs, with links kept inside the folder or pointed at the
+      repository at that tag, then versions.json, a root redirect to the newest release, and the root llms.txt. The
+      Docs workflow publishes next/ on each merge to main and v<version>/ when the Release workflow calls it (or by
+      hand, to backfill a tag); CI runs ds site --check. A Version menu in the Storybook toolbar opens the same page in
+      another version, and old versions and next/ show a notice naming the latest release; checked on a local copy of
+      the site. package.json gains homepage, which the changelog ("Docs for this release"), the manifest (links.site),
+      and llms.txt link. Waiting on the owner to turn on GitHub Pages, then the 0.1.0 backfill. Next: m7-governance.
+    files: [cli/src/lib/site.ts, cli/src/commands/site.ts, cli/src/main.ts, cli/src/lib/commands.ts, cli/src/lib/release.ts, cli/src/commands/release.ts, cli/src/stages/generate-manifest.ts, cli/test/site.test.ts, cli/test/manifest.test.ts, generators/manifest/, schema/manifest.schema.json, storybook/.storybook/manager.ts, storybook/pages/StartHere.mdx, .github/workflows/docs.yml, .github/workflows/release.yml, .github/workflows/ci.yml, package.json, packages/manifest/, llms.txt, skills/datum-setup/SKILL.md, docs/decisions/043-versioned-docs-one-write-once-folder-per-release-on-github-pages.md, docs/proposals/m7-versioned-docs.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    tasks: [m7-versioned-docs]
+    summary: >-
+      PR 79 merged and the owner turned on GitHub Pages from gh-pages. The Docs workflow published next/ from the
+      merge, then the 0.1.0 backfill (started by hand with version 0.1.0); both succeeded. Checked live: the root
+      redirects to v0.1.0/, versions.json lists 0.1.0 with next, the root llms.txt links into v0.1.0/, and the
+      release folder serves its Markdown docs. On next/ the Version menu lists next and 0.1.0, the notice names 0.1.0
+      as the latest release, and switching opens the same Button docs page in 0.1.0. Next: m7-governance.
+    files: [progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    tasks: [m7-governance]
+    summary: >-
+      Started m7-governance with a proposal: a short, hand-written CONTRIBUTING.md at the root that links the existing
+      rules (anyone may propose through an issue or a fork's pull request; the owner decides, accepts ADRs, and merges;
+      three sizes of change, fix, addition, and change of shape, each with its path), five questions for a new semantic
+      token versus reuse with no new check, three issue templates, and Storybook pages that read existing files:
+      Governance / Contributing, Naming (the Rules sections of tokens/AGENTS.md and specs/AGENTS.md), and Repo map
+      (AGENTS.md's Source of truth table), plus the brief's missing Decisions page from docs/decisions. No code of
+      conduct yet. Next: the owner's six decisions, then build it.
+    files: [docs/proposals/m7-governance.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    tasks: [m7-governance]
+    summary: >-
+      Built m7-governance as approved, with a code of conduct added now at the owner's choice (ADR 044).
+      CONTRIBUTING.md links the rules where they live: anyone proposes, the owner decides and merges, three sizes of
+      change each with its path, and five questions for a new semantic token. CODE_OF_CONDUCT.md is adapted in short
+      from the Contributor Covenant 2.1, with reports to the maintainer through the GitHub profile, so no address is
+      committed. Three issue forms and a pull request template that links CONTRIBUTING.md. A new stage,
+      generate-governance, run by ds progress, writes the data for Governance / Contributing, Code of conduct, Naming,
+      and Repo map and the brief's Decisions page, and fails naming the file and heading when a section is missing;
+      ds validate fails when a contribution file links a missing file. Tests and a snapshot from the sample project
+      cover both. That finishes M7's build tasks; M7 waits on the owner's review (m7-review is next), and its summary is written.
+    files: [CONTRIBUTING.md, CODE_OF_CONDUCT.md, .github/ISSUE_TEMPLATE/, .github/pull_request_template.md, cli/src/lib/governance.ts, cli/src/stages/generate-governance.ts, cli/src/stages/validate-project.ts, cli/src/stages/registry.ts, cli/src/commands/progress.ts, cli/test/governance.test.ts, cli/test/snapshots.test.ts, cli/test/analyze.test.ts, cli/test/sync.test.ts, cli/test/fixtures/project/, cli/test/fixtures/snapshots/, pipeline.yaml, storybook/blocks/governance.tsx, storybook/pages/Governance/, storybook/pages/Decisions.mdx, storybook/.storybook/preview.ts, docs/decisions/044-governance-one-contributing-doc-that-links-the-rules-where-they-live.md, docs/proposals/m7-governance.md, docs/product-brief.md, AGENTS.md, README.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    tasks: [m7-review]
+    summary: >-
+      Prepared the owner's milestone 7 review. Every M7 deliverable in the brief is built (ADRs 033 to 044) and
+      main's CI passes after PR 80; the Docs workflow published next/ with the Governance and Decisions pages. Open
+      for the owner: ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039 (DESIGN.md) are still Proposed;
+      the brief's Core Technical Commitments checkboxes are all built but unticked; and three brief items are not
+      built: a Patterns page, an AGENTS.md rules page under Agents, and the ds new component and ds check commands.
+      Fixed the Docs workflow's commit message on gh-pages, which read "Publish v0.1.00.1.0 docs" for a release.
+      Next: the owner's review of M7.
+    files: [.github/workflows/docs.yml, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    tasks: [m7-review]
+    summary: >-
+      At the owner's word in the M7 review, marked ADRs 037 (playbooks), 038 (manifest and llms.txt), and 039
+      (DESIGN.md) Accepted and ticked all six Core Technical Commitments in the brief, each already built. Still open
+      in the review: whether to schedule or drop the unbuilt brief items (a Patterns page, an AGENTS.md rules page,
+      ds new component, ds check), and approving the milestone. Next: the rest of the owner's review of M7.
+    files: [docs/decisions/037-*, docs/decisions/038-*, docs/decisions/039-*, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    tasks: [m7-review]
+    summary: >-
+      At the owner's choice in the M7 review, moved the four unbuilt brief items to later phases: Storybook's Patterns
+      page to Dogfooding, where a real screen gives combinations to document, and the AGENTS.md rules page, ds new
+      component, and ds check to Hardening. The brief marks each where it is described, and the phase descriptions
+      name them. The brief now says CI runs each step's check, since ds check does not exist yet. Next: the owner
+      approves milestone 7, then it and m7-review are marked done and Dogfooding starts.
+    files: [docs/product-brief.md, progress.yaml]
+  - date: 2026-12-29
+    by: claude-code
+    tasks: [m7-review]
+    summary: >-
+      The owner approved milestone 7, so m7-review, the milestone, and the Build phase are done. Added milestone 8 for
+      the Dogfooding phase with two tasks, a plan and the owner's review, since next must name an open task; its build
+      tasks come from the approved plan. Next: m8-plan, a proposal for the screen, which must settle how a real
+      screen fits a v1 that has only Button and Icon. README's status line now says the build milestones are done.
+    files: [README.md, docs/product-brief.md, progress.yaml]

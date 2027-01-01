@@ -16,6 +16,13 @@ stages:
     milestone: m1
     status: implemented
     paths: [progress.yaml]
+  - id: src-sessions
+    kind: source
+    title: Session log
+    description: logs/sessions/, one file per milestone of handoff notes, oldest first. PROGRESS.md shows the newest five, and Storybook shows them all (ADR 045).
+    milestone: m8
+    status: implemented
+    paths: [logs/sessions/]
   - id: src-pipeline
     kind: source
     title: pipeline.yaml
@@ -50,7 +57,7 @@ stages:
   - id: src-authoring
     kind: source
     title: Authoring log
-    description: logs/authoring/, one file per task of what the agent read, wrote, and checked, with paths and times only. ds log import writes it from Claude Code transcripts, and the Stop hook imports each session as it ends.
+    description: logs/authoring/, one file per task of what the agent read, wrote, and checked, with paths and times only. ds log import writes it from Claude Code transcripts, and each handoff runs it (ADR 045).
     milestone: m6
     status: implemented
     paths: [logs/authoring/]
@@ -73,7 +80,7 @@ stages:
   - id: validate-project
     kind: validator
     title: Validate project files
-    description: Schema and cross-reference checks for progress.yaml and pipeline.yaml, and the CI workflow's gate (ADR 026). The checks job, the one required check, must need every other job and run with always(), and each implemented ds stage must have a CI step, a generator with --check.
+    description: Schema and cross-reference checks for progress.yaml, logs/sessions/, and pipeline.yaml, and the CI workflow's gate (ADR 026). The checks job, the one required check, must need every other job and run with always(), and each implemented ds stage must have a CI step, a generator with --check.
     milestone: m1
     status: implemented
     command: ds validate
@@ -359,6 +366,7 @@ stages:
 
 edges:
   - { from: src-progress, to: validate-project }
+  - { from: src-sessions, to: validate-project }
   - { from: src-pipeline, to: validate-project }
   - { from: validate-project, to: generate-progress }
   - { from: generate-progress, to: out-progress-md }

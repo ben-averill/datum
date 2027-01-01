@@ -1,0 +1,13 @@
+# Sessions of milestone m0, oldest first. Append each handoff at the end. Schema: schema/sessions.schema.json
+
+sessions:
+  - date: 2026-12-06
+    by: claude-code
+    tasks: [m0-figma, m0-axes, m0-modes, m0-adr]
+    summary: >-
+      Ran the milestone 0 spike in /spike. Style Dictionary 5.8 resolved all 8 axis combinations through a
+      DTCG 2025.10 resolver adapter, and the layered CSS passed browser checks including nested switching.
+      The Figma Console MCP built the Button component set with bindings; mode switching failed on the
+      single-mode plan, then passed for all 8 combinations after the owner upgraded to Professional.
+      Wrote ADR 001, which the owner accepted.
+    files: [spike/, docs/decisions/001-spike-findings.md]

@@ -1,0 +1,50 @@
+# Sessions of milestone m8, oldest first. Append each handoff at the end. Schema: schema/sessions.schema.json
+
+sessions:
+  - date: 2026-12-30
+    by: claude-code
+    tasks: [m8-plan]
+    summary: >-
+      The owner rescoped the project: Datum is an exploration template, a place to explore how design systems can be
+      built. It has no finished state, it changes as the landscape does, and systems created from it later will differ
+      by when they were made; none are created yet. The brief's Purpose now leads with that, the portfolio piece is the
+      second goal, and a base for personal projects is the third. Added an open-ended Exploration phase before
+      Dogfooding, run in rounds, and milestone 8, not yet started, is now the first round; the dogfooding screen moves
+      to its own later phase, where its proposal must settle how a real screen fits a v1 with only Button and Icon.
+      README and AGENTS.md say the same. Next: m8-plan, a review of the pipeline against today's design systems,
+      proposing what to simplify, replace, try, or keep.
+    files: [docs/product-brief.md, README.md, AGENTS.md, progress.yaml, logs/authoring/m7-diagram.json, logs/authoring/m8-rescope.json]
+  - date: 2026-12-30
+    by: claude-code
+    tasks: [m8-plan]
+    summary: >-
+      Reviewed the pipeline and how design systems are built now, and wrote the proposal for the first exploration
+      round (docs/proposals/m8-first-exploration-round.md). Its question is what adding a component costs: each one
+      still needs a React and a Figma template by hand, and two components cannot show whether the pipeline scales.
+      It recommends trying shared renderers and a recipe per behavior pattern in place of the templates, with Button
+      and Icon's output unchanged as the test and a stated point at which to stop; a Text field as the third
+      component; and two simplifications, sessions split out of progress.yaml and the authoring log written at handoff
+      instead of every turn. A test build showed Storybook's own component manifest cannot read Datum's props under
+      TypeScript 7, so Datum's stays. Next: the owner's four decisions, then the build tasks are added.
+    files: [docs/proposals/m8-first-exploration-round.md, progress.yaml, logs/authoring/]
+  - date: 2026-12-31
+    by: claude-code
+    tasks: [m8-plan]
+    summary: >-
+      The owner approved the milestone 8 proposal, all four decisions as written, so m8-plan is done and the four build
+      tasks are added: m8-history, m8-recipes, m8-text-field-spec, and m8-text-field, each its own pull request against
+      main. The brief now allows one draft Text field beyond Button and Icon and describes the round. Next: m8-history,
+      which moves sessions out of progress.yaml and the authoring log's write from every turn to handoff.
+    files: [docs/proposals/m8-first-exploration-round.md, docs/product-brief.md, progress.yaml]
+  - date: 2026-12-31
+    by: claude-code
+    tasks: [m8-history]
+    summary: >-
+      Moved every session out of progress.yaml into logs/sessions/, one file per milestone, with its own schema and
+      checks; a comparison with the old file found all 107 unchanged and in the same order. PROGRESS.md shows the
+      newest five and is about 20 KB, down from 150 KB; Storybook still shows them all. A logged session, not a
+      progress.yaml edit, now satisfies the Stop hook and the CI handoff check. The handoff runs ds log import before the
+      commit, and the Stop hook writes nothing, so a commit leaves the tree clean; what an agent does after the import
+      waits for the next handoff. Recorded as ADR 045, amending ADRs 003 and 028. Next: m8-recipes, shared renderers
+      and recipes, with Button and Icon's output unchanged.
+    files: [logs/sessions/, progress.yaml, schema/, cli/, generators/progress/, pipeline.yaml, docs/, AGENTS.md, .claude/commands/handoff.md, .github/, storybook/]

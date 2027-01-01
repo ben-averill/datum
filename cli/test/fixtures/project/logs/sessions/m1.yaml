@@ -1,0 +1,6 @@
+sessions:
+  - date: 2026-01-02
+    by: agent
+    tasks: [m1-cli]
+    summary: Built the CLI.
+    files: [cli/]

@@ -1,0 +1,246 @@
+# Sessions of milestone m3, oldest first. Append each handoff at the end. Schema: schema/sessions.schema.json
+
+sessions:
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-schema]
+    summary: >-
+      Started milestone 3 with the spec schema. schema/spec.schema.json (version 1) defines a component spec:
+      schema version, name, title, description, status, anatomy, props (enum, boolean, string, number, with
+      type-specific rules), states from a fixed set with fixed precedence, layered token bindings (base,
+      variants, sizes, states) over a fixed list of 15 platform-neutral properties, and optional usage. Token
+      paths may use {prop} placeholders, so a state override can follow the variant (hover per emphasis)
+      without nested or conditional overrides; this is the one addition to the brief's model and is decision
+      3 in docs/proposals/m3-spec-schema.md, which asks the owner to approve eight decisions (new task
+      m3-plan). The new validate-specs stage checks every specs/<name>/<name>.spec.yaml against the schema
+      and that each name matches its folder, with errors in the usual file, line, field, expected, fix shape;
+      pipeline.yaml marks src-specs and validate-specs implemented. specs/AGENTS.md holds the authoring
+      rules, a sample Button spec in cli/test/fixtures/specs exercises every section, and the shared-tier
+      count now sees control.{size}. Cross-reference checks wait for m3-errors. Next: the owner's decision on
+      the proposal, then m3-composition.
+    files: [schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/stages/validate-specs.ts, cli/src/stages/registry.ts, cli/src/commands/validate.ts, cli/src/lib/schema.ts, cli/src/lib/tokens/shared-tier.ts, cli/test/specs.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, specs/AGENTS.md, docs/proposals/m3-spec-schema.md, pipeline.yaml, AGENTS.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-plan]
+    summary: >-
+      The owner approved the spec format proposal as written, all eight recommendations, so the proposal's
+      status is Accepted and m3-plan is done. The schema merged in PR 20 already follows every decision, so
+      nothing else changes. m3-adrs now notes that its ADRs record these decisions. Next is m3-composition.
+    files: [docs/proposals/m3-spec-schema.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-composition]
+    summary: >-
+      Added composition to the spec schema. An anatomy part can be another component (component: icon), with
+      the props passed to it under props: a literal of the child prop's type, or {prop} to pass one of the
+      parent's props. Across that boundary only props pass: validate-specs rejects any token binding on a
+      component part, in every layer. Color reaches a child one way, by the rule that foreground carries into
+      the parts inside a part unless they bind their own, so a button's icons follow its label color in every
+      state. when: <prop> makes a part optional, and default: null makes an enum, string, or number prop
+      optional and unset. New cross-spec checks (cli/src/lib/composition.ts) cover a missing or self-naming
+      child, passed props the child lacks, literals that do not fit, placeholders of the wrong type or with
+      values the child rejects, required child props not passed, an optional prop feeding a required one
+      without when, a when that can never be off, and components containing themselves. The test fixtures
+      now hold a sample Icon that the sample Button composes. 98 tests, typecheck, and validate pass. Next is
+      m3-a11y.
+    files: [schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/lib/composition.ts, cli/src/lib/schema.ts, cli/src/stages/validate-specs.ts, cli/test/composition.test.ts, cli/test/specs.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, cli/test/fixtures/specs/icon/icon.spec.yaml, specs/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-a11y]
+    summary: >-
+      Added the accessibility and behavior contract to the spec schema, required in every spec. behavior names
+      a WAI-ARIA Authoring Practices pattern (or none) and the events the component reports, each with the
+      states that block it; specs name the pattern rather than a library primitive so they stay platform
+      neutral, and the M4 headless-primitive ADR maps patterns to React Aria or Radix. accessibility holds the
+      rules the M5 tests will verify: the ARIA role, the string prop that gives the accessible name, keys and
+      the event each fires, focus (tab stop, and whether a disabled component keeps focus), the ARIA attribute
+      announcing each prop-driven state, and contrast minimums no lower than WCAG AA. New checks
+      (cli/src/lib/accessibility.ts) keep a contract consistent: interactive components have a required name
+      and a focus rule, keys fire declared events, a tab stop has a focus-visible ring bound, non-interactive
+      components have no keys, events, or tab stop, and every prop-driven state is announced. The sample
+      Button and Icon carry full contracts (the Icon's optional label makes it decorative when unset). 111
+      tests, typecheck, and validate pass. Contrast is checked against resolved bindings in m3-expand. Next is
+      m3-category.
+    files: [schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/lib/accessibility.ts, cli/src/lib/composition.ts, cli/src/lib/schema.ts, cli/src/stages/validate-specs.ts, cli/test/accessibility.test.ts, cli/test/composition.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, cli/test/fixtures/specs/icon/icon.spec.yaml, specs/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-category]
+    summary: >-
+      Added category metadata. specs/categories.yaml (schema/categories.schema.json) lists the brief's six
+      purpose categories in sidebar order (actions, forms, navigation, feedback, data-display, layout), and
+      every spec now has a required category that validate-specs checks against that list, reporting a broken
+      list once rather than on every spec. A new generate-navigation stage, run by ds progress, writes
+      storybook/.generated/navigation.json: each category with its components and a storyTitle such as
+      Components/Actions/Button, which the M4 story generator will use, so moving a component is a one-field
+      change. Storybook sorts the Components section by category order, a new Components/Overview page lists
+      every category and its components (empty until the Icon and Button specs land), and Start Here now
+      links Foundations and Components. The sample Icon sits in data-display. Checked in the browser with the
+      sample specs copied in temporarily; 119 tests, both typechecks, and validate pass. Next is m3-errors.
+    files: [specs/categories.yaml, schema/categories.schema.json, schema/spec.schema.json, cli/src/lib/specs.ts, cli/src/stages/validate-specs.ts, cli/src/stages/generate-navigation.ts, cli/src/stages/registry.ts, cli/src/commands/progress.ts, generators/navigation/index.ts, cli/test/category.test.ts, cli/test/helpers.ts, cli/test/specs.test.ts, cli/test/composition.test.ts, cli/test/accessibility.test.ts, cli/test/fixtures/specs/button/button.spec.yaml, cli/test/fixtures/specs/icon/icon.spec.yaml, storybook/.storybook/preview.ts, storybook/blocks/components.tsx, storybook/blocks/status.tsx, storybook/pages/Components/Overview.mdx, specs/AGENTS.md, AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-icon-set]
+    summary: >-
+      Split icons into a foundation and a component, at the owner's request. specs/categories.yaml gains a
+      media category (icons, images, avatars) after Data Display, which now describes structured content,
+      and the sample Icon moved to it, so Storybook places it at Components/Media/Icon; Button still composes
+      it by name. Categories live in categories.yaml, not a schema enum, so adding media was a data edit. The
+      icon set is new: icons/icons.yaml (schema/icons.schema.json) curates 28 Lucide glyphs, each with a
+      right-to-left mirror flag. lucide-static 1.88.0 is the approved dependency; its license is ISC, plus MIT
+      for the glyphs from Feather. New stages validate-icons (every name a current Lucide glyph, old names
+      reported with their replacement, typos with the closest names) and build-icons (ds build writes the
+      committed packages/icons/ with icons.json and Lucide's LICENSE, checked for drift in CI). New command
+      ds icon add <name...> judges mirror from the name, with --mirror and --no-mirror to override, inserts in
+      order, and rebuilds the package. The token package write and check moved to cli/src/lib/outputs.ts to
+      serve both packages. Foundations/Iconography shows a searchable glyph browser with size and direction
+      toggles, the icon.size tokens per density beside text of the same step, and usage rules (decorative or
+      labeled, RTL mirroring, color, adding a glyph). ADR 009 (Proposed) records the split. Component docs,
+      the manifest, and Button docs do not exist yet (M7 and m3-button-spec), so the links checked are the
+      navigation and composition. 130 tests, both typechecks, validate, build --check, and build-storybook
+      pass; checked in the browser. Next is m3-errors.
+    files: [specs/categories.yaml, specs/AGENTS.md, icons/icons.yaml, schema/icons.schema.json, cli/package.json, package-lock.json, cli/src/lib/icons.ts, cli/src/lib/icon-package-types.ts, cli/src/lib/outputs.ts, cli/src/stages/validate-icons.ts, cli/src/stages/build-icons.ts, cli/src/stages/build-tokens.ts, cli/src/stages/registry.ts, cli/src/commands/icon.ts, cli/src/commands/build.ts, cli/src/commands/validate.ts, cli/src/main.ts, cli/test/icons.test.ts, cli/test/category.test.ts, cli/test/fixtures/specs/icon/icon.spec.yaml, packages/icons/, storybook/blocks/icons.tsx, storybook/blocks/icons.css, storybook/pages/Foundations/Iconography.mdx, storybook/.storybook/preview.ts, docs/decisions/009-icon-set-in-foundations.md, AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-errors]
+    summary: >-
+      Added the cross-reference checks to validate-specs (cli/src/lib/references.ts). Layer keys must name
+      what exists: a variant an enum or boolean styling prop and one of its values (a size variant is told to
+      move to tokens.sizes, a state prop to tokens.states), a size layer a value of the size prop, and a state
+      layer a state the spec lists; a state a prop turns on must be listed too. Each binding must name an
+      anatomy part, and each placeholder an enum prop that always has a value. With the resolved tokens, which
+      ds validate now passes in, every token path is filled in with each value its placeholders take (the
+      layer's own value in a variant or size layer) and must exist, with the nearest tokens of the right type
+      suggested; must have the property's type (a new PROPERTY_TYPES map: color, dimension, or typography);
+      and must be semantic or shared tier, never a primitive or brand slot. Tiers come from the resolver
+      layer, now computed once in cli/src/lib/tokens/tiers.ts for both these checks and the token explorer
+      (explorer output unchanged). Two variant props may not set the same part property, and beta and stable
+      specs need usage.do and usage.dont. A spelling-distance helper moved to cli/src/lib/closest.ts for the
+      icon and token suggestions. specs/AGENTS.md and the validate-specs pipeline entry describe the rules.
+      144 tests (14 new), typecheck, validate, and build --check pass. Checking literal glyph names passed to
+      Icon waits for m3-icon-spec. Next is m3-expand.
+    files: [cli/src/lib/references.ts, cli/src/lib/tokens/tiers.ts, cli/src/lib/tokens/explorer.ts, cli/src/lib/closest.ts, cli/src/lib/icons.ts, cli/src/lib/specs.ts, cli/src/stages/validate-specs.ts, cli/src/commands/validate.ts, cli/test/references.test.ts, specs/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-expand]
+    summary: >-
+      Added expansion into a fully resolved table, stacked on the m3-errors branch (PR 26 was waiting on a
+      stuck CI queue). cli/src/lib/expand.ts turns each spec that passes validation into rows: one per
+      combination of the props its token layers depend on (enum props that key a variant or fill a
+      placeholder, size when sizes are bound, boolean styling props), in rest and each listed state. Each
+      part property resolves to a token with the layer that set it; parts inside the root take its
+      foreground, marked inherited; component parts get their props with the row's values. Rows hold one
+      state each, and the table carries the precedence for merging states that apply together. The sample
+      Button expands to 36 rows, as the proposal predicted. cli/src/lib/spec-contrast.ts checks contrast on
+      every row in every brand, theme, and density at the spec's accessibility.contrast minimums (text parts
+      at the text minimum, child components and sized parts at non-text), skipping disabled rows as WCAG
+      allows, and reports each failing token pair once with the rows and axes. A new expand-specs stage in
+      ds build writes the committed packages/specs/ (GENERATED.md plus <name>.json per spec; none yet in the
+      repo), checked for drift in CI; pipeline.yaml routes Figma sync, docs, and the manifest through it.
+      validateSpecs now takes the resolved tokens with their values (SpecTokens). 155 tests (11 new),
+      typecheck, validate, and build --check pass. Next is m3-icon-spec.
+    files: [cli/src/lib/expand.ts, cli/src/lib/spec-contrast.ts, cli/src/lib/tokens/contrast.ts, cli/src/stages/expand-specs.ts, cli/src/stages/validate-specs.ts, cli/src/stages/registry.ts, cli/src/commands/build.ts, cli/test/expand.test.ts, packages/specs/GENERATED.md, specs/AGENTS.md, AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-icon-spec]
+    summary: >-
+      Added the first real component spec, specs/icon/icon.spec.yaml (category media): a glyph part sized
+      by icon.size.{size}, a required name, an optional label that makes a standalone icon an img and
+      leaves it decorative when unset, and a tone prop (inherit, default, muted) whose variants bind
+      color.icon.default and color.icon.muted. inherit binds nothing, so inside Button the icon follows the
+      container's foreground. It expands to 9 rows (3 sizes by 3 tones). To let ds validate check glyph
+      names, props gain a fifth type, icon (ADR 010, Proposed): its value is a name in icons/icons.yaml.
+      cli/src/lib/glyphs.ts checks every name a spec writes out (an icon prop's default, or a literal passed
+      to a child's icon prop), suggesting ds icon add for a Lucide glyph missing from the set and the
+      closest set glyphs otherwise; forwarding with {prop} needs an icon prop, so the existing same-type
+      rule carries the check down. validateSpecs takes the glyph names as a third input from validate and
+      build, and pipeline.yaml gains the validate-icons to validate-specs edge. The fixtures' name and
+      icon-leading/icon-trailing props are now icon props. Storybook's Components overview lists Icon under
+      Media (and says "1 category"). 160 tests (5 new), typecheck, validate, build --check, and the
+      Storybook typecheck pass. Next is m3-button-spec.
+    files: [specs/icon/icon.spec.yaml, packages/specs/icon.json, schema/spec.schema.json, cli/src/lib/glyphs.ts, cli/src/lib/specs.ts, cli/src/lib/composition.ts, cli/src/stages/validate-specs.ts, cli/src/stages/validate-icons.ts, cli/src/commands/validate.ts, cli/src/commands/build.ts, cli/test/glyphs.test.ts, cli/test/expand.test.ts, cli/test/composition.test.ts, cli/test/fixtures/specs/icon/icon.spec.yaml, cli/test/fixtures/specs/button/button.spec.yaml, storybook/blocks/components.tsx, docs/decisions/010-glyph-names-are-an-icon-prop-type.md, specs/AGENTS.md, pipeline.yaml, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-button-spec]
+    summary: >-
+      Checked the owner's brief checklist against docs/product-brief.md and the repo. The brief covers every
+      item, but it predates several decisions the repo has made: Lucide (it still says Lucide or Phosphor),
+      the curated icons/icons.yaml and ds icon add, Foundations > Iconography and the Media category, the
+      mirror flag living in the icon set rather than the spec, the rem and px policy (ADR 008), no bot
+      account and zero required approvals (ADR 003 revised), and specs naming a WAI-ARIA pattern rather
+      than a headless primitive. Its states list also says active where the repo says pressed. Three chat
+      decisions are in neither the brief nor the repo (icon.stroke-width, absoluteStrokeWidth, selected
+      states by color or background), so they became the new task m3-icon-stroke. Then added
+      specs/button/button.spec.yaml (category actions), stacked on m3/icon-spec: emphasis and size bind the
+      shared control tier and the action colors, icon-leading and icon-trailing are icon props passed to
+      Icon, and a spinner part (Icon with loader-circle, when loading) shows progress. Disabled stays
+      focusable and announced with aria-disabled; loading is announced with aria-busy; both block press.
+      It expands to 36 rows, every one passing contrast in all 8 permutations. The control group's
+      provisional warning now names Button. Storybook's Components overview lists both specs. 161 tests,
+      typecheck, validate, and build --check pass. Next is m3-icon-stroke, then m3-adrs.
+    files: [specs/button/button.spec.yaml, packages/specs/button.json, cli/test/expand.test.ts, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-icon-stroke]
+    summary: >-
+      At the owner's request, updated docs/product-brief.md to match decisions made since it was written:
+      the rem and px unit policy (ADR 008); states named rest and pressed; behavior contracts naming a
+      WAI-ARIA pattern, with each platform's generator choosing the headless primitive; Iconography under
+      Foundations and the Media category (ADR 009); the current repo structure (ADR 003, with AGENTS.md as
+      the full map) and nested AGENTS.md files only once a folder has local rules; the review gate with no
+      bot account and zero required approvals (ADR 003 revised); ds status, ds progress, and ds icon add in
+      the CLI list; the right-to-left mirror flag living in icons/icons.yaml; and the icon decisions (Lucide,
+      the curated list, icon.stroke-width with absoluteStrokeWidth, color through color.icon.* or the
+      surrounding foreground, selected states by color or background). Stacked on m3/button-spec. No code
+      changed. m3-icon-stroke stays next: it builds the stroke width the brief now states.
+    files: [docs/product-brief.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-icon-stroke]
+    summary: >-
+      Added the icon stroke width the owner decided in chat. tokens/semantic/base.json gains icon.stroke-width,
+      a px dimension referencing dimension.border.thick (2px, Lucide's default, a placeholder), so it builds
+      to every output (--icon-stroke-width in CSS stays px). Specs gain a sixteenth binding property,
+      stroke-width (a dimension), in the schema and PROPERTY_TYPES, and the Icon binds
+      glyph.stroke-width: icon.stroke-width, so every row of its table carries it. Storybook's Iconography
+      page now draws glyphs at the token's width with non-scaling strokes (checked in the browser: 2px at
+      16, 20, 24, and 28px) and gains a Stroke section and the rule that selected states change color or
+      background, never the glyph. ADR 011 (Proposed) records the decision; the brief cites it. Also made
+      keeping the brief current a standing rule, at the owner's request: AGENTS.md (working rules and the
+      handoff steps), the handoff command, and the write-adr skill now say to update docs/product-brief.md
+      in the same pull request as any decision that changes it. 162 tests (1 new, 1 extended), typecheck,
+      validate, build --check, and the Storybook typecheck pass. Next is m3-adrs.
+    files: [tokens/semantic/base.json, tokens/AGENTS.md, packages/tokens/, packages/specs/icon.json, schema/spec.schema.json, cli/src/lib/specs.ts, specs/icon/icon.spec.yaml, cli/test/type.test.ts, cli/test/glyphs.test.ts, storybook/blocks/icons.css, storybook/pages/Foundations/Iconography.mdx, docs/decisions/011-icon-strokes-keep-one-width.md, docs/product-brief.md, AGENTS.md, .claude/commands/handoff.md, .claude/skills/write-adr/SKILL.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-adrs]
+    summary: >-
+      Recorded milestone 3's decisions as ADRs 012 to 016, all Proposed: layered token bindings in a fixed
+      order with placeholders, one variant prop per part property, the closed state set and its precedence,
+      16 binding properties, and bindable tiers derived from the resolver (012); the resolved table, its
+      dimensions, single-state rows merged by precedence, inherited foreground, contrast per row with disabled
+      exempt, and which generators read it (013); props only across component boundaries with foreground as
+      the one carried value (014); behavior naming a WAI-ARIA pattern, closed ARIA lists, testable focus and
+      announcement rules, and Button staying focusable while disabled (015); and one versioned spec per
+      folder, five prop types, usage required from beta, and purpose-based categories (016). Writing 015
+      showed the contrast check skipped specs that declare no minimums, while the accepted m3-a11y decision
+      says AA applies; spec-contrast.ts now fills in AA for any minimum left out, and the test asserts it.
+      The brief cites the ADRs (and the beta usage rule), the spec proposal points to them, and the README
+      describes milestone 3. The milestone summary is written; next is the owner review, m3-review. 162 tests,
+      typecheck, validate, and build --check pass.
+    files: [docs/decisions/012-layered-bindings-in-a-fixed-order.md, docs/decisions/013-specs-expand-into-a-resolved-table.md, docs/decisions/014-only-props-cross-a-component-boundary.md, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/016-one-versioned-spec-per-folder-with-a-category.md, cli/src/lib/spec-contrast.ts, cli/test/expand.test.ts, specs/AGENTS.md, docs/product-brief.md, docs/proposals/m3-spec-schema.md, README.md, progress.yaml]
+  - date: 2026-12-07
+    by: claude-code
+    tasks: [m3-review]
+    summary: >-
+      The owner approved milestone 3 and asked that its main decisions follow industry practice. Checked each
+      against established systems and writers (Curtis, Frost, Pitre, Polaris, Material, Carbon, MUI, Atlassian,
+      React Spectrum, MDN, WCAG). Kept four, adding their precedent to the ADRs: glyph names as an icon prop
+      type (ADR 010 now weighs Curtis's slot as the general case), Icon's tone with inherit (Polaris), one
+      stroke width at every size (ADR 011 now weighs optical sizes), and disabled rows exempt from contrast
+      (WCAG). Changed Button to the industry default: a disabled Button leaves the tab order (focus disabled:
+      skipped, the native disabled button), and a loading Button keeps its focus, width, and name, with its
+      spinner, now the last part, centered over the hidden icons and label. ADR 015 records both, with
+      focusable disabled buttons as the rejected alternative; ADRs 009 to 016 are Accepted. The brief says
+      nothing these change. Milestone 3 is done. 162 tests, typecheck, validate, and build --check pass.
+      Next is milestone 4, starting with m4-headless.
+    files: [specs/button/button.spec.yaml, packages/specs/button.json, docs/decisions/009-icon-set-in-foundations.md, docs/decisions/010-glyph-names-are-an-icon-prop-type.md, docs/decisions/011-icon-strokes-keep-one-width.md, docs/decisions/012-layered-bindings-in-a-fixed-order.md, docs/decisions/013-specs-expand-into-a-resolved-table.md, docs/decisions/014-only-props-cross-a-component-boundary.md, docs/decisions/015-behavior-names-a-pattern-and-accessibility-is-testable.md, docs/decisions/016-one-versioned-spec-per-folder-with-a-category.md, progress.yaml]

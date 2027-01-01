@@ -1,4 +1,5 @@
-// Stage generate-progress: PROGRESS.md and the Storybook status data, from progress.yaml and pipeline.yaml.
+// Stage generate-progress: PROGRESS.md and the Storybook status data, from progress.yaml, logs/sessions/,
+// and pipeline.yaml.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,7 +24,7 @@ export function progressFiles(files: Required<Pick<ProjectFiles, 'progress'>> & 
   ]);
 }
 
-// check=true writes nothing and reports drift between progress.yaml and PROGRESS.md.
+// check=true writes nothing and reports drift between the sources and PROGRESS.md.
 export function generateProgress(root: string, files: ProjectFiles, opts: { check: boolean }): GenerateResult {
   if (!files.progress) {
     return { written: [], issues: [{ severity: 'error', file: 'progress.yaml', field: '', expected: 'a valid progress.yaml', fix: 'run ds validate and fix the errors first' }] };
@@ -35,7 +36,7 @@ export function generateProgress(root: string, files: ProjectFiles, opts: { chec
     if (current === markdown) return { written: [], issues: [] };
     return {
       written: [],
-      issues: [{ severity: 'error', file: PROGRESS_MD, field: '', expected: current === null ? 'PROGRESS.md to exist' : 'PROGRESS.md to match progress.yaml', fix: 'run ds progress and commit the result; never edit PROGRESS.md by hand' }],
+      issues: [{ severity: 'error', file: PROGRESS_MD, field: '', expected: current === null ? 'PROGRESS.md to exist' : 'PROGRESS.md to match progress.yaml and logs/sessions/', fix: 'run ds progress and commit the result; never edit PROGRESS.md by hand' }],
     };
   }
   const out = progressFiles({ ...files, progress: files.progress }, new Date().toISOString());

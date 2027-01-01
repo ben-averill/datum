@@ -24,6 +24,7 @@ test('a source runs the steps downstream of it, and nothing else', () => {
   assert.deepEqual(steps('progress.yaml'), ['progress', 'analyze']);
   assert.deepEqual(steps('pipeline.yaml'), ['generate', 'progress', 'analyze']);
   assert.deepEqual(steps('logs/authoring/m7-docs.json'), ['progress']);
+  assert.ok(steps('logs/sessions/m8.yaml').includes('progress'));
   assert.deepEqual(steps('progress.yaml', 'icons/icons.yaml'), ['build', 'generate', 'figma', 'progress', 'analyze']);
   assert.deepEqual(affectedSteps(pipeline, ['progress.yaml', 'specs/icon/icon.spec.yaml']).because, {
     progress: 'progress.yaml', analyze: 'progress.yaml', build: 'specs/icon/icon.spec.yaml', generate: 'specs/icon/icon.spec.yaml', figma: 'specs/icon/icon.spec.yaml',

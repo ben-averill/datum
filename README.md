@@ -55,7 +55,7 @@ Edit the sources; never edit generated files by hand.
 | `tokens/` | DTCG tokens and their resolver document (brand, theme, and density axes) | `packages/tokens/`: CSS, TypeScript, Swift, Figma variables, and the token explorer's data |
 | `icons/icons.yaml` | The curated Lucide icon set; `npm run ds -- icon add <name>` grows it | `packages/icons/` |
 | `specs/` | One YAML spec per component | `packages/specs/` (every combination, resolved), `packages/react/`, `stories/`, `packages/docs/`, and `packages/figma/` |
-| `progress.yaml` | Phases, milestones, tasks, and the session log | `PROGRESS.md` and Storybook's status pages |
+| `progress.yaml`, `logs/sessions/` | Phases, milestones, and tasks; and the session log | `PROGRESS.md` and Storybook's status pages |
 | `pipeline.yaml` | Every pipeline stage and the order they run in | Storybook's Architecture / Pipeline page |
 
 - Generated packages are committed, and CI fails when they differ from their sources. A pre-commit hook catches the same thing earlier and names the fix.

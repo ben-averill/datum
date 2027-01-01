@@ -34,15 +34,15 @@ jobs:
       - id: install
         run: npm ci
 
-      - name: Validate progress.yaml, pipeline.yaml, this workflow, the tokens, the icons, and the specs
+      - name: Validate progress.yaml, the sessions, pipeline.yaml, this workflow, the tokens, the icons, and the specs
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run validate
 
-      - name: Session handoff (work files changed means progress.yaml changed)
+      - name: Session handoff (work files changed means a session was logged)
         if: ${{ !cancelled() && steps.install.outcome == 'success' && github.event_name == 'pull_request' }}
         run: npm run ds -- validate --base "origin/${{ github.base_ref }}"
 
-      - name: PROGRESS.md matches progress.yaml
+      - name: PROGRESS.md matches progress.yaml and logs/sessions/
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run ds -- progress --check
 

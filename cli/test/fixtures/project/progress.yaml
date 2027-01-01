@@ -57,17 +57,3 @@ milestones:
       - id: m2-review
         title: Owner review
         status: todo
-
-sessions:
-  - date: 2026-01-02
-    by: agent
-    milestone: m1
-    tasks: [m1-cli]
-    summary: Built the CLI.
-    files: [cli/]
-  - date: 2026-01-04
-    by: agent
-    milestone: m2
-    tasks: [m2-schema]
-    summary: Wrote the token schema. Next, build the tokens.
-    files: [schema/]

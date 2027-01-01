@@ -2,7 +2,7 @@
 
 - Date: 2026-12-12
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Accepted (2026-12-12, by Ben Averill, approving docs/proposals/m6-analysis-and-authoring-log.md as written, with the logs committed)
+- Status: Accepted (2026-12-12, by Ben Averill, approving docs/proposals/m6-analysis-and-authoring-log.md as written, with the logs committed). Amended by [ADR 045](045-sessions-in-one-file-per-milestone-and-the-authoring-log-written-at-handoff.md): the handoff imports the log, not the Stop hook
 
 ## Context
 
