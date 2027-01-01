@@ -54,6 +54,19 @@ export interface Part {
 export const placeholderOf = (value: unknown): string | undefined =>
   typeof value === 'string' ? /^\{([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\}$/.exec(value)?.[1] : undefined;
 
+/** The string prop a text part shows: the one with the part's name. A part that is a component shows none. */
+export const textPropOf = (spec: Spec, part: string): string | undefined =>
+  !spec.anatomy[part]?.component && spec.props?.[part]?.type === 'string' ? part : undefined;
+
+/** The state that turns a part on, such as loading for a spinner, when a state does rather than a prop being set. */
+export const stateOf = (spec: Spec, part: string): State | undefined => {
+  const when = spec.anatomy[part]?.when;
+  return when === undefined ? undefined : spec.props?.[when]?.state;
+};
+
+/** Whether a part sits over the others, which keep their space but are hidden: a component shown while loading. */
+export const isOverlay = (spec: Spec, part: string): boolean => !!spec.anatomy[part]?.component && stateOf(spec, part) === 'loading';
+
 /** Every token layer of a spec, each with its path in the file, in resolution order. */
 export function layersOf(spec: Spec): Array<{ path: Array<string>; layer: Layer }> {
   const t = spec.tokens;

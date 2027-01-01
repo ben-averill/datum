@@ -53,7 +53,7 @@
     "anatomy": {
       "type": "object",
       "minProperties": 1,
-      "description": "Named parts. Every other section refers to parts by these names. List the root part first.",
+      "description": "Named parts. Every other section refers to parts by these names. List the root part first. A part that is not a component shows the string prop with its name (ADR 046).",
       "propertyNames": {
         "$ref": "#/$defs/name"
       },
@@ -125,7 +125,7 @@
       "required": [
         "pattern"
       ],
-      "description": "What the component does, in platform-neutral terms. Generators map the pattern to a headless primitive on each platform (for React, the choice recorded in M4).",
+      "description": "What the component does, in platform-neutral terms. The pattern sets the interaction contract; accessibility.role chooses the recipe a generator uses on each platform (ADR 046).",
       "properties": {
         "pattern": {
           "enum": [
@@ -214,7 +214,7 @@
             "group",
             "heading"
           ],
-          "description": "The ARIA role of the root part. none means the component adds no semantics of its own."
+          "description": "The ARIA role of the root part, which also chooses the recipe each generator uses (ADR 046). none means the component adds no semantics of its own."
         },
         "name": {
           "$ref": "#/$defs/name",

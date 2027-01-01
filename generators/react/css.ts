@@ -109,7 +109,7 @@ export function tokenRules(spec: Spec): Rule[] {
 }
 
 /**
- * The component's stylesheet. `structure` is the template's layout mechanics (display, alignment), which are
+ * The component's stylesheet. `structure` is the recipe's and override's layout mechanics (display, alignment), which are
  * not design values and so are not tokens; it comes first so the token rules can never be overridden by it.
  * It fails on a declaration that names a left or right side, which a right-to-left layout would not follow
  * (ADR 019). `steps` gives each container step's CSS width (container.<step>), for a spec with containers.
@@ -138,7 +138,7 @@ export function componentCss(spec: Spec, header: string, structure: string, step
   const css = `${header}\n\n@layer datum.components {\n${body}\n}\n`;
   const physical = physicalDeclarations(css).map((p) => `line ${p.line}, ${p.declaration} (use ${p.use})`);
   if (physical.length) {
-    throw new Error(`the ${spec.name} stylesheet names a left or right side, which a right-to-left layout would not follow: ${physical.join('; ')}; fix its template in generators/react/`);
+    throw new Error(`the ${spec.name} stylesheet names a left or right side, which a right-to-left layout would not follow: ${physical.join('; ')}; fix its recipe or override in generators/react/`);
   }
   return css;
 }

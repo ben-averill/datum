@@ -10,7 +10,7 @@ import { buildIcons } from '../src/stages/build-icons.ts';
 import { buildReact, checkReact, filesOf, writeReact, REACT_PACKAGE } from '../src/stages/generate-react.ts';
 import { componentCss, tokenRules } from '../../generators/react/css.ts';
 import type { Spec } from '../src/lib/specs.ts';
-import { REPO } from './helpers.ts';
+import { REPO, plainButton } from './helpers.ts';
 
 const icons = validateIcons(REPO);
 const specs = validateSpecs(REPO, tokensFor(REPO, await validateTokens(REPO)), glyphsOf(icons)).specs.map((s) => s.data);
@@ -19,12 +19,13 @@ const spec = (name: string) => structuredClone(specs.find((s) => s.name === name
 const generate = (list: Spec[] = specs) => buildReact(list, iconFiles, new Map());
 const file = (path: string) => generate().files.get(`${REACT_PACKAGE}/${path}`)!;
 
-test('every spec with a template gets a component, and one without a template is reported, not generated', () => {
+test('every spec whose role has a recipe gets a component, and one without is reported, not generated', () => {
   const out = generate();
   assert.deepEqual(out.generated, ['button', 'icon']);
   assert.deepEqual(out.skipped, []);
   const card = spec('icon');
   card.name = 'card';
+  card.accessibility.role = 'region';
   const withCard = generate([...specs, card]);
   assert.deepEqual(withCard.skipped, ['card']);
   assert.ok(![...withCard.files.keys()].some((f) => f.includes('/card/')));
@@ -72,11 +73,11 @@ test('the Icon stylesheet binds each size and tone from tokens, leaves inherit t
   assert.match(css, /\.datum-icon\[data-mirror\]:dir\(rtl\) \{\n {4}transform: scaleX\(-1\);/);
 });
 
-test('the Icon template fails, naming the prop, when its spec stops declaring one it reads', () => {
+test('the Icon override fails, naming the prop, when its spec stops declaring one it reads', () => {
   const icon = spec('icon');
   delete icon.props!.tone;
   delete icon.tokens.variants;
-  assert.throws(() => generate([icon]), /reads the props tone, which specs\/icon\/icon\.spec\.yaml no longer declares/);
+  assert.throws(() => generate([icon]), /the Icon override \(generators\/react\/icon\.ts\) reads the prop tone, which specs\/icon\/icon\.spec\.yaml does not declare/);
 });
 
 test('token layers become rules in resolution order, states last in precedence, each on its React Aria attribute', () => {
@@ -139,11 +140,72 @@ test('a loading Button hides its content in place and centers the spinner, which
   assert.ok(css.indexOf('border-style: none') < css.indexOf("[data-emphasis='secondary']"));
 });
 
-test('the Button template fails, naming what it reads, when its spec stops declaring a part or event', () => {
+test('the Button override and the button recipe each fail, naming what they read, when the spec stops declaring it', () => {
   const button = spec('button');
   delete button.anatomy.spinner;
+  assert.throws(() => generate([spec('icon'), button]), /the Button override \(generators\/react\/button\.ts\) reads the part spinner, which specs\/button\/button\.spec\.yaml does not declare/);
   delete button.behavior.events;
-  assert.throws(() => generate([spec('icon'), button]), /reads the part spinner, event press, which specs\/button\/button\.spec\.yaml no longer declares/);
+  assert.throws(() => generate([spec('icon'), button]), /the button recipe \(generators\/react\/recipes\.ts\) reads the event press/);
+});
+
+test('a new component whose role has a recipe needs no code of its own (ADR 046)', () => {
+  const out = generate([spec('icon'), plainButton(spec('button'))]);
+  const tsx = out.files.get(`${REACT_PACKAGE}/src/chip/Chip.tsx`)!;
+  assert.deepEqual(out.generated, ['chip', 'icon']);
+  assert.match(tsx, /generators\/react\/recipes\.ts/);
+  assert.match(tsx, /export interface ChipProps extends Omit<AriaAttributes, 'aria-label' \| 'aria-labelledby'>/);
+  assert.match(tsx, /isDisabled=\{disabled\}\n {6}onPress=\{onPress\}\n {4}>\n {6}\{iconLeading && <Icon/);
+  assert.match(tsx, /<span className="datum-chip-label">\n {8}\{label\}/);
+  assert.match(out.files.get(`${REACT_PACKAGE}/src/chip/chip.css`)!, /\.datum-chip-label \{\n {4}min-inline-size: 0;/);
+});
+
+test('a recipe refuses a spec that promises assistive technology or the keyboard more than it delivers', () => {
+  const chip = plainButton(spec('button'));
+  chip.behavior.pattern = 'toggle-button';
+  chip.accessibility.focus!.disabled = 'focusable';
+  chip.accessibility.states!.disabled = 'aria-busy';
+  chip.accessibility.keyboard![0]!.keys.push('ArrowDown');
+  assert.throws(() => generate([spec('icon'), chip]), /the button recipe \(generators\/react\/recipes\.ts\) does not deliver what specs\/chip\/chip\.spec\.yaml asks for: behavior\.pattern toggle-button, the key ArrowDown, accessibility\.focus\.disabled focusable, accessibility\.states\.disabled aria-busy/);
+});
+
+test('a state shown only by color, and a name a prop can turn off, both fail', () => {
+  const selected = plainButton(spec('button'));
+  selected.props!.selected = { type: 'boolean', description: 'Chosen.', default: false };
+  selected.tokens.variants!.selected = { true: { container: { 'border-color': 'color.action.secondary.border' } } };
+  assert.throws(() => generate([spec('icon'), selected]), /renders the prop selected/);
+  const unnamed = plainButton(spec('button'));
+  unnamed.props!['show-label'] = { type: 'boolean', description: 'Shows it.', default: true };
+  unnamed.anatomy.label!.when = 'show-label';
+  assert.throws(() => generate([spec('icon'), unnamed]), /no part always shows it, so the button could have no name/);
+});
+
+test('another loading button gets the loading layout from the recipe, and one with no spinner or label fails', () => {
+  const send = { ...spec('button'), name: 'send', title: 'Send' };
+  const files = generate([spec('icon'), send]).files;
+  assert.match(files.get(`${REACT_PACKAGE}/src/send/send.css`)!, /\.datum-send\[data-pending\]\[data-loading-label\] > :not\(\.datum-send-spinner\) \{\n {4}visibility: hidden;/);
+  assert.match(files.get(`${REACT_PACKAGE}/src/send/Send.tsx`)!, /data-loading-label=\{loadingLabel \? '' : undefined\}/);
+  const silent = structuredClone(send);
+  delete silent.anatomy.spinner;
+  assert.throws(() => generate([spec('icon'), silent]), /has a loading state, so it needs a component part shown by it/);
+});
+
+test('an image needs an override to draw it, and the override must draw every part', () => {
+  const avatar = { ...spec('icon'), name: 'avatar', title: 'Avatar' };
+  assert.throws(() => generate([avatar]), /the img recipe .* needs an override with children to draw specs\/avatar\/avatar\.spec\.yaml/);
+  const captioned = spec('icon');
+  captioned.anatomy.caption = { description: 'Words.' };
+  captioned.props!.caption = { type: 'string', description: 'Words.', required: true };
+  assert.throws(() => generate([captioned]), /renders the prop caption, part caption of specs\/icon/);
+});
+
+test('a prop, event, or part that nothing renders fails generation and is named', () => {
+  const chip = plainButton(spec('button'));
+  chip.props!.tooltip = { type: 'string', description: 'A hint.', default: null };
+  chip.behavior.events!.hover = { description: 'The pointer entered.' };
+  assert.throws(() => generate([spec('icon'), chip]), /nothing in generators\/react\/ renders the prop tooltip, event hover of specs\/chip\/chip\.spec\.yaml; map it in the button recipe/);
+  const badge = plainButton(spec('button'));
+  badge.anatomy.badge = { description: 'A dot.' };
+  assert.throws(() => generate([spec('icon'), badge]), /draws the part badge of specs\/chip\/chip\.spec\.yaml: it is not a component, and no string prop has its name/);
 });
 
 test('a loading label names the spinner and takes the hidden content out of the name; without one the name stays the label', () => {

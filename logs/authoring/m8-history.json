@@ -112,6 +112,6 @@
     {"at":"2027-01-01T00:03:25.328Z","kind":"read","category":"references","path":"docs/decisions"},
     {"at":"2027-01-01T00:48:43.770Z","kind":"owner"},
     {"at":"2027-01-01T00:49:15.657Z","kind":"owner"},
-    {"at":"2027-01-01T00:49:24.902Z","kind":"check","check":"test"}
+    {"at":"2027-01-01T00:49:24.902Z","kind":"check","check":"test","ok":true}
   ]
 }

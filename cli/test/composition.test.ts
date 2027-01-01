@@ -123,3 +123,18 @@ test('a component may not contain itself through another', () => {
   assert.equal(issue.field, 'anatomy');
   assert.match(issue.expected, /button contains icon contains button|icon contains button contains icon/);
 });
+
+test('the root part is always there and is not another component', () => {
+  const dir = withSamples();
+  edit(dir, ICON, /(anatomy:\n {2}[a-z-]+:\n)/, '$1    when: label\n');
+  const issue = only(dir);
+  assert.match(issue.field, /^anatomy\.[a-z-]+\.when$/);
+  assert.match(issue.expected, /the first part is the root/);
+});
+
+test('a text part that shows an optional prop needs when', () => {
+  const dir = withSamples();
+  edit(dir, 'specs/card/card.spec.yaml', '    required: true\n', '    default: null\n');
+  const issue = errors(dir).find((i) => i.field === 'anatomy.title');
+  assert.match(issue?.fix ?? '', /add when: title, or make title required/);
+});

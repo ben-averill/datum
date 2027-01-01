@@ -3,7 +3,8 @@
 
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { REPO } from './helpers.ts';
+import { REPO, plainButton } from './helpers.ts';
+import { expandSpec } from '../src/lib/expand.ts';
 import { validateTokens } from '../src/stages/validate-tokens.ts';
 import { glyphsOf, validateIcons } from '../src/stages/validate-icons.ts';
 import { tokensFor, validateSpecs } from '../src/stages/validate-specs.ts';
@@ -76,6 +77,32 @@ test('a binding a part cannot carry in Figma fails generation, naming the part a
   assert.ok(issue, JSON.stringify(out.issues));
   assert.match(issue.expected, /a binding the Figma generator can draw on a text part, but label binds border-color/);
   assert.equal(out.issues.filter((i) => i.field === 'anatomy.label').length, 1, 'named once, not once per row');
+});
+
+test('a new component is drawn from its role with no code of its own, and a role with no layout is skipped (ADR 046)', () => {
+  const chip = plainButton(inputs.specs.find((s) => s.name === 'button')!);
+  const withChip = (role: string) => {
+    chip.accessibility.role = role;
+    return generateFigma({ ...inputs, specs: [...inputs.specs, chip], tables: new Map([...inputs.tables, ['chip', expandSpec(chip)]]) });
+  };
+  const out = withChip('button');
+  assert.deepEqual(out.issues, []);
+  assert.deepEqual(out.generated, ['icon', 'button', 'chip']);
+  const data = DATA(out.files.get(`${FIGMA_PACKAGE}/07-chip.js`)!);
+  assert.deepEqual(data.properties.map((p: { name: string }) => p.name), ['Label', 'Icon leading', 'Icon trailing']);
+  assert.deepEqual(data.variants[0].tree.children.map((c: { part: string }) => c.part), ['icon-leading', 'label', 'icon-trailing']);
+  assert.deepEqual(withChip('region').skipped, ['chip']);
+});
+
+test('an optional text part gets a text and a boolean property with different names', () => {
+  const chip = plainButton(inputs.specs.find((s) => s.name === 'button')!);
+  chip.anatomy.hint = { description: 'More.', when: 'hint' };
+  chip.props!.hint = { type: 'string', description: 'More.', default: null, example: 'Optional' };
+  const out = generateFigma({ ...inputs, specs: [...inputs.specs, chip], tables: new Map([...inputs.tables, ['chip', expandSpec(chip)]]) });
+  const data = DATA(out.files.get(`${FIGMA_PACKAGE}/07-chip.js`)!);
+  assert.deepEqual(data.properties.map((p: { name: string }) => p.name), ['Label', 'Hint', 'Icon leading', 'Icon trailing', 'Show hint']);
+  const hint = data.variants[0].tree.children.find((c: { part: string }) => c.part === 'hint');
+  assert.deepEqual([hint.textProperty, hint.visibleProperty, hint.text], ['Hint', 'Show hint', 'Optional']);
 });
 
 test('a token with no Figma variable fails generation and keeps that component out', () => {

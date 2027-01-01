@@ -58,7 +58,7 @@ export async function runGenerate(root: string, component: string | undefined, o
       if (!specs.specs.some((s) => s.data.name === component)) {
         issues.push({ severity: 'error', file: 'specs/', field: '', expected: `a spec named ${component}`, fix: `use one of: ${specs.specs.map((s) => s.data.name).join(', ')}` });
       } else if (!generated.includes(component)) {
-        issues.push({ severity: 'error', file: `specs/${component}/${component}.spec.yaml`, field: '', expected: `a React template for ${component}`, fix: 'add one in generators/react/ (its milestone task does)' });
+        issues.push({ severity: 'error', file: `specs/${component}/${component}.spec.yaml`, field: '', expected: `a role with a recipe, to generate ${component}`, fix: 'add a recipe for its accessibility.role in generators/react/recipes.ts' });
       }
       react = filesOf(out.files, component);
       story = storyOf(stories, component);
@@ -90,7 +90,7 @@ export async function runGenerate(root: string, component: string | undefined, o
     const touched = takeChanged(root);
     if (ok) for (const f of touched) console.log(`  ${f}`);
     const count = opts.check ? '' : `; ${touched.length || 'no'} file${touched.length === 1 ? '' : 's'} changed`;
-    const skip = skipped.length ? `; no React template yet for ${skipped.join(', ')}` : '';
+    const skip = skipped.length ? `; no React recipe yet for the role of ${skipped.join(', ')}` : '';
     console.log(ok ? `ds generate: ${verb} ${(component ? [REACT_PACKAGE, STORIES_DIR, DOCS_PACKAGE] : [REACT_PACKAGE, STORIES_DIR, DOCS_PACKAGE, FIGMA_PACKAGE, MANIFEST_PACKAGE, DESIGN_PACKAGE]).map((p) => `${p}/`).join(', ')}${component ? '' : `, ${LLMS_FILE}, ${ROOT_DESIGN_FILE}, skills/*/references/`} (${(component ? [component] : generated).join(', ') || 'no components'})${component ? '' : skip}${count} (${summarize(issues)})` : `ds generate: failed (${summarize(issues)})`);
   }
   return ok ? 0 : 1;

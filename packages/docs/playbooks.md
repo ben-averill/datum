@@ -56,7 +56,7 @@ ds validate checks the name, that every brand and theme defines it, its contrast
 
 ## Add a component
 
-A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; templates for React and Figma are written in generators/, then ds sync generates its React, stories, docs, manifest entry, and Figma chunk.
+A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; its role's recipe draws it, or a new one is written in generators/ (ADR 046), then ds sync generates its React, stories, docs, manifest entry, and Figma chunk.
 
 - Version bump: Minor
 - Example paths: `specs/`
@@ -66,8 +66,8 @@ A spec is written by hand (no task builds ds new; ADR 037), validated and expand
    `npm run sync -- --skip-figma`
 3. Add a glyph the spec names that the icon set lacks.
    `npm run ds -- icon add <name>`
-4. Write the React template, generators/react/<name>.ts, and register it in generators/react/index.ts. It writes only mechanics: every color, length, and font comes from the spec's bindings.
-5. Write the Figma template, generators/figma/<name>.ts, and register it in generators/figma/index.ts.
+4. If the component's accessibility.role has no recipe, add one in generators/react/recipes.ts, and its layout in generators/figma/render.ts. Recipes write only mechanics: every color, length, and font comes from the spec's bindings.
+5. If generation names something the recipe cannot render, add it to the recipe when every component with the role could use it. Otherwise write a short override, generators/react/<name>.ts or generators/figma/<name>.ts, and register it in that folder's index.ts (ADR 046).
 6. Generate the component, its stories, its docs, and its Figma chunk.
    `npm run generate`
 7. Typecheck the generated component and its stories.
@@ -94,7 +94,7 @@ Edit the spec; ds sync validates it, expands its resolved table with the new row
 1. Add the enum value or boolean prop, or the state, to the spec, with its token bindings in the right layer (specs/AGENTS.md). One variant prop per part property.
 2. Save. ds sync validates, writes the new resolved rows, and regenerates the component's outputs.
    `npm run sync -- --skip-figma` Runs on its own in npm run dev and after an agent edit.
-3. A new state or prop the template handles by hand (a new event, a new part) needs a change to the component's template in generators/react/ and generators/figma/.
+3. A new prop, event, or state the recipe does not map fails generation, naming it: map it in the role's recipe in generators/react/recipes.ts, or in the component's override (ADR 046).
 4. Run the stories as tests; the new combinations are in the story grid.
    `npm run test-storybook`
 5. Run the spec-reviewer and accessibility-checker agents on the component.
@@ -130,7 +130,7 @@ A deprecation plus an add; the old name stays, pointing at the new one, until a 
 
 1. Add the new name, following the add a token or add a component playbook.
 2. Deprecate the old name with the new one as its replacement, following the deprecate playbook. A token keeps its old path as an alias: $value set to the new path in braces.
-3. Move the specs and templates in this repo to the new name; the warnings from ds validate and Architecture / Dependencies list what uses the old one.
+3. Move the specs and overrides in this repo to the new name; the warnings from ds validate and Architecture / Dependencies list what uses the old one.
 4. Save, then commit with the outputs.
    `npm run sync`
 5. Remove the old name in a later major release, following the remove playbook.

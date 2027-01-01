@@ -2,7 +2,7 @@
 
 - Date: 2026-12-07
 - Author: Claude Code, for the project owner (Ben Averill)
-- Status: Accepted (2026-12-11, by Ben Averill, in the milestone 4 review, with the industry practice noted below)
+- Status: Accepted (2026-12-11, by Ben Averill, in the milestone 4 review, with the industry practice noted below). Decision 3, a template per component, amended by [ADR 046](046-one-renderer-and-a-recipe-per-role-in-place-of-component-templates.md)
 
 ## Context
 

@@ -42,7 +42,7 @@ export const hasDeprecations = (spec: Spec) => !!spec.deprecated || Object.value
 export const componentDeprecation = (spec: Spec) =>
   spec.deprecated ? `\n *\n * @deprecated ${spec.deprecated.replacement ? `Use ${pascal(spec.deprecated.replacement)}. ` : ''}${doc(spec.deprecated.reason)}` : '';
 
-/** The import a template adds when the component warns about deprecations. */
+/** The import added when the component warns about deprecations. */
 export const deprecationImport = (spec: Spec) => (hasDeprecations(spec) ? "\nimport { warnDeprecated } from '../deprecated.ts';" : '');
 
 /** The first statements of a component's body: in development, a warning the first time a deprecated component,

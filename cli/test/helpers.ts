@@ -2,6 +2,7 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import type { Spec } from '../src/lib/specs.ts';
 
 export const REPO = resolve(import.meta.dirname, '../..');
 
@@ -23,6 +24,20 @@ export function withSampleSpecs(): string {
   cpSync(join(REPO, 'cli/test/fixtures/specs'), join(dir, 'specs'), { recursive: true });
   cpSync(join(REPO, 'specs/categories.yaml'), join(dir, 'specs/categories.yaml'));
   return dir;
+}
+
+/** A made-up component with Button's role and none of its loading, for which no generator has code (ADR 046). */
+export function plainButton(button: Spec): Spec {
+  const chip = structuredClone(button);
+  chip.name = 'chip';
+  chip.title = 'Chip';
+  delete chip.anatomy.spinner;
+  delete chip.props!.loading;
+  delete chip.props!['loading-label'];
+  chip.states = chip.states!.filter((s) => s !== 'loading');
+  delete chip.accessibility.states!.loading;
+  for (const e of Object.values(chip.behavior.events!)) e['blocked-by'] = e['blocked-by']!.filter((s) => s !== 'loading');
+  return chip;
 }
 
 export function edit(dir: string, file: string, from: string | RegExp, to: string): void {

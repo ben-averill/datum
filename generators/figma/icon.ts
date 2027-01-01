@@ -1,4 +1,4 @@
-// Figma template for Icon (ADR 030). A variant is a frame sized by icon.size.<size> holding an instance of one
+// Icon's override in Figma (ADR 030, 046), since a glyph is an instance scaled to its frame, not a laid out part. A variant is a frame sized by icon.size.<size> holding an instance of one
 // glyph component, scaled to fill it, so swapping the glyph (the Name property) keeps the size and tone. Tone
 // colors the glyph's stroke; inherit shows color.icon.default, and a parent such as Button binds its own
 // foreground on the instance, as currentColor does in CSS.

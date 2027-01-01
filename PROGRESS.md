@@ -3,8 +3,8 @@
 # Datum progress
 
 - **Phase:** Exploration (in progress)
-- **Milestone:** M8 First exploration round, 2 of 6 tasks done (33%)
-- **Next task:** `m8-recipes` Try shared renderers and a recipe per behavior pattern in place of component templates
+- **Milestone:** M8 First exploration round, 3 of 6 tasks done (50%)
+- **Next task:** `m8-text-field-spec` Write the Text field spec and the schema changes it needs
 - **Blockers:** none
 
 ## Phases
@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | Spike | done | 100% |
 | Build | done | 100% |
-| Exploration | in progress | 33% |
+| Exploration | in progress | 50% |
 | Dogfooding | to do | 0% |
 | Hardening | to do | 0% |
 | Storytelling | to do | 0% |
@@ -143,11 +143,11 @@ The docs, agent files, and release are generated from the sources and published 
 - [x] `m7-governance` Governance and contribution docs (2026-12-29, claude-code)
 - [x] `m7-review` Owner review of milestone 7 (2026-12-29, Ben Averill)
 
-### M8 First exploration round (in progress, 2 of 6)
+### M8 First exploration round (in progress, 3 of 6)
 
 - [x] `m8-plan` Review the pipeline against today's design systems and propose what to simplify, replace, try, or keep (2026-12-31, claude-code)
 - [x] `m8-history` Split sessions out of progress.yaml, and write the authoring log at handoff instead of every turn (2026-12-31, claude-code)
-- [ ] `m8-recipes` Try shared renderers and a recipe per behavior pattern in place of component templates
+- [x] `m8-recipes` Try shared renderers and a recipe per behavior pattern in place of component templates (2026-12-31, claude-code)
 - [ ] `m8-text-field-spec` Write the Text field spec and the schema changes it needs
 - [ ] `m8-text-field` Generate Text field for React, Storybook, docs, and Figma
 - [ ] `m8-review` Owner review of milestone 8 (assigned to Ben Averill)
@@ -155,6 +155,13 @@ The docs, agent files, and release are generated from the sources and published 
 ## Recent sessions
 
 The newest 5, newest first. Every session is in `logs/sessions/`, one file per milestone.
+
+### 2026-12-31, claude-code, M8
+
+Replaced the template per component with one renderer per platform, a recipe per accessibility role, and short overrides (ADR 046). Button and Icon's generated React and Figma code is byte for byte unchanged; only the prose in the two GENERATED.md files changed. A made-up component with Button's role generates for both platforms with no code of its own. Both reviewers ran: Button and Icon pass as shipped, and their must findings on the recipes are fixed, so generation now fails when a spec promises a prop, state, key, or name the component would drop, and the loading layout moved into the button recipe. specs/AGENTS.md and the schema state the conventions the renderers read. It is more code so far, 495 lines for 367, which only more components can repay. Next: m8-text-field-spec, whose notes list what the reviews left for it.
+
+- Tasks: `m8-recipes`
+- Files: `generators/react/`, `generators/figma/`, `cli/`, `schema/spec.schema.json`, `specs/AGENTS.md`, `docs/`, `pipeline.yaml`, `AGENTS.md`, `packages/docs/`, `skills/`
 
 ### 2026-12-31, claude-code, M8
 
@@ -183,10 +190,3 @@ The owner rescoped the project: Datum is an exploration template, a place to exp
 
 - Tasks: `m8-plan`
 - Files: `docs/product-brief.md`, `README.md`, `AGENTS.md`, `progress.yaml`, `logs/authoring/m7-diagram.json`, `logs/authoring/m8-rescope.json`
-
-### 2026-12-29, claude-code, M7
-
-The owner approved milestone 7, so m7-review, the milestone, and the Build phase are done. Added milestone 8 for the Dogfooding phase with two tasks, a plan and the owner's review, since next must name an open task; its build tasks come from the approved plan. Next: m8-plan, a proposal for the screen, which must settle how a real screen fits a v1 that has only Button and Icon. README's status line now says the build milestones are done.
-
-- Tasks: `m7-review`
-- Files: `README.md`, `docs/product-brief.md`, `progress.yaml`

@@ -1,6 +1,6 @@
 ---
 name: accessibility-checker
-description: Reviews a component's accessibility (its spec's behavior and accessibility sections, the generated React and CSS, and its stories) against the WAI-ARIA Authoring Practices and WCAG 2.2 AA, for what automated tests miss, and reports findings with fixes. Use after writing or changing a spec or a React template, before opening its pull request, or when asked for an accessibility review.
+description: Reviews a component's accessibility (its spec's behavior and accessibility sections, the generated React and CSS, and its stories) against the WAI-ARIA Authoring Practices and WCAG 2.2 AA, for what automated tests miss, and reports findings with fixes. Use after writing or changing a spec or a React recipe or override, before opening its pull request, or when asked for an accessibility review.
 tools: Read, Grep, Glob, Bash, WebFetch
 model: inherit
 ---
@@ -13,7 +13,7 @@ Automation already covers part of this. `ds validate` checks the accessibility c
 
 1. Run `npm run validate`. If it reports errors for this component, report them as they are and stop.
 2. Read the spec, `specs/<name>/<name>.spec.yaml`, and its resolved table, `packages/specs/<name>.json`, which gives each part's token in every combination.
-3. Read the generated component, `packages/react/src/<name>/` (the `.tsx` and the `.css`), its template in `generators/react/`, and its stories, `stories/<name>.stories.tsx`.
+3. Read the generated component, `packages/react/src/<name>/` (the `.tsx` and the `.css`), its role's recipe in `generators/react/recipes.ts` and its override if it has one (`generators/react/<name>.ts`), and its stories, `stories/<name>.stories.tsx`.
 4. Find the token values the component renders with in `packages/tokens/css/datum.css`, for sizes and focus rings.
 5. Read the APG pattern the spec names in `behavior.pattern` (https://www.w3.org/WAI/ARIA/apg/patterns/). If you cannot reach it, say so and review from what you know of the pattern, marking those verdicts as unverified.
 
@@ -41,10 +41,10 @@ Some of this needs a person: listening with a screen reader, zooming a real brow
 Lead with a verdict: **ready**, or **changes needed** with the count of must-fix findings. Then one entry per finding, most severe first:
 
 - **Severity:** must (a person is blocked, or a WCAG 2.2 AA criterion fails), should (a person is slowed or confused), or could (a judgment call to weigh).
-- **Where:** the file and line (spec, template, or generated output; a fix to generated output belongs in its spec or template).
+- **Where:** the file and line (spec, recipe, override, or generated output; a fix to generated output belongs in one of the others).
 - **Finding:** what goes wrong, and for whom, in one or two sentences.
 - **Why:** the WCAG success criterion or the APG pattern section.
-- **Fix:** the change to make, in the spec or the template.
+- **Fix:** the change to make, in the spec, the recipe, or the override.
 
 Where a finding could be caught by a rule every time, say so in its fix, so it can move into `ds validate`.
 

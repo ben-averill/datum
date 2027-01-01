@@ -48,3 +48,16 @@ sessions:
       waits for the next handoff. Recorded as ADR 045, amending ADRs 003 and 028. Next: m8-recipes, shared renderers
       and recipes, with Button and Icon's output unchanged.
     files: [logs/sessions/, progress.yaml, schema/, cli/, generators/progress/, pipeline.yaml, docs/, AGENTS.md, .claude/commands/handoff.md, .github/, storybook/]
+  - date: 2026-12-31
+    by: claude-code
+    tasks: [m8-recipes]
+    summary: >-
+      Replaced the template per component with one renderer per platform, a recipe per accessibility role, and short
+      overrides (ADR 046). Button and Icon's generated React and Figma code is byte for byte unchanged; only the prose
+      in the two GENERATED.md files changed. A made-up component with Button's role generates for both platforms with no
+      code of its own. Both reviewers ran: Button and Icon pass as shipped, and their must findings on the recipes are
+      fixed, so generation now fails when a spec promises a prop, state, key, or name the component would drop, and the
+      loading layout moved into the button recipe. specs/AGENTS.md and the schema state the conventions the renderers
+      read. It is more code so far, 495 lines for 367, which only more components can repay. Next: m8-text-field-spec,
+      whose notes list what the reviews left for it.
+    files: [generators/react/, generators/figma/, cli/, schema/spec.schema.json, specs/AGENTS.md, docs/, pipeline.yaml, AGENTS.md, packages/docs/, skills/]

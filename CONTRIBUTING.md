@@ -15,7 +15,7 @@ By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md).
 | Size | Examples | Path |
 | --- | --- | --- |
 | Fix or value change | a token value, a typo, a bug in a generator | A pull request, following its [playbook](packages/docs/playbooks.md). |
-| Addition inside the current shape | a token, a prop, a variant, a state, an icon | An issue first is welcome, then a pull request following its playbook. A change to a spec or a React template carries the verdicts of the `spec-reviewer` and `accessibility-checker` reviewers in [.claude/agents/](.claude/agents/) (ADR 027). |
+| Addition inside the current shape | a token, a prop, a variant, a state, an icon | An issue first is welcome, then a pull request following its playbook. A change to a spec or a React recipe or override carries the verdicts of the `spec-reviewer` and `accessibility-checker` reviewers in [.claude/agents/](.claude/agents/) (ADR 027). |
 | Change of shape | a new component, a token tier or axis, a pipeline stage, a dependency, reversing an ADR | A proposal in [docs/proposals/](docs/proposals/) first. The owner decides it; then it is built with an ADR in [docs/decisions/](docs/decisions/), written from [templates/adr.md](templates/adr.md). |
 
 Either way, change only the sources (`tokens/`, `specs/`, `icons/`, `skills/`, `pipeline.yaml`, and the code in `cli/` and `generators/`), then run `npm run sync` and commit the outputs with them. Generated files say so in their header; never edit them by hand.
@@ -23,7 +23,7 @@ Either way, change only the sources (`tokens/`, `specs/`, `icons/`, `skills/`, `
 ## How a pull request is reviewed
 
 1. **CI:** one required check, `checks`, passes only when every job does: validation, the generated outputs matching their sources, types, tests, every story in Chromium with axe-core, and the visual comparison (ADR 026). Visual changes are accepted with the `update screenshots` label.
-2. **The reviewers**, for a spec or template change: API, naming, token intent, and usage; and the WAI-ARIA pattern and WCAG 2.2 AA beyond what the tests catch.
+2. **The reviewers**, for a spec, recipe, or override change: API, naming, token intent, and usage; and the WAI-ARIA pattern and WCAG 2.2 AA beyond what the tests catch.
 3. **The owner**, for what checks cannot judge: scope, naming, and whether it belongs in the system at all.
 
 The [pull request template](.github/pull_request_template.md) lists what to include. Feedback stays respectful and specific: name the file, the problem, and a fix.

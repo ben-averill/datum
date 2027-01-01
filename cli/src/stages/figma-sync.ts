@@ -64,7 +64,7 @@ export function chunksToRun(files: Map<string, string>, component: string | unde
     const own = manifest.chunks.find((c) => c.chunk === component);
     if (!own) {
       const components = manifest.chunks.slice(4).map((c) => c.chunk);
-      issues.push({ severity: 'error', file: `${FIGMA_PACKAGE}/manifest.json`, field: 'chunks', expected: `a chunk for ${component}`, fix: components.length ? `use one of: ${components.join(', ')}` : 'add a Figma template for it in generators/figma/' });
+      issues.push({ severity: 'error', file: `${FIGMA_PACKAGE}/manifest.json`, field: 'chunks', expected: `a chunk for ${component}`, fix: components.length ? `use one of: ${components.join(', ')}` : 'add a layout for its role in generators/figma/render.ts' });
       return { chunks: [], issues };
     }
     picked = [manifest.chunks.find((c) => c.chunk === 'preflight')!, own];

@@ -165,7 +165,7 @@ stages:
   - id: generate-react
     kind: generator
     title: Generate React components
-    description: Writes packages/react/ from the valid specs, the icon set, and a template per component in generators/react/ (ADR 017). Props, defaults, and descriptions come from each spec, and its token layers become CSS in the datum.components cascade layer, with every condition in :where() so later layers win by order. A spec without a template yet is skipped and reported. A stylesheet with a raw color, length, or font fails generation, naming the token with that value (ADR 025). ds generate --check fails on drift.
+    description: Writes packages/react/ from the valid specs, the icon set, and generators/react/, one renderer with a recipe per role and an override where a component needs one (ADRs 017 and 046). Props, defaults, and descriptions come from each spec, and its token layers become CSS in the datum.components cascade layer, with every condition in :where() so later layers win by order. A spec whose role has no recipe yet is skipped and reported. A stylesheet with a raw color, length, or font fails generation, naming the token with that value (ADR 025). ds generate --check fails on drift.
     milestone: m4
     status: implemented
     command: ds generate
@@ -179,7 +179,7 @@ stages:
   - id: generate-figma
     kind: generator
     title: Generate Figma chunks
-    description: Writes packages/figma/ (ADR 030), Plugin API chunks for the Figma Console MCP's figma_execute, from the Figma variable payload, the resolved spec tables, the icon set, and a template per component in generators/figma/. A preflight that writes nothing, then variables, text styles, glyphs, and a component set per component after the ones it uses, each an upsert by name that refuses to run in another file. A binding a part cannot carry in Figma, or a token with no variable, fails generation. ds generate --check fails on drift.
+    description: Writes packages/figma/ (ADR 030), Plugin API chunks for the Figma Console MCP's figma_execute, from the Figma variable payload, the resolved spec tables, the icon set, and generators/figma/, one renderer with an override where a component needs one (ADR 046). A preflight that writes nothing, then variables, text styles, glyphs, and a component set per component after the ones it uses, each an upsert by name that refuses to run in another file. A binding a part cannot carry in Figma, or a token with no variable, fails generation. ds generate --check fails on drift.
     milestone: m6
     status: implemented
     command: ds generate
@@ -493,7 +493,7 @@ scenarios:
       - do: Check the manifest lists it among the bindable tokens (packages/manifest/manifest.json, or Agents / Manifest in Storybook).
   - id: add-component
     title: Add a component
-    description: A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; templates for React and Figma are written in generators/, then ds sync generates its React, stories, docs, manifest entry, and Figma chunk.
+    description: A spec is written by hand (no task builds ds new; ADR 037), validated and expanded into its resolved table; its role's recipe draws it, or a new one is written in generators/ (ADR 046), then ds sync generates its React, stories, docs, manifest entry, and Figma chunk.
     paths: [specs/]
     bump: Minor
     steps:
@@ -502,8 +502,8 @@ scenarios:
         run: npm run sync -- --skip-figma
       - do: Add a glyph the spec names that the icon set lacks.
         run: npm run ds -- icon add <name>
-      - do: "Write the React template, generators/react/<name>.ts, and register it in generators/react/index.ts. It writes only mechanics: every color, length, and font comes from the spec's bindings."
-      - do: Write the Figma template, generators/figma/<name>.ts, and register it in generators/figma/index.ts.
+      - do: "If the component's accessibility.role has no recipe, add one in generators/react/recipes.ts, and its layout in generators/figma/render.ts. Recipes write only mechanics: every color, length, and font comes from the spec's bindings."
+      - do: "If generation names something the recipe cannot render, add it to the recipe when every component with the role could use it. Otherwise write a short override, generators/react/<name>.ts or generators/figma/<name>.ts, and register it in that folder's index.ts (ADR 046)."
       - do: Generate the component, its stories, its docs, and its Figma chunk.
         run: npm run generate
       - do: Typecheck the generated component and its stories.
@@ -527,7 +527,7 @@ scenarios:
       - do: Save. ds sync validates, writes the new resolved rows, and regenerates the component's outputs.
         run: npm run sync -- --skip-figma
         note: Runs on its own in npm run dev and after an agent edit.
-      - do: A new state or prop the template handles by hand (a new event, a new part) needs a change to the component's template in generators/react/ and generators/figma/.
+      - do: "A new prop, event, or state the recipe does not map fails generation, naming it: map it in the role's recipe in generators/react/recipes.ts, or in the component's override (ADR 046)."
       - do: Run the stories as tests; the new combinations are in the story grid.
         run: npm run test-storybook
       - do: Run the spec-reviewer and accessibility-checker agents on the component.
@@ -555,7 +555,7 @@ scenarios:
     steps:
       - do: Add the new name, following the add a token or add a component playbook.
       - do: "Deprecate the old name with the new one as its replacement, following the deprecate playbook. A token keeps its old path as an alias: $value set to the new path in braces."
-      - do: Move the specs and templates in this repo to the new name; the warnings from ds validate and Architecture / Dependencies list what uses the old one.
+      - do: Move the specs and overrides in this repo to the new name; the warnings from ds validate and Architecture / Dependencies list what uses the old one.
       - do: Save, then commit with the outputs.
         run: npm run sync
       - do: Remove the old name in a later major release, following the remove playbook.

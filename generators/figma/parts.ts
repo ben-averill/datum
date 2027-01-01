@@ -1,4 +1,4 @@
-// Shared pieces of the Figma templates (ADR 030): the shape of a part tree the runtime builds, and how each
+// Shared pieces of the Figma renderer and overrides (ADRs 030 and 046): the shape of a part tree the runtime builds, and how each
 // spec binding property becomes a Figma field. A binding a part's kind cannot carry fails generation and is
 // named, as a raw value in CSS does (ADR 025), so nothing is silently dropped on the way to Figma.
 

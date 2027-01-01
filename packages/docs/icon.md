@@ -80,6 +80,7 @@ Latest results: [CI on main](https://github.com/ben-averill/datum/actions/workfl
 
 ## Decisions
 
+- [ADR 046: One renderer and a recipe per role replace component templates, as an experiment](https://github.com/ben-averill/datum/blob/main/docs/decisions/046-one-renderer-and-a-recipe-per-role-in-place-of-component-templates.md) (Accepted)
 - [ADR 040: Agent skills are hand-written, with generated references, and every name they use is checked](https://github.com/ben-averill/datum/blob/main/docs/decisions/040-agent-skills-are-hand-written-with-generated-references-and-every-name-checked.md) (Accepted)
 - [ADR 019: Components follow the reading direction: logical CSS, checked when generated, with keyboard direction from React Aria's locale](https://github.com/ben-averill/datum/blob/main/docs/decisions/019-components-follow-the-reading-direction.md) (Accepted)
 - [ADR 014: Only props cross a component boundary, and foreground is the one value that carries into a child](https://github.com/ben-averill/datum/blob/main/docs/decisions/014-only-props-cross-a-component-boundary.md) (Accepted)
