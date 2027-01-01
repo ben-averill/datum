@@ -1220,7 +1220,7 @@ A small, unbranded design system where YAML specs and DTCG tokens are the only s
       </div>
     </div>
     <div class="meta" title="./pages/ProjectStatus.mdx">project-status--docs · ./pages/ProjectStatus.mdx</div>
-    <div># Project status Full progress by phase and milestone, generated from `progress.yaml`. The...</div>
+    <div># Project status Full progress by phase and milestone, generated from `progress.yaml`, and...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
@@ -1239,7 +1239,7 @@ import { ProjectStatus } from &#39;../blocks/status.tsx&#39;;
 
 # Project status
 
-Full progress by phase and milestone, generated from `progress.yaml`. The summary at the top lists what changed since you last opened this page in this browser.
+Full progress by phase and milestone, generated from `progress.yaml`, and every session, from `logs/sessions/`. The summary at the top lists what changed since you last opened this page in this browser.
 
 &lt;ProjectStatus /&gt;
 </code></pre>
@@ -1279,7 +1279,7 @@ import { AuthoringLog } from &#39;../../blocks/authoring.tsx&#39;;
 
 # Authoring log
 
-How each task was built: what the agent read, by category, what it wrote, and the checks it ran, from the first owner message to the handoff. It is read from Claude Code transcripts by `ds log import` into `logs/authoring/`, one file per task, with paths and times only, and the Stop hook adds each session as it ends.
+How each task was built: what the agent read, by category, what it wrote, and the checks it ran, from the first owner message to the handoff. It is read from Claude Code transcripts by `ds log import` into `logs/authoring/`, one file per task, with paths and times only, and each handoff adds its session.
 
 &lt;AuthoringLog /&gt;
 </code></pre>
